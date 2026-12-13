@@ -217,6 +217,12 @@ func active_renderer_name() -> String:
 func active_driver_name() -> String:
 	return RenderingServer.get_current_rendering_driver_name()
 
+func active_gpu_name() -> String:
+	return RenderingServer.get_video_adapter_name()
+
+func active_gpu_vendor() -> String:
+	return RenderingServer.get_video_adapter_vendor()
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and bool(values.get("mute_on_focus_loss", true)):
 		var master := AudioServer.get_bus_index("Master")
