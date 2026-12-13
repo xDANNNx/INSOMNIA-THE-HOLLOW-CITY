@@ -11,6 +11,9 @@ const ACTIONS := {
 	"sprint": [KEY_SHIFT],
 	"crouch": [KEY_CTRL],
 	"case_file": [KEY_I],
+	"attack": [KEY_J],
+	"block": [KEY_K],
+	"dodge": [KEY_L],
 }
 
 func _ready() -> void:
