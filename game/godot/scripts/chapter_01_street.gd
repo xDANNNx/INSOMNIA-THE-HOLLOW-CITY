@@ -93,7 +93,7 @@ func _build_metro() -> void:
 	add_child(metro)
 
 func _on_metro_interacted(_id: String) -> void:
-	_show_status(metro.observation)
+	get_tree().change_scene_to_file("res://scenes/chapter_01_metro.tscn")
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
