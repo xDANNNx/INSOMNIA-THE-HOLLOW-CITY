@@ -1,0 +1,161 @@
+extends Node2D
+## Chapter 01 — Kai's tutorial brawl. Teaches punch, block and dodge with readable telegraphs.
+
+const PALETTE := {
+	"light": Color("#D8E2DC"),
+	"mid": Color("#9DB4C0"),
+	"shadow": Color("#5C6B73"),
+	"deep": Color("#253237")
+}
+var player: PlayerController
+var status_label: Label
+var instruction_label: Label
+var status_timer := 0.0
+var ambient_time := 0.0
+var punched := false
+var blocked := false
+var dodged := false
+var dodge_window := 0.0
+var kai_windup := 1.6
+var kai_strike_flash := 0.0
+var successful_dodge := false
+var finished := false
+var hit_count := 0
+
+func _ready() -> void:
+	QuestManager.start_quest("Q01_TUTORIAL_BRAWL")
+	QuestManager.complete_objective("Q01_APARTMENT_FIRE", "follow_kai_to_alley")
+	_build_player()
+	_build_hud()
+	_show_status("KAI: Show me what you can do.")
+	queue_redraw()
+
+func _process(delta: float) -> void:
+	ambient_time += delta
+	status_timer = maxf(0.0, status_timer - delta)
+	dodge_window = maxf(0.0, dodge_window - delta)
+	kai_strike_flash = maxf(0.0, kai_strike_flash - delta)
+	if status_label:
+		status_label.visible = status_timer > 0.0
+	if not finished:
+		_update_kai_attack(delta)
+		_read_combat_input()
+		_update_progress()
+	queue_redraw()
+
+func _physics_process(_delta: float) -> void:
+	pass
+
+func _build_player() -> void:
+	player = PlayerController.new()
+	player.position = Vector2(196, 256)
+	var collision := CollisionShape2D.new()
+	var shape := CapsuleShape2D.new()
+	shape.radius = 5.0
+	shape.height = 18.0
+	collision.shape = shape
+	player.add_child(collision)
+	add_child(player)
+	var camera := Camera2D.new()
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = 640
+	camera.limit_bottom = 360
+	player.add_child(camera)
+
+func _build_hud() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	status_label = Label.new()
+	status_label.position = Vector2(22, 12)
+	status_label.add_theme_font_size_override("font_size", 10)
+	status_label.add_theme_color_override("font_color", PALETTE.light)
+	layer.add_child(status_label)
+	instruction_label = Label.new()
+	instruction_label.position = Vector2(22, 300)
+	instruction_label.add_theme_font_size_override("font_size", 10)
+	instruction_label.add_theme_color_override("font_color", PALETTE.mid)
+	layer.add_child(instruction_label)
+	instruction_label.text = "J  PUNCH     K  BLOCK     L  DODGE"
+	# Keep player stationary during the close-quarters tutorial.
+	player.set_physics_process(false)
+
+func _read_combat_input() -> void:
+	if Input.is_action_just_pressed("attack") and not punched:
+		punched = true
+		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_punch")
+		_show_status("Punch registered. Kai barely moves.")
+	if Input.is_action_just_pressed("block") and not blocked:
+		blocked = true
+		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_block")
+		_show_status("Block held. Keep your guard up.")
+	if Input.is_action_just_pressed("dodge") and not dodged:
+		dodged = true
+		dodge_window = 0.85
+		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_dodge")
+		_show_status("Dodge. Move before the strike lands.")
+
+func _update_kai_attack(delta: float) -> void:
+	kai_windup -= delta
+	if kai_windup > 0.0:
+		return
+	kai_strike_flash = 0.24
+	kai_windup = 2.8
+	if dodge_window > 0.0:
+		successful_dodge = true
+		_show_status("You slipped past Kai's strike.")
+	else:
+		hit_count += 1
+		GameState.set_value("Health", maxi(0, int(GameState.values.get("Health", 100)) - 8))
+		_show_status("Kai's strike catches your shoulder. Dodge during the wind-up.")
+
+func _update_progress() -> void:
+	if punched and blocked and dodged and successful_dodge:
+		finished = true
+		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "complete_kai_brawl")
+		_show_status("KAI: Good. Now you understand the first rule.")
+		instruction_label.text = "TRAINING COMPLETE  ·  PRESS E TO CONTINUE"
+		return
+	if hit_count >= 4:
+		hit_count = 0
+		GameState.set_value("Health", 100)
+		_show_status("Kai steps back. Try timing the dodge with his wind-up.")
+
+func _show_status(message: String) -> void:
+	status_label.text = message
+	status_label.visible = true
+	status_timer = 2.8
+
+func _unhandled_input(event: InputEvent) -> void:
+	if finished and event.is_action_pressed("interact"):
+		get_tree().change_scene_to_file("res://scenes/chapter_01_basement.tscn")
+
+func _draw() -> void:
+	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
+	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
+	# Narrow alley ring, wet paving and brick walls.
+	draw_rect(Rect2(26, 36, 588, 276), Color("#253237"))
+	for y in range(42, 310, 24):
+		draw_line(Vector2(28, y), Vector2(612, y), Color("#34454A"), 1.0)
+	for x in range(36, 610, 48):
+		draw_line(Vector2(x, 38), Vector2(x - 22, 310), Color("#34454A", 0.8), 1.0)
+	draw_rect(Rect2(30, 40, 580, 6), PALETTE.shadow)
+	draw_rect(Rect2(30, 304, 580, 6), PALETTE.shadow)
+	# Kai's silhouette.
+	draw_rect(Rect2(424, 246, 20, 8), Color("#182326"))
+	draw_rect(Rect2(428, 220, 12, 28), PALETTE.deep)
+	draw_rect(Rect2(426, 202, 16, 18), PALETTE.shadow)
+	draw_rect(Rect2(428, 198, 12, 6), PALETTE.deep)
+	draw_rect(Rect2(424, 222, 4, 20), PALETTE.deep)
+	draw_rect(Rect2(440, 222, 4, 20), PALETTE.deep)
+	# Telegraph pulse is a short, controlled arc before each strike.
+	if kai_windup < 0.8:
+		var intensity := 0.25 + (0.8 - kai_windup) * 0.55
+		draw_arc(Vector2(434, 230), 32.0, -1.0, 1.0, 12, Color("#D8E2DC", intensity), 2.0)
+	if kai_strike_flash > 0.0:
+		draw_line(Vector2(420, 222), Vector2(394, 246), Color("#D8E2DC", 0.85), 3.0)
+	# Subtle floor spotlight.
+	draw_colored_polygon(PackedVector2Array([Vector2(170,170),Vector2(470,170),Vector2(570,306),Vector2(70,306)]), Color("#9DB4C0", 0.045))
+	draw_string(ThemeDB.fallback_font, Vector2(34, 60), "THE ALLEY  /  KAI'S FIRST RULE", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
+	draw_string(ThemeDB.fallback_font, Vector2(34, 76), "08:52  ·  NO WITNESSES", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)
