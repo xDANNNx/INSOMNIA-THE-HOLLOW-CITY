@@ -49,7 +49,6 @@ func _apply_default_theme() -> void:
 	theme.default_font = body_font if body_font != null else mono_font
 	theme.default_font_size = 12
 	if mono_font != null:
-		theme.set_font("font", "Label", mono_font)
 		theme.set_font("font", "Button", mono_font)
 		theme.set_font("font", "OptionButton", mono_font)
 		theme.set_font("font", "CheckButton", mono_font)
