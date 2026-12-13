@@ -114,7 +114,7 @@ func _build_record() -> void:
 func _build_cover_zones() -> void:
 	_add_cover_zone(Rect2(112, 148, 52, 35))
 	_add_cover_zone(Rect2(478, 270, 62, 35))
-	_add_cover_zone(Rect2(254, 282, 52, 30))
+	_add_cover_zone(Rect2(254, 246, 52, 30))
 
 func _add_cover_zone(rect: Rect2) -> void:
 	# Solid cover blocks the guard ray; the hidden pocket is placed on its far side.
@@ -218,7 +218,7 @@ func _draw() -> void:
 	draw_rect(Rect2(26, 26, 588, 308), Color("#34454A"), false, 2.0)
 	draw_rect(Rect2(112, 148, 52, 35), Color("#43565D"))
 	draw_rect(Rect2(478, 270, 62, 35), Color("#43565D"))
-	draw_rect(Rect2(254, 282, 52, 30), Color("#43565D"))
+	draw_rect(Rect2(254, 246, 52, 30), Color("#43565D"))
 	draw_string(ThemeDB.fallback_font, Vector2(42, 48), "OMNICORP  /  RECORDS LEVEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(42, 62), "GUARD  %s     ALERTS  %02d" % [guard.get_state_label() if guard else "—", guard.alert_count if guard else 0], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
 	var suspicion_value := guard.suspicion if guard else 0.0
