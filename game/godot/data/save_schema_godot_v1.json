@@ -4,14 +4,51 @@
   "title": "INSOMNIA Godot Runtime Save v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["save_version", "saved_at", "chapter", "values", "completed_quests", "collected_evidence", "puzzle_flags"],
+  "required": [
+    "save_version",
+    "saved_at",
+    "chapter",
+    "values",
+    "completed_quests",
+    "collected_evidence",
+    "puzzle_flags",
+    "active_quests"
+  ],
   "properties": {
-    "save_version": { "const": 1 },
-    "saved_at": { "type": "string", "format": "date-time" },
-    "chapter": { "type": "integer", "minimum": 1, "maximum": 8 },
-    "values": { "type": "object" },
-    "completed_quests": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-    "collected_evidence": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-    "puzzle_flags": { "type": "object" }
+    "save_version": {
+      "const": 1
+    },
+    "saved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "chapter": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "values": {
+      "type": "object"
+    },
+    "completed_quests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "collected_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "puzzle_flags": {
+      "type": "object"
+    },
+    "active_quests": {
+      "type": "object"
+    }
   }
 }
