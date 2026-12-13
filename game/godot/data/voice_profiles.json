@@ -1,0 +1,70 @@
+{
+  "project": "INSOMNIA: THE HOLLOW CITY",
+  "version": 1,
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "characters": {
+    "alex": {
+      "voice_id": "insomnia_alex_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, late 20s",
+      "timbre": "soft mid-low baritone, slightly dry and tired, restrained breathiness",
+      "delivery": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "arabic": "أداء عربي طبيعي واضح بلكنة عربية بيضاء محايدة، لا مبالغة إذاعية",
+      "english": "Natural contemporary English, restrained and intimate; no exaggerated accent"
+    },
+    "kai": {
+      "voice_id": "insomnia_kai_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, early 30s impression",
+      "timbre": "low resonant baritone, smooth and close, faint gravel at phrase ends",
+      "delivery": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "arabic": "عربية فصيحة معاصرة، مخارج واضحة ونبرة واثقة منخفضة",
+      "english": "Low, confident contemporary English; controlled menace, never a theatrical monster voice"
+    },
+    "maya": {
+      "voice_id": "insomnia_maya_v1",
+      "gender_presentation": "female",
+      "age_color": "adult, late 20s",
+      "timbre": "clear warm mezzo, focused consonants, grounded resonance",
+      "delivery": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve",
+      "arabic": "صوت نسائي عربي واضح ودافئ، حازم دون افتعال",
+      "english": "Clear contemporary English, warm but decisive"
+    },
+    "vance": {
+      "voice_id": "insomnia_vance_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, mid 50s",
+      "timbre": "weathered low baritone, slightly gravelly, steady chest resonance",
+      "delivery": "measured authority, forensic precision, controlled suspicion; rarely raises volume",
+      "arabic": "عربية فصيحة رصينة بصوت رجولي ناضج وخشن قليلاً",
+      "english": "Mature measured English, authoritative and slightly weathered"
+    },
+    "cross": {
+      "voice_id": "insomnia_cross_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, around 60",
+      "timbre": "mature warm bass-baritone, soft grain, calm resonance",
+      "delivery": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth",
+      "arabic": "عربية فصيحة هادئة، نبرة طبيب خبير ومتعاطف",
+      "english": "Mature calm English, precise diction, restrained compassion"
+    },
+    "marcus": {
+      "voice_id": "insomnia_marcus_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, mid 30s",
+      "timbre": "solid mid-low baritone, broad and slightly rough",
+      "delivery": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty",
+      "arabic": "عربية طبيعية خشنة قليلاً، مباشرة وقوية",
+      "english": "Direct contemporary English, sturdy and grounded"
+    }
+  },
+  "global_rules": {
+    "production_rule": "Create original AI voice performances, not TTS translations. Each character keeps one stable voice identity across every line and scene. Record Arabic and English as separate performances of the same canonical intent. Never substitute one character voice for another.",
+    "audio_delivery": "One clean line per file; dry studio voice, no music or ambience baked in; consistent loudness; natural breaths; preserve dramatic pauses; export OGG Vorbis mono 48 kHz.",
+    "language_policy": "Only Arabic and English voice tracks. Interface and subtitle localization remains independent and supports every locale in localization.json.",
+    "fallback": "If the selected language file is missing, play the English take; if that is also missing, continue with subtitles without interrupting dialogue."
+  }
+}
