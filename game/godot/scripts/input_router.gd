@@ -17,7 +17,10 @@ func _ready() -> void:
 	for action_name in ACTIONS:
 		if not InputMap.has_action(action_name):
 			InputMap.add_action(action_name)
-		for keycode in ACTIONS[action_name]:
+		var configured_keys: Array = SettingsManager.get_keybinds(action_name)
+		if configured_keys.is_empty():
+			configured_keys = ACTIONS[action_name]
+		for keycode in configured_keys:
 			var event := InputEventKey.new()
 			event.physical_keycode = keycode
 			if not InputMap.action_has_event(action_name, event):
