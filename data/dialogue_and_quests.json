@@ -1,0 +1,1152 @@
+{
+  "schema_version": "1.0.0",
+  "project": "INSOMNIA: THE HOLLOW CITY",
+  "locale": "ar-IQ",
+  "source_of_truth": "docs/STORY_BIBLE.md",
+  "notes": [
+    "Story dialogue is preserved in Arabic as supplied. English localization may be added in separate fields later.",
+    "Do not silently resolve the Chapter 7 countdown discrepancy: Alex says 12 minutes while Vance grants 10 minutes.",
+    "The story bible defines three endings. Gameplay thresholds are evaluated at the ending decision point."
+  ],
+  "global_variables": {
+    "Insomnia": {
+      "type": "number",
+      "initial": 60,
+      "min": 0,
+      "max": 100,
+      "clamp": true,
+      "description": "Controls hallucination intensity, screen effects and dialogue variants."
+    },
+    "Trust_Maya": {
+      "type": "number",
+      "initial": 35,
+      "min": 0,
+      "max": 100,
+      "clamp": true,
+      "description": "Maya's trust and access to supporting evidence."
+    },
+    "Influence_Kai": {
+      "type": "number",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "clamp": true,
+      "description": "Kai's influence over Alex and the tragic ending condition."
+    },
+    "Suspicion_Vance": {
+      "type": "number",
+      "initial": 0,
+      "min": 0,
+      "max": 100,
+      "clamp": true,
+      "description": "Police suspicion; 100 triggers intensive pursuit."
+    },
+    "Clues_Collected": {
+      "type": "number",
+      "initial": 0,
+      "min": 0,
+      "max": 25,
+      "clamp": true,
+      "description": "Physical evidence collected; maximum 25."
+    },
+    "Alerts": {
+      "type": "number",
+      "initial": 0,
+      "min": 0,
+      "max": 999,
+      "clamp": true,
+      "description": "Number of stealth detections; secret ending requires exactly zero."
+    },
+    "CurrentChapter": {
+      "type": "number",
+      "initial": 1,
+      "min": 1,
+      "max": 8
+    },
+    "CurrentDayPhase": {
+      "type": "string",
+      "initial": "day",
+      "allowed": [
+        "day",
+        "night"
+      ]
+    },
+    "Health": {
+      "type": "number",
+      "initial": 100,
+      "min": 0,
+      "max": 100
+    },
+    "Stamina": {
+      "type": "number",
+      "initial": 100,
+      "min": 0,
+      "max": 100
+    },
+    "ApartmentReportChoice": {
+      "type": "string",
+      "initial": "undecided",
+      "allowed": [
+        "undecided",
+        "forged",
+        "refused"
+      ]
+    },
+    "MayaSafehouseUnlocked": {
+      "type": "boolean",
+      "initial": false
+    },
+    "MarcusDefeated": {
+      "type": "boolean",
+      "initial": false
+    },
+    "ZeroDayDisarmed": {
+      "type": "boolean",
+      "initial": false
+    },
+    "VancePersuaded": {
+      "type": "boolean",
+      "initial": false
+    },
+    "CountdownStopped": {
+      "type": "boolean",
+      "initial": false
+    },
+    "SecretStealthRunComplete": {
+      "type": "boolean",
+      "initial": false
+    }
+  },
+  "enums": {
+    "day_phase": [
+      "day",
+      "night"
+    ],
+    "dialogue_speaker": [
+      "Alex",
+      "Kai",
+      "Maya",
+      "Vance",
+      "Cross",
+      "Marcus",
+      "Henderson",
+      "Narrator"
+    ],
+    "quest_status": [
+      "locked",
+      "available",
+      "active",
+      "completed",
+      "failed"
+    ],
+    "objective_status": [
+      "inactive",
+      "active",
+      "completed",
+      "failed"
+    ]
+  },
+  "chapters": [
+    {
+      "id": "CH01",
+      "number": 1,
+      "title_en": "Cadence of the Dead",
+      "title_ar": "إيقاع الموتى",
+      "duration_minutes": [
+        35,
+        45
+      ],
+      "insomnia_start": 60,
+      "insomnia_target": 35,
+      "layouts": [
+        "Apartment",
+        "City_Streets",
+        "Metro_Entrance",
+        "OmniCorp"
+      ],
+      "story_beats": [
+        "black_screen_clock",
+        "apartment_morning_routine",
+        "mirror_kai_flash",
+        "metro_kai_sighting",
+        "henderson_report_demand",
+        "maya_clinic_meeting",
+        "apartment_fire",
+        "kai_invitation",
+        "tutorial_brawl",
+        "basement_door_unlock"
+      ],
+      "quests": [
+        {
+          "id": "Q01_APARTMENT_ROUTINE",
+          "title": "روتين الصباح",
+          "type": "tutorial",
+          "objectives": [
+            "wash_face",
+            "take_sleeping_pills",
+            "dress_for_work"
+          ],
+          "completion": "all_objectives_completed"
+        },
+        {
+          "id": "Q01_OMNICORP_REPORT",
+          "title": "تقرير المصنع الكيميائي",
+          "type": "branching_choice",
+          "objectives": [
+            "meet_henderson",
+            "inspect_factory_report",
+            "choose_forge_or_refuse"
+          ],
+          "choice_id": "C01_REPORT_CHOICE",
+          "effects": {
+            "forged": {
+              "ApartmentReportChoice": "forged",
+              "Influence_Kai": 5
+            },
+            "refused": {
+              "ApartmentReportChoice": "refused",
+              "Trust_Maya": 5
+            }
+          }
+        },
+        {
+          "id": "Q01_FIND_MAYA",
+          "title": "الملف المفقود",
+          "type": "investigation",
+          "objectives": [
+            "reach_closed_cross_clinic",
+            "talk_to_maya",
+            "learn_file_a_mercer_was_stolen"
+          ],
+          "completion_effects": {
+            "Insomnia": 8,
+            "Suspicion_Vance": 5
+          }
+        },
+        {
+          "id": "Q01_APARTMENT_FIRE",
+          "title": "الشقة المحترقة",
+          "type": "story",
+          "objectives": [
+            "escape_apartment_building",
+            "meet_kai_outside_ruins",
+            "follow_kai_to_alley"
+          ]
+        },
+        {
+          "id": "Q01_TUTORIAL_BRAWL",
+          "title": "اضربني",
+          "type": "combat_tutorial",
+          "objectives": [
+            "perform_punch",
+            "perform_block",
+            "perform_dodge",
+            "complete_kai_brawl"
+          ],
+          "completion_effects": {
+            "Insomnia": -33
+          },
+          "unlocks": [
+            "Q02_BASEMENT_ACCESS"
+          ]
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "D01_MAYA_CLINIC",
+          "location": "Cross_Clinic_Exterior",
+          "speaker_sequence": [
+            "Maya",
+            "Alex",
+            "Maya",
+            "Alex"
+          ],
+          "lines": [
+            {
+              "speaker": "Maya",
+              "text": "إذا كنت تبحث عن حبوب منومة، فقد تأخرت يوماً كاملاً. الدكتور كروس اختفى الليلة الماضية، والشرطة تقول إنها مجرد سرقة."
+            },
+            {
+              "speaker": "Alex",
+              "text": "لكنه طبيبي... لم أنم منذ ثمانية أشهر. لا أستطيع التوقف عن التفكير."
+            },
+            {
+              "speaker": "Maya",
+              "text": "الغريب في الأمر أن اللصوص لم يسرقوا الأدوية أو النقود. لقد سرقوا ملفاً واحداً فقط من خزانته... ملف مريض يُدعى 'أ. ميرسر'. هل تعرف هذا الاسم؟"
+            },
+            {
+              "speaker": "Alex",
+              "text": "لا... ربما هو مجرد تشابه أسماء."
+            }
+          ],
+          "on_complete": {
+            "Insomnia": 8
+          }
+        },
+        {
+          "id": "D02_KAI_BURNING_APARTMENT",
+          "location": "Apartment_Fire_Street",
+          "lines": [
+            {
+              "speaker": "Kai",
+              "text": "هل تعلم ما هو المضحك في الأمر يا أليكس؟ لقد قضيت خمس سنوات تدفع أقساط تلك الأريكة الرمادية، والآن أصبحت مجرد دخان في السماء."
+            },
+            {
+              "speaker": "Alex",
+              "text": "من أنت؟ وكيف تعرف اسمي؟"
+            },
+            {
+              "speaker": "Kai",
+              "text": "أنا الشخص الذي كنت تتمنى أن تكونه منذ سنوات. شقتك احترقت، وظيفتك تقتلك ببطء، وعقلك لم يعد يحتمل. تعال معي... أعرف مكاناً لا يسأل فيه أحد عن اسمك أو ديونك."
+            },
+            {
+              "speaker": "Alex",
+              "text": "إلى أين؟"
+            },
+            {
+              "speaker": "Kai",
+              "text": "إلى القبو. لكن قبل أن ندخل، لدي طلب واحد... اضربني."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH02",
+      "number": 2,
+      "title_en": "The Seven Rules",
+      "title_ar": "القواعد السبع للقبو",
+      "duration_minutes": [
+        45,
+        60
+      ],
+      "insomnia_range": [
+        45,
+        65
+      ],
+      "layouts": [
+        "Basement",
+        "OmniCorp",
+        "Financial_District",
+        "Central_Bank"
+      ],
+      "story_beats": [
+        "wake_in_basement",
+        "kai_explains_basement_philosophy",
+        "marcus_joins",
+        "two_weeks_growth",
+        "daytime_omnicorp_infiltration",
+        "steal_water_pollution_documents",
+        "copy_documents_to_disc",
+        "night_transformer_sabotage",
+        "ash_symbol_on_bank"
+      ],
+      "quests": [
+        {
+          "id": "Q02_BASEMENT_INTRO",
+          "title": "القواعد السبع للقبو",
+          "type": "story",
+          "objectives": [
+            "wake_in_basement",
+            "listen_to_kai",
+            "meet_marcus"
+          ]
+        },
+        {
+          "id": "Q02_OMNICORP_DOCUMENTS",
+          "title": "وثائق تلوث المياه",
+          "type": "stealth_investigation",
+          "phase": "day",
+          "objectives": [
+            "enter_omnicorp_archive",
+            "avoid_guards",
+            "avoid_security_cameras",
+            "reach_management_floor",
+            "take_water_pollution_documents",
+            "copy_files_to_disc"
+          ],
+          "failure_effects": {
+            "Alerts": 1,
+            "Suspicion_Vance": 10
+          }
+        },
+        {
+          "id": "Q02_FINANCIAL_BLACKOUT",
+          "title": "رسالة في الظلام",
+          "type": "night_sabotage",
+          "phase": "night",
+          "objectives": [
+            "reach_financial_district",
+            "disable_transformers",
+            "paint_ash_symbol_on_central_bank"
+          ],
+          "completion_effects": {
+            "Influence_Kai": 10,
+            "Suspicion_Vance": 10
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "D03_BASEMENT_MARCUS",
+          "location": "Basement_Main_Room",
+          "lines": [
+            {
+              "speaker": "Marcus",
+              "text": "المدينة بأكملها تتحدث عن انقطاع الكهرباء يا سيدي. البنوك خسرت الملايين في ساعتين فقط! ما هي خطوتنا التالية؟"
+            },
+            {
+              "speaker": "Alex",
+              "text": "انتظر، لم نتفق على تدمير البنية التحتية. كاي، أخبره أن الأمر كان مجرد رسالة تحذير."
+            },
+            {
+              "speaker": "Marcus",
+              "text": "لماذا تتحدث إلى الزاوية المظلمة يا سيدي؟ نحن ننتظر أوامرك أنت."
+            },
+            {
+              "speaker": "Kai",
+              "text": "دعه يظن أنك القائد يا أليكس، هذا يجعل الأمور أسهل. أخبره أن يجمع الرجال غداً في منتصف الليل."
+            }
+          ],
+          "flags": {
+            "kai_not_visible_to_marcus": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH03",
+      "number": 3,
+      "title_en": "Project Ash",
+      "title_ar": "مشروع الرماد",
+      "duration_minutes": [
+        50,
+        60
+      ],
+      "insomnia_range": [
+        70,
+        82
+      ],
+      "layouts": [
+        "City_Streets",
+        "Freight_Metro_Tunnel",
+        "Police_Interview",
+        "OmniCorp"
+      ],
+      "story_beats": [
+        "organization_named_project_ash",
+        "hollows_masks_introduced",
+        "alex_blackout_at_office",
+        "wake_in_car_chase",
+        "police_pursuit_to_metro_tunnel",
+        "vance_questions_alex",
+        "camera_shows_alex_alone"
+      ],
+      "quests": [
+        {
+          "id": "Q03_BLACKOUT_ESCAPE",
+          "title": "فجوة الذاكرة",
+          "type": "driving_escape",
+          "objectives": [
+            "trigger_office_blackout",
+            "escape_police_pursuit",
+            "reach_abandoned_metro_tunnel"
+          ],
+          "completion_effects": {
+            "Insomnia": 12,
+            "Suspicion_Vance": 15
+          }
+        },
+        {
+          "id": "Q03_VANCE_INTERROGATION",
+          "title": "شخص واحد على الكاميرا",
+          "type": "dialogue_investigation",
+          "objectives": [
+            "attend_vance_interview",
+            "respond_to_kai_accusation",
+            "review_security_footage"
+          ],
+          "completion_effects": {
+            "Insomnia": 2,
+            "Suspicion_Vance": 15
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "D04_VANCE_INTERROGATION",
+          "location": "Police_Interview",
+          "lines": [
+            {
+              "speaker": "Vance",
+              "text": "السيد أليكس ميرسر. سجل وظيفي نظيف لمدة ست سنوات. لا مخالفات مرورية، لا أصدقاء، شقة احترقت في ظروف غامضة... وفجأة، تبدأ سلسلة من الهجمات الإرهابية المنظمة في المدينة."
+            },
+            {
+              "speaker": "Alex",
+              "text": "وما علاقتي أنا بكل هذا أيها المحقق؟"
+            },
+            {
+              "speaker": "Vance",
+              "text": "المواد الكيميائية التي سُرقت من مختبر شركتكم الليلة الماضية... الحارس المصاب قال إن قائد المهاجمين كان يرتدي ربطة عنق مفكوكة، وكان يهمس لنفسه طوال الوقت باسم 'كاي'. هل يذكرك هذا بشيء؟"
+            },
+            {
+              "speaker": "Alex",
+              "text": "كاي... كاي هو من يقودهم! إنه شخص خطير، لقد حاولت منعه!"
+            },
+            {
+              "speaker": "Vance",
+              "text": "غريب... لأن كاميرات المراقبة في الممر الخارجي للمختبر سجلت شخصاً واحداً فقط يدخل ويخرج. وكان يحمل بطاقة الدخول الخاصة بك يا أليكس."
+            }
+          ],
+          "on_complete": {
+            "Insomnia": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH04",
+      "number": 4,
+      "title_en": "The Web of Lies",
+      "title_ar": "خيوط العنكبوت",
+      "duration_minutes": [
+        45,
+        60
+      ],
+      "insomnia_start": 85,
+      "layouts": [
+        "Maya_Safehouse",
+        "Abandoned_Hospital_Basement",
+        "Sewer_Tunnels"
+      ],
+      "story_beats": [
+        "alex_flees_omnicorp",
+        "maya_safehouse",
+        "discover_cross_location",
+        "infiltrate_hospital_basement",
+        "find_cross_restrained",
+        "marcus_boss_fight",
+        "cross_revelation",
+        "receipt_reveals_alex_bought_explosives"
+      ],
+      "quests": [
+        {
+          "id": "Q04_MAYA_SAFEHOUSE",
+          "title": "ملاذ مؤقت",
+          "type": "story",
+          "objectives": [
+            "escape_omnicorp",
+            "reach_maya_safehouse",
+            "earn_mayas_help"
+          ],
+          "completion_effects": {
+            "MayaSafehouseUnlocked": true,
+            "Trust_Maya": 10
+          }
+        },
+        {
+          "id": "Q04_RESCUE_CROSS",
+          "title": "الطبيب المقيد",
+          "type": "stealth_boss",
+          "objectives": [
+            "infiltrate_abandoned_hospital",
+            "avoid_patrols",
+            "find_cross",
+            "defeat_marcus",
+            "free_cross"
+          ],
+          "completion_effects": {
+            "MarcusDefeated": true,
+            "Clues_Collected": 3,
+            "Insomnia": 0
+          }
+        },
+        {
+          "id": "Q04_TRUTH_EVIDENCE",
+          "title": "الفاتورة",
+          "type": "investigation",
+          "objectives": [
+            "listen_to_cross_revelation",
+            "inspect_cross_desk",
+            "collect_explosives_purchase_receipt"
+          ],
+          "completion_effects": {
+            "Clues_Collected": 2,
+            "Trust_Maya": 10
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "D05_CROSS_REVELATION",
+          "location": "Hospital_Basement",
+          "lines": [
+            {
+              "speaker": "Cross",
+              "text": "أليكس... أخيراً أتيت. حاولت تحذيرك قبل أن يختطفني رجالك."
+            },
+            {
+              "speaker": "Alex",
+              "text": "رجالي؟! بل رجال كاي يا دكتور! هو من أرسلهم لكي لا تكشف مكانه!"
+            },
+            {
+              "speaker": "Cross",
+              "text": "اسمعني جيداً يا بني. منذ ثمانية أشهر، عندما جئتني تعاني من الأرق، بدأت عقلك يخلق آلية دفاعية للهروب من الضغوط. 'كاي' ليس شخصاً من لحم ودم. كاي هو الجانب المظلم من عقلك... إنه أنت عندما ينام ضميرك!"
+            },
+            {
+              "speaker": "Maya",
+              "text": "أليكس، هذا يفسر كل شيء! يفسر لماذا لم يره أحد غيرك، ولماذا كانت كاميرات المراقبة تسجلك أنت في كل مكان!"
+            },
+            {
+              "speaker": "Alex",
+              "text": "لا! هذا مستحيل! لقد ضربته بيدي، لقد تحدثت معه، لقد أنقذني من شقتي المحترقة!"
+            },
+            {
+              "speaker": "Cross",
+              "text": "أنت من أحرق شقتك يا أليكس... لقد اشتريت مواد التفجير باسمك قبل الحادث بيومين. الفاتورة موجودة في درج مكتبي."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH05",
+      "number": 5,
+      "title_en": "Hunting Ghosts",
+      "title_ar": "مطاردة الأشباح",
+      "duration_minutes": [
+        50,
+        60
+      ],
+      "insomnia_start": 90,
+      "layouts": [
+        "Curfew_Streets",
+        "Power_Station",
+        "Communications_Tower",
+        "Explosives_Warehouse",
+        "Metro_Tunnels"
+      ],
+      "story_beats": [
+        "kai_hallucinations_in_crowds",
+        "hollow_faces_on_civilians",
+        "discover_zero_day_plan",
+        "five_towers_threatened",
+        "disarm_three_primary_bomb_sites",
+        "police_and_hollows_pursuit"
+      ],
+      "quests": [
+        {
+          "id": "Q05_ZERO_DAY_FILES",
+          "title": "خطة Zero Day",
+          "type": "investigation",
+          "objectives": [
+            "review_cross_files",
+            "identify_five_target_towers",
+            "obtain_bomb_site_map"
+          ],
+          "completion_effects": {
+            "Clues_Collected": 3
+          }
+        },
+        {
+          "id": "Q05_POWER_STATION",
+          "title": "محطة الطاقة",
+          "type": "stealth_disarm",
+          "objectives": [
+            "enter_power_station",
+            "locate_primary_device",
+            "disarm_primary_device"
+          ],
+          "failure_effects": {
+            "Alerts": 1,
+            "Suspicion_Vance": 10
+          }
+        },
+        {
+          "id": "Q05_COMMUNICATIONS_TOWER",
+          "title": "برج الاتصالات",
+          "type": "stealth_disarm",
+          "objectives": [
+            "climb_communications_tower",
+            "locate_primary_device",
+            "disarm_primary_device"
+          ],
+          "failure_effects": {
+            "Alerts": 1,
+            "Suspicion_Vance": 10
+          }
+        },
+        {
+          "id": "Q05_EXPLOSIVES_WAREHOUSE",
+          "title": "مستودع المتفجرات",
+          "type": "stealth_disarm",
+          "objectives": [
+            "infiltrate_warehouse",
+            "locate_primary_device",
+            "disarm_primary_device"
+          ],
+          "failure_effects": {
+            "Alerts": 1,
+            "Suspicion_Vance": 10
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "D06_KAI_METRO_HALLUCINATION",
+          "location": "Metro_Tunnel",
+          "lines": [
+            {
+              "speaker": "Kai",
+              "text": "لماذا تركض هكذا يا أليكس؟ نحن على بعد ساعات قليلة من تحقيق حلمنا. غداً لن يكون هناك أغنياء وفقراء، لن يكون هناك ديون ولا عبودية."
+            },
+            {
+              "speaker": "Alex",
+              "text": "أنت لست حقيقياً! الدكتور كروس أخبرني بكل شيء. أنت مجرد مرض في رأسي!"
+            },
+            {
+              "speaker": "Kai",
+              "text": "مرض؟ انظر حولك. قبل ظهوري، كنت مجرد حشرة في مكتب رمادي، تخاف من مديرك وتبكي في الظلام. أنا من منحك القوة، أنا من جعل الآلاف يتبعونك. إذا قتلتني، فستعود ذلك الشخص الضعيف البائس."
+            },
+            {
+              "speaker": "Alex",
+              "text": "أفضل أن أكون ضعيفاً على أن أكون قاتلاً!"
+            },
+            {
+              "speaker": "Kai",
+              "text": "فات الأوان يا أليكس. أنا من يقود هذا الجسد عندما تغمض عينيك... وأنت متعب جداً الآن."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH06",
+      "number": 6,
+      "title_en": "Betrayal in the Pit",
+      "title_ar": "الخيانة في القبو",
+      "duration_minutes": [
+        45,
+        55
+      ],
+      "insomnia_start": 92,
+      "layouts": [
+        "Basement",
+        "Basement_Arena",
+        "Basement_Escape"
+      ],
+      "story_beats": [
+        "return_for_bomb_map",
+        "hollows_prepare_attack",
+        "alex_cancels_operation",
+        "marcus_quotes_last_rule",
+        "survival_waves",
+        "fight_marcus",
+        "take_detonator_code_case",
+        "escape_basement"
+      ],
+      "quests": [
+        {
+          "id": "Q06_GET_BOMB_MAP",
+          "title": "خريطة القنابل",
+          "type": "story_stealth",
+          "objectives": [
+            "return_to_basement",
+            "reach_storage_room",
+            "take_bomb_map_and_code_case"
+          ]
+        },
+        {
+          "id": "Q06_SURVIVAL_ARENA",
+          "title": "الخيانة في القبو",
+          "type": "survival_combat",
+          "objectives": [
+            "announce_operation_cancelled",
+            "survive_hollow_wave_1",
+            "survive_hollow_wave_2",
+            "defeat_marcus",
+            "escape_with_code_case"
+          ],
+          "completion_effects": {
+            "Influence_Kai": 10,
+            "Clues_Collected": 1
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "D07_MARCUS_BETRAYAL",
+          "location": "Basement_Arena",
+          "lines": [
+            {
+              "speaker": "Alex",
+              "text": "اسمعوني جميعاً! العملية ملغاة! أوقفوا كل شيء فوراً!"
+            },
+            {
+              "speaker": "Marcus",
+              "text": "آسف يا سيدي، لا يمكننا فعل ذلك."
+            },
+            {
+              "speaker": "Alex",
+              "text": "ماذا تعني؟ أنا من أسس هذا المكان! أنا من وضع هذه القواعد!"
+            },
+            {
+              "speaker": "Marcus",
+              "text": "نعم، وأنت من أعطانا القاعدة الأخيرة بالأمس... قلت لنا بالحرف الواحد: 'إذا جئت إليكم غداً وطلبت إيقاف الخطة، فهذا يعني أنني فقدت شجاعتي، وعليكم منعي بالقوة حتى لو كلفكم ذلك حياتكم'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH07",
+      "number": 7,
+      "title_en": "Ascending into Hell",
+      "title_ar": "الصعود إلى الجحيم",
+      "duration_minutes": [
+        45,
+        60
+      ],
+      "insomnia_start": 95,
+      "layouts": [
+        "OmniCorp_Lobby",
+        "OmniCorp_Service_Stairs",
+        "OmniCorp_Floor_20",
+        "OmniCorp_Control_Room_Access"
+      ],
+      "story_beats": [
+        "maya_diversion",
+        "alex_enters_tower",
+        "ascend_ground_to_floor_40",
+        "face_vance_floor_20",
+        "vance_grants_ten_minutes",
+        "continue_to_control_room"
+      ],
+      "quests": [
+        {
+          "id": "Q07_TOWER_ASCENT",
+          "title": "الأربعون طابقاً",
+          "type": "stealth_action",
+          "objectives": [
+            "coordinate_maya_diversion",
+            "enter_omnicorp_tower",
+            "ascend_to_floor_20",
+            "reach_floor_40_access"
+          ],
+          "failure_effects": {
+            "Alerts": 1,
+            "Suspicion_Vance": 15
+          }
+        },
+        {
+          "id": "Q07_VANCE_CONFRONTATION",
+          "title": "عشر دقائق",
+          "type": "dialogue_standoff",
+          "objectives": [
+            "confront_vance_floor_20",
+            "convince_vance_or_continue",
+            "obtain_control_room_access"
+          ],
+          "completion_effects": {
+            "VancePersuaded": true
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "D08_VANCE_FLOOR_20",
+          "location": "OmniCorp_Floor_20",
+          "notes": [
+            "Alex states 12 minutes; Vance grants 10 minutes. Preserve both values until creator approves a correction."
+          ],
+          "lines": [
+            {
+              "speaker": "Vance",
+              "text": "توقف مكانك يا أليكس. لا خطوة إضافية. القناصة يحاصرون المبنى من كل اتجاه."
+            },
+            {
+              "speaker": "Alex",
+              "text": "أطلق النار إذا أردت أيها المحقق، لكن بعد 12 دقيقة ستنهار هذه البناية وأربعة أبراج أخرى فوق رؤوس الآلاف. أنا الوحيد الذي يملك رمز الإيقاف."
+            },
+            {
+              "speaker": "Vance",
+              "text": "لماذا أصدقك؟ أنت من زرع تلك القنابل!"
+            },
+            {
+              "speaker": "Alex",
+              "text": "نعم... جزء مني فعل ذلك. الجزء الذي سئم من هذا العالم. لكنني هنا الآن لأصلح ما أفسدته. انظر في عيني أيها المحقق، هل ترى إرهابياً أم رجلاً يقاتل شبحاً داخل رأسه؟"
+            },
+            {
+              "speaker": "Vance",
+              "text": "لديك عشر دقائق يا أليكس. إذا لم تتوقف المؤقتات، سأقتلك بنفسي."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH08",
+      "number": 8,
+      "title_en": "The Mirror Fracture",
+      "title_ar": "المواجهة في المرآة",
+      "duration_minutes": [
+        30,
+        45
+      ],
+      "insomnia_start": 99,
+      "insomnia_end": 0,
+      "layouts": [
+        "OmniCorp_Control_Room",
+        "OmniCorp_CCTV_Observation",
+        "OmniCorp_Rooftop"
+      ],
+      "story_beats": [
+        "countdown_at_04_59",
+        "kai_final_boss",
+        "camera_reveal_alex_alone",
+        "mirror_identity_reveal",
+        "alex_shoots_left_cheek_survives",
+        "kai_disappears",
+        "insomnia_resets_zero",
+        "ending_evaluation"
+      ],
+      "quests": [
+        {
+          "id": "Q08_FINAL_CONFRONTATION",
+          "title": "المواجهة في المرآة",
+          "type": "final_boss_narrative",
+          "objectives": [
+            "enter_control_room",
+            "start_countdown_at_04_59",
+            "defeat_kai_boss_phase",
+            "activate_cctv_reveal",
+            "survive_final_identity_dialogue",
+            "trigger_self_wound_cutscene",
+            "watch_kai_disappear"
+          ],
+          "completion_effects": {
+            "Insomnia": 0
+          }
+        },
+        {
+          "id": "Q08_STOP_ZERO_DAY",
+          "title": "رمز الإيقاف",
+          "type": "timed_choice",
+          "objectives": [
+            "reach_control_console",
+            "evaluate_ending_conditions",
+            "enter_shutdown_code_before_deadline"
+          ],
+          "success_effects": {
+            "CountdownStopped": true,
+            "ZeroDayDisarmed": true
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "D09_KAI_FINAL_TRUTH",
+          "location": "OmniCorp_Control_Room",
+          "lines": [
+            {
+              "speaker": "Kai",
+              "text": "انتهى وقت اللعب يا أليكس. أربع دقائق وتبدأ الحياة الجديدة."
+            },
+            {
+              "speaker": "Alex",
+              "text": "المسدس... في يدي. لم تكن أنت من يحمله أبداً."
+            },
+            {
+              "speaker": "Kai",
+              "text": "لقد كنت دائماً أنت يا أليكس. أنا مجرد الاسم الذي اخترعته لتبرر أفعالك. أنت من أراد تدمير المبنى، أنت من أراد التحرر!"
+            },
+            {
+              "speaker": "Alex",
+              "text": "لا... لقد انتهت سيطرتك عليّ. حان وقت النوم."
+            }
+          ],
+          "camera_reveal": {
+            "show_alex_only": true,
+            "actions": [
+              "punching_air",
+              "self_choking",
+              "colliding_with_glass"
+            ]
+          },
+          "cutscene": "alex_shot_left_cheek_survives_kai_fades"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "ENDING_AWAKENING",
+      "title_en": "The Awakening",
+      "title_ar": "الاستيقاظ",
+      "type": "true",
+      "conditions": {
+        "all": [
+          {
+            "variable": "Clues_Collected",
+            "operator": ">",
+            "value": 18
+          },
+          {
+            "variable": "Trust_Maya",
+            "operator": ">",
+            "value": 75
+          },
+          {
+            "variable": "CountdownStopped",
+            "operator": "==",
+            "value": true
+          }
+        ]
+      },
+      "sequence": [
+        "alex_enters_shutdown_code_two_seconds_before_zero",
+        "maya_and_vance_arrive",
+        "alex_surrenders_for_treatment_and_trial",
+        "hospital_sunrise",
+        "maya_holds_alex_hand",
+        "alex_falls_asleep"
+      ],
+      "ending_text": "النهاية الحقيقية"
+    },
+    {
+      "id": "ENDING_CITY_OF_ASH",
+      "title_en": "City of Ash",
+      "title_ar": "مدينة الرماد",
+      "type": "tragic",
+      "conditions": {
+        "all": [
+          {
+            "variable": "Influence_Kai",
+            "operator": ">",
+            "value": 80
+          },
+          {
+            "variable": "VancePersuaded",
+            "operator": "==",
+            "value": false
+          }
+        ]
+      },
+      "sequence": [
+        "alex_hesitates_to_shoot",
+        "kai_merges_with_alex",
+        "vance_enters_control_room",
+        "alex_smiles_like_kai",
+        "alex_throws_detonator_from_window",
+        "five_towers_explode",
+        "city_darkness",
+        "rule_one_text"
+      ],
+      "ending_text": "القاعدة الأولى: لا تتحدث عن القبو"
+    },
+    {
+      "id": "ENDING_NEW_PHANTOM",
+      "title_en": "The New Phantom",
+      "title_ar": "الشبح الجديد",
+      "type": "secret",
+      "conditions": {
+        "all": [
+          {
+            "variable": "Alerts",
+            "operator": "==",
+            "value": 0
+          },
+          {
+            "variable": "Clues_Collected",
+            "operator": "==",
+            "value": 25
+          },
+          {
+            "variable": "SecretStealthRunComplete",
+            "operator": "==",
+            "value": true
+          }
+        ]
+      },
+      "sequence": [
+        "alex_disarms_bombs",
+        "escape_through_emergency_exit",
+        "six_months_later",
+        "new_city_train_station",
+        "alex_appears_as_kai_to_insomniac_young_man",
+        "cut_to_black"
+      ],
+      "final_line": "هل تعلم لماذا لا تستطيع النوم؟"
+    }
+  ],
+  "system_rules": {
+    "clamp_numeric_variables": true,
+    "evidence_cap": 25,
+    "secret_ending_requires_zero_alerts": true,
+    "vance_pursuit_threshold": {
+      "variable": "Suspicion_Vance",
+      "operator": ">=",
+      "value": 100
+    },
+    "insomnia_effect_bands": [
+      {
+        "min": 0,
+        "max": 34,
+        "effects": [
+          "minimal_distortion",
+          "few_or_no_hallucinations"
+        ]
+      },
+      {
+        "min": 35,
+        "max": 59,
+        "effects": [
+          "subtle_noise",
+          "occasional_kai_sightings"
+        ]
+      },
+      {
+        "min": 60,
+        "max": 79,
+        "effects": [
+          "stronger_noise",
+          "hallucination_npcs",
+          "dialogue_variants"
+        ]
+      },
+      {
+        "min": 80,
+        "max": 94,
+        "effects": [
+          "screen_edge_distortion",
+          "hollow_face_hallucinations",
+          "more_kai_events"
+        ]
+      },
+      {
+        "min": 95,
+        "max": 100,
+        "effects": [
+          "severe_distortion",
+          "frequent_hallucinations",
+          "unstable_kai_boss_behaviour"
+        ]
+      }
+    ],
+    "stealth_detection": {
+      "on_detect": [
+        "Alerts_plus_1",
+        "Suspicion_Vance_plus_10_or_mission_specific_value"
+      ],
+      "on_undetected": "do_not_increment_alerts"
+    },
+    "dialogue_choices_must_store_choice_id": true,
+    "quest_completion_requires_all_mandatory_objectives": true,
+    "ending_priority": [
+      "ENDING_NEW_PHANTOM",
+      "ENDING_AWAKENING",
+      "ENDING_CITY_OF_ASH"
+    ],
+    "ending_priority_note": "If multiple ending conditions become true, use this priority order unless the creator chooses another."
+  }
+}
