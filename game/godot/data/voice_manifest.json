@@ -57,7 +57,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_maya_v1",
-      "performance_direction": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve"
+      "performance_direction": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve",
+      "provider_voice_ids": {
+        "en": "330290724a1b470fb63153f34d4c0183",
+        "ar": "033e70e372284077883e538608b65b69"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "concerned, calm and investigative"
     },
     {
       "dialogue_id": "D01_MAYA_CLINIC",
@@ -69,9 +75,35 @@
         "ar": "audio/voice/ar/alex/d01_maya_clinic_02.ogg",
         "en": "audio/voice/en/alex/d01_maya_clinic_02.ogg"
       },
-      "recording_status": "not_generated",
+      "recording_status": "generated_external_pilot_pending_approval",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "exhausted, vulnerable and hesitant",
+      "generated_assets": {
+        "en": {
+          "provider": "HeyGen",
+          "voice_id": "80b17a1be1594e578b92c0ddf4a37fc8",
+          "library_item_id": "5425b1b3-6b14-4f58-8a06-cb07920a9d44",
+          "audio_url": "https://resource2.heygen.ai/text_to_speech/e965b845bccf485b853306f0124a81f1/80b17a1be1594e578b92c0ddf4a37fc8/id=b8a029f198d34082949fa11cb8c74254.mp3",
+          "download_url": "https://resource2.heygen.ai/text_to_speech/e965b845bccf485b853306f0124a81f1/80b17a1be1594e578b92c0ddf4a37fc8/id%3Db8a029f198d34082949fa11cb8c74254.mp3?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27heygen-speech.mp3%3B",
+          "duration_seconds": 6.1654,
+          "source_format": "mp3"
+        },
+        "ar": {
+          "provider": "HeyGen",
+          "voice_id": "b6acb681a363406b9c63e3c531bde7a3",
+          "library_item_id": "aca32339-67f4-4353-9c4d-5d8d17b80f0a",
+          "audio_url": "https://resource2.heygen.ai/text_to_speech/e965b845bccf485b853306f0124a81f1/b6acb681a363406b9c63e3c531bde7a3/id=e0a12127a4054f208e1380924de74d00.mp3",
+          "download_url": "https://resource2.heygen.ai/text_to_speech/e965b845bccf485b853306f0124a81f1/b6acb681a363406b9c63e3c531bde7a3/id%3De0a12127a4054f208e1380924de74d00.mp3?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27heygen-speech.mp3%3B",
+          "duration_seconds": 7.2219,
+          "source_format": "mp3"
+        }
+      }
     },
     {
       "dialogue_id": "D01_MAYA_CLINIC",
@@ -85,7 +117,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_maya_v1",
-      "performance_direction": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve"
+      "performance_direction": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve",
+      "provider_voice_ids": {
+        "en": "330290724a1b470fb63153f34d4c0183",
+        "ar": "033e70e372284077883e538608b65b69"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "curious, quietly urgent"
     },
     {
       "dialogue_id": "D01_MAYA_CLINIC",
@@ -99,7 +137,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "uneasy, uncertain and restrained"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -113,7 +157,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_kai_v1",
-      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "mocking, intimate and controlled"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -127,7 +177,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "alarmed, confused and guarded"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -141,7 +197,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_kai_v1",
-      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "persuasive, seductive and quietly menacing"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -155,7 +217,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "confused, cautious and brief"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -169,7 +237,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_kai_v1",
-      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "challenging, amused and commanding"
     },
     {
       "dialogue_id": "D03_BASEMENT_MARCUS",
@@ -183,7 +257,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_marcus_v1",
-      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty"
+      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty",
+      "provider_voice_ids": {
+        "en": "f49763c1a284420b8f25f16472d8738e",
+        "ar": "24c7556125674f17bc2c4904074827e5"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "urgent, loyal and excited"
     },
     {
       "dialogue_id": "D03_BASEMENT_MARCUS",
@@ -197,7 +277,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "confused, anxious and protesting"
     },
     {
       "dialogue_id": "D03_BASEMENT_MARCUS",
@@ -211,7 +297,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_marcus_v1",
-      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty"
+      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty",
+      "provider_voice_ids": {
+        "en": "f49763c1a284420b8f25f16472d8738e",
+        "ar": "24c7556125674f17bc2c4904074827e5"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "confused, respectful and unsettled"
     },
     {
       "dialogue_id": "D03_BASEMENT_MARCUS",
@@ -225,7 +317,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_kai_v1",
-      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "low whisper, manipulative and composed"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -239,7 +337,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_vance_v1",
-      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume",
+      "provider_voice_ids": {
+        "en": "08dd93144fd74effb732d209d030078c",
+        "ar": "c608a49ede95433cbba6209bc8cf3f4b"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "measured, authoritative and suspicious"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -253,7 +357,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "defensive, tense and cautious"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -267,7 +377,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_vance_v1",
-      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume",
+      "provider_voice_ids": {
+        "en": "08dd93144fd74effb732d209d030078c",
+        "ar": "c608a49ede95433cbba6209bc8cf3f4b"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "controlled interrogation, probing and cold"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -281,7 +397,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "panicked, defensive and rising urgency"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -295,7 +417,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_vance_v1",
-      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume",
+      "provider_voice_ids": {
+        "en": "08dd93144fd74effb732d209d030078c",
+        "ar": "c608a49ede95433cbba6209bc8cf3f4b"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "quietly accusatory, precise and intimidating"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -309,7 +437,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_cross_v1",
-      "performance_direction": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth"
+      "performance_direction": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth",
+      "provider_voice_ids": {
+        "en": "a3a4aa242aaf431ea8ec2c4b3bb332fa",
+        "ar": "c19db6ce9a434e15bdab3e5bcd4c88cc"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "gentle, grave and relieved"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -323,7 +457,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "shocked, defensive and disbelieving"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -337,7 +477,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_cross_v1",
-      "performance_direction": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth"
+      "performance_direction": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth",
+      "provider_voice_ids": {
+        "en": "a3a4aa242aaf431ea8ec2c4b3bb332fa",
+        "ar": "c19db6ce9a434e15bdab3e5bcd4c88cc"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "calm, compassionate and grave revelation"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -351,7 +497,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_maya_v1",
-      "performance_direction": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve"
+      "performance_direction": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve",
+      "provider_voice_ids": {
+        "en": "330290724a1b470fb63153f34d4c0183",
+        "ar": "033e70e372284077883e538608b65b69"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "urgent, alarmed and connecting the evidence"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -365,7 +517,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "shocked, breathless and desperate"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -379,7 +537,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_cross_v1",
-      "performance_direction": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth"
+      "performance_direction": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth",
+      "provider_voice_ids": {
+        "en": "a3a4aa242aaf431ea8ec2c4b3bb332fa",
+        "ar": "c19db6ce9a434e15bdab3e5bcd4c88cc"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "firm, sorrowful and factual"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -393,7 +557,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_kai_v1",
-      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "taunting, intimate and confident"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -407,7 +577,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "desperate, frightened and defiant"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -421,7 +597,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_kai_v1",
-      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "contemptuous, persuasive and increasingly threatening"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -435,7 +617,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "angry, resolute and clear"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -449,7 +637,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_kai_v1",
-      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "quiet menace, possessive and whisper-close"
     },
     {
       "dialogue_id": "D07_MARCUS_BETRAYAL",
@@ -463,7 +657,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "panicked, urgent and commanding"
     },
     {
       "dialogue_id": "D07_MARCUS_BETRAYAL",
@@ -477,7 +677,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_marcus_v1",
-      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty"
+      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty",
+      "provider_voice_ids": {
+        "en": "f49763c1a284420b8f25f16472d8738e",
+        "ar": "24c7556125674f17bc2c4904074827e5"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "restrained, apologetic and firm"
     },
     {
       "dialogue_id": "D07_MARCUS_BETRAYAL",
@@ -491,7 +697,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "angry, disbelieving and wounded"
     },
     {
       "dialogue_id": "D07_MARCUS_BETRAYAL",
@@ -505,7 +717,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_marcus_v1",
-      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty"
+      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty",
+      "provider_voice_ids": {
+        "en": "f49763c1a284420b8f25f16472d8738e",
+        "ar": "24c7556125674f17bc2c4904074827e5"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "cold, loyal and unwavering"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -519,7 +737,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_vance_v1",
-      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume",
+      "provider_voice_ids": {
+        "en": "08dd93144fd74effb732d209d030078c",
+        "ar": "c608a49ede95433cbba6209bc8cf3f4b"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "authoritative, controlled and tactical"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -533,7 +757,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "urgent, pleading and remorseful"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -547,7 +777,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_vance_v1",
-      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume",
+      "provider_voice_ids": {
+        "en": "08dd93144fd74effb732d209d030078c",
+        "ar": "c608a49ede95433cbba6209bc8cf3f4b"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "suspicious, sharp and confrontational"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -561,7 +797,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "remorseful, emotionally exposed and urgent"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -575,7 +817,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_vance_v1",
-      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume",
+      "provider_voice_ids": {
+        "en": "08dd93144fd74effb732d209d030078c",
+        "ar": "c608a49ede95433cbba6209bc8cf3f4b"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "controlled threat, low and final"
     },
     {
       "dialogue_id": "D09_KAI_FINAL_TRUTH",
@@ -589,7 +837,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_kai_v1",
-      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "cold triumph, intimate and certain"
     },
     {
       "dialogue_id": "D09_KAI_FINAL_TRUTH",
@@ -603,7 +857,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "horrified realization, restrained and breathless"
     },
     {
       "dialogue_id": "D09_KAI_FINAL_TRUTH",
@@ -617,7 +877,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_kai_v1",
-      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "cruel, persuasive and escalating"
     },
     {
       "dialogue_id": "D09_KAI_FINAL_TRUTH",
@@ -631,7 +897,13 @@
       },
       "recording_status": "not_generated",
       "voice_id": "insomnia_alex_v1",
-      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "voice_assignment_status": "provisional_public_voice_pair",
+      "emotional_direction": "quiet resolve, exhausted but certain"
     }
   ],
   "notes": [
@@ -703,5 +975,15 @@
       "arabic": "عربية طبيعية خشنة قليلاً، مباشرة وقوية",
       "english": "Direct contemporary English, sturdy and grounded"
     }
+  },
+  "pilot_status": {
+    "scope": "D01_MAYA_CLINIC line_index 1 (Alex)",
+    "status": "generated_external_preview_pending_user_review",
+    "generated_language_versions": [
+      "en",
+      "ar"
+    ],
+    "remaining_recordings_not_generated": 82,
+    "note": "Both pilot audio previews generated with HeyGen public instant voices. Not yet imported into the Godot project. Custom voice design is unavailable on current Free plan."
   }
 }
