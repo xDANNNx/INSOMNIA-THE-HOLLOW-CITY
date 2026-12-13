@@ -104,7 +104,9 @@
       "cancelled": "Key binding cancelled.",
       "key_prompt": "Press a keyboard key. Esc cancels.",
       "language_restart": "Language changes apply immediately. Voice audio requires the selected voice pack.",
-      "voice_volume": "Voice volume"
+      "voice_volume": "Voice volume",
+      "language_category": "Language",
+      "language_menu_description": "Configure interface, subtitles and spoken dialogue languages in one place."
     },
     "zh_CN": {
       "settings": "设置",
@@ -172,7 +174,9 @@
       "cancelled": "已取消按键绑定。",
       "key_prompt": "请按下键盘按键。按 Esc 取消。",
       "language_restart": "语言更改立即生效。语音需要对应语言包。",
-      "voice_volume": "语音音量"
+      "voice_volume": "语音音量",
+      "language_category": "语言",
+      "language_menu_description": "在此统一设置界面、字幕和语音语言。"
     },
     "es": {
       "settings": "AJUSTES",
@@ -240,7 +244,9 @@
       "cancelled": "Asignación cancelada.",
       "key_prompt": "Pulsa una tecla. Esc para cancelar.",
       "language_restart": "El idioma cambia al instante. Las voces requieren el paquete de idioma correspondiente.",
-      "voice_volume": "Volumen de voces"
+      "voice_volume": "Volumen de voces",
+      "language_category": "Idioma",
+      "language_menu_description": "Configura aquí el idioma de la interfaz, los subtítulos y las voces."
     },
     "fr": {
       "settings": "PARAMÈTRES",
@@ -308,7 +314,9 @@
       "cancelled": "Attribution annulée.",
       "key_prompt": "Appuyez sur une touche. Échap pour annuler.",
       "language_restart": "La langue change immédiatement. Les voix nécessitent le pack vocal correspondant.",
-      "voice_volume": "Volume des voix"
+      "voice_volume": "Volume des voix",
+      "language_category": "Langue",
+      "language_menu_description": "Configurez ici la langue de l’interface, des sous-titres et des voix."
     },
     "de": {
       "settings": "EINSTELLUNGEN",
@@ -376,7 +384,9 @@
       "cancelled": "Tastenbelegung abgebrochen.",
       "key_prompt": "Taste drücken. Esc zum Abbrechen.",
       "language_restart": "Die Sprache wird sofort geändert. Sprachausgabe benötigt das passende Sprachpaket.",
-      "voice_volume": "Sprachlautstärke"
+      "voice_volume": "Sprachlautstärke",
+      "language_category": "Sprache",
+      "language_menu_description": "Lege hier die Sprache für Oberfläche, Untertitel und Sprachausgabe fest."
     },
     "ru": {
       "settings": "НАСТРОЙКИ",
@@ -444,7 +454,9 @@
       "cancelled": "Назначение отменено.",
       "key_prompt": "Нажмите клавишу. Esc — отмена.",
       "language_restart": "Язык меняется сразу. Для озвучки нужен соответствующий языковой пакет.",
-      "voice_volume": "Громкость озвучки"
+      "voice_volume": "Громкость озвучки",
+      "language_category": "Язык",
+      "language_menu_description": "Настройте здесь язык интерфейса, субтитров и озвучки."
     },
     "ja": {
       "settings": "設定",
@@ -512,7 +524,9 @@
       "cancelled": "キー設定をキャンセルしました。",
       "key_prompt": "キーを押してください。Escでキャンセル。",
       "language_restart": "言語はすぐに変更されます。音声には対応する音声パックが必要です。",
-      "voice_volume": "音声音量"
+      "voice_volume": "音声音量",
+      "language_category": "言語",
+      "language_menu_description": "インターフェース、字幕、音声の言語をここで設定します。"
     },
     "ko": {
       "settings": "설정",
@@ -580,7 +594,9 @@
       "cancelled": "키 설정이 취소되었습니다.",
       "key_prompt": "키를 누르세요. Esc로 취소합니다.",
       "language_restart": "언어가 즉시 변경됩니다. 음성은 해당 언어 팩이 필요합니다.",
-      "voice_volume": "음성 음량"
+      "voice_volume": "음성 음량",
+      "language_category": "언어",
+      "language_menu_description": "인터페이스, 자막 및 음성 언어를 여기에서 설정하세요."
     },
     "ar": {
       "settings": "الإعدادات",
@@ -648,7 +664,9 @@
       "cancelled": "تم إلغاء تعيين المفتاح.",
       "key_prompt": "اضغط مفتاحاً. زر Esc للإلغاء.",
       "language_restart": "تتغير اللغة فوراً. الأصوات تتطلب حزمة التسجيلات الخاصة باللغة المختارة.",
-      "voice_volume": "مستوى صوت الحوارات"
+      "voice_volume": "مستوى صوت الحوارات",
+      "language_category": "اللغة",
+      "language_menu_description": "اضبط لغة الواجهة والترجمة النصية والأصوات جميعها من هذه القائمة."
     }
   },
   "dialogue": {
