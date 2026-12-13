@@ -11,6 +11,12 @@ const PRESETS := {
 	"High": {"particles": true, "ambient_effects": true, "lighting": 2, "shadow_quality": 2, "post_processing": true, "effect_density": 0.8},
 	"Ultra": {"particles": true, "ambient_effects": true, "lighting": 3, "shadow_quality": 3, "post_processing": true, "effect_density": 1.0}
 }
+const DEFAULT_KEYBINDS := {
+	"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
+	"move_up": [KEY_W, KEY_UP], "move_down": [KEY_S, KEY_DOWN],
+	"interact": [KEY_E, KEY_SPACE, KEY_ENTER], "pause": [KEY_ESCAPE],
+	"sprint": [KEY_SHIFT], "crouch": [KEY_CTRL], "case_file": [KEY_I]
+}
 const DEFAULTS := {
 	"graphics_preset": "Medium",
 	"resolution": "1280x720",
@@ -18,7 +24,6 @@ const DEFAULTS := {
 	"vsync": true,
 	"fps_limit": 120,
 	"render_scale": 100,
-	"graphics_api": "Auto",
 	"particles": true,
 	"ambient_effects": true,
 	"lighting": 1,
@@ -43,7 +48,9 @@ const DEFAULTS := {
 	"controller_aim_sensitivity": 1.0
 }
 
+
 var values: Dictionary = {}
+var keybinds: Dictionary = {}
 
 func _ready() -> void:
 	load_settings()
@@ -56,18 +63,34 @@ func load_settings() -> void:
 		for key in DEFAULTS:
 			if config.has_section_key("settings", key):
 				values[key] = config.get_value("settings", key)
+	keybinds = DEFAULT_KEYBINDS.duplicate(true)
+	if config.load(FILE_PATH) == OK:
+		for action in DEFAULT_KEYBINDS:
+			if config.has_section_key("keybinds", action):
+				keybinds[action] = config.get_value("keybinds", action)
 	# Keep user-customized graphics values loaded from the config file.
 
 func save_settings() -> void:
 	var config := ConfigFile.new()
 	for key in values:
 		config.set_value("settings", key, values[key])
+	for action in keybinds:
+		config.set_value("keybinds", action, keybinds[action])
 	var error := config.save(FILE_PATH)
 	if error != OK:
 		push_warning("Could not save settings: %s" % error_string(error))
 
 func get_setting(key: String, fallback: Variant = null) -> Variant:
 	return values.get(key, fallback)
+
+func get_keybinds(action: String) -> Array:
+	return keybinds.get(action, DEFAULT_KEYBINDS.get(action, [])).duplicate()
+
+func set_keybind(action: String, physical_keycode: int) -> void:
+	if not DEFAULT_KEYBINDS.has(action):
+		return
+	keybinds[action] = [physical_keycode]
+	save_settings()
 
 func set_setting(key: String, value: Variant) -> void:
 	if not DEFAULTS.has(key):
@@ -150,13 +173,10 @@ func reset_defaults() -> void:
 	settings_changed.emit()
 
 func active_renderer_name() -> String:
-	return str(ProjectSettings.get_setting("rendering/renderer/rendering_method", "unknown"))
+	return RenderingServer.get_current_rendering_method()
 
 func active_driver_name() -> String:
-	var device := RenderingServer.get_rendering_device()
-	if device != null:
-		return str(device.get_device_name())
-	return "OpenGL / Compatibility"
+	return RenderingServer.get_current_rendering_driver_name()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and bool(values.get("mute_on_focus_loss", true)):
