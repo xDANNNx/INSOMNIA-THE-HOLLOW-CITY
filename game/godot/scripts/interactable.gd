@@ -9,7 +9,8 @@ signal activated(interactable_id: String)
 @export var one_shot := true
 
 var completed := false
-var player_nearby := false
+var player_ref: PlayerController
+const INTERACTION_RADIUS := 28.0
 
 func _ready() -> void:
 	add_to_group("interactables")
@@ -19,7 +20,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 
 func can_interact() -> bool:
-	return player_nearby and not completed
+	return player_ref != null and not completed and global_position.distance_to(player_ref.global_position) <= INTERACTION_RADIUS
 
 func interact() -> void:
 	if not can_interact():
@@ -33,16 +34,16 @@ func interact() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is PlayerController:
-		player_nearby = true
+		player_ref = body
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is PlayerController:
-		player_nearby = false
+		player_ref = null
 
 func _draw() -> void:
 	draw_rect(Rect2(-7, -5, 14, 10), Color("#D8E2DC"))
 	draw_line(Vector2(-4, 0), Vector2(4, 0), Color("#5C6B73"), 1.0)
-	if player_nearby and not completed:
+	if can_interact():
 		var c := Color("#D8E2DC", 0.72)
 		draw_line(Vector2(-12, -10), Vector2(-7, -10), c, 1.0)
 		draw_line(Vector2(-12, -10), Vector2(-12, -5), c, 1.0)
