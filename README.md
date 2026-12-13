@@ -13,6 +13,7 @@
 
 ## هيكل المستودع
 - `docs/` — وثائق التصميم والمواصفات وخطة التطوير.
+- `prototype/chapter-01/` — نموذج HTML5 أولي للفصل الأول.
 - `project/construct3/` — تعليمات وملفات مشروع Construct 3 عند إنشائها واختبارها.
 
 ## تنبيه
@@ -24,5 +25,6 @@
 يوجد نموذج متصفح أولي قابل للتجربة للفصل الأول:
 - [فتح نموذج Chapter 01](prototype/chapter-01/index.html)
 - [تفاصيل Module 4](docs/MODULE_04_CHAPTER_01_VERTICAL_SLICE.md)
+- [Module 5 — الاستكشاف والغموض دون Hints](docs/MODULE_05_DISCOVERY_FIRST_GAMEPLAY.md)
 
 > هذا النموذج معاينة HTML5 مستقلة، وليس مشروع Construct 3 بصيغة .c3p ولا يمثل اللعبة المكتملة.
