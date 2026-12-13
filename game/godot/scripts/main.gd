@@ -138,20 +138,28 @@ func _build_touch_controls() -> void:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.visible = DisplayServer.is_touchscreen_available()
 	touch_layer.add_child(root)
-	var pad := TouchScreenButton.new()
-	pad.action = "interact"
-	pad.visibility_mode = TouchScreenButton.VISIBILITY_TOUCHSCREEN_ONLY
-	pad.position = Vector2(570, 290)
-	pad.shape = CircleShape2D.new()
-	pad.shape.radius = 27.0
-	root.add_child(pad)
-	var label := Label.new()
-	label.text = "E"
-	label.position = Vector2(560, 278)
-	label.add_theme_color_override("font_color", PALETTE.light)
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(label)
+	_add_touch_action(root, "←", "move_left", Vector2(18, 286), Vector2(46, 46))
+	_add_touch_action(root, "→", "move_right", Vector2(112, 286), Vector2(46, 46))
+	_add_touch_action(root, "↑", "move_up", Vector2(65, 240), Vector2(46, 46))
+	_add_touch_action(root, "↓", "move_down", Vector2(65, 332), Vector2(46, 46))
+	_add_touch_action(root, "E", "interact", Vector2(548, 286), Vector2(70, 70))
+
+func _add_touch_action(root: Control, caption: String, action_name: String, at: Vector2, button_size: Vector2) -> void:
+	var button := Button.new()
+	button.text = caption
+	button.position = at
+	button.size = button_size
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_filter = Control.MOUSE_FILTER_STOP
+	button.add_theme_font_size_override("font_size", 18)
+	button.add_theme_color_override("font_color", PALETTE.light)
+	button.add_theme_color_override("font_hover_color", PALETTE.light)
+	button.add_theme_color_override("font_pressed_color", PALETTE.mid)
+	button.button_down.connect(func(): Input.action_press(action_name))
+	button.button_up.connect(func(): Input.action_release(action_name))
+	root.add_child(button)
 
 func _on_player_noise(source: Vector2, radius: float) -> void:
 	guard.hear_noise(source, radius)
