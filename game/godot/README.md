@@ -20,7 +20,11 @@ This is the new native game project. Open **this folder** in Godot 4.4 or newer.
 - Persistent settings service: `scripts/settings_manager.gd` (`user://insomnia_settings.cfg`).
 - Settings menu: `scenes/settings_menu.tscn`, opened with Esc; categories include Options, Gameplay, Display, Graphics, Audio, Mouse & Keyboard and Controller.
 - Graphics presets Low / Medium / High / Ultra apply to 2D lights, shadows, CPU/GPU particles and effect groups (`insomnia_ambient_effects`, `insomnia_post_processing`).
-- Display mode/resolution/VSync/FPS cap, dedicated Master/Music/SFX/Ambience audio buses and persistent keyboard rebinding.
+- Display mode/resolution/VSync/FPS cap, dedicated Master/Music/SFX/Ambience/Dialogue audio buses and persistent keyboard rebinding.
+- Localization catalogue: `data/localization.json` with UI labels for English, Simplified Chinese, Spanish, French, German, Russian, Japanese, Korean and Arabic; Arabic UI switches to RTL layout.
+- Independent interface, subtitle and voice language preferences. Voice language is currently English or Arabic.
+- Voice playback service: `scripts/voice_manager.gd`; recording manifest: `data/voice_manifest.json`. Expected files: `audio/voice/{ar|en}/{speaker}/{dialogue_id}_{line_number}.ogg`.
+- The current UI catalogue is translated; narrative dialogue translation tables and recorded Arabic/English performances are still content-production tasks. Missing translated lines retain their canonical source text, and missing recordings do not interrupt dialogue.
 
 ## Controls
 - WASD / arrows: move
