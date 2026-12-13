@@ -183,7 +183,7 @@ Test in iPhone Safari in portrait and landscape. Controls must remain fixed to s
 
 ## 6. ES_04_Dialogue — JSON-driven dialogue
 
-Important data audit: the current JSON has chapter quests, story beats and ending rules, but it does not yet contain the complete dialogue line text. The nine supplied dialogue sequences must be added as records before dialogue content can be called complete. Preserve their exact Arabic wording in STORY_BIBLE.md.
+The JSON now includes nine canonical dialogue groups (43 lines) and the Chapter 1 report choice. Preserve their exact Arabic wording in STORY_BIBLE.md; any missing Henderson-specific spoken lines remain intentionally un-authored.
 
 Recommended dialogue record:
 - id: stable ID, e.g. D01_CLINIC_MAYA
@@ -461,7 +461,7 @@ Acceptance checklist:
 
 - Chapter 7 intentionally retains Alex's 12-minute statement and Vance's 10-minute deadline.
 - Chapter 5 threatens five towers, while the three current playable primary-site objectives cover Power Station, Communications Tower and Explosives Warehouse. Represent the other two tower charges in the overall threat map/finale; do not claim the three primary sites alone disarm all five.
-- STORY_BIBLE.md contains the nine dialogue sequences. JSON 1.0 does not yet contain their full text; add dialogue records before runtime dialogue is content-complete.
+- STORY_BIBLE.md is the narrative authority. JSON 1.1 now contains nine dialogue groups (43 lines) and the Chapter 1 report choice. The Henderson demand is represented as a quest/choice beat because no verbatim Henderson dialogue was supplied.
 - The final wound scene is a fixed narrative cutscene, not an interactive weapon mechanic.
 
 **Completion definition:** this is a detailed build-ready event logic specification. It does not prove that a native Construct 3 project has been assembled, imported, opened or playtested.
