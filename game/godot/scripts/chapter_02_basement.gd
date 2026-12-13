@@ -1,5 +1,5 @@
 extends Node2D
-## Chapter 02 opening environment shell. Uses no invented dialogue; the authored briefing remains data-driven.
+## Chapter 02 opening environment. Story dialogue is intentionally not fabricated.
 
 const PALETTE := {
 	"light": Color("#D8E2DC"),
@@ -7,10 +7,20 @@ const PALETTE := {
 	"shadow": Color("#5C6B73"),
 	"deep": Color("#253237")
 }
+const INTERACTION_RADIUS := 28.0
+const INSPECTION_POINTS := [
+	{"id": "table", "position": Vector2(320, 204), "description": "سطح الطاولة خالٍ من أي مستند يمكن تسجيله كدليل حالياً."},
+	{"id": "breaker", "position": Vector2(550, 176), "description": "لوحة القواطع قديمة؛ لا يوجد إجراء مطلوب منها في هذا المشهد."},
+	{"id": "pipes", "position": Vector2(112, 64), "description": "أنابيب السقف تمتد عبر القبو، ولا يظهر عليها تفاعل متاح."}
+]
+
 var player: PlayerController
 var ambient_time := 0.0
-var status_label: Label
-var status_timer := 0.0
+var header_label: Label
+var prompt_label: Label
+var message_label: Label
+var message_timer := 0.0
+var focused_point := -1
 
 func _ready() -> void:
 	GameState.set_value("CurrentChapter", 2)
@@ -23,9 +33,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	ambient_time += delta
-	status_timer = maxf(0.0, status_timer - delta)
-	if status_label:
-		status_label.visible = status_timer > 0.0
+	message_timer = maxf(0.0, message_timer - delta)
+	if message_label:
+		message_label.visible = message_timer > 0.0
+	_update_interaction_focus()
+	if Input.is_action_just_pressed("interact") and focused_point >= 0:
+		_inspect_focused_point()
 	queue_redraw()
 
 func _build_player() -> void:
@@ -58,13 +71,48 @@ func _build_world() -> void:
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
+	layer.layer = 5
 	add_child(layer)
-	status_label = Label.new()
-	status_label.position = Vector2(22, 12)
-	status_label.add_theme_font_size_override("font_size", 10)
-	status_label.add_theme_color_override("font_color", PALETTE.light)
-	status_label.text = "THE BASEMENT  /  CHAPTER 02"
-	layer.add_child(status_label)
+	header_label = Label.new()
+	header_label.position = Vector2(22, 12)
+	header_label.add_theme_font_size_override("font_size", 10)
+	header_label.add_theme_color_override("font_color", PALETTE.light)
+	header_label.text = "THE BASEMENT  /  CHAPTER 02"
+	layer.add_child(header_label)
+
+	prompt_label = Label.new()
+	prompt_label.position = Vector2(22, 326)
+	prompt_label.add_theme_font_size_override("font_size", 10)
+	prompt_label.add_theme_color_override("font_color", PALETTE.light)
+	prompt_label.text = ""
+	layer.add_child(prompt_label)
+
+	message_label = Label.new()
+	message_label.position = Vector2(22, 306)
+	message_label.add_theme_font_size_override("font_size", 9)
+	message_label.add_theme_color_override("font_color", PALETTE.mid)
+	message_label.text = ""
+	message_label.visible = false
+	layer.add_child(message_label)
+
+func _update_interaction_focus() -> void:
+	focused_point = -1
+	var closest_distance := INTERACTION_RADIUS + 0.01
+	for index in range(INSPECTION_POINTS.size()):
+		var point: Dictionary = INSPECTION_POINTS[index]
+		var distance: float = player.global_position.distance_to(point["position"])
+		if distance <= INTERACTION_RADIUS and distance < closest_distance:
+			closest_distance = distance
+			focused_point = index
+	if prompt_label:
+		prompt_label.text = "E / A  —  فحص" if focused_point >= 0 else ""
+
+func _inspect_focused_point() -> void:
+	if focused_point < 0 or focused_point >= INSPECTION_POINTS.size():
+		return
+	var point: Dictionary = INSPECTION_POINTS[focused_point]
+	message_label.text = str(point["description"])
+	message_timer = 3.0
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
@@ -93,7 +141,7 @@ func _draw() -> void:
 	draw_rect(Rect2(294, 28, 52, 5), PALETTE.light)
 	var flicker := 0.12 + absf(sin(ambient_time * 2.1)) * 0.08
 	draw_colored_polygon(PackedVector2Array([Vector2(268,34),Vector2(372,34),Vector2(448,300),Vector2(192,300)]), Color("#9DB4C0", flicker))
-	# Two figures wait at opposite ends of the table; no unsourced dialogue is fabricated here.
+	# Two waiting silhouettes; their story interactions are reserved for sourced dialogue.
 	draw_rect(Rect2(174, 220, 18, 8), Color("#182326"))
 	draw_rect(Rect2(178, 196, 10, 25), PALETTE.deep)
 	draw_rect(Rect2(176, 180, 14, 17), PALETTE.shadow)
@@ -104,4 +152,12 @@ func _draw() -> void:
 	draw_rect(Rect2(444, 176, 12, 6), PALETTE.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "THE BASEMENT  /  NEW-VERON", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "CHAPTER 02  ·  THE SEVEN RULES", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	# Proximity-only corner FX: shown only when the player is close enough.
+	if focused_point >= 0:
+		var focus_position: Vector2 = INSPECTION_POINTS[focused_point]["position"]
+		var pulse := 0.75 + absf(sin(ambient_time * 4.0)) * 0.25
+		var glow := Color(PALETTE.light, pulse)
+		draw_arc(focus_position, 13.0, 0.0, TAU, 24, glow, 1.2)
+		draw_line(focus_position + Vector2(-17, 0), focus_position + Vector2(-12, 0), glow, 1.0)
+		draw_line(focus_position + Vector2(12, 0), focus_position + Vector2(17, 0), glow, 1.0)
 	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)
