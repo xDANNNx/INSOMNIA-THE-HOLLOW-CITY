@@ -29,7 +29,7 @@ Open `game/godot/project.godot` with Godot 4. Use the Compatibility renderer for
 ## Migration phases
 1. **Foundation (started):** valid Godot project configuration, boot scene, input abstraction, player, guard, interaction, state and save services.
 2. **Vertical slice:** replace the isolated OmniCorp HTML scene with Godot-native room geometry, collision, camera, stealth feedback, case file and evidence persistence.
-3. **Chapter 01:** apartment, morning routine, metro, OmniCorp report choice, Maya clinic meeting, fire sequence and basement transition.
+3. **Chapter 01 (in progress):** apartment morning routine and mirror flash are authored in Godot; metro, OmniCorp report choice, Maya clinic meeting, fire sequence, tutorial brawl and basement transition remain.
 4. **Chapter 02:** basement Seven Rules puzzle, optional Marcus conversation, OmniCorp infiltration and cross-chapter evidence.
 5. **Shared systems:** puzzle framework and complete quest-to-scene integration, combat, insomnia effects, audio, accessibility and endings.
 6. **Content production:** chapters 03–08, side missions, boss encounters, cutscenes and three canonical endings.
