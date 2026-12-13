@@ -19,7 +19,8 @@ This is the new native game project. Open **this folder** in Godot 4.4 or newer.
 - Chapter 01 apartment: morning routine quest, one-time mirror apparition, diegetic props and nearest-only interaction FX.
 - Persistent settings service: `scripts/settings_manager.gd` (`user://insomnia_settings.cfg`).
 - Settings menu: `scenes/settings_menu.tscn`, opened with Esc; categories include Options, Gameplay, Display, Graphics, Audio, Mouse & Keyboard and Controller.
-- Graphics presets Low / Medium / High / Ultra, display mode/resolution/VSync/FPS cap, audio sliders and keyboard rebinding.
+- Graphics presets Low / Medium / High / Ultra apply to 2D lights, shadows, CPU/GPU particles and effect groups (`insomnia_ambient_effects`, `insomnia_post_processing`).
+- Display mode/resolution/VSync/FPS cap, dedicated Master/Music/SFX/Ambience audio buses and persistent keyboard rebinding.
 
 ## Controls
 - WASD / arrows: move
