@@ -107,7 +107,7 @@ func _t(key: String) -> String:
 	return LocalizationManager.get_text(key)
 
 func _category_label(category: String) -> String:
-	var keys := {"Options":"options", "Gameplay":"gameplay", "Display":"display", "Graphics":"graphics", "Audio":"audio", "Mouse & Keyboard":"mouse_keyboard", "Controller":"controller"}
+	var keys := {"Options":"options", "Language":"language_category", "Gameplay":"gameplay", "Display":"display", "Graphics":"graphics", "Audio":"audio", "Mouse & Keyboard":"mouse_keyboard", "Controller":"controller"}
 	return _t(str(keys.get(category, category)))
 
 func _on_locale_changed(_locale: String) -> void:
@@ -136,6 +136,7 @@ func _show_category(category: String) -> void:
 			_add_note(_t("language_menu_description"))
 			_add_option(_t("language"), "interface_language", LANGUAGE_IDS)
 			_add_option(_t("subtitle_language"), "subtitle_language", LANGUAGE_IDS)
+			_add_option(_t("voice_language"), "voice_language", ["en", "ar"])
 			_add_check(_t("subtitles"), "subtitles", "Show dialogue subtitles.")
 			_add_slider(_t("subtitle_size"), "subtitle_size", 75, 150, 5, "%")
 		"Gameplay":
@@ -160,7 +161,6 @@ func _show_category(category: String) -> void:
 			_add_note("Windows graphics driver is selected by Godot at startup: Forward+ uses Vulkan or Direct3D 12. Compatibility uses OpenGL; Direct3D 11 is available only through an ANGLE-enabled build, not as a native renderer.")
 			_add_note("Renderer: %s  |  Driver: %s  |  GPU: %s (%s)" % [SettingsManager.active_renderer_name(), SettingsManager.active_driver_name(), SettingsManager.active_gpu_name(), SettingsManager.active_gpu_vendor()])
 		"Audio":
-			_add_option(_t("voice_language"), "voice_language", ["en", "ar"])
 			_add_slider(_t("master_volume"), "master_volume", 0, 100, 1, "%")
 			_add_slider(_t("music_volume"), "music_volume", 0, 100, 1, "%")
 			_add_slider(_t("sfx_volume"), "sfx_volume", 0, 100, 1, "%")
