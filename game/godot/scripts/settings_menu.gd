@@ -163,6 +163,7 @@ func _show_category(category: String) -> void:
 			_add_slider(_t("music_volume"), "music_volume", 0, 100, 1, "%")
 			_add_slider(_t("sfx_volume"), "sfx_volume", 0, 100, 1, "%")
 			_add_slider(_t("ambience"), "ambience_volume", 0, 100, 1, "%")
+			_add_slider(_t("voice_volume"), "voice_volume", 0, 100, 1, "%")
 			_add_check(_t("mute_focus"), "mute_on_focus_loss", "Mute audio while the game window is not active.")
 		"Mouse & Keyboard":
 			_add_slider(_t("mouse_sensitivity"), "mouse_sensitivity", 10, 300, 5, "%")
@@ -211,7 +212,7 @@ func _add_option(caption: String, key: String, options: Array) -> void:
 	var control := OptionButton.new()
 	for option in options:
 		var option_label := LocalizationManager.language_name(str(option)) if key in ["interface_language", "subtitle_language", "voice_language"] else str(option)
-		if str(option) in ["Low", "Medium", "High", "Ultra"]:
+		if str(option) in ["Low", "Medium", "High", "Ultra", "Windowed", "Borderless", "Fullscreen", "Unlimited"]:
 			option_label = _t(str(option).to_lower())
 		control.add_item(option_label)
 	var current := str(SettingsManager.get_setting(key, options[0]))
