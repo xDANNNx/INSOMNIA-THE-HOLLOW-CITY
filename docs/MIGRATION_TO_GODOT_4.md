@@ -10,7 +10,7 @@ Godot 4 is now the target engine. The primary release target remains Windows 10/
 - Construct 3 planning documents are historical references until each is replaced by a Godot-specific implementation or migration note.
 
 ## New project location
-Open `game/godot/project.godot` with Godot 4. Use the Compatibility renderer for the 2D pixel-art target and broader hardware coverage.
+Open `game/godot/project.godot` with Godot 4. Use Godot 4.4+; desktop defaults to Forward+ for Vulkan / Direct3D 12 support, with Compatibility/OpenGL fallback enabled. Mobile remains on Compatibility until device profiling validates a stronger profile.
 
 ## Architecture
 - `InputRouter`: maps keyboard and gamepad input to named gameplay actions. Touch controls will call the same actions; gameplay scripts must not depend on touch UI.
@@ -19,6 +19,8 @@ Open `game/godot/project.godot` with Godot 4. Use the Compatibility renderer for
 - `QuestManager`: starts quests, tracks objectives, applies completion effects and unlocks follow-up quests; active objective progress is saved.
 - `GameState`: shared narrative variables, quest completion, evidence and puzzle flags.
 - `SaveManager`: versioned JSON save through Godot's `user://` storage abstraction.
+- `SettingsManager`: separate persistent user preferences, display/audio application and quality presets.
+- `SettingsMenu`: pause-accessible categories for Options, Gameplay, Display, Graphics, Audio, Mouse & Keyboard and Controller.
 - `PlayerController`: eight-direction movement, walk/sprint/crouch and periodic footstep noise.
 - `GuardAI`: patrol, investigate, search and return states with abstract game-world hearing and directional vision.
 - `Interactable`: nearest-range interaction; existing 28-unit proximity rule is retained.
@@ -43,6 +45,9 @@ Open `game/godot/project.godot` with Godot 4. Use the Compatibility renderer for
 - No objective arrows, floating hints, solution glows or waypoint markers.
 - Interactable feedback only appears within the 28-unit interaction radius.
 - No platform is marked supported until an exported build is tested on that platform.
+
+## Graphics API policy
+Godot 4.4+ Forward+/Mobile supports Vulkan and Direct3D 12 rendering drivers on Windows. Godot's Compatibility renderer uses OpenGL; Direct3D 11 is not a native renderer and is only possible through an ANGLE-enabled packaging path. Renderer/driver changes happen at startup, not dynamically from a running menu. NVIDIA, AMD and Intel GPU support is determined by the APIs and feature levels exposed by their drivers; Intel Core and AMD Ryzen CPUs use the same x86-64 game build.
 
 ## Current limitations
 This initial foundation is authored but has not yet been run in the Godot editor or exported. Guard navigation is direct steering rather than production pathfinding. responsive touch polish, chapter scene conversion, quest/puzzle runtime, combat, audio and complete save migration are not yet implemented.
