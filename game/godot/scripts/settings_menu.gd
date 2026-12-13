@@ -8,6 +8,7 @@ const TEXT := Color("#D8E2DC")
 const MUTED := Color("#9DB4C0")
 const CATEGORIES := ["Options", "Language", "Gameplay", "Display", "Graphics", "Audio", "Mouse & Keyboard", "Controller"]
 const LANGUAGE_IDS := ["en", "zh_CN", "es", "fr", "de", "ru", "ja", "ko", "ar"]
+const VOICE_LANGUAGE_IDS := ["en", "ar"]
 
 var category_picker: OptionButton
 var content: VBoxContainer
@@ -142,8 +143,8 @@ func _show_category(category: String) -> void:
 			_add_note(_t("language_menu_description"))
 			_add_option(_t("language"), "interface_language", LANGUAGE_IDS)
 			_add_option(_t("subtitle_language"), "subtitle_language", LANGUAGE_IDS)
-			_add_option(_t("voice_language"), "voice_language", LANGUAGE_IDS)
-			_add_note("Voice language selection is available for all nine languages. Until a matching recording pack is installed, dialogue falls back to English audio when available; otherwise subtitles remain active.")
+			_add_option(_t("voice_language"), "voice_language", VOICE_LANGUAGE_IDS)
+			_add_note("Voice acting is available in English and Arabic only. Each character has a dedicated voice identity; missing Arabic recordings temporarily use the English performance. Subtitles remain independently selectable in all supported languages.")
 			_add_check(_t("subtitles"), "subtitles", "Show dialogue subtitles.")
 			_add_slider(_t("subtitle_size"), "subtitle_size", 75, 150, 5, "%")
 		"Gameplay":
