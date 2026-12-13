@@ -228,6 +228,15 @@ func _draw() -> void:
 	draw_rect(Rect2(50, 156, 130, 52), Color("#5C6B73"))
 	draw_rect(Rect2(492, 186, 104, 124), Color("#253237"))
 	draw_rect(Rect2(498, 192, 92, 112), Color("#5C6B73"))
+	# Fixed environmental props; interaction zones have no floating icons.
+	draw_rect(Rect2(82, 164, 62, 34), Color("#9DB4C0"))
+	draw_rect(Rect2(88, 170, 50, 22), Color("#253237"))
+	draw_rect(Rect2(326, 96, 16, 26), Color("#D8E2DC"))
+	draw_rect(Rect2(328, 92, 12, 5), Color("#9DB4C0"))
+	draw_rect(Rect2(530, 206, 14, 74), Color("#D8E2DC"))
+	draw_line(Vector2(537, 207), Vector2(537, 280), Color("#253237"), 1.0)
+	draw_rect(Rect2(560, 48, 28, 50), Color("#5C6B73"))
+	draw_line(Vector2(581, 72), Vector2(584, 72), Color("#D8E2DC"), 2.0)
 	# Mirror: no glow, no marker. The figure is a brief visual discontinuity.
 	draw_rect(Rect2(270, 42, 62, 8), PALETTE.shadow)
 	draw_rect(Rect2(274, 50, 54, 42), Color("#182326"))
