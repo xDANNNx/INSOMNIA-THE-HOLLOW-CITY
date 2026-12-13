@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/insomnia/save-v1.schema.json",
+  "$id": "urn:insomnia:save-v1.schema.json",
   "title": "INSOMNIA Chapter 01 Prototype Save",
   "type": "object",
   "additionalProperties": false,
