@@ -1,0 +1,37 @@
+# INSOMNIA — Art Asset Concept Register
+
+This register records the first generated visual direction studies. They are **concept PNGs**, not yet engine-ready sprite sheets, transparent production sprites, tilemaps, or imported Godot resources. Keep the four-color palette and crisp pixel-art treatment when rebuilding production assets.
+
+## Environment studies
+
+- [Apartment — Alex's room](https://nebulacafe.studio/api/image/cmxm02vs80009jz07cnsx100v?i=0)
+- [New-Veron street](https://nebulacafe.studio/api/image/cmxm034za000bjz07mffgheyz?i=0)
+- [Metro entrance](https://nebulacafe.studio/api/image/cmxm03c6t000djz07rgj3x4ed?i=0)
+- [OmniCorp exterior](https://nebulacafe.studio/api/image/cmxm03j9y000fjz07pu9l5s1e?i=0)
+
+## Character studies
+
+- [Alex Mercer](https://nebulacafe.studio/api/image/cmxm05lq2000njz07whq2nbwi?i=0)
+- [Kai](https://nebulacafe.studio/api/image/cmxm05sf9000pjz07ox8d1fju?i=0)
+- [Maya Lin](https://nebulacafe.studio/api/image/cmxm06014000rjz07j0t1uw8n?i=0)
+- [Detective Arthur Vance](https://nebulacafe.studio/api/image/cmxm067pu000tjz072z8m4nah?i=0)
+
+## VFX studies
+
+- [Mirror apparition glitch](https://nebulacafe.studio/api/image/cmxm08xuz000vjz07fo5ad33n?i=0)
+- [Rain and dust particles](https://nebulacafe.studio/api/image/cmxm095id000xjz0746vd6h2a?i=0)
+- [Stealth detection distortion](https://nebulacafe.studio/api/image/cmxm09b4p000zjz07twf6m6uy?i=0)
+- [Close-range interaction brackets](https://nebulacafe.studio/api/image/cmxm09ghh0011jz07sfe7pumm?i=0)
+
+## Production conversion rules
+
+- Master palette: `#D8E2DC`, `#9DB4C0`, `#5C6B73`, `#253237`.
+- Native logical canvas: 640×360; integer scaling and nearest-neighbor sampling.
+- Character target frame: 32×48 px, feet anchored at bottom-center.
+- Ground tile target: 64×32 px diamond.
+- Separate world art, collision, foreground occluders, and VFX. Never bake gameplay prompts into environment art.
+- Each final asset must be checked for palette compliance, transparency, pivot, frame dimensions, and in-engine readability before being marked production-ready.
+
+## Current integration status
+
+The Chapter 01 apartment and street currently use procedural Godot pixel geometry and code-drawn atmosphere. These concept images are visual references only; they have not been imported as final textures. No Godot runtime validation or Windows export has been completed yet.
