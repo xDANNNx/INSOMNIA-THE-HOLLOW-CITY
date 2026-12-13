@@ -857,7 +857,68 @@
         "3": "Non... Tu ne me contrôles plus. Il est temps de dormir."
       }
     },
-    "de": {},
+    "de": {
+      "D01_MAYA_CLINIC": {
+        "0": "Wenn Sie Schlaftabletten suchen, kommen Sie einen ganzen Tag zu spät. Dr. Cross ist letzte Nacht verschwunden, und die Polizei spricht von einem gewöhnlichen Einbruch.",
+        "1": "Aber er ist mein Arzt... Ich habe seit acht Monaten nicht geschlafen. Ich kann einfach nicht aufhören nachzudenken.",
+        "2": "Das Seltsame ist, dass die Diebe weder Medikamente noch Geld gestohlen haben. Sie nahmen nur eine einzige Akte aus seinem Schrank... die eines Patienten namens „A. Mercer“. Sagt Ihnen dieser Name etwas?",
+        "3": "Nein... Vielleicht ist es nur ein Zufall."
+      },
+      "D02_KAI_BURNING_APARTMENT": {
+        "0": "Weißt du, was daran komisch ist, Alex? Du hast fünf Jahre lang die Raten für dieses graue Sofa bezahlt. Und jetzt ist es nur noch Rauch am Himmel.",
+        "1": "Wer bist du? Woher kennst du meinen Namen?",
+        "2": "Ich bin der Mensch, der du seit Jahren sein möchtest. Deine Wohnung ist abgebrannt, dein Job bringt dich langsam um, und dein Verstand hält es nicht mehr aus. Komm mit mir... Ich kenne einen Ort, an dem niemand nach deinem Namen oder deinen Schulden fragt.",
+        "3": "Wohin?",
+        "4": "In den Keller. Aber bevor wir hineingehen, habe ich eine Bitte... Schlag mich."
+      },
+      "D03_BASEMENT_MARCUS": {
+        "0": "Die ganze Stadt spricht über den Stromausfall, Sir. Die Banken haben in nur zwei Stunden Millionen verloren! Was ist unser nächster Schritt?",
+        "1": "Moment. Wir hatten nie vereinbart, die Infrastruktur zu zerstören. Kai, sag ihm, dass es nur eine Warnung sein sollte.",
+        "2": "Warum sprechen Sie mit der dunklen Ecke, Sir? Wir warten auf Ihre Befehle.",
+        "3": "Lass ihn glauben, dass du das Sagen hast, Alex. Das macht alles einfacher. Sag ihm, er soll die Männer morgen um Mitternacht versammeln."
+      },
+      "D04_VANCE_INTERROGATION": {
+        "0": "Herr Alex Mercer. Sechs Jahre ohne jeden Makel in Ihrer Personalakte. Keine Verkehrsverstöße, keine Freunde, eine Wohnung, die unter mysteriösen Umständen niederbrannte... und plötzlich beginnt eine Serie koordinierter Terroranschläge in der ganzen Stadt.",
+        "1": "Und was hat das alles mit mir zu tun, Detective?",
+        "2": "Die Chemikalien, die letzte Nacht aus dem Labor Ihrer Firma gestohlen wurden... Der verletzte Wachmann sagte, der Anführer der Angreifer habe eine gelockerte Krawatte getragen und ständig einen Namen vor sich hin geflüstert: Kai. Sagt Ihnen das etwas?",
+        "3": "Kai... Kai führt sie an! Er ist gefährlich. Ich habe versucht, ihn aufzuhalten!",
+        "4": "Seltsam... Die Flurkameras haben nur eine einzige Person aufgenommen, die das Labor betrat und wieder verließ. Und sie trug Ihren Dienstausweis, Alex."
+      },
+      "D05_CROSS_REVELATION": {
+        "0": "Alex... Endlich bist du gekommen. Ich habe versucht, dich zu warnen, bevor deine Männer mich entführt haben.",
+        "1": "Meine Männer?! Das waren Kais Männer, Doktor! Er hat sie geschickt, damit Sie nicht verraten, wo er ist!",
+        "2": "Hör mir gut zu, mein Junge. Als du vor acht Monaten wegen deiner Schlaflosigkeit zu mir kamst, begann dein Verstand einen Abwehrmechanismus zu entwickeln, um dem Druck zu entkommen. „Kai“ ist kein Mensch aus Fleisch und Blut. Kai ist die dunkle Seite deines Verstandes... Er ist du, wenn dein Gewissen schläft!",
+        "3": "Alex, das erklärt alles! Es erklärt, warum ihn niemand sonst je gesehen hat und warum die Überwachungskameras immer nur dich aufgenommen haben!",
+        "4": "Nein! Das ist unmöglich! Ich habe ihn mit meinen eigenen Händen geschlagen. Ich habe mit ihm gesprochen. Er hat mich aus meiner brennenden Wohnung gerettet!",
+        "5": "Du hast deine Wohnung selbst angezündet, Alex... Du hast die Sprengstoffe zwei Tage vor dem Vorfall unter deinem eigenen Namen gekauft. Der Beleg liegt in meiner Schreibtischschublade."
+      },
+      "D06_KAI_METRO_HALLUCINATION": {
+        "0": "Warum rennst du, Alex? Wir sind nur noch Stunden davon entfernt, unseren Traum wahr zu machen. Morgen wird es keine Reichen und Armen mehr geben, keine Schulden, keine Sklaverei.",
+        "1": "Du bist nicht echt! Dr. Cross hat mir alles erzählt. Du bist nur eine Krankheit in meinem Kopf!",
+        "2": "Eine Krankheit? Sieh dich um. Bevor ich auftauchte, warst du nichts weiter als ein Insekt in einem grauen Büro, voller Angst vor deinem Vorgesetzten und weinend im Dunkeln. Ich habe dir Kraft gegeben. Ich habe dafür gesorgt, dass Tausende dir folgen. Töte mich, und du wirst wieder dieser erbärmliche, schwache Mensch sein.",
+        "3": "Ich bin lieber schwach als ein Mörder!",
+        "4": "Es ist zu spät, Alex. Wenn du die Augen schließt, bin ich es, der diesen Körper kontrolliert... Und du bist jetzt sehr müde."
+      },
+      "D07_MARCUS_BETRAYAL": {
+        "0": "Hört mir alle zu! Die Operation ist abgesagt! Hört sofort mit allem auf!",
+        "1": "Es tut mir leid, Sir. Das können wir nicht tun.",
+        "2": "Was soll das heißen? Ich habe diesen Ort gegründet! Ich habe diese Regeln aufgestellt!",
+        "3": "Ja. Und gestern haben Sie uns selbst die letzte Regel gegeben... Ihre genauen Worte waren: „Wenn ich morgen zu euch komme und euch bitte, den Plan zu stoppen, bedeutet das, dass ich den Mut verloren habe. Ihr müsst mich mit Gewalt aufhalten, selbst wenn es euch das Leben kostet.“"
+      },
+      "D08_VANCE_FLOOR_20": {
+        "0": "Keine Bewegung, Alex. Mach keinen Schritt mehr. Scharfschützen haben das Gebäude umstellt.",
+        "1": "Schießen Sie, wenn Sie wollen, Detective. Aber in zwölf Minuten werden dieses Gebäude und vier weitere Türme auf Tausende Menschen stürzen. Nur ich kenne den Entschärfungscode.",
+        "2": "Warum sollte ich Ihnen glauben? Sie haben diese Bomben gelegt!",
+        "3": "Ja... Ein Teil von mir war es. Der Teil, der diese Welt satt hatte. Aber ich bin jetzt hier, um rückgängig zu machen, was ich getan habe. Sehen Sie mir in die Augen, Detective. Sehen Sie einen Terroristen oder einen Mann, der gegen einen Geist in seinem eigenen Kopf kämpft?",
+        "4": "Sie haben zehn Minuten, Alex. Wenn diese Zeitzünder nicht gestoppt werden, töte ich Sie eigenhändig."
+      },
+      "D09_KAI_FINAL_TRUTH": {
+        "0": "Die Spielzeit ist vorbei, Alex. Noch vier Minuten, bis die neue Welt beginnt.",
+        "1": "Die Waffe... Sie liegt in meiner Hand. Du hast sie nie gehalten.",
+        "2": "Du warst es immer, Alex. Ich bin nur der Name, den du erfunden hast, um deine Taten zu rechtfertigen. Du wolltest das Gebäude zerstören. Du wolltest frei sein!",
+        "3": "Nein... Du kontrollierst mich nicht mehr. Es ist Zeit zu schlafen."
+      }
+    },
     "ru": {},
     "ja": {},
     "ko": {},
@@ -873,7 +934,7 @@
     "zh_CN": "pending",
     "es": "completed",
     "fr": "completed",
-    "de": "pending",
+    "de": "completed",
     "ru": "pending",
     "ja": "pending",
     "ko": "pending",
