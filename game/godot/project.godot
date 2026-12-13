@@ -10,6 +10,7 @@ config/features=PackedStringArray("4.3", "GL Compatibility")
 GameState="*res://scripts/game_state.gd"
 InputRouter="*res://scripts/input_router.gd"
 SaveManager="*res://scripts/save_manager.gd"
+ContentDatabase="*res://scripts/content_database.gd"
 
 [display]
 window/size/viewport_width=640
