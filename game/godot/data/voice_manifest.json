@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "format": "OGG Vorbis, mono or stereo, normalized dialogue loudness",
+  "asset_path": "audio/voice/{language}/{speaker}/{dialogue_id}_{line_number_2_digits}.ogg",
+  "speakers": [
+    "alex",
+    "kai",
+    "maya",
+    "vance",
+    "cross",
+    "marcus"
+  ],
+  "dialogue_groups": [
+    "D01_CLINIC_MAYA",
+    "D01_KAI_RUINS",
+    "D02_BASEMENT_MARCUS",
+    "D03_VANCE_INTERROGATION",
+    "D04_CROSS_REVELATION",
+    "D05_KAI_METRO_HALLUCINATION",
+    "D06_MARCUS_BETRAYAL",
+    "D07_VANCE_FLOOR20",
+    "D08_KAI_FINAL"
+  ],
+  "recordings_status": "not_recorded",
+  "notes": [
+    "Every dialogue line needs separate Arabic and English performances.",
+    "No synthetic or placeholder voice file should be treated as final character acting.",
+    "When a selected voice asset is missing, keep subtitles active and continue silently."
+  ]
+}
