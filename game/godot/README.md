@@ -25,7 +25,7 @@ This is the new native game project. Open **this folder** in Godot 4.4 or newer.
 - Localization and recording completion gates: `../../docs/LOCALIZATION_AND_VOICE_PLAN.md`.
 - Independent interface, subtitle and voice language preferences are managed together in the single Language category. The voice selector accepts all nine supported languages; exact localized recordings play when installed, otherwise the voice manager falls back to English audio when available.
 - Voice playback service: `scripts/voice_manager.gd`; recording manifest: `data/voice_manifest.json`. Current recorded-voice manifest targets Arabic and English: `audio/voice/{language}/{speaker}/{dialogue_id}_{line_number}.ogg`. Other voice languages are selectable but require their own recorded packs.
-- The UI catalogue is translated; English, Spanish, French and German narrative dialogue tables are complete. Simplified Chinese, Russian, Japanese and Korean dialogue translations remain content-production tasks. Recorded Arabic/English performances are still outstanding. Missing translated lines retain their canonical source text, and missing recordings do not interrupt dialogue.
+- The UI catalogue is localized; subtitle language is independent from voice language. Arabic and English are the only supported voice-over languages. Other subtitle locales remain separate text-localization work.ces are still outstanding. Missing translated lines retain their canonical source text, and missing recordings do not interrupt dialogue.
 
 ## Controls
 - WASD / arrows: move
