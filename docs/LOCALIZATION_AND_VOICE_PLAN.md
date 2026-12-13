@@ -48,7 +48,7 @@ The exact required recordings, speakers, dialogue IDs and source lines are liste
 
 ## Completion gates
 
-1. Complete and review the remaining six non-source dialogue locales (Simplified Chinese, French, German, Russian, Japanese and Korean), preserving dialogue IDs and zero-based line indices.
+1. Complete and review the remaining five non-source dialogue locales (Simplified Chinese, German, Russian, Japanese and Korean), preserving dialogue IDs and zero-based line indices.
 2. Record and edit every required Arabic and English performance, then place the OGG files at the manifest paths.
 3. Bundle licensed font families/fallbacks for every script and test glyph coverage in exported Windows builds.
 4. Test interface switching, subtitle switching, RTL layout, voice selection, missing-file fallback, subtitle size and audio levels in an actual Godot runtime.
