@@ -117,13 +117,26 @@ func _build_cover_zones() -> void:
 	_add_cover_zone(Rect2(254, 282, 52, 30))
 
 func _add_cover_zone(rect: Rect2) -> void:
+	# Solid cover blocks the guard ray; the hidden pocket is placed on its far side.
+	var obstacle := StaticBody2D.new()
+	obstacle.position = rect.position + rect.size / 2.0
+	var obstacle_collision := CollisionShape2D.new()
+	var obstacle_shape := RectangleShape2D.new()
+	obstacle_shape.size = rect.size
+	obstacle_collision.shape = obstacle_shape
+	obstacle.add_child(obstacle_collision)
+	add_child(obstacle)
+
 	var zone := Area2D.new()
-	zone.position = rect.position + rect.size / 2.0
+	zone.add_to_group("cover_zones")
 	zone.collision_layer = 0
 	zone.collision_mask = 1
+	var away_from_guard := (obstacle.position - guard.global_position).normalized()
+	var zone_center := obstacle.position + away_from_guard * (rect.size.length() * 0.5 + 10.0)
+	zone.position = Vector2(clampf(zone_center.x, 42.0, 598.0), clampf(zone_center.y, 42.0, 318.0))
 	var collision := CollisionShape2D.new()
 	var shape := RectangleShape2D.new()
-	shape.size = rect.size
+	shape.size = Vector2(28, 20)
 	collision.shape = shape
 	zone.add_child(collision)
 	zone.body_entered.connect(func(body: Node2D):
@@ -131,10 +144,21 @@ func _add_cover_zone(rect: Rect2) -> void:
 			body.add_to_group("hidden")
 	)
 	zone.body_exited.connect(func(body: Node2D):
-		if body is PlayerController and body.is_in_group("hidden"):
-			body.remove_from_group("hidden")
+		if body is PlayerController:
+			call_deferred("_refresh_player_cover", body)
 	)
 	add_child(zone)
+
+func _refresh_player_cover(body: PlayerController) -> void:
+	var remains_covered := false
+	for zone in get_tree().get_nodes_in_group("cover_zones"):
+		if zone is Area2D and zone.overlaps_body(body):
+			remains_covered = true
+			break
+	if remains_covered:
+		body.add_to_group("hidden")
+	elif body.is_in_group("hidden"):
+		body.remove_from_group("hidden")
 
 func _build_touch_controls() -> void:
 	touch_layer = CanvasLayer.new()
