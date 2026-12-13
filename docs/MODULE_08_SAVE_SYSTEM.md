@@ -13,7 +13,7 @@ The prototype now has explicit SAVE and LOAD controls and automatically checkpoi
 - Independent forged/refused report decision.
 - Current chapter label.
 
-Dialogue currently in progress is intentionally not serialized. Loading returns to the last stable interaction checkpoint rather than restoring a half-typed line or open choice panel.
+Dialogue currently in progress is intentionally not serialized. Manual saving is disabled during an active dialogue and during the fire transition so a restore cannot strand the player in an intermediate scene. Loading returns to the last stable interaction checkpoint rather than restoring a half-typed line or open choice panel.
 
 ### Checkpoint policy
 Autosave occurs after:
@@ -22,7 +22,7 @@ Autosave occurs after:
 - Inspecting evidence.
 - Selecting a deduction.
 - Making the forged/refused report decision.
-- Entering the fire sequence and reaching the basement.
+- Completing the fire sequence and reaching the basement.
 - Completing the basement training interaction.
 
 Manual SAVE and LOAD remain available in the prototype HUD.
