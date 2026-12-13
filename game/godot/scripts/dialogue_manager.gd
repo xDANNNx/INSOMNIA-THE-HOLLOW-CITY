@@ -141,7 +141,7 @@ func _apply_completion(effects: Variant) -> void:
 func _apply_effects(effects: Dictionary, additive: bool = false) -> void:
 	for key in effects:
 		var value: Variant = effects[key]
-		if additive and value is int or (additive and value is float):
+		if additive and (value is int or value is float):
 			value = float(GameState.values.get(key, 0)) + float(value)
 		GameState.set_value(str(key), value)
 
