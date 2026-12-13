@@ -27,6 +27,7 @@ var values: Dictionary = {}
 var completed_quests: Array[String] = []
 var collected_evidence: Array[String] = []
 var puzzle_flags: Dictionary = {}
+var active_quests: Dictionary = {}
 
 func _ready() -> void:
 	reset_new_game()
@@ -36,6 +37,7 @@ func reset_new_game() -> void:
 	completed_quests.clear()
 	collected_evidence.clear()
 	puzzle_flags.clear()
+	active_quests.clear()
 	state_changed.emit()
 
 func set_value(key: String, value: Variant) -> void:
@@ -68,7 +70,8 @@ func export_save() -> Dictionary:
 		"values": values.duplicate(true),
 		"completed_quests": completed_quests.duplicate(),
 		"collected_evidence": collected_evidence.duplicate(),
-		"puzzle_flags": puzzle_flags.duplicate(true)
+		"puzzle_flags": puzzle_flags.duplicate(true),
+		"active_quests": active_quests.duplicate(true)
 	}
 
 func import_save(data: Dictionary) -> bool:
@@ -84,5 +87,6 @@ func import_save(data: Dictionary) -> bool:
 	completed_quests.assign(data.get("completed_quests", []))
 	collected_evidence.assign(data.get("collected_evidence", []))
 	puzzle_flags = data.get("puzzle_flags", {}).duplicate(true)
+	active_quests = data.get("active_quests", {}).duplicate(true)
 	state_changed.emit()
 	return true
