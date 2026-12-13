@@ -31,6 +31,8 @@
 - [Module 7 — تنفيذ لغز الفصل الأول وتبعات الاختيارات](docs/MODULE_07_CH01_PUZZLE_IMPLEMENTATION.md)
 - [Module 8 — نظام الحفظ والاستعادة](docs/MODULE_08_SAVE_SYSTEM.md)
 - [Module 9 — ملف الأدلة وفحص المستندات](docs/MODULE_09_EVIDENCE_CASE_FILE.md)
+- [تأثير التفاعل عند الاقتراب الشديد](docs/INTERACTION_PROXIMITY_FX.md)
+- [Module 10 — الفصل الثاني: القواعد السبع والاستثناء](docs/MODULE_10_CHAPTER_02_SEVEN_RULES.md)
 - [Save Schema v1](data/save_schema_v1.json)
 - [استراتيجية المنصات — Windows-first](docs/PLATFORM_STRATEGY.md)
 - [تصميم الألغاز والحوارات (JSON)](data/puzzles_and_dialogue_design.json)
