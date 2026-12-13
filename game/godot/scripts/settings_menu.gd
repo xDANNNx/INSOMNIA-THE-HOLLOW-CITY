@@ -14,12 +14,13 @@ var content: VBoxContainer
 var status_label: Label
 var _rebind_action := ""
 var _rebind_button: Button
+var _current_category := "Options"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	LocalizationManager.locale_changed.connect(_on_locale_changed)
 	_build_ui()
-	_show_category("Options")
+	_show_category(_current_category)
 
 func _build_ui() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -121,13 +122,18 @@ func _rebuild_for_locale() -> void:
 	content = null
 	status_label = null
 	_build_ui()
-	_show_category("Options")
+	_show_category(_current_category)
 
 func _clear_content() -> void:
 	for child in content.get_children():
 		child.queue_free()
 
 func _show_category(category: String) -> void:
+	_current_category = category
+	if is_instance_valid(category_picker):
+		var category_index := CATEGORIES.find(category)
+		if category_index >= 0:
+			category_picker.select(category_index)
 	_clear_content()
 	match category:
 		"Options":
@@ -136,7 +142,8 @@ func _show_category(category: String) -> void:
 			_add_note(_t("language_menu_description"))
 			_add_option(_t("language"), "interface_language", LANGUAGE_IDS)
 			_add_option(_t("subtitle_language"), "subtitle_language", LANGUAGE_IDS)
-			_add_option(_t("voice_language"), "voice_language", ["en", "ar"])
+			_add_option(_t("voice_language"), "voice_language", LANGUAGE_IDS)
+			_add_note("Voice language selection is available for all nine languages. Until a matching recording pack is installed, dialogue falls back to English audio when available; otherwise subtitles remain active.")
 			_add_check(_t("subtitles"), "subtitles", "Show dialogue subtitles.")
 			_add_slider(_t("subtitle_size"), "subtitle_size", 75, 150, 5, "%")
 		"Gameplay":
