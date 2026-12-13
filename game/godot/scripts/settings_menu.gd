@@ -238,18 +238,18 @@ func _action_key_name(action: String) -> String:
 			return OS.get_keycode_string(event.physical_keycode if event.physical_keycode != 0 else event.keycode)
 	return "Unassigned"
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey or not event.pressed or event.echo:
+func _input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo or event.keycode != KEY_ESCAPE:
 		return
-	if event.keycode == KEY_ESCAPE and _rebind_action.is_empty():
-		close_menu()
-		get_viewport().set_input_as_handled()
-		return
-	if _rebind_action.is_empty():
-		return
-	if event.keycode == KEY_ESCAPE:
+	if not _rebind_action.is_empty():
 		_rebind_action = ""
-		get_viewport().set_input_as_handled()
+		_set_status("Key binding cancelled.")
+	else:
+		close_menu()
+	get_viewport().set_input_as_handled()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if _rebind_action.is_empty() or not event is InputEventKey or not event.pressed or event.echo:
 		return
 	var action := _rebind_action
 	_rebind_action = ""
