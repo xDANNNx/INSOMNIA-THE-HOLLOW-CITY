@@ -83,6 +83,23 @@ func _build_hud() -> void:
 	instruction_label.add_theme_color_override("font_color", PALETTE.mid)
 	layer.add_child(instruction_label)
 	instruction_label.text = "J  PUNCH     K  BLOCK     L  DODGE"
+	if DisplayServer.is_touchscreen_available():
+		var touch_row := HBoxContainer.new()
+		touch_row.anchor_left = 0.28
+		touch_row.anchor_right = 0.98
+		touch_row.anchor_top = 0.80
+		touch_row.anchor_bottom = 0.96
+		touch_row.alignment = BoxContainer.ALIGNMENT_END
+		touch_row.add_theme_constant_override("separation", 8)
+		layer.add_child(touch_row)
+		for binding in [["PUNCH", "attack"], ["BLOCK", "block"], ["DODGE", "dodge"]]:
+			var action_name := str(binding[1])
+			var touch_button := Button.new()
+			touch_button.text = str(binding[0])
+			touch_button.custom_minimum_size = Vector2(88, 48)
+			touch_button.button_down.connect(func(): Input.action_press(action_name))
+			touch_button.button_up.connect(func(): Input.action_release(action_name))
+			touch_row.add_child(touch_button)
 	# Keep player stationary during the close-quarters tutorial.
 	player.set_physics_process(false)
 
