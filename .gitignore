@@ -17,3 +17,9 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Godot editor cache and generated imports
+.godot/
+*.import
+# Export presets may contain local signing credentials; commit only sanitized templates
+export_presets.cfg
