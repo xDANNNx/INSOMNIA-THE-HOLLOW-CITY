@@ -17,7 +17,7 @@ foreach ($Item in $Files) {
   Invoke-WebRequest -Uri $Url -OutFile $Destination
   if ((Get-Item $Destination).Length -lt 10000) { throw "Font download looks incomplete: $($Item.Name)" }
 }
-$LicenseUrl = "https://raw.githubusercontent.com/google/fonts/main/OFL.txt"
+$LicenseUrl = "https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/OFL.txt"
 Invoke-WebRequest -Uri $LicenseUrl -OutFile (Join-Path $Root "OFL.txt")
 Write-Host "Font files downloaded to $Root"
 Write-Host "Review OFL.txt and keep the license with redistributed font files."
