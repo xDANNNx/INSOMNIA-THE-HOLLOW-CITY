@@ -15,7 +15,7 @@
 ## هيكل المستودع
 - `docs/` — وثائق التصميم والمواصفات وخطة التطوير.
 - `prototype/chapter-01/` — نموذج HTML5 أولي للفصل الأول.
-- `prototype/chapter-02/` — نموذج HTML5 مستقل للفصل الثاني (لغز القواعد السبع).
+- `prototype/chapter-02/` — نموذج HTML5 للفصل الثاني: القواعد السبع ومشهد تسلل OmniCorp التجريبي.
 - `project/construct3/` — تعليمات وملفات مشروع Construct 3 عند إنشائها واختبارها.
 
 ## تنبيه
@@ -35,7 +35,7 @@
 - [تأثير التفاعل عند الاقتراب الشديد](docs/INTERACTION_PROXIMITY_FX.md)
 - [Module 10 — تصميم الفصل الثاني: القواعد السبع والاستثناء](docs/MODULE_10_CHAPTER_02_SEVEN_RULES.md)
 - [Module 11 — تنفيذ النموذج الأولي للفصل الثاني](docs/MODULE_11_CHAPTER_02_PROTOTYPE.md)
-- [فتح نموذج Chapter 02](prototype/chapter-02/index.html)
+- [فتح نموذج Chapter 02 — القواعد السبع](prototype/chapter-02/index.html)\n- [فتح تسلل OmniCorp التجريبي](prototype/chapter-02/omnicorp-infiltration.html)\n- [Module 12 — نموذج التسلل](docs/MODULE_12_OMNICORP_INFILTRATION.md)
 - [بيانات لغز القواعد السبع](data/chapter_02_seven_rules.json)
 - [Save Schema v1](data/save_schema_v1.json)
 - [استراتيجية المنصات — Windows-first](docs/PLATFORM_STRATEGY.md)
