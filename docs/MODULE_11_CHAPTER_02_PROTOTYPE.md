@@ -13,7 +13,7 @@ A separate HTML5 prototype slice is available at `prototype/chapter-02/index.htm
 - Seven physical paper fragments can be inspected. Inspected fragments become available in the board interface.
 - Noticeboard, locker, and old ledger provide separate evidence channels. The locker/ledger expose the older wording of the seventh rule; the current fragment exposes the rewritten wording.
 - Marcus has guarded dialogue before the player inspects both the ledger and locker. After both clues are read, his optional dialogue acknowledges that the wording changed after a meeting.
-- The board accepts reversible fragment placement. Incorrect arrangements are retained and can be revised; there is no correctness popup or highlighted slot.
+- The board accepts reversible fragment placement. Matching torn-edge glyphs are visible on the fragments and board positions; incorrect arrangements are retained and can be revised. There is no correctness popup or highlighted slot.
 - A reconstructed sequence is recorded silently in the Case File. The case file contains only records the player has inspected.
 - Save/load is isolated under `insomnia_hollow_city_ch02`, version 1, so it cannot overwrite the Chapter 01 save key.
 
