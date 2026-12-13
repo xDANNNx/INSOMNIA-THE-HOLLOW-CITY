@@ -12,12 +12,15 @@ var guard: GuardAI
 var record: Interactable
 var status_text := "WASD / Arrows · E Interact · Shift Sprint · Ctrl Crouch"
 var _message_timer := 0.0
+var touch_layer: CanvasLayer
 
 func _ready() -> void:
 	_build_room()
 	_build_player()
 	_build_guard()
 	_build_record()
+	_build_cover_zones()
+	_build_touch_controls()
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -104,6 +107,52 @@ func _build_record() -> void:
 	record.activated.connect(func(_id: String): _show_message(record.observation))
 	add_child(record)
 
+func _build_cover_zones() -> void:
+	_add_cover_zone(Rect2(112, 148, 52, 35))
+	_add_cover_zone(Rect2(478, 270, 62, 35))
+	_add_cover_zone(Rect2(254, 282, 52, 30))
+
+func _add_cover_zone(rect: Rect2) -> void:
+	var zone := Area2D.new()
+	zone.position = rect.position + rect.size / 2.0
+	zone.collision_layer = 0
+	zone.collision_mask = 1
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = rect.size
+	collision.shape = shape
+	zone.add_child(collision)
+	zone.body_entered.connect(func(body: Node2D):
+		if body is PlayerController:
+			body.add_to_group("hidden")
+	)
+	zone.body_exited.connect(func(body: Node2D):
+		if body is PlayerController and body.is_in_group("hidden"):
+			body.remove_from_group("hidden")
+	)
+	add_child(zone)
+
+func _build_touch_controls() -> void:
+	touch_layer = CanvasLayer.new()
+	add_child(touch_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	touch_layer.add_child(root)
+	var pad := TouchScreenButton.new()
+	pad.action = "interact"
+	pad.visibility_mode = TouchScreenButton.VISIBILITY_TOUCHSCREEN_ONLY
+	pad.position = Vector2(570, 290)
+	pad.shape = CircleShape2D.new()
+	pad.shape.radius = 27.0
+	root.add_child(pad)
+	var label := Label.new()
+	label.text = "E"
+	label.position = Vector2(560, 278)
+	label.add_theme_color_override("font_color", PALETTE.light)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(label)
+
 func _on_player_noise(source: Vector2, radius: float) -> void:
 	guard.hear_noise(source, radius)
 
@@ -115,6 +164,8 @@ func _try_interact() -> void:
 
 func _show_message(message: String) -> void:
 	status_text = message
+	if message.is_empty():
+		return
 	_message_timer = 3.5
 
 func _draw() -> void:
