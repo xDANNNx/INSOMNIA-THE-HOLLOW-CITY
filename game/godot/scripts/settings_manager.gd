@@ -54,6 +54,7 @@ var keybinds: Dictionary = {}
 
 func _ready() -> void:
 	load_settings()
+	get_tree().node_added.connect(_on_scene_node_added)
 	apply_all()
 
 func load_settings() -> void:
@@ -125,9 +126,40 @@ func apply_all() -> void:
 	_apply_audio()
 	Engine.max_fps = int(values.get("fps_limit", 120))
 	apply_input_settings()
-	# Rendering API/renderer changes are startup-only in Godot. The selected
-	# preference is persisted and shown in the UI; it is never hot-switched.
-	# Runtime effect systems read the quality values from this autoload.
+	_apply_graphics_to_tree(get_tree().root)
+	# Renderer/driver changes are startup-only; quality effects are runtime-adjustable.
+
+func _on_scene_node_added(node: Node) -> void:
+	_apply_graphics_to_node(node)
+
+func _apply_graphics_to_tree(node: Node) -> void:
+	_apply_graphics_to_node(node)
+	for child in node.get_children():
+		_apply_graphics_to_tree(child)
+
+func _apply_graphics_to_node(node: Node) -> void:
+	var particles_on := bool(values.get("particles", true))
+	var density := clampf(float(values.get("effect_density", 0.55)), 0.0, 1.0)
+	if node is GPUParticles2D:
+		node.emitting = particles_on
+		node.amount_ratio = density
+	elif node is CPUParticles2D:
+		if not node.has_meta("insomnia_base_amount"):
+			node.set_meta("insomnia_base_amount", node.amount)
+		var base_amount := int(node.get_meta("insomnia_base_amount"))
+		node.amount = maxi(1, roundi(float(base_amount) * density))
+		node.emitting = particles_on
+	if node is Light2D:
+		if not node.has_meta("insomnia_base_energy"):
+			node.set_meta("insomnia_base_energy", node.energy)
+		var light_level := [0.0, 0.55, 0.82, 1.0][clampi(int(values.get("lighting", 1)), 0, 3)]
+		node.enabled = light_level > 0.0
+		node.energy = float(node.get_meta("insomnia_base_energy")) * light_level
+		node.shadow_enabled = int(values.get("shadow_quality", 1)) > 0
+	if node is CanvasItem and node.is_in_group("insomnia_ambient_effects"):
+		node.visible = bool(values.get("ambient_effects", true))
+	if node is CanvasItem and node.is_in_group("insomnia_post_processing"):
+		node.visible = bool(values.get("post_processing", false))
 
 func apply_input_settings() -> void:
 	var deadzone := clampf(float(values.get("controller_deadzone", 0.18)), 0.05, 0.5)
