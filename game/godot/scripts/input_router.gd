@@ -26,6 +26,7 @@ func _ready() -> void:
 			if not InputMap.action_has_event(action_name, event):
 				InputMap.action_add_event(action_name, event)
 	_add_gamepad_defaults()
+	SettingsManager.apply_input_settings()
 
 func _add_gamepad_defaults() -> void:
 	_add_joy_axis("move_left", JOY_AXIS_LEFT_X, -1.0)
