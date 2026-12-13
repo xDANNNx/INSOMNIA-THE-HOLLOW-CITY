@@ -29,6 +29,10 @@ func _add_gamepad_defaults() -> void:
 	_add_joy_axis("move_right", JOY_AXIS_LEFT_X, 1.0)
 	_add_joy_axis("move_up", JOY_AXIS_LEFT_Y, -1.0)
 	_add_joy_axis("move_down", JOY_AXIS_LEFT_Y, 1.0)
+	var pause_event := InputEventJoypadButton.new()
+	pause_event.button_index = JOY_BUTTON_START
+	if not InputMap.action_has_event("pause", pause_event):
+		InputMap.action_add_event("pause", pause_event)
 	var interact_event := InputEventJoypadButton.new()
 	interact_event.button_index = JOY_BUTTON_A
 	if not InputMap.action_has_event("interact", interact_event):
