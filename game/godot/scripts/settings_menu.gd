@@ -131,7 +131,7 @@ func _show_category(category: String) -> void:
 			_add_check("Post-processing", "post_processing", "Enable supported color grading and screen effects.")
 			_add_slider("Effect density", "effect_density", 0, 100, 5, "%")
 			_add_note("Windows graphics driver is selected by Godot at startup: Forward+ uses Vulkan or Direct3D 12. Compatibility uses OpenGL; Direct3D 11 is available only through an ANGLE-enabled build, not as a native renderer.")
-			_add_note("Active renderer: %s  |  Driver: %s" % [SettingsManager.active_renderer_name(), SettingsManager.active_driver_name()])
+			_add_note("Renderer: %s  |  Driver: %s  |  GPU: %s (%s)" % [SettingsManager.active_renderer_name(), SettingsManager.active_driver_name(), SettingsManager.active_gpu_name(), SettingsManager.active_gpu_vendor()])
 		"Audio":
 			_add_slider("Master volume", "master_volume", 0, 100, 1, "%")
 			_add_slider("Music volume", "music_volume", 0, 100, 1, "%")
@@ -246,9 +246,10 @@ func _input(event: InputEvent) -> void:
 	if not is_escape and not event.is_action_pressed("pause"):
 		return
 	if not _rebind_action.is_empty():
+		var action := _rebind_action
 		_rebind_action = ""
 		if is_instance_valid(_rebind_button):
-			_rebind_button.text = _action_key_name(_rebind_button.get_meta("action_name", "")) + "  ·  Change"
+			_rebind_button.text = _action_key_name(action) + "  ·  Change"
 		_rebind_button = null
 		_set_status("Key binding cancelled.")
 	else:
