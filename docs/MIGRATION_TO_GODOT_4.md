@@ -14,11 +14,11 @@ Open `game/godot/project.godot` with Godot 4. Use the Compatibility renderer for
 
 ## Architecture
 - `InputRouter`: maps keyboard and gamepad input to named gameplay actions. Touch controls will call the same actions; gameplay scripts must not depend on touch UI.
-- `GameState`: shared narrative variables, quest completion, evidence and puzzle flags.
+- `ContentDatabase`: loads the canonical dialogue/quest, puzzle, Chapter 02 and save-schema JSON into the runtime project.\n- `GameState`: shared narrative variables, quest completion, evidence and puzzle flags.
 - `SaveManager`: versioned JSON save through Godot's `user://` storage abstraction.
 - `PlayerController`: eight-direction movement, walk/sprint/crouch and periodic footstep noise.
 - `GuardAI`: patrol, investigate, search and return states with abstract game-world hearing and directional vision.
-- `Interactable`: nearest-range interaction; existing 28-unit proximity rule is retained.
+- `Interactable`: nearest-range interaction; existing 28-unit proximity rule is retained.\n- `Cover zones`: initial abstract cover volumes mark the player hidden for the guard perception check.\n- `Touch`: first on-screen interact action is present; a full virtual joystick and responsive touch HUD remain outstanding.
 - Scene tree and UI will be expanded chapter-by-chapter; one shared gameplay state serves every platform.
 
 ## Migration phases
