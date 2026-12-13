@@ -111,7 +111,7 @@ func _render_line() -> void:
 	_body.text = str(line.get("text", ""))
 
 func _find_dialogue(dialogue_id: String) -> Dictionary:
-	for entry in ContentDatabase.dialogue_and_quests.get("dialogue_groups", []):
+	for entry in ContentDatabase.dialogue_and_quests.get("dialogueGroups", []):
 		if str(entry.get("id", "")) == dialogue_id:
 			return entry
 	for chapter in ContentDatabase.dialogue_and_quests.get("chapters", []):
@@ -121,7 +121,7 @@ func _find_dialogue(dialogue_id: String) -> Dictionary:
 	return {}
 
 func _on_choice_selected(option: Dictionary) -> void:
-	_apply_effects(option.get("effects", {}))
+	_apply_effects(option.get("effects", {}), true)
 	if str(_active_choice.get("id", "")) == "C01_REPORT_CHOICE":
 		QuestManager.complete_objective("Q01_OMNICORP_REPORT", "choose_forge_or_refuse")
 	close()
@@ -129,14 +129,21 @@ func _on_choice_selected(option: Dictionary) -> void:
 func _apply_completion(effects: Variant) -> void:
 	if effects is Array:
 		for effect in effects:
-			if effect is Dictionary and effect.has("set"):
+			if not effect is Dictionary:
+				continue
+			if effect.has("set"):
 				GameState.set_value(str(effect["set"]), effect.get("value"))
+			elif effect.has("start_quest"):
+				QuestManager.start_quest(str(effect["start_quest"]))
 	elif effects is Dictionary:
-		_apply_effects(effects)
+		_apply_effects(effects, false)
 
-func _apply_effects(effects: Dictionary) -> void:
+func _apply_effects(effects: Dictionary, additive: bool = false) -> void:
 	for key in effects:
-		GameState.set_value(str(key), effects[key])
+		var value: Variant = effects[key]
+		if additive and value is int or (additive and value is float):
+			value = float(GameState.values.get(key, 0)) + float(value)
+		GameState.set_value(str(key), value)
 
 func _clear_choices() -> void:
 	for child in _choice_box.get_children():
