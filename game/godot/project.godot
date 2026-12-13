@@ -12,6 +12,7 @@ InputRouter="*res://scripts/input_router.gd"
 SaveManager="*res://scripts/save_manager.gd"
 ContentDatabase="*res://scripts/content_database.gd"
 DialogueManager="*res://scripts/dialogue_manager.gd"
+QuestManager="*res://scripts/quest_manager.gd"
 
 [display]
 window/size/viewport_width=640
