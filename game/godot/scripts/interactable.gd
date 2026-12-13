@@ -49,7 +49,15 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(-7, -5, 14, 10), Color("#D8E2DC"))
 	draw_line(Vector2(-4, 0), Vector2(4, 0), Color("#5C6B73"), 1.0)
-	if can_interact():
+	var is_nearest := true
+	var nearest_distance := global_position.distance_to(player_ref.global_position) if player_ref else INF
+	for candidate in get_tree().get_nodes_in_group("interactables"):
+		if candidate != self and candidate is Interactable and candidate.can_interact():
+			var candidate_distance: float = candidate.global_position.distance_to(player_ref.global_position)
+			if candidate_distance < nearest_distance:
+				is_nearest = false
+				break
+	if can_interact() and is_nearest:
 		var c := Color("#D8E2DC", 0.72)
 		draw_line(Vector2(-12, -10), Vector2(-7, -10), c, 1.0)
 		draw_line(Vector2(-12, -10), Vector2(-12, -5), c, 1.0)
