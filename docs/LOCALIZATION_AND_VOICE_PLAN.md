@@ -1,0 +1,52 @@
+# Localization and Character Voice Pipeline
+
+## Supported player-facing languages
+
+The interface locale catalogue includes:
+- English (`en`)
+- Simplified Chinese (`zh_CN`)
+- Spanish (`es`)
+- French (`fr`)
+- German (`de`)
+- Russian (`ru`)
+- Japanese (`ja`)
+- Korean (`ko`)
+- Arabic (`ar`)
+
+Interface language and subtitle language are separate settings. Arabic interface layout switches to right-to-left. Locale labels and UI strings live in `game/godot/data/localization.json`; runtime lookup is handled by `LocalizationManager`.
+
+## Narrative translation policy
+
+The canonical story and dialogue source remains `data/dialogue_and_quests.json`. Each dialogue translation must be keyed by the exact dialogue ID and zero-based line index in `localization.json`. Do not translate or alter quest IDs, choice IDs, variable names, evidence IDs, or story conditions.
+
+Current status:
+- Settings interface labels have initial translations for all nine locales.
+- Narrative dialogue translation tables are not yet populated. Until each line is professionally translated and reviewed, the game preserves the canonical Arabic source line rather than pretending an untranslated line is localized.
+- Fonts with Arabic, Latin, Cyrillic, kana, Hangul and Simplified Chinese glyph coverage must be bundled and assigned as explicit font fallbacks before release exports. Do not rely on whichever fonts happen to be installed on a player's operating system.
+- UI clipping, line wrapping, punctuation, RTL mixed-script names and subtitle safe areas must be reviewed per locale.
+
+## Voice-over languages
+
+Character dialogue voice-over targets Arabic and English only. The independent voice-language preference is stored as `voice_language`; dialogue loudness uses the dedicated `Dialogue` audio bus.
+
+Asset naming convention:
+
+```
+game/godot/audio/voice/{ar|en}/{speaker}/{dialogue_id}_{line_number_2_digits}.ogg
+```
+
+Example:
+
+```
+audio/voice/en/alex/d01_maya_clinic_01.ogg
+audio/voice/ar/alex/d01_maya_clinic_01.ogg
+```
+
+The exact required recordings, speakers, dialogue IDs and source lines are listed in `game/godot/data/voice_manifest.json`. All listed recordings are currently marked `not_recorded`; no placeholder file should be presented as finished character acting. Missing voice files do not block dialogue; subtitles remain available.
+
+## Completion gates
+
+1. Translate every canonical dialogue line into all eight non-source locales and review terminology, character voice and narrative continuity.
+2. Record and edit every required Arabic and English performance, then place the OGG files at the manifest paths.
+3. Bundle licensed font families/fallbacks for every script and test glyph coverage in exported Windows builds.
+4. Test interface switching, subtitle switching, RTL layout, voice selection, missing-file fallback, subtitle size and audio levels in an actual Godot runtime.
