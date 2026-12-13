@@ -16,6 +16,8 @@ const PALETTE := {
 }
 
 var movement_mode := "walk"
+var is_crouching := false
+var is_sprinting := false
 var _footstep_clock := 0.0
 var _facing := Vector2.DOWN
 var _animation_clock := 0.0
@@ -23,7 +25,9 @@ var _moving := false
 
 func _physics_process(delta: float) -> void:
 	var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	movement_mode = "sprint" if Input.is_action_pressed("sprint") else ("crouch" if Input.is_action_pressed("crouch") else "walk")
+	is_crouching = Input.is_action_pressed("crouch")
+	is_sprinting = Input.is_action_pressed("sprint") and not is_crouching
+	movement_mode = "sprint" if is_sprinting else ("crouch" if is_crouching else "walk")
 	var speed := WALK_SPEED
 	if movement_mode == "sprint":
 		speed = SPRINT_SPEED
