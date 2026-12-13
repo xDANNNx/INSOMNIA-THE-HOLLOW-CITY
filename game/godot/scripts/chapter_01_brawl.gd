@@ -97,11 +97,17 @@ func _build_hud() -> void:
 			var touch_button := Button.new()
 			touch_button.text = str(binding[0])
 			touch_button.custom_minimum_size = Vector2(88, 48)
-			touch_button.button_down.connect(func(): Input.action_press(action_name))
-			touch_button.button_up.connect(func(): Input.action_release(action_name))
+			touch_button.button_down.connect(_on_touch_action_down.bind(action_name))
+			touch_button.button_up.connect(_on_touch_action_up.bind(action_name))
 			touch_row.add_child(touch_button)
 	# Keep player stationary during the close-quarters tutorial.
 	player.set_physics_process(false)
+
+func _on_touch_action_down(action_name: String) -> void:
+	Input.action_press(action_name)
+
+func _on_touch_action_up(action_name: String) -> void:
+	Input.action_release(action_name)
 
 func _read_combat_input() -> void:
 	if Input.is_action_just_pressed("attack") and not punched:
