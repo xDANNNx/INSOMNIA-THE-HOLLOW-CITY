@@ -60,6 +60,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2(0, 9), 0.0, Vector2(1.0, 0.48))
 	draw_circle(Vector2.ZERO, 8.0, Color("#182326", 0.82))
 	draw_set_transform(Vector2.ZERO)
+	draw_set_transform(Vector2(0, 3 if is_crouching else 0), 0.0, Vector2(1.0, 0.78 if is_crouching else 1.0))
 	draw_rect(Rect2(-4 + step, -4, 3, 5), PALETTE.deep)
 	draw_rect(Rect2(1 - step, -4, 3, 5), PALETTE.deep)
 	# Dark trousers and a tired, slightly hunched shirt silhouette.
@@ -81,3 +82,4 @@ func _draw() -> void:
 		draw_rect(Rect2(-4, -27, 6, 3), PALETTE.deep)
 	else:
 		draw_rect(Rect2(-4, -26, 8, 2), PALETTE.deep)
+	draw_set_transform(Vector2.ZERO)
