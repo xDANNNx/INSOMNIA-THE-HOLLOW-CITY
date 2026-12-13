@@ -96,7 +96,9 @@ func _update_vision(delta: float) -> void:
 
 func _has_line_of_sight(point: Vector2) -> bool:
 	var query := PhysicsRayQueryParameters2D.create(global_position, point)
-	query.exclude = [self]
+	query.exclude = [get_rid()]
+	if player != null:
+		query.exclude.append(player.get_rid())
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 func _draw() -> void:
