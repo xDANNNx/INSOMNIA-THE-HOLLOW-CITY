@@ -47,8 +47,6 @@ func _process(_delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(-7, -5, 14, 10), Color("#D8E2DC"))
-	draw_line(Vector2(-4, 0), Vector2(4, 0), Color("#5C6B73"), 1.0)
 	var is_nearest := true
 	var nearest_distance := global_position.distance_to(player_ref.global_position) if player_ref else INF
 	for candidate in get_tree().get_nodes_in_group("interactables"):
