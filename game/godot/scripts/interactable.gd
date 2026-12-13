@@ -35,10 +35,16 @@ func interact() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is PlayerController:
 		player_ref = body
+		queue_redraw()
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is PlayerController:
 		player_ref = null
+		queue_redraw()
+
+func _process(_delta: float) -> void:
+	if player_ref != null:
+		queue_redraw()
 
 func _draw() -> void:
 	draw_rect(Rect2(-7, -5, 14, 10), Color("#D8E2DC"))
