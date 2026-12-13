@@ -68,6 +68,7 @@ func get_dialogue_text(dialogue_id: String, line_index: int, fallback: String) -
 	var key := str(line_index)
 	if dialogue_lines.has(key):
 		return str(dialogue_lines[key])
+	# Until a translation row is authored, preserve the canonical source line.
 	return fallback
 
 func get_voice_language() -> String:
