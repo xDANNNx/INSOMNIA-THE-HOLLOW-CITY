@@ -51,10 +51,33 @@ def emotion_controls(direction: str) -> dict[str, float]:
     return {"exaggeration": 0.58, "cfg_weight": 0.36, "temperature": 0.80}
 
 
-def resolve_text(localization: dict[str, Any], language: str, dialogue_id: str, line_index: int) -> str | None:
-    locale_map = localization.get("dialogue", {}).get(language, {})
-    dialogue = locale_map.get(dialogue_id, {})
-    text = dialogue.get(str(line_index))
+def build_arabic_source(dialogue_source: dict[str, Any]) -> dict[str, dict[str, str]]:
+    result: dict[str, dict[str, str]] = {}
+    for chapter in dialogue_source.get("chapters", []):
+        for dialogue in chapter.get("dialogues", []):
+            dialogue_id = dialogue.get("id")
+            if not dialogue_id:
+                continue
+            result[dialogue_id] = {
+                str(index): line.get("text", "")
+                for index, line in enumerate(dialogue.get("lines", []))
+            }
+    return result
+
+
+def resolve_text(
+    localization: dict[str, Any],
+    arabic_source: dict[str, dict[str, str]],
+    language: str,
+    dialogue_id: str,
+    line_index: int,
+) -> str | None:
+    if language == "ar":
+        text = arabic_source.get(dialogue_id, {}).get(str(line_index))
+    else:
+        locale_map = localization.get("dialogue", {}).get(language, {})
+        dialogue = locale_map.get(dialogue_id, {})
+        text = dialogue.get(str(line_index))
     return text.strip() if isinstance(text, str) and text.strip() else None
 
 
@@ -109,6 +132,8 @@ def main() -> int:
     args = parse_args()
     manifest = load_json(MANIFEST_PATH)
     localization = load_json(LOCALIZATION_PATH)
+    dialogue_source = load_json(PROJECT_ROOT / "data" / "dialogue_and_quests.json")
+    arabic_source = build_arabic_source(dialogue_source)
 
     records = manifest.get("required_recordings", [])
     languages = ("ar", "en") if args.language == "both" else (args.language,)
@@ -134,7 +159,7 @@ def main() -> int:
         direction = record.get("emotional_direction") or record.get("performance_direction", "")
         controls = emotion_controls(direction)
         for language in languages:
-            text = resolve_text(localization, language, dialogue_id, line_index)
+            text = resolve_text(localization, arabic_source, language, dialogue_id, line_index)
             if not text:
                 print(f"[SKIP] Missing {language} text: {dialogue_id} line {line_index + 1}")
                 continue
