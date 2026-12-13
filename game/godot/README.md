@@ -5,10 +5,12 @@ This is the new native game project. Open **this folder** in Godot 4 (Compatibil
 ## First playable foundation
 - Main scene: `scenes/main.tscn`
 - Unified keyboard/gamepad action map: `scripts/input_router.gd`
-- Canonical JSON loader: `scripts/content_database.gd` and `data/`\n- Shared story state: `scripts/game_state.gd`
+- Canonical JSON loader: `scripts/content_database.gd` and `data/`
+- Shared story state: `scripts/game_state.gd`
 - Platform-neutral save API: `scripts/save_manager.gd`
 - Player walk/sprint/crouch and emitted footstep noise.
-- Guard patrol, hearing investigation, search, return and basic directional vision.\n- Initial cover zones and a basic touch directional pad and interaction controls.
+- Guard patrol, hearing investigation, search, return and basic directional vision.
+- Initial cover zones and a basic touch directional pad and interaction controls.
 - Close-range evidence interaction with the established 28-unit design radius.
 
 ## Controls
