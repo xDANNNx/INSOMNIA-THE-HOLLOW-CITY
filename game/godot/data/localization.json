@@ -733,7 +733,68 @@
       }
     },
     "zh_CN": {},
-    "es": {},
+    "es": {
+      "D01_MAYA_CLINIC": {
+        "0": "Si buscas somníferos, llegas un día tarde. El doctor Cross desapareció anoche y la policía dice que solo fue un robo.",
+        "1": "Pero es mi médico... Llevo ocho meses sin dormir. No puedo dejar de pensar.",
+        "2": "Lo extraño es que los ladrones no se llevaron ni los medicamentos ni el dinero. Solo robaron un expediente de su archivador... el de un paciente llamado «A. Mercer». ¿Te suena ese nombre?",
+        "3": "No... Quizá solo sea una coincidencia."
+      },
+      "D02_KAI_BURNING_APARTMENT": {
+        "0": "¿Sabes qué tiene gracia, Alex? Pasaste cinco años pagando aquel sofá gris. Y ahora no es más que humo en el cielo.",
+        "1": "¿Quién eres? ¿Cómo sabes mi nombre?",
+        "2": "Soy la persona que llevas años deseando ser. Tu apartamento se ha quemado, tu trabajo te está matando poco a poco y tu mente ya no puede soportarlo. Ven conmigo... Conozco un lugar donde nadie pregunta tu nombre ni cuánto debes.",
+        "3": "¿Adónde?",
+        "4": "Al sótano. Pero antes de entrar, tengo una petición... Pégame."
+      },
+      "D03_BASEMENT_MARCUS": {
+        "0": "Toda la ciudad habla del apagón, señor. ¡Los bancos perdieron millones en solo dos horas! ¿Cuál es nuestro próximo paso?",
+        "1": "Espera. Nunca acordamos destruir infraestructuras. Kai, dile que solo pretendíamos enviar una advertencia.",
+        "2": "¿Por qué habla con la esquina oscura, señor? Estamos esperando sus órdenes.",
+        "3": "Deja que crea que tú estás al mando, Alex. Así todo será más fácil. Dile que reúna a los hombres mañana a medianoche."
+      },
+      "D04_VANCE_INTERROGATION": {
+        "0": "Señor Alex Mercer. Seis años de historial laboral impecable. Sin infracciones de tráfico, sin amigos, un apartamento incendiado en circunstancias misteriosas... y, de pronto, comienza una serie de atentados coordinados por toda la ciudad.",
+        "1": "¿Y qué tiene que ver todo eso conmigo, detective?",
+        "2": "Los productos químicos robados anoche del laboratorio de su empresa... El guardia herido dijo que el líder de los atacantes llevaba la corbata floja y no dejaba de susurrar un nombre: Kai. ¿Le dice algo?",
+        "3": "Kai... ¡Kai es quien los dirige! Es peligroso. ¡Intenté detenerlo!",
+        "4": "Qué extraño... Las cámaras del pasillo solo grabaron a una persona entrando y saliendo de ese laboratorio. Y llevaba su tarjeta de acceso, Alex."
+      },
+      "D05_CROSS_REVELATION": {
+        "0": "Alex... Por fin has venido. Intenté advertirte antes de que tus hombres me secuestraran.",
+        "1": "¿Mis hombres? ¡Eran los hombres de Kai, doctor! ¡Él los envió para que no revelaras dónde estaba!",
+        "2": "Escúchame bien, hijo. Hace ocho meses, cuando viniste a verme por tu insomnio, tu mente empezó a crear un mecanismo de defensa para escapar de la presión. «Kai» no es una persona de carne y hueso. Kai es el lado oscuro de tu mente... ¡Eres tú cuando tu conciencia se queda dormida!",
+        "3": "¡Alex, esto lo explica todo! Explica por qué nadie más lo ha visto y por qué las cámaras de seguridad siempre te grababan solo a ti.",
+        "4": "¡No! ¡Es imposible! Lo golpeé con mis propias manos. Hablé con él. ¡Me salvó de mi apartamento en llamas!",
+        "5": "Tú provocaste el incendio de tu apartamento, Alex... Compraste los explosivos a tu nombre dos días antes del incidente. El recibo está en el cajón de mi escritorio."
+      },
+      "D06_KAI_METRO_HALLUCINATION": {
+        "0": "¿Por qué corres, Alex? Estamos a solo unas horas de hacer realidad nuestro sueño. Mañana no habrá ricos ni pobres, ni deudas ni esclavitud.",
+        "1": "¡No eres real! El doctor Cross me lo contó todo. ¡Solo eres una enfermedad en mi cabeza!",
+        "2": "¿Una enfermedad? Mira a tu alrededor. Antes de que apareciera, no eras más que un insecto en una oficina gris, asustado de tu jefe y llorando en la oscuridad. Te di fuerza. Hice que miles te siguieran. Si me matas, volverás a ser esa persona miserable y débil.",
+        "3": "¡Prefiero ser débil antes que un asesino!",
+        "4": "Es demasiado tarde, Alex. Soy yo quien controla este cuerpo cuando cierras los ojos... Y ahora estás muy cansado."
+      },
+      "D07_MARCUS_BETRAYAL": {
+        "0": "¡Escuchadme todos! ¡La operación queda cancelada! ¡Detenedlo todo, ahora!",
+        "1": "Lo siento, señor. No podemos hacerlo.",
+        "2": "¿Qué quieres decir? ¡Yo fundé este lugar! ¡Yo establecí estas reglas!",
+        "3": "Sí. Y ayer usted mismo nos dio la última regla... Sus palabras exactas fueron: «Si mañana vengo y les pido que detengan el plan, significa que he perdido el valor. Deben detenerme por la fuerza, aunque les cueste la vida»."
+      },
+      "D08_VANCE_FLOOR_20": {
+        "0": "Quieto, Alex. No des un paso más. Los francotiradores tienen el edificio rodeado.",
+        "1": "Dispare si quiere, detective. Pero en doce minutos este edificio y otras cuatro torres se derrumbarán sobre miles de personas. Soy el único que tiene el código para desactivarlas.",
+        "2": "¿Por qué debería creerte? ¡Tú colocaste esas bombas!",
+        "3": "Sí... Una parte de mí lo hizo. La parte que se había cansado de este mundo. Pero ahora estoy aquí para deshacer lo que hice. Míreme a los ojos, detective. ¿Ve a un terrorista o a un hombre que lucha contra un fantasma dentro de su propia cabeza?",
+        "4": "Tienes diez minutos, Alex. Si esos temporizadores no se detienen, te mataré yo mismo."
+      },
+      "D09_KAI_FINAL_TRUTH": {
+        "0": "Se acabó el juego, Alex. Cuatro minutos para que comience el nuevo mundo.",
+        "1": "La pistola... Está en mi mano. Tú nunca la estabas sosteniendo.",
+        "2": "Siempre fuiste tú, Alex. Solo soy el nombre que inventaste para justificar lo que hiciste. ¡Querías destruir el edificio! ¡Querías ser libre!",
+        "3": "No... Ya no tienes el control sobre mí. Es hora de dormir."
+      }
+    },
     "fr": {},
     "de": {},
     "ru": {},
@@ -749,7 +810,7 @@
   "dialogue_translation_status": {
     "en": "completed",
     "zh_CN": "pending",
-    "es": "pending",
+    "es": "completed",
     "fr": "pending",
     "de": "pending",
     "ru": "pending",
