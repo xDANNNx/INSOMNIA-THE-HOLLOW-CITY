@@ -17,6 +17,7 @@ var ambient_time := 0.0
 func _ready() -> void:
 	GameState.set_value("CurrentChapter", 1)
 	QuestManager.start_quest("Q01_OMNICORP_REPORT")
+	DialogueManager.choice_resolved.connect(_on_choice_resolved)
 	_build_office()
 	_build_player()
 	_build_guard()
@@ -98,6 +99,10 @@ func _build_report_terminal() -> void:
 	report_terminal.add_child(collision)
 	report_terminal.activated.connect(_on_report_interacted)
 	add_child(report_terminal)
+
+func _on_choice_resolved(choice_id: String, _option_id: String) -> void:
+	if choice_id == "C01_REPORT_CHOICE":
+		get_tree().change_scene_to_file("res://scenes/chapter_01_clinic.tscn")
 
 func _on_report_interacted(_id: String) -> void:
 	if GameState.values.get("ApartmentReportChoice", "undecided") != "undecided":
