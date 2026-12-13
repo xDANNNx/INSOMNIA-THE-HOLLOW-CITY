@@ -6,7 +6,7 @@ const PANEL := Color("#1C2A30")
 const EDGE := Color("#5C6B73")
 const TEXT := Color("#D8E2DC")
 const MUTED := Color("#9DB4C0")
-const CATEGORIES := ["Options", "Gameplay", "Display", "Graphics", "Audio", "Mouse & Keyboard", "Controller"]
+const CATEGORIES := ["Options", "Language", "Gameplay", "Display", "Graphics", "Audio", "Mouse & Keyboard", "Controller"]
 const LANGUAGE_IDS := ["en", "zh_CN", "es", "fr", "de", "ru", "ja", "ko", "ar"]
 
 var category_picker: OptionButton
@@ -131,11 +131,13 @@ func _show_category(category: String) -> void:
 	_clear_content()
 	match category:
 		"Options":
+			_add_check(_t("auto_save"), "auto_save", "Enable automatic checkpoint saving when checkpoints are implemented.")
+		"Language":
+			_add_note(_t("language_menu_description"))
 			_add_option(_t("language"), "interface_language", LANGUAGE_IDS)
 			_add_option(_t("subtitle_language"), "subtitle_language", LANGUAGE_IDS)
 			_add_check(_t("subtitles"), "subtitles", "Show dialogue subtitles.")
 			_add_slider(_t("subtitle_size"), "subtitle_size", 75, 150, 5, "%")
-			_add_check(_t("auto_save"), "auto_save", "Enable automatic checkpoint saving when checkpoints are implemented.")
 		"Gameplay":
 			_add_check(_t("camera_shake"), "camera_shake", "Allow camera impact and movement feedback.")
 			_add_check(_t("screen_flashes"), "screen_flash", "Allow brief visual flashes. Disable for reduced visual intensity.")
