@@ -2,7 +2,11 @@
 
 ## إعداد المشروع
 - Godot 4 + GDScript.
-- Compatibility Renderer (GL Compatibility) كبداية لاستهداف أجهزة متنوعة.
+- Godot 4.4+.
+- Windows desktop: Forward+ renderer، مع Vulkan أو Direct3D 12 حسب دعم الجهاز.
+- Fallback إلى Compatibility/OpenGL للأجهزة التي لا تدعم RenderingDevice.
+- Mobile profile: Compatibility كبداية، ويُعاد تقييمه بعد اختبار أجهزة فعلية.
+- Direct3D 11 ليس Backend أصلياً في Godot 4؛ يمكن أن يظهر عبر ANGLE فقط إذا تم تضمينه في build خاص.
 - Canvas مرجعي 640×360 مع Stretch Mode مناسب للحفاظ على نسبة العرض.
 - Pixel Art nearest-neighbor وتجنب antialiasing.
 - Windows 10/11 هو هدف التطوير والاختبار الأول.
@@ -19,6 +23,8 @@
 | `scripts/guard_ai.gd` | حالات الحارس والرؤية والاستماع |
 | `scripts/interactable.gd` | عناصر التفاعل وقاعدة المسافة |
 | `scripts/main.gd` | غرفة اختبار الأنظمة الأولية |
+| `scripts/settings_manager.gd` | إعدادات المستخدم الدائمة وتطبيق العرض والصوت |
+| `scripts/settings_menu.gd` | واجهة إعدادات الفئات وإعادة تعيين لوحة المفاتيح |
 
 ## متغيرات القصة
 Insomnia، Trust_Maya، Influence_Kai، Suspicion_Vance، Clues_Collected، Alerts، CurrentChapter، CurrentDayPhase، Health، Stamina، ApartmentReportChoice، وحالات تقدم القصة كما وردت في JSON.
@@ -37,6 +43,14 @@ Insomnia، Trust_Maya، Influence_Kai، Suspicion_Vance، Clues_Collected، Aler
 - يشمل متغيرات القصة، الفصل، المهام المكتملة، الأدلة، وعلامات الألغاز.
 - يستخدم Godot `user://` لتكييف مسار التخزين حسب المنصة.
 - يجب إضافة ترحيل Schema عند تغيير بنية الحفظ.
+
+## إعدادات المستخدم
+- تحفظ منفصلة عن Save Game في `user://insomnia_settings.cfg`.
+- الفئات: Options، Gameplay، Display، Graphics، Audio، Mouse & Keyboard، Controller.
+- ملفات Low/Medium/High/Ultra تتحكم بقيم جودة الإضاءة والظلال والمؤثرات والجسيمات.
+- Resolution، Window Mode، VSync، FPS cap، ومستويات الصوت تطبق عبر خدمات Godot.
+- Graphics API/Renderer اختيار بدء تشغيل/build؛ لا يمكن تبديله أثناء التشغيل.
+- إعدادات التأثيرات المتقدمة تبقى hooks حتى اكتمال أنظمة المؤثرات الفعلية.
 
 ## معايير القبول
 - لا تزيد سرعة الحركة القطرية.
