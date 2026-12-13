@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#253237"><title>INSOMNIA: THE HOLLOW CITY — Chapter 01 Prototype</title>
+<style>
+:root{color-scheme:dark;--p0:#D8E2DC;--p1:#9DB4C0;--p2:#5C6B73;--p3:#253237}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101719;color:var(--p0);font-family:ui-monospace,Consolas,monospace;touch-action:none}
+#stage{height:100%;display:grid;place-items:center;padding:10px}
+#game{position:relative;width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;background:var(--p3);border:2px solid var(--p2);box-shadow:0 0 0 4px #11191c;overflow:hidden}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+#hud{position:absolute;inset:8px 9px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:2px 2px #101719;font-size:clamp(8px,1.6vw,12px);letter-spacing:.04em}
+.panel{background:#253237eF;border:1px solid #9DB4C0;padding:5px 7px;min-width:100px}
+.meter{height:5px;background:#5C6B73;margin-top:4px}.meter i{display:block;height:100%;width:60%;background:#D8E2DC}
+#quest{position:absolute;left:9px;top:48px;font-size:clamp(8px,1.5vw,11px);background:#253237dd;padding:5px 7px;border-left:2px solid #9DB4C0;max-width:45%;pointer-events:none}
+#dialogue{display:none;position:absolute;left:2%;right:2%;bottom:2%;min-height:25%;background:#253237f5;border:2px solid #9DB4C0;padding:9px 12px;box-shadow:3px 3px #101719}
+#speaker{font-size:clamp(9px,1.7vw,12px);color:#9DB4C0;margin-bottom:5px}#line{font-size:clamp(10px,2vw,15px);line-height:1.55;min-height:3.2em;direction:auto}#advance{position:absolute;right:10px;bottom:6px;color:#D8E2DC;font-size:10px}
+#choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}button{font:inherit;color:#D8E2DC;background:#253237;border:1px solid #9DB4C0;padding:9px 12px;min-height:42px;cursor:pointer}button:active{background:#5C6B73}
+#hint{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);background:#253237dd;padding:5px 8px;font-size:10px;pointer-events:none;white-space:nowrap}
+#touch{display:none;position:absolute;inset:auto 10px 10px;justify-content:space-between;align-items:end;pointer-events:none}
+#stick{width:112px;height:112px;border:2px solid #9DB4C0aa;border-radius:50%;background:#25323788;position:relative;pointer-events:auto;touch-action:none}
+#nub{position:absolute;width:40px;height:40px;left:34px;top:34px;border-radius:50%;background:#9DB4C0aa;border:2px solid #D8E2DC}
+#actions{display:flex;gap:8px;pointer-events:auto}#actions button{width:58px;height:58px;border-radius:50%;background:#253237dd}
+@media(pointer:coarse){#touch{display:flex}#hint{bottom:128px}}
+#toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:7px 10px;background:#253237;border:1px solid #9DB4C0;display:none;font-size:11px;text-align:center}
+</style></head>
+<body><main id="stage"><div id="game">
+<canvas id="view" width="640" height="360" aria-label="INSOMNIA game scene"></canvas>
+<div id="hud"><div class="panel">INSOMNIA <b id="ins">60%</b><div class="meter"><i id="bar"></i></div></div><div class="panel" id="chapter">DAY 01 · CHAPTER 01</div></div>
+<div id="quest">OBJECTIVE: Complete your morning routine</div><div id="hint">WASD / ARROWS · E INTERACT</div>
+<div id="dialogue"><div id="speaker"></div><div id="line"></div><div id="choices"></div><div id="advance">E / TAP TO CONTINUE ▸</div></div>
+<div id="touch"><div id="stick"><div id="nub"></div></div><div id="actions"><button id="interact">E</button><button id="attack">✦</button></div></div><div id="toast"></div>
+</div></main>
+<script>
+(()=>{'use strict';
+const c=document.getElementById('view'),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+const P=['#D8E2DC','#9DB4C0','#5C6B73','#253237'];const keys={};let joy={x:0,y:0,on:false},scene='apartment',insomnia=60,dialogue=null,di=0,typed=0,last=0,completed=new Set(),choiceMade='',toastTimer=0;
+const player={x:0,y:0,speed:82,face:0};let objects=[];
+const scripts={
+mirror:[['NARRATOR','For a fraction of a second, the reflection does not move with you.'],['KAI','You look exhausted, Alex.']], 
+maya:[['MAYA','You are looking for Dr. Cross? He disappeared last night. The police say it was a burglary.'],['ALEX','He is my doctor. I have not slept properly in eight months.'],['MAYA','They did not take money or medicine. They took one patient file. A. Mercer. Does that name mean anything to you?'],['ALEX','No. It must be a coincidence.']],
+henderson:[['HENDERSON','The factory report must be corrected before the board review. Make the numbers look clean.'],['ALEX','The water samples are contaminated. This report is evidence.']],
+kai:[['KAI','Your apartment is gone, Alex. Your job is killing you. Come with me. I know a place where nobody asks about your debts.'],['ALEX','Who are you?'],['KAI','The person you always wanted to be. Come to the basement. But first… hit me.']]
+};
+function setToast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';toastTimer=2}
+function startDialogue(id){dialogue=scripts[id];di=0;typed=0;document.getElementById('dialogue').style.display='block';document.getElementById('choices').innerHTML='';renderLine()}
+function renderLine(){if(!dialogue)return;let [s,t]=dialogue[di];document.getElementById('speaker').textContent=s;document.getElementById('line').textContent=t;document.getElementById('advance').style.display='block'}
+function advance(){if(!dialogue)return;let line=document.getElementById('line');if(typed<line.textContent.length){typed=line.textContent.length;return}di++;if(di<dialogue.length){typed=0;renderLine();return}dialogue=null;document.getElementById('dialogue').style.display='none';if(scene==='clinic'&&insomnia===60)insomnia=68;if(scene==='fire'){scene='basement';player.x=320;player.y=190;setToast('CHAPTER 01 · THE BASEMENT');}}
+function interact(){if(dialogue){advance();return}let near=objects.map(o=>({...o,d:Math.hypot(o.x-player.x,o.y-player.y)})).filter(o=>o.d<48&&!completed.has(o.id)).sort((a,b)=>a.d-b.d)[0];if(!near){setToast('Nothing to interact with.');return}
+if(near.id==='sink'||near.id==='pills'||near.id==='wardrobe'){completed.add(near.id);let n=['sink','pills','wardrobe'].filter(x=>completed.has(x)).length;document.getElementById('quest').textContent='OBJECTIVE: Morning routine ('+n+'/3)';setToast(near.label+' — done');if(n===3){completed.add('mirror');setTimeout(()=>{startDialogue('mirror');scene='apartmentAfter';},350)}}
+else if(near.id==='mirror'){completed.add('mirror');startDialogue('mirror')}
+else if(near.id==='door'){if(!['sink','pills','wardrobe'].every(x=>completed.has(x))){setToast('Finish the morning routine first.');return}scene='office';player.x=320;player.y=235;objects=officeObjects();document.getElementById('quest').textContent='OBJECTIVE: Speak with Henderson';document.getElementById('chapter').textContent='DAY 01 · OMNICORP';}
+else if(near.id==='henderson')startDialogue('henderson');
+else if(near.id==='clinicDoor'){scene='clinic';player.x=320;player.y=235;objects=clinicObjects();document.getElementById('quest').textContent='OBJECTIVE: Speak with Maya';document.getElementById('chapter').textContent='DAY 01 · THE CLINIC';}
+else if(near.id==='maya')startDialogue('maya');
+else if(near.id==='fireExit'){scene='fire';startDialogue('kai')}
+}
+function apartmentObjects(){return [{id:'sink',label:'Wash face',x:230,y:165},{id:'pills',label:'Take sleeping pills',x:400,y:165},{id:'wardrobe',label:'Get dressed',x:315,y:250},{id:'mirror',label:'Look in mirror',x:320,y:100},{id:'door',label:'Leave apartment',x:570,y:180}]}
+function officeObjects(){return [{id:'henderson',label:'Henderson',x:390,y:160},{id:'clinicDoor',label:'Go to clinic',x:570,y:185}]}
+function clinicObjects(){return [{id:'maya',label:'Maya',x:365,y:180},{id:'fireExit',label:'Continue',x:570,y:180}]}
+objects=apartmentObjects();player.x=320;player.y=205;
+function iso(x,y){return [320+(x-320)*1.15-(y-180)*.58,180+(x-320)*.28+(y-180)*.52]}
+function poly(points,col){ctx.fillStyle=col;ctx.beginPath();points.forEach((p,i)=>{let q=iso(p[0],p[1]);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fill();ctx.strokeStyle=P[3];ctx.lineWidth=2;ctx.stroke()}
+function drawFloor(){ctx.fillStyle=P[3];ctx.fillRect(0,0,640,360);for(let y=-40;y<420;y+=32)for(let x=-80;x<760;x+=48){let q=iso(x,y);ctx.strokeStyle='#5C6B73';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q[0],q[1]-9);ctx.lineTo(q[0]+24,q[1]);ctx.lineTo(q[0],q[1]+9);ctx.lineTo(q[0]-24,q[1]);ctx.closePath();ctx.stroke()} 
+if(scene==='apartment'||scene==='apartmentAfter'){poly([[95,80],[545,80],[545,300],[95,300]],P[2]);poly([[95,80],[320,20],[545,80],[320,140]],P[1]);poly([[95,80],[320,140],[320,300],[95,240]],P[2]);poly([[320,140],[545,80],[545,240],[320,300]],P[3]);rectIso(230,165,55,30,P[1]);rectIso(400,165,40,26,P[2]);rectIso(315,250,75,24,P[1]);rectIso(320,100,55,8,P[0]);}
+else if(scene==='office'){poly([[70,70],[570,70],[570,300],[70,300]],P[2]);poly([[70,70],[320,15],[570,70],[320,130]],P[1]);poly([[70,70],[320,130],[320,300],[70,240]],P[2]);poly([[320,130],[570,70],[570,240],[320,300]],P[3]);rectIso(390,160,100,40,P[1]);rectIso(170,160,75,35,P[2]);}
+else {poly([[70,70],[570,70],[570,300],[70,300]],P[2]);poly([[70,70],[320,15],[570,70],[320,130]],P[1]);poly([[70,70],[320,130],[320,300],[70,240]],P[2]);poly([[320,130],[570,70],[570,240],[320,300]],P[3]);rectIso(365,180,36,20,P[1]);}
+}
+function rectIso(x,y,w,h,col){let a=iso(x-w/2,y-h/2),b=iso(x+w/2,y-h/2),d=iso(x-w/2,y+h/2),e=iso(x+w/2,y+h/2);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...e);ctx.lineTo(...d);ctx.closePath();ctx.fill();ctx.strokeStyle=P[3];ctx.stroke()}
+function drawActor(x,y,color,label){let q=iso(x,y);ctx.fillStyle=P[3];ctx.fillRect(q[0]-5,q[1]-2,10,4);ctx.fillStyle=color;ctx.fillRect(q[0]-4,q[1]-16,8,13);ctx.fillRect(q[0]-3,q[1]-22,6,6);ctx.fillStyle=P[0];ctx.fillRect(q[0]-2,q[1]-20,1,1);if(label){ctx.fillStyle=P[0];ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText(label,q[0],q[1]-27)}}
+function draw(){drawFloor();objects.forEach(o=>{let q=iso(o.x,o.y);ctx.fillStyle=P[1];ctx.fillRect(q[0]-3,q[1]-20,6,6);ctx.fillStyle=P[0];ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText(o.label.toUpperCase(),q[0],q[1]-24)});if(scene==='clinic')drawActor(365,180,P[1],'MAYA');else if(scene==='office')drawActor(390,160,P[1],'HENDERSON');drawActor(player.x,player.y,P[0],'ALEX');
+if(insomnia>=60){ctx.globalAlpha=.12+(insomnia-60)/250;ctx.fillStyle=P[0];for(let i=0;i<30;i++){let x=(i*97+Date.now()/45)%640,y=(i*53)%360;ctx.fillRect(x,y,1,1)}ctx.globalAlpha=1}
+}
+function update(dt){let x=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),y=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0);x+=joy.x;y+=joy.y;let m=Math.hypot(x,y);if(m>1){x/=m;y/=m}player.x=Math.max(100,Math.min(550,player.x+(x-y*.55)*player.speed*dt));player.y=Math.max(85,Math.min(285,player.y+(x*.28+y*.52)*player.speed*dt));}
+function loop(t){let dt=Math.min(.04,(t-last)/1000||0);last=t;if(!dialogue)update(dt);draw();if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)document.getElementById('toast').style.display='none'}document.getElementById('ins').textContent=insomnia+'%';document.getElementById('bar').style.width=insomnia+'%';requestAnimationFrame(loop)}
+window.addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='KeyE'||e.code==='Space'){if(dialogue)advance();else interact()}});window.addEventListener('keyup',e=>keys[e.code]=false);
+document.getElementById('interact').addEventListener('pointerdown',e=>{e.preventDefault();if(dialogue)advance();else interact()});
+document.getElementById('attack').addEventListener('pointerdown',()=>setToast('Combat tutorial unlocks after the apartment fire.'));
+const stick=document.getElementById('stick'),nub=document.getElementById('nub');let sid=null;function joyMove(e){let r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=38;if(len>max){dx*=max/len;dy*=max/len}joy.x=dx/max;joy.y=dy/max;nub.style.transform='translate('+dx+'px,'+dy+'px)'}
+stick.addEventListener('pointerdown',e=>{sid=e.pointerId;stick.setPointerCapture(sid);joy.on=true;joyMove(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===sid)joyMove(e)});function endJoy(){sid=null;joy={x:0,y:0,on:false};nub.style.transform='translate(0,0)'}stick.addEventListener('pointerup',endJoy);stick.addEventListener('pointercancel',endJoy);
+document.getElementById('choices').addEventListener('click',e=>{if(e.target.dataset.choice){choiceMade=e.target.dataset.choice;setToast(choiceMade==='forged'?'Report forged. Kai influence +5':'Report refused. Maya trust +5')}});
+requestAnimationFrame(loop);
+})();
+</script></body></html>
