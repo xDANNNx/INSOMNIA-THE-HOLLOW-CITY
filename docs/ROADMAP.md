@@ -50,7 +50,8 @@
 - [x] تأسيس SettingsManager وحفظ التفضيلات وإعدادات Display/Audio.
 - [x] قائمة Settings بفئات Options / Gameplay / Display / Graphics / Audio / Mouse & Keyboard / Controller.
 - [x] ملفات جودة Low / Medium / High / Ultra وإعادة تعيين مفاتيح لوحة المفاتيح.
-- [ ] ربط مؤثرات الجسيمات والإضاءة والظلال وPost-processing الفعلية بملفات الجودة.
+- [x] ربط SettingsManager بعقد GPUParticles2D / CPUParticles2D / Light2D ومجموعات المؤثرات البيئية وPost-processing.
+- [ ] إضافة المؤثرات الفنية الفعلية إلى مشاهد اللعبة وضبطها بصرياً لكل ملف جودة.
 - [ ] اختبار إعدادات الدقة وVSync والصوت وإعادة التعيين على Windows.
 - [ ] إعداد مشغّل/حزم منفصلة للتحكم بGraphics API عند بدء التشغيل.
 
