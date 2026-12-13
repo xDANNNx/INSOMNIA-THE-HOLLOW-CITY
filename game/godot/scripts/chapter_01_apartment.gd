@@ -110,23 +110,19 @@ func _build_interactables() -> void:
 	_add_interactable("take_sleeping_pills", Vector2(334, 112), "The pill bottle is almost empty.")
 	_add_interactable("dress_for_work", Vector2(548, 266), "The suit hangs neatly, untouched by the dust.")
 	exit_door = _add_interactable("apartment_exit", Vector2(574, 74), "The apartment door waits in the quiet.")
+	exit_door.one_shot = false
 
 func _on_interactable_activated(object_id: String) -> void:
 	match object_id:
 		"wash_face":
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "wash_face")
-			_show_status(" ")
 		"take_sleeping_pills":
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "take_sleeping_pills")
-			_show_status(" ")
 		"dress_for_work":
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "dress_for_work")
-			_show_status(" ")
 		"apartment_exit":
 			if GameState.completed_quests.has("Q01_APARTMENT_ROUTINE"):
 				_show_status("The morning routine is complete.")
-			else:
-				_show_status(" ")
 
 func _build_mirror_flash() -> void:
 	var trigger := Area2D.new()
