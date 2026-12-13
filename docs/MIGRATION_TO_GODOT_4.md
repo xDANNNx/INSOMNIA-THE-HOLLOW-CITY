@@ -14,11 +14,14 @@ Open `game/godot/project.godot` with Godot 4. Use the Compatibility renderer for
 
 ## Architecture
 - `InputRouter`: maps keyboard and gamepad input to named gameplay actions. Touch controls will call the same actions; gameplay scripts must not depend on touch UI.
-- `ContentDatabase`: loads the canonical dialogue/quest, puzzle, Chapter 02 and save-schema JSON into the runtime project.\n- `GameState`: shared narrative variables, quest completion, evidence and puzzle flags.
+- `ContentDatabase`: loads the canonical dialogue/quest, puzzle, Chapter 02 and save-schema JSON into the runtime project.
+- `GameState`: shared narrative variables, quest completion, evidence and puzzle flags.
 - `SaveManager`: versioned JSON save through Godot's `user://` storage abstraction.
 - `PlayerController`: eight-direction movement, walk/sprint/crouch and periodic footstep noise.
 - `GuardAI`: patrol, investigate, search and return states with abstract game-world hearing and directional vision.
-- `Interactable`: nearest-range interaction; existing 28-unit proximity rule is retained.\n- `Cover zones`: initial abstract cover volumes mark the player hidden for the guard perception check.\n- `Touch`: first on-screen interact action is present; a full virtual joystick and responsive touch HUD remain outstanding.
+- `Interactable`: nearest-range interaction; existing 28-unit proximity rule is retained.
+- `Cover zones`: initial abstract cover volumes mark the player hidden for the guard perception check.
+- `Touch`: basic directional controls and an interact button use the same gameplay actions. Responsive layout and device testing remain outstanding.
 - Scene tree and UI will be expanded chapter-by-chapter; one shared gameplay state serves every platform.
 
 ## Migration phases
@@ -40,4 +43,4 @@ Open `game/godot/project.godot` with Godot 4. Use the Compatibility renderer for
 - No platform is marked supported until an exported build is tested on that platform.
 
 ## Current limitations
-This initial foundation is authored but has not yet been run in the Godot editor or exported. Guard navigation is direct steering rather than production pathfinding. Touch UI, chapter scene conversion, dialogue/puzzle runtime, combat, audio and complete save migration are not yet implemented.
+This initial foundation is authored but has not yet been run in the Godot editor or exported. Guard navigation is direct steering rather than production pathfinding. responsive touch polish, chapter scene conversion, dialogue/puzzle runtime, combat, audio and complete save migration are not yet implemented.
