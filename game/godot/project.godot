@@ -7,13 +7,13 @@ run/main_scene="res://scenes/chapter_01_apartment.tscn"
 config/features=PackedStringArray("4.4")
 
 [autoload]
+SettingsManager="*res://scripts/settings_manager.gd"
 GameState="*res://scripts/game_state.gd"
 InputRouter="*res://scripts/input_router.gd"
 SaveManager="*res://scripts/save_manager.gd"
 ContentDatabase="*res://scripts/content_database.gd"
 DialogueManager="*res://scripts/dialogue_manager.gd"
 QuestManager="*res://scripts/quest_manager.gd"
-SettingsManager="*res://scripts/settings_manager.gd"
 
 [display]
 window/size/viewport_width=640
@@ -22,6 +22,9 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/handheld/orientation=1
+
+[audio]
+buses/default_bus_layout="res://audio/default_bus_layout.tres"
 
 [rendering]
 renderer/rendering_method="forward_plus"
