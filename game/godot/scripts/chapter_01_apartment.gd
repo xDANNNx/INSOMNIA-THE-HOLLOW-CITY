@@ -39,12 +39,17 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("pause"):
 		_show_status("PAUSED")
 	if Input.is_key_pressed(KEY_CTRL) and Input.is_key_pressed(KEY_F5):
-		if SaveManager.save_game():
-			_show_status("Progress saved.")
-	if Input.is_key_pressed(KEY_CTRL) and Input.is_key_pressed(KEY_F9):
-		if SaveManager.load_game():
-			_show_status("Progress restored.")
+
 	queue_redraw()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed:
+		if event.keycode == KEY_F5:
+			if SaveManager.save_game():
+				_show_status("Progress saved.")
+		elif event.keycode == KEY_F9:
+			if SaveManager.load_game():
+				_show_status("Progress restored.")
 
 func _build_apartment() -> void:
 	_add_wall(Rect2(0, 0, 640, 22))
@@ -94,6 +99,11 @@ func _add_interactable(object_id: String, at: Vector2, observation: String, evid
 	item.observation = observation
 	item.evidence_id = evidence_id
 	item.one_shot = true
+	var objective_id := {"wash_face": "wash_face", "take_sleeping_pills": "take_sleeping_pills", "dress_for_work": "dress_for_work"}.get(object_id, "")
+	if not objective_id.is_empty():
+		var progress: Dictionary = GameState.active_quests.get("Q01_APARTMENT_ROUTINE", {})
+		var objectives: Dictionary = progress.get("objectives", {})
+		item.completed = bool(objectives.get(objective_id, false)) or GameState.completed_quests.has("Q01_APARTMENT_ROUTINE")
 	item.position = at
 	var collision := CollisionShape2D.new()
 	var shape := CircleShape2D.new()
@@ -113,6 +123,10 @@ func _build_interactables() -> void:
 	exit_door.one_shot = false
 
 func _on_interactable_activated(object_id: String) -> void:
+	for item in interactables:
+		if item.interactable_id == object_id and object_id != "apartment_exit":
+			_show_status(item.observation)
+			break
 	match object_id:
 		"wash_face":
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "wash_face")
