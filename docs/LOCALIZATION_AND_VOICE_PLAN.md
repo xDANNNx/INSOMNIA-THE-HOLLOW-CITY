@@ -27,7 +27,11 @@ Current status:
 - Fonts with Arabic, Latin, Cyrillic, kana, Hangul and Simplified Chinese glyph coverage must be bundled and assigned as explicit font fallbacks before release exports. Do not rely on whichever fonts happen to be installed on a player's operating system.
 - UI clipping, line wrapping, punctuation, RTL mixed-script names and subtitle safe areas must be reviewed per locale.
 
-## Typography system\n\nThe game uses a restrained retro-terminal treatment for short labels and headings, while keeping dialogue and long-form text highly legible. The bundled font set is downloaded from the official Google Fonts repository by `tools/download_insomnia_fonts.ps1`: Noto Sans (Latin and Cyrillic), Noto Sans Mono (terminal-style UI accents), Noto Sans Arabic, Noto Sans SC, Noto Sans JP and Noto Sans KR. These families are licensed under the SIL Open Font License; keep the included `fonts/OFL.txt` with redistributed font assets. `scripts/typography_manager.gd` loads the files as optional font resources and assigns script fallbacks. Until the font download script is run, Godot's default font remains the fallback. The pixel-art identity is carried by spacing, palette and restrained mono labels rather than forcing pixel fonts onto scripts they do not support.\n\n## Voice-over languages
+## Typography system
+
+The game uses a restrained retro-terminal treatment for short labels and headings, while keeping dialogue and long-form text highly legible. The bundled font set is downloaded from the official Google Fonts repository by `tools/download_insomnia_fonts.ps1`: Noto Sans (Latin and Cyrillic), Noto Sans Mono (terminal-style UI accents), Noto Sans Arabic, Noto Sans SC, Noto Sans JP and Noto Sans KR. These families are licensed under the SIL Open Font License; keep the included `fonts/OFL.txt` with redistributed font assets. `scripts/typography_manager.gd` loads the files as optional font resources and assigns script fallbacks. Until the font download script is run, Godot's default font remains the fallback. The pixel-art identity is carried by spacing, palette and restrained mono labels rather than forcing pixel fonts onto scripts they do not support.
+
+## Voice-over languages
 
 Character dialogue voice-over targets Arabic and English only. The independent voice-language preference is stored as `voice_language`; dialogue loudness uses the dedicated `Dialogue` audio bus.
 
