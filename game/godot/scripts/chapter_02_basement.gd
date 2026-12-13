@@ -93,6 +93,15 @@ func _draw() -> void:
 	draw_rect(Rect2(294, 28, 52, 5), PALETTE.light)
 	var flicker := 0.12 + absf(sin(ambient_time * 2.1)) * 0.08
 	draw_colored_polygon(PackedVector2Array([Vector2(268,34),Vector2(372,34),Vector2(448,300),Vector2(192,300)]), Color("#9DB4C0", flicker))
+	# Two figures wait at opposite ends of the table; no unsourced dialogue is fabricated here.
+	draw_rect(Rect2(174, 220, 18, 8), Color("#182326"))
+	draw_rect(Rect2(178, 196, 10, 25), PALETTE.deep)
+	draw_rect(Rect2(176, 180, 14, 17), PALETTE.shadow)
+	draw_rect(Rect2(178, 176, 10, 6), PALETTE.deep)
+	draw_rect(Rect2(440, 222, 20, 8), Color("#182326"))
+	draw_rect(Rect2(444, 196, 12, 27), PALETTE.deep)
+	draw_rect(Rect2(442, 180, 16, 18), PALETTE.shadow)
+	draw_rect(Rect2(444, 176, 12, 6), PALETTE.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "THE BASEMENT  /  NEW-VERON", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "CHAPTER 02  ·  THE SEVEN RULES", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
 	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)
