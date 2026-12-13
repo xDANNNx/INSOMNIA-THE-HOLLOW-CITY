@@ -72,7 +72,7 @@ python generate_voice.py --dialogue-id D01_MAYA_CLINIC --line-number 2 --languag
 python generate_voice.py --all --language both --device cuda
 ```
 
-سيقرأ البرنامج النص العربي والإنجليزي من ملفات اللعبة، ويولد كل سطر كملف مستقل، ويحفظه في المسار الذي يتوقعه Godot:
+سيقرأ البرنامج العربية الأصلية من `dialogue_and_quests.json` والإنجليزية من `localization.json`، ويولد كل سطر كملف مستقل، ويحفظه في المسار الذي يتوقعه Godot:
 
 `audio/voice/{language}/{speaker}/{dialogue_id}_{line_number}.ogg`
 
