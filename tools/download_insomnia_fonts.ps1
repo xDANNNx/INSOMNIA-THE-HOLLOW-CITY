@@ -3,9 +3,9 @@ $Root = Join-Path $PSScriptRoot "..\game\godot\fonts"
 New-Item -ItemType Directory -Force -Path $Root | Out-Null
 $Base = "https://raw.githubusercontent.com/google/fonts/main/ofl"
 $Files = @(
-  @{ Path="notosans/NotoSans[wght].ttf"; Name="NotoSans.ttf" },
-  @{ Path="notosansmono/NotoSansMono[wght].ttf"; Name="NotoSansMono.ttf" },
-  @{ Path="notosansarabic/NotoSansArabic[wght].ttf"; Name="NotoSansArabic.ttf" },
+  @{ Path="notosans/NotoSans[wdth,wght].ttf"; Name="NotoSans.ttf" },
+  @{ Path="notosansmono/NotoSansMono[wdth,wght].ttf"; Name="NotoSansMono.ttf" },
+  @{ Path="notosansarabic/NotoSansArabic[wdth,wght].ttf"; Name="NotoSansArabic.ttf" },
   @{ Path="notosanssc/NotoSansSC[wght].ttf"; Name="NotoSansSC.ttf" },
   @{ Path="notosansjp/NotoSansJP[wght].ttf"; Name="NotoSansJP.ttf" },
   @{ Path="notosanskr/NotoSansKR[wght].ttf"; Name="NotoSansKR.ttf" }
