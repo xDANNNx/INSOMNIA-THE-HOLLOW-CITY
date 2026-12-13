@@ -17,7 +17,7 @@
 
 ## المرحلة 3 — تأسيس Godot 4
 - [x] إنشاء `game/godot/project.godot` ومشهد الإقلاع.
-- [x] إعداد Compatibility Renderer ودقة مرجعية 640×360.
+- [x] إعداد Desktop Forward+ مع OpenGL fallback وMobile Compatibility ودقة مرجعية 640×360.
 - [x] إنشاء InputRouter للوحة المفاتيح وGamepad.
 - [x] إنشاء GameState لمتغيرات القصة والأدلة والمهام.
 - [x] إنشاء SaveManager بإصدار JSON و`user://`.
