@@ -1,44 +1,38 @@
 # INSOMNIA: THE HOLLOW CITY
 
-**حالة المشروع:** نموذجان HTML5 أوليان مستقلان للفصلين الأول والثاني، مع وثائق تصميم وأنظمة معتمدة. الفصل الأول يتضمن لغز الأدلة والحفظ وملف القضية؛ والفصل الثاني يتضمن لغز القواعد السبع وإعادة تركيب القصاصات وحوار Marcus الاختياري. كلاهما نماذج أولية، وليس مشروع Construct 3 نهائياً. لا يحتوي المستودع بعد على نسخة لعبة مكتملة أو ملف Construct 3 صالح للتشغيل.
+**المحرك المعتمد: Godot 4**  
+**المنصة الأساسية: Windows 10/11**  
+**الحالة: نقل المشروع بدأ — نواة Godot أُنشئت، ولم تكتمل اللعبة بعد.**
 
-لعبة تشويق نفسي وتسلل ثنائية الأبعاد بمنظور علوي مائل، تدور حول Alex في مدينة كئيبة تتغير مع تصاعد الأرق.
+لعبة تشويق نفسي وتسلل بمنظور 2D/2.5D Isometric، بأسلوب Pixel Art noir، تتبع Alex في مدينة تتداخل فيها الوقائع مع آثار الأرق.
 
-## المواصفات الأساسية
-- **المحرك:** Construct 3
-- **المنصة الأساسية:** Windows 10/11
-- **منصات المشروع:** Windows وWeb وAndroid وiOS، من قاعدة لعب واحدة؛ دعم كل منصة نهائياً مشروط ببناء واختبار حزمة فعلية.
-- **أسلوب اللعب:** استكشاف، تخفٍ، مواجهات قريبة، حوارات واختيارات.
-- **الدقة المرجعية:** 640×360
-- **الأسلوب البصري:** Pixel art noir بأربعة ألوان محددة.
+## فتح المشروع
+افتح Godot 4، ثم اختر **Import** وحدد الملف:
+`game/godot/project.godot`
 
-## هيكل المستودع
-- `docs/` — وثائق التصميم والمواصفات وخطة التطوير.
-- `prototype/chapter-01/` — نموذج HTML5 أولي للفصل الأول.
-- `prototype/chapter-02/` — نموذج HTML5 للفصل الثاني: القواعد السبع ومشهد تسلل OmniCorp التجريبي.
-- `project/construct3/` — تعليمات وملفات مشروع Construct 3 عند إنشائها واختبارها.
+دليل المشروع: [game/godot/README.md](game/godot/README.md)  
+خطة النقل: [docs/MIGRATION_TO_GODOT_4.md](docs/MIGRATION_TO_GODOT_4.md)
 
-## تنبيه
-لن تُضاف ملفات مشروع أو إصدارات تنفيذية على أنها جاهزة قبل إنشائها واختبار فتحها وتشغيلها فعلياً. كما لن تُخترع أحداث القصة أو الحوارات أو النهايات غير الموثقة.
+## ما أُنشئ في نواة Godot
+- مشروع Godot 4 بإعداد Compatibility Renderer ودقة مرجعية 640×360.
+- طبقة إدخال موحدة للوحة المفاتيح وGamepad.
+- Player Controller: حركة walk / sprint / crouch وإصدار أصوات خطوات مجردة.
+- Guard AI أولي: patrol / investigate / search / return، مع رؤية اتجاهية وLine of Sight.
+- تفاعل قريب مع قاعدة 28 وحدة.
+- GameState موحد لمتغيرات القصة والأدلة والمهام.
+- SaveManager بحفظ JSON داخل `user://`.
 
+## محتوى المشروع المحفوظ
+- `docs/STORY_BIBLE.md` — المرجع السردي الأساسي.
+- `data/` — الحوارات والمهام والألغاز ومخططات الحفظ.
+- `prototype/` — نماذج HTML5 القديمة للاسترشاد السلوكي، وليست اللعبة النهائية.
+- `docs/` — وثائق التصميم والتنفيذ وخطة النقل.
 
-## تجربة الفصل الأول
+## اتجاه اللعبة
+- ثمانية فصول وثلاث نهايات معتمدة في Story Bible.
+- لا Waypoints أو أسهم أهداف أو Hints مباشرة أو Glow لحلول الألغاز.
+- FX التفاعل يظهر فقط عند الاقتراب الشديد من أقرب عنصر صالح.
+- قاعدة لعب واحدة لجميع المنصات؛ Windows أولاً، ثم Web وAndroid وiOS بعد التصدير والاختبار.
 
-يوجد نموذج متصفح أولي قابل للتجربة للفصل الأول:
-- [فتح نموذج Chapter 01](prototype/chapter-01/index.html)
-- [تفاصيل Module 4](docs/MODULE_04_CHAPTER_01_VERTICAL_SLICE.md)
-- [Module 5 — الاستكشاف والغموض دون Hints](docs/MODULE_05_DISCOVERY_FIRST_GAMEPLAY.md)
-- [Module 6 — الحوارات والاختيارات والألغاز](docs/MODULE_06_PUZZLES_DIALOGUE_AND_CHOICES.md)
-- [Module 7 — تنفيذ لغز الفصل الأول وتبعات الاختيارات](docs/MODULE_07_CH01_PUZZLE_IMPLEMENTATION.md)
-- [Module 8 — نظام الحفظ والاستعادة](docs/MODULE_08_SAVE_SYSTEM.md)
-- [Module 9 — ملف الأدلة وفحص المستندات](docs/MODULE_09_EVIDENCE_CASE_FILE.md)
-- [تأثير التفاعل عند الاقتراب الشديد](docs/INTERACTION_PROXIMITY_FX.md)
-- [Module 10 — تصميم الفصل الثاني: القواعد السبع والاستثناء](docs/MODULE_10_CHAPTER_02_SEVEN_RULES.md)
-- [Module 11 — تنفيذ النموذج الأولي للفصل الثاني](docs/MODULE_11_CHAPTER_02_PROTOTYPE.md)
-- [فتح نموذج Chapter 02 — القواعد السبع](prototype/chapter-02/index.html)\n- [فتح تسلل OmniCorp التجريبي](prototype/chapter-02/omnicorp-infiltration.html)\n- [Module 12 — نموذج التسلل](docs/MODULE_12_OMNICORP_INFILTRATION.md)
-- [بيانات لغز القواعد السبع](data/chapter_02_seven_rules.json)
-- [Save Schema v1](data/save_schema_v1.json)
-- [استراتيجية المنصات — Windows-first](docs/PLATFORM_STRATEGY.md)
-- [تصميم الألغاز والحوارات (JSON)](data/puzzles_and_dialogue_design.json)
-
-> هذا النموذج معاينة HTML5 مستقلة، وليس مشروع Construct 3 بصيغة .c3p ولا يمثل اللعبة المكتملة.
+## الحالة والاختبارات
+نواة Godot أُضيفت إلى المستودع، لكن لم يتم بعد فتحها وتشغيلها داخل Godot Editor أو بناء ملف Windows. لا تعتبر أي منصة مدعومة نهائياً قبل اختبار حزمة فعلية عليها. راجع [خارطة التطوير](docs/ROADMAP.md) لمعرفة ما اكتمل وما تبقى.
