@@ -13,7 +13,11 @@ func play_dialogue_line(dialogue_id: String, line_index: int, speaker: String) -
 	if _player.playing:
 		_player.stop()
 	var language := LocalizationManager.get_voice_language()
-	var path := "res://audio/voice/%s/%s/%s_%02d.ogg" % [language, _safe_speaker(speaker), dialogue_id.to_lower(), line_index + 1]
+	var relative_path := "%s/%s_%02d.ogg" % [_safe_speaker(speaker), dialogue_id.to_lower(), line_index + 1]
+	var path := "res://audio/voice/%s/%s" % [language, relative_path]
+	# Use the selected language when its exact recording exists; otherwise fall back to English.
+	if not ResourceLoader.exists(path) and language != "en":
+		path = "res://audio/voice/en/%s" % relative_path
 	if not ResourceLoader.exists(path):
 		return false
 	var stream: Resource = load(path)
