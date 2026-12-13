@@ -123,15 +123,14 @@ func _show_category(category: String) -> void:
 			_add_note("Resolution and display mode apply immediately. Render scale is a stored quality target; pixel-art viewport scaling remains integer-safe.")
 		"Graphics":
 			_add_option("Graphics preset", "graphics_preset", ["Low", "Medium", "High", "Ultra"])
-			_add_option("Graphics API preference", "graphics_api", ["Auto", "Vulkan", "Direct3D 12", "OpenGL / Compatibility"])
 			_add_check("Particles", "particles", "Controls atmospheric particle systems when present.")
 			_add_check("Ambient effects", "ambient_effects", "Controls fog, drifting dust and environmental overlays when present.")
 			_add_option("Lighting quality", "lighting", ["Off / Minimal", "Low", "High", "Ultra"])
 			_add_option("Shadow quality", "shadow_quality", ["Off", "Low", "High", "Ultra"])
 			_add_check("Post-processing", "post_processing", "Enable supported color grading and screen effects.")
 			_add_slider("Effect density", "effect_density", 0, 100, 5, "%")
-			_add_note("API/renderer selection requires a restart and a matching exported build. Godot 4.4+ supports Direct3D 12 with Forward+/Mobile; Compatibility uses OpenGL and can use ANGLE/Direct3D 11 translation where packaged.")
-			_add_note("Current renderer: %s  |  Device: %s" % [SettingsManager.active_renderer_name(), SettingsManager.active_driver_name()])
+			_add_note("Windows graphics driver is selected by Godot at startup: Forward+ uses Vulkan or Direct3D 12. Compatibility uses OpenGL; Direct3D 11 is available only through an ANGLE-enabled build, not as a native renderer.")
+			_add_note("Active renderer: %s  |  Driver: %s" % [SettingsManager.active_renderer_name(), SettingsManager.active_driver_name()])
 		"Audio":
 			_add_slider("Master volume", "master_volume", 0, 100, 1, "%")
 			_add_slider("Music volume", "music_volume", 0, 100, 1, "%")
@@ -260,6 +259,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var replacement := InputEventKey.new()
 	replacement.physical_keycode = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	InputMap.action_add_event(action, replacement)
+	SettingsManager.set_keybind(action, replacement.physical_keycode)
 	_set_status("%s is now %s." % [action, OS.get_keycode_string(replacement.physical_keycode)])
 	get_viewport().set_input_as_handled()
 
