@@ -148,7 +148,9 @@ func _on_interactable_activated(object_id: String) -> void:
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "dress_for_work")
 		"apartment_exit":
 			if GameState.completed_quests.has("Q01_APARTMENT_ROUTINE"):
-				_show_status("The morning routine is complete.")
+				get_tree().change_scene_to_file("res://scenes/chapter_01_street.tscn")
+			else:
+				_show_status("The morning routine is not finished.")
 
 func _build_mirror_flash() -> void:
 	var trigger := Area2D.new()
