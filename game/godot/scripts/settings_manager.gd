@@ -1,0 +1,161 @@
+extends Node
+## User preferences are independent from narrative save data.
+
+signal settings_changed
+
+const FILE_PATH := "user://insomnia_settings.cfg"
+const RESOLUTIONS := ["1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440", "3840x2160"]
+const PRESETS := {
+	"Low": {"particles": false, "ambient_effects": false, "lighting": 0, "shadow_quality": 0, "post_processing": false, "effect_density": 0.25},
+	"Medium": {"particles": true, "ambient_effects": true, "lighting": 1, "shadow_quality": 1, "post_processing": false, "effect_density": 0.55},
+	"High": {"particles": true, "ambient_effects": true, "lighting": 2, "shadow_quality": 2, "post_processing": true, "effect_density": 0.8},
+	"Ultra": {"particles": true, "ambient_effects": true, "lighting": 3, "shadow_quality": 3, "post_processing": true, "effect_density": 1.0}
+}
+const DEFAULTS := {
+	"graphics_preset": "Medium",
+	"resolution": "1280x720",
+	"display_mode": "Windowed",
+	"vsync": true,
+	"fps_limit": 120,
+	"render_scale": 100,
+	"graphics_api": "Auto",
+	"particles": true,
+	"ambient_effects": true,
+	"lighting": 1,
+	"shadow_quality": 1,
+	"post_processing": false,
+	"effect_density": 0.55,
+	"master_volume": 1.0,
+	"music_volume": 0.8,
+	"sfx_volume": 1.0,
+	"ambience_volume": 0.85,
+	"mute_on_focus_loss": true,
+	"subtitles": true,
+	"subtitle_size": 100,
+	"camera_shake": true,
+	"screen_flash": true,
+	"auto_save": true,
+	"hold_to_crouch": false,
+	"mouse_sensitivity": 1.0,
+	"invert_mouse_y": false,
+	"controller_deadzone": 0.18,
+	"controller_vibration": true,
+	"controller_aim_sensitivity": 1.0
+}
+
+var values: Dictionary = {}
+
+func _ready() -> void:
+	load_settings()
+	apply_all()
+
+func load_settings() -> void:
+	values = DEFAULTS.duplicate(true)
+	var config := ConfigFile.new()
+	if config.load(FILE_PATH) == OK:
+		for key in DEFAULTS:
+			if config.has_section_key("settings", key):
+				values[key] = config.get_value("settings", key)
+	_apply_preset_values(false)
+
+func save_settings() -> void:
+	var config := ConfigFile.new()
+	for key in values:
+		config.set_value("settings", key, values[key])
+	var error := config.save(FILE_PATH)
+	if error != OK:
+		push_warning("Could not save settings: %s" % error_string(error))
+
+func get_setting(key: String, fallback: Variant = null) -> Variant:
+	return values.get(key, fallback)
+
+func set_setting(key: String, value: Variant) -> void:
+	if not DEFAULTS.has(key):
+		push_warning("Unknown setting: %s" % key)
+		return
+	values[key] = value
+	if key == "graphics_preset":
+		_apply_preset_values(true)
+	apply_all()
+	save_settings()
+	settings_changed.emit()
+
+func set_graphics_preset(preset: String) -> void:
+	if not PRESETS.has(preset):
+		return
+	values["graphics_preset"] = preset
+	_apply_preset_values(true)
+	apply_all()
+	save_settings()
+	settings_changed.emit()
+
+func _apply_preset_values(keep_preset: bool) -> void:
+	var preset: String = str(values.get("graphics_preset", "Medium"))
+	if not PRESETS.has(preset):
+		preset = "Medium"
+		values["graphics_preset"] = preset
+	for key in PRESETS[preset]:
+		values[key] = PRESETS[preset][key]
+	if not keep_preset:
+		return
+
+func apply_all() -> void:
+	_apply_display()
+	_apply_audio()
+	Engine.max_fps = int(values.get("fps_limit", 120))
+	# Rendering API/renderer changes are startup-only in Godot. The selected
+	# preference is persisted and shown in the UI; it is never hot-switched.
+	# Runtime effect systems read the quality values from this autoload.
+
+func _apply_display() -> void:
+	if not is_inside_tree():
+		return
+	var mode := str(values.get("display_mode", "Windowed"))
+	match mode:
+		"Fullscreen":
+			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+		"Borderless":
+			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		_:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
+	var parts := str(values.get("resolution", "1280x720")).split("x")
+	if parts.size() == 2 and mode == "Windowed":
+		var size := Vector2i(int(parts[0]), int(parts[1]))
+		DisplayServer.window_set_size(size)
+		var screen := DisplayServer.window_get_current_screen()
+		var screen_size := DisplayServer.screen_get_size(screen)
+		DisplayServer.window_set_position((screen_size - size) / 2)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(values.get("vsync", true)) else DisplayServer.VSYNC_DISABLED)
+
+func _apply_audio() -> void:
+	_set_bus_volume("Master", float(values.get("master_volume", 1.0)))
+	_set_bus_volume("Music", float(values.get("music_volume", 0.8)))
+	_set_bus_volume("SFX", float(values.get("sfx_volume", 1.0)))
+	_set_bus_volume("Ambience", float(values.get("ambience_volume", 0.85)))
+
+func _set_bus_volume(bus_name: String, linear: float) -> void:
+	var index := AudioServer.get_bus_index(bus_name)
+	if index < 0:
+		return
+	var amount := clampf(linear, 0.0, 1.0)
+	AudioServer.set_bus_mute(index, amount <= 0.001)
+	if amount > 0.001:
+		AudioServer.set_bus_volume_db(index, linear_to_db(amount))
+
+func reset_defaults() -> void:
+	values = DEFAULTS.duplicate(true)
+	_apply_preset_values(false)
+	apply_all()
+	save_settings()
+	settings_changed.emit()
+
+func active_renderer_name() -> String:
+	return str(ProjectSettings.get_setting("rendering/renderer/rendering_method", "unknown"))
+
+func active_driver_name() -> String:
+	if RenderingServer.get_rendering_device() != null:
+		return str(RenderingServer.get_rendering_device().get_device_name())
+	return "OpenGL / Compatibility"
