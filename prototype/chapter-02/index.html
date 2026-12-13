@@ -31,7 +31,7 @@ marcus_guarded:[{speaker:"MARCUS",text:"The rules keep people together. Out ther
 marcus_evidence:[{speaker:"ALEX",text:"The ledger has one wording. The sheet has another. Which one did you agree to?"},{speaker:"MARCUS",text:"The wording changed after the meeting. I wasn't the one who changed it."},{speaker:"ALEX",text:"Why didn't you say anything?"},{speaker:"MARCUS",text:"Because everyone else had already decided what silence meant."}]}}
 let DATA=FALLBACK;
 const c=document.getElementById('view'),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;const P=['#D8E2DC','#9DB4C0','#5C6B73','#253237'];
-const $=id=>document.getElementById(id),R=28,player={x:320,y:260,speed:82},keys={},joy={x:0,y:0};
+const $=id=>document.getElementById(id);let R=28;const player={x:320,y:260,speed:82},keys={},joy={x:0,y:0};
 let objects=[],dialogue=null,lineIndex=0,activeInspect=null,selectedFragment='',toastTimer=0,last=0,gamepadWasDown=false;
 const state={inspected:[],ledgerRead:false,lockerRead:false,noticeboardRead:false,marcusDoubt:false,slots:Array(7).fill(''),insightRecorded:false};
 function makeObjects(){objects=[
