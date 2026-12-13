@@ -44,6 +44,12 @@ Insomnia، Trust_Maya، Influence_Kai، Suspicion_Vance، Clues_Collected، Aler
 - يستخدم Godot `user://` لتكييف مسار التخزين حسب المنصة.
 - يجب إضافة ترحيل Schema عند تغيير بنية الحفظ.
 
+## نظام اللغات والصوت
+- `LocalizationManager` يحمّل `data/localization.json` ويقدم واجهة قابلة للتوسعة لتسع لغات: en, zh_CN, es, fr, de, ru, ja, ko, ar.
+- لغة الواجهة مستقلة عن لغة الترجمة النصية، والعربية تحول اتجاه واجهة الإعدادات إلى RTL.
+- لغة أصوات الشخصيات منفصلة ومحصورة حالياً بالإنجليزية والعربية، وتُحمّل ملفات OGG بحسب معرف الحوار والمتحدث ورقم السطر.
+- `VoiceManager` يتعامل بأمان مع غياب التسجيلات، لكن ملفات التسجيلات الفعلية غير موجودة بعد. كما أن جداول ترجمة الحوارات السردية للغات التسع لم تُستكمل؛ النص الأصلي يبقى ظاهراً عند غياب الترجمة.
+
 ## إعدادات المستخدم
 - تحفظ منفصلة عن Save Game في `user://insomnia_settings.cfg`.
 - الفئات: Options، Gameplay، Display، Graphics، Audio، Mouse & Keyboard، Controller.
