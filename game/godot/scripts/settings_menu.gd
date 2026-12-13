@@ -12,6 +12,7 @@ var category_picker: OptionButton
 var content: VBoxContainer
 var status_label: Label
 var _rebind_action := ""
+var _rebind_button: Button
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -223,8 +224,10 @@ func _add_slider(caption: String, key: String, minimum: float, maximum: float, s
 func _add_rebind(caption: String, action: String) -> void:
 	var button := Button.new()
 	button.text = _action_key_name(action) + "  ·  Change"
+	button.set_meta("action_name", action)
 	button.pressed.connect(func():
 		_rebind_action = action
+		_rebind_button = button
 		button.text = "Press a key..."
 		_set_status("Press a keyboard key. Esc cancels.")
 	)
@@ -239,10 +242,14 @@ func _action_key_name(action: String) -> String:
 	return "Unassigned"
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventKey or not event.pressed or event.echo or event.keycode != KEY_ESCAPE:
+	var is_escape := event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE
+	if not is_escape and not event.is_action_pressed("pause"):
 		return
 	if not _rebind_action.is_empty():
 		_rebind_action = ""
+		if is_instance_valid(_rebind_button):
+			_rebind_button.text = _action_key_name(_rebind_button.get_meta("action_name", "")) + "  ·  Change"
+		_rebind_button = null
 		_set_status("Key binding cancelled.")
 	else:
 		close_menu()
@@ -260,6 +267,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	replacement.physical_keycode = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	InputMap.action_add_event(action, replacement)
 	SettingsManager.set_keybind(action, replacement.physical_keycode)
+	if is_instance_valid(_rebind_button):
+		_rebind_button.text = _action_key_name(action) + "  ·  Change"
+	_rebind_button = null
 	_set_status("%s is now %s." % [action, OS.get_keycode_string(replacement.physical_keycode)])
 	get_viewport().set_input_as_handled()
 
