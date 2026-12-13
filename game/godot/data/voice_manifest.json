@@ -55,7 +55,9 @@
         "ar": "audio/voice/ar/maya/d01_maya_clinic_01.ogg",
         "en": "audio/voice/en/maya/d01_maya_clinic_01.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_maya_v1",
+      "performance_direction": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve"
     },
     {
       "dialogue_id": "D01_MAYA_CLINIC",
@@ -67,7 +69,9 @@
         "ar": "audio/voice/ar/alex/d01_maya_clinic_02.ogg",
         "en": "audio/voice/en/alex/d01_maya_clinic_02.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D01_MAYA_CLINIC",
@@ -79,7 +83,9 @@
         "ar": "audio/voice/ar/maya/d01_maya_clinic_03.ogg",
         "en": "audio/voice/en/maya/d01_maya_clinic_03.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_maya_v1",
+      "performance_direction": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve"
     },
     {
       "dialogue_id": "D01_MAYA_CLINIC",
@@ -91,7 +97,9 @@
         "ar": "audio/voice/ar/alex/d01_maya_clinic_04.ogg",
         "en": "audio/voice/en/alex/d01_maya_clinic_04.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -103,7 +111,9 @@
         "ar": "audio/voice/ar/kai/d02_kai_burning_apartment_01.ogg",
         "en": "audio/voice/en/kai/d02_kai_burning_apartment_01.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_kai_v1",
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -115,7 +125,9 @@
         "ar": "audio/voice/ar/alex/d02_kai_burning_apartment_02.ogg",
         "en": "audio/voice/en/alex/d02_kai_burning_apartment_02.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -127,7 +139,9 @@
         "ar": "audio/voice/ar/kai/d02_kai_burning_apartment_03.ogg",
         "en": "audio/voice/en/kai/d02_kai_burning_apartment_03.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_kai_v1",
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -139,7 +153,9 @@
         "ar": "audio/voice/ar/alex/d02_kai_burning_apartment_04.ogg",
         "en": "audio/voice/en/alex/d02_kai_burning_apartment_04.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D02_KAI_BURNING_APARTMENT",
@@ -151,7 +167,9 @@
         "ar": "audio/voice/ar/kai/d02_kai_burning_apartment_05.ogg",
         "en": "audio/voice/en/kai/d02_kai_burning_apartment_05.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_kai_v1",
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
     },
     {
       "dialogue_id": "D03_BASEMENT_MARCUS",
@@ -163,7 +181,9 @@
         "ar": "audio/voice/ar/marcus/d03_basement_marcus_01.ogg",
         "en": "audio/voice/en/marcus/d03_basement_marcus_01.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_marcus_v1",
+      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty"
     },
     {
       "dialogue_id": "D03_BASEMENT_MARCUS",
@@ -175,7 +195,9 @@
         "ar": "audio/voice/ar/alex/d03_basement_marcus_02.ogg",
         "en": "audio/voice/en/alex/d03_basement_marcus_02.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D03_BASEMENT_MARCUS",
@@ -187,7 +209,9 @@
         "ar": "audio/voice/ar/marcus/d03_basement_marcus_03.ogg",
         "en": "audio/voice/en/marcus/d03_basement_marcus_03.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_marcus_v1",
+      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty"
     },
     {
       "dialogue_id": "D03_BASEMENT_MARCUS",
@@ -199,7 +223,9 @@
         "ar": "audio/voice/ar/kai/d03_basement_marcus_04.ogg",
         "en": "audio/voice/en/kai/d03_basement_marcus_04.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_kai_v1",
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -211,7 +237,9 @@
         "ar": "audio/voice/ar/vance/d04_vance_interrogation_01.ogg",
         "en": "audio/voice/en/vance/d04_vance_interrogation_01.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_vance_v1",
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -223,7 +251,9 @@
         "ar": "audio/voice/ar/alex/d04_vance_interrogation_02.ogg",
         "en": "audio/voice/en/alex/d04_vance_interrogation_02.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -235,7 +265,9 @@
         "ar": "audio/voice/ar/vance/d04_vance_interrogation_03.ogg",
         "en": "audio/voice/en/vance/d04_vance_interrogation_03.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_vance_v1",
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -247,7 +279,9 @@
         "ar": "audio/voice/ar/alex/d04_vance_interrogation_04.ogg",
         "en": "audio/voice/en/alex/d04_vance_interrogation_04.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D04_VANCE_INTERROGATION",
@@ -259,7 +293,9 @@
         "ar": "audio/voice/ar/vance/d04_vance_interrogation_05.ogg",
         "en": "audio/voice/en/vance/d04_vance_interrogation_05.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_vance_v1",
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -271,7 +307,9 @@
         "ar": "audio/voice/ar/cross/d05_cross_revelation_01.ogg",
         "en": "audio/voice/en/cross/d05_cross_revelation_01.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_cross_v1",
+      "performance_direction": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -283,7 +321,9 @@
         "ar": "audio/voice/ar/alex/d05_cross_revelation_02.ogg",
         "en": "audio/voice/en/alex/d05_cross_revelation_02.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -295,7 +335,9 @@
         "ar": "audio/voice/ar/cross/d05_cross_revelation_03.ogg",
         "en": "audio/voice/en/cross/d05_cross_revelation_03.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_cross_v1",
+      "performance_direction": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -307,7 +349,9 @@
         "ar": "audio/voice/ar/maya/d05_cross_revelation_04.ogg",
         "en": "audio/voice/en/maya/d05_cross_revelation_04.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_maya_v1",
+      "performance_direction": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -319,7 +363,9 @@
         "ar": "audio/voice/ar/alex/d05_cross_revelation_05.ogg",
         "en": "audio/voice/en/alex/d05_cross_revelation_05.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D05_CROSS_REVELATION",
@@ -331,7 +377,9 @@
         "ar": "audio/voice/ar/cross/d05_cross_revelation_06.ogg",
         "en": "audio/voice/en/cross/d05_cross_revelation_06.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_cross_v1",
+      "performance_direction": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -343,7 +391,9 @@
         "ar": "audio/voice/ar/kai/d06_kai_metro_hallucination_01.ogg",
         "en": "audio/voice/en/kai/d06_kai_metro_hallucination_01.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_kai_v1",
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -355,7 +405,9 @@
         "ar": "audio/voice/ar/alex/d06_kai_metro_hallucination_02.ogg",
         "en": "audio/voice/en/alex/d06_kai_metro_hallucination_02.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -367,7 +419,9 @@
         "ar": "audio/voice/ar/kai/d06_kai_metro_hallucination_03.ogg",
         "en": "audio/voice/en/kai/d06_kai_metro_hallucination_03.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_kai_v1",
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -379,7 +433,9 @@
         "ar": "audio/voice/ar/alex/d06_kai_metro_hallucination_04.ogg",
         "en": "audio/voice/en/alex/d06_kai_metro_hallucination_04.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
@@ -391,7 +447,9 @@
         "ar": "audio/voice/ar/kai/d06_kai_metro_hallucination_05.ogg",
         "en": "audio/voice/en/kai/d06_kai_metro_hallucination_05.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_kai_v1",
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
     },
     {
       "dialogue_id": "D07_MARCUS_BETRAYAL",
@@ -403,7 +461,9 @@
         "ar": "audio/voice/ar/alex/d07_marcus_betrayal_01.ogg",
         "en": "audio/voice/en/alex/d07_marcus_betrayal_01.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D07_MARCUS_BETRAYAL",
@@ -415,7 +475,9 @@
         "ar": "audio/voice/ar/marcus/d07_marcus_betrayal_02.ogg",
         "en": "audio/voice/en/marcus/d07_marcus_betrayal_02.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_marcus_v1",
+      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty"
     },
     {
       "dialogue_id": "D07_MARCUS_BETRAYAL",
@@ -427,7 +489,9 @@
         "ar": "audio/voice/ar/alex/d07_marcus_betrayal_03.ogg",
         "en": "audio/voice/en/alex/d07_marcus_betrayal_03.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D07_MARCUS_BETRAYAL",
@@ -439,7 +503,9 @@
         "ar": "audio/voice/ar/marcus/d07_marcus_betrayal_04.ogg",
         "en": "audio/voice/en/marcus/d07_marcus_betrayal_04.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_marcus_v1",
+      "performance_direction": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -451,7 +517,9 @@
         "ar": "audio/voice/ar/vance/d08_vance_floor_20_01.ogg",
         "en": "audio/voice/en/vance/d08_vance_floor_20_01.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_vance_v1",
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -463,7 +531,9 @@
         "ar": "audio/voice/ar/alex/d08_vance_floor_20_02.ogg",
         "en": "audio/voice/en/alex/d08_vance_floor_20_02.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -475,7 +545,9 @@
         "ar": "audio/voice/ar/vance/d08_vance_floor_20_03.ogg",
         "en": "audio/voice/en/vance/d08_vance_floor_20_03.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_vance_v1",
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -487,7 +559,9 @@
         "ar": "audio/voice/ar/alex/d08_vance_floor_20_04.ogg",
         "en": "audio/voice/en/alex/d08_vance_floor_20_04.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D08_VANCE_FLOOR_20",
@@ -499,7 +573,9 @@
         "ar": "audio/voice/ar/vance/d08_vance_floor_20_05.ogg",
         "en": "audio/voice/en/vance/d08_vance_floor_20_05.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_vance_v1",
+      "performance_direction": "measured authority, forensic precision, controlled suspicion; rarely raises volume"
     },
     {
       "dialogue_id": "D09_KAI_FINAL_TRUTH",
@@ -511,7 +587,9 @@
         "ar": "audio/voice/ar/kai/d09_kai_final_truth_01.ogg",
         "en": "audio/voice/en/kai/d09_kai_final_truth_01.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_kai_v1",
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
     },
     {
       "dialogue_id": "D09_KAI_FINAL_TRUTH",
@@ -523,7 +601,9 @@
         "ar": "audio/voice/ar/alex/d09_kai_final_truth_02.ogg",
         "en": "audio/voice/en/alex/d09_kai_final_truth_02.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     },
     {
       "dialogue_id": "D09_KAI_FINAL_TRUTH",
@@ -535,7 +615,9 @@
         "ar": "audio/voice/ar/kai/d09_kai_final_truth_03.ogg",
         "en": "audio/voice/en/kai/d09_kai_final_truth_03.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_kai_v1",
+      "performance_direction": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace"
     },
     {
       "dialogue_id": "D09_KAI_FINAL_TRUTH",
@@ -547,12 +629,79 @@
         "ar": "audio/voice/ar/alex/d09_kai_final_truth_04.ogg",
         "en": "audio/voice/en/alex/d09_kai_final_truth_04.ogg"
       },
-      "recording_status": "not_recorded"
+      "recording_status": "not_generated",
+      "voice_id": "insomnia_alex_v1",
+      "performance_direction": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero"
     }
   ],
   "notes": [
-    "The speaker must perform the same canonical character intention in both languages.",
-    "Arabic and English are separate recorded performances, not machine-generated placeholder clips.",
-    "When a selected clip is missing, subtitles remain the fallback; do not block dialogue progression."
-  ]
+    "All voice files are original AI-generated character performances, not translated audio.",
+    "The same voice_id and stable voice design must be reused for every line spoken by that character.",
+    "Generate separate Arabic and English takes. Do not generate other voice languages.",
+    "Character emotion and delivery must follow the scene context; never flatten all lines into one neutral TTS style.",
+    "The Hollows use non-verbal group vocalizations only unless a named individual is added to the script.",
+    "A missing selected-language clip falls back to the matching English line; if unavailable, subtitles continue normally."
+  ],
+  "voice_direction": {
+    "production_rule": "Create original AI voice performances, not TTS translations. Each character keeps one stable voice identity across every line and scene. Record Arabic and English as separate performances of the same canonical intent. Never substitute one character voice for another.",
+    "audio_delivery": "One clean line per file; dry studio voice, no music or ambience baked in; consistent loudness; natural breaths; preserve dramatic pauses; export OGG Vorbis mono 48 kHz.",
+    "language_policy": "Only Arabic and English voice tracks. Interface and subtitle localization remains independent and supports every locale in localization.json.",
+    "fallback": "If the selected language file is missing, play the English take; if that is also missing, continue with subtitles without interrupting dialogue."
+  },
+  "character_voice_profiles": {
+    "alex": {
+      "voice_id": "insomnia_alex_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, late 20s",
+      "timbre": "soft mid-low baritone, slightly dry and tired, restrained breathiness",
+      "delivery": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
+      "arabic": "أداء عربي طبيعي واضح بلكنة عربية بيضاء محايدة، لا مبالغة إذاعية",
+      "english": "Natural contemporary English, restrained and intimate; no exaggerated accent"
+    },
+    "kai": {
+      "voice_id": "insomnia_kai_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, early 30s impression",
+      "timbre": "low resonant baritone, smooth and close, faint gravel at phrase ends",
+      "delivery": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
+      "arabic": "عربية فصيحة معاصرة، مخارج واضحة ونبرة واثقة منخفضة",
+      "english": "Low, confident contemporary English; controlled menace, never a theatrical monster voice"
+    },
+    "maya": {
+      "voice_id": "insomnia_maya_v1",
+      "gender_presentation": "female",
+      "age_color": "adult, late 20s",
+      "timbre": "clear warm mezzo, focused consonants, grounded resonance",
+      "delivery": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve",
+      "arabic": "صوت نسائي عربي واضح ودافئ، حازم دون افتعال",
+      "english": "Clear contemporary English, warm but decisive"
+    },
+    "vance": {
+      "voice_id": "insomnia_vance_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, mid 50s",
+      "timbre": "weathered low baritone, slightly gravelly, steady chest resonance",
+      "delivery": "measured authority, forensic precision, controlled suspicion; rarely raises volume",
+      "arabic": "عربية فصيحة رصينة بصوت رجولي ناضج وخشن قليلاً",
+      "english": "Mature measured English, authoritative and slightly weathered"
+    },
+    "cross": {
+      "voice_id": "insomnia_cross_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, around 60",
+      "timbre": "mature warm bass-baritone, soft grain, calm resonance",
+      "delivery": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth",
+      "arabic": "عربية فصيحة هادئة، نبرة طبيب خبير ومتعاطف",
+      "english": "Mature calm English, precise diction, restrained compassion"
+    },
+    "marcus": {
+      "voice_id": "insomnia_marcus_v1",
+      "gender_presentation": "male",
+      "age_color": "adult, mid 30s",
+      "timbre": "solid mid-low baritone, broad and slightly rough",
+      "delivery": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty",
+      "arabic": "عربية طبيعية خشنة قليلاً، مباشرة وقوية",
+      "english": "Direct contemporary English, sturdy and grounded"
+    }
+  }
 }
