@@ -44,10 +44,19 @@ func _add_gamepad_defaults() -> void:
 	interact_event.button_index = JOY_BUTTON_A
 	if not InputMap.action_has_event("interact", interact_event):
 		InputMap.action_add_event("interact", interact_event)
+	_add_joy_button("attack", JOY_BUTTON_X)
+	_add_joy_button("block", JOY_BUTTON_Y)
+	_add_joy_button("dodge", JOY_BUTTON_B)
 
 func _add_joy_axis(action_name: String, axis: JoyAxis, value: float) -> void:
 	var event := InputEventJoypadMotion.new()
 	event.axis = axis
 	event.axis_value = value
+	if not InputMap.action_has_event(action_name, event):
+		InputMap.action_add_event(action_name, event)
+
+func _add_joy_button(action_name: String, button_index: JoyButton) -> void:
+	var event := InputEventJoypadButton.new()
+	event.button_index = button_index
 	if not InputMap.action_has_event(action_name, event):
 		InputMap.action_add_event(action_name, event)
