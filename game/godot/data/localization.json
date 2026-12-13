@@ -103,7 +103,8 @@
       "change": "Change",
       "cancelled": "Key binding cancelled.",
       "key_prompt": "Press a keyboard key. Esc cancels.",
-      "language_restart": "Language changes apply immediately. Voice audio requires the selected voice pack."
+      "language_restart": "Language changes apply immediately. Voice audio requires the selected voice pack.",
+      "voice_volume": "Voice volume"
     },
     "zh_CN": {
       "settings": "设置",
@@ -170,7 +171,8 @@
       "change": "更改",
       "cancelled": "已取消按键绑定。",
       "key_prompt": "请按下键盘按键。按 Esc 取消。",
-      "language_restart": "语言更改立即生效。语音需要对应语言包。"
+      "language_restart": "语言更改立即生效。语音需要对应语言包。",
+      "voice_volume": "语音音量"
     },
     "es": {
       "settings": "AJUSTES",
@@ -237,7 +239,8 @@
       "change": "Cambiar",
       "cancelled": "Asignación cancelada.",
       "key_prompt": "Pulsa una tecla. Esc para cancelar.",
-      "language_restart": "El idioma cambia al instante. Las voces requieren el paquete de idioma correspondiente."
+      "language_restart": "El idioma cambia al instante. Las voces requieren el paquete de idioma correspondiente.",
+      "voice_volume": "Volumen de voces"
     },
     "fr": {
       "settings": "PARAMÈTRES",
@@ -304,7 +307,8 @@
       "change": "Modifier",
       "cancelled": "Attribution annulée.",
       "key_prompt": "Appuyez sur une touche. Échap pour annuler.",
-      "language_restart": "La langue change immédiatement. Les voix nécessitent le pack vocal correspondant."
+      "language_restart": "La langue change immédiatement. Les voix nécessitent le pack vocal correspondant.",
+      "voice_volume": "Volume des voix"
     },
     "de": {
       "settings": "EINSTELLUNGEN",
@@ -371,7 +375,8 @@
       "change": "Ändern",
       "cancelled": "Tastenbelegung abgebrochen.",
       "key_prompt": "Taste drücken. Esc zum Abbrechen.",
-      "language_restart": "Die Sprache wird sofort geändert. Sprachausgabe benötigt das passende Sprachpaket."
+      "language_restart": "Die Sprache wird sofort geändert. Sprachausgabe benötigt das passende Sprachpaket.",
+      "voice_volume": "Sprachlautstärke"
     },
     "ru": {
       "settings": "НАСТРОЙКИ",
@@ -438,7 +443,8 @@
       "change": "Изменить",
       "cancelled": "Назначение отменено.",
       "key_prompt": "Нажмите клавишу. Esc — отмена.",
-      "language_restart": "Язык меняется сразу. Для озвучки нужен соответствующий языковой пакет."
+      "language_restart": "Язык меняется сразу. Для озвучки нужен соответствующий языковой пакет.",
+      "voice_volume": "Громкость озвучки"
     },
     "ja": {
       "settings": "設定",
@@ -505,7 +511,8 @@
       "change": "変更",
       "cancelled": "キー設定をキャンセルしました。",
       "key_prompt": "キーを押してください。Escでキャンセル。",
-      "language_restart": "言語はすぐに変更されます。音声には対応する音声パックが必要です。"
+      "language_restart": "言語はすぐに変更されます。音声には対応する音声パックが必要です。",
+      "voice_volume": "音声音量"
     },
     "ko": {
       "settings": "설정",
@@ -572,7 +579,8 @@
       "change": "변경",
       "cancelled": "키 설정이 취소되었습니다.",
       "key_prompt": "키를 누르세요. Esc로 취소합니다.",
-      "language_restart": "언어가 즉시 변경됩니다. 음성은 해당 언어 팩이 필요합니다."
+      "language_restart": "언어가 즉시 변경됩니다. 음성은 해당 언어 팩이 필요합니다.",
+      "voice_volume": "음성 음량"
     },
     "ar": {
       "settings": "الإعدادات",
@@ -639,7 +647,8 @@
       "change": "تغيير",
       "cancelled": "تم إلغاء تعيين المفتاح.",
       "key_prompt": "اضغط مفتاحاً. زر Esc للإلغاء.",
-      "language_restart": "تتغير اللغة فوراً. الأصوات تتطلب حزمة التسجيلات الخاصة باللغة المختارة."
+      "language_restart": "تتغير اللغة فوراً. الأصوات تتطلب حزمة التسجيلات الخاصة باللغة المختارة.",
+      "voice_volume": "مستوى صوت الحوارات"
     }
   },
   "dialogue": {
@@ -657,5 +666,16 @@
     "ar",
     "en"
   ],
-  "voice_path_pattern": "res://audio/voice/{language}/{speaker}/{dialogue_id}_{line_index}.ogg"
+  "voice_path_pattern": "res://audio/voice/{language}/{speaker}/{dialogue_id}_{line_index}.ogg",
+  "dialogue_translation_status": {
+    "en": "pending",
+    "zh_CN": "pending",
+    "es": "pending",
+    "fr": "pending",
+    "de": "pending",
+    "ru": "pending",
+    "ja": "pending",
+    "ko": "pending",
+    "ar": "source"
+  }
 }
