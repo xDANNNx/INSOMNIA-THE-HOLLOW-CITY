@@ -56,7 +56,7 @@ func load_settings() -> void:
 		for key in DEFAULTS:
 			if config.has_section_key("settings", key):
 				values[key] = config.get_value("settings", key)
-	_apply_preset_values(false)
+	# Keep user-customized graphics values loaded from the config file.
 
 func save_settings() -> void:
 	var config := ConfigFile.new()
@@ -75,7 +75,7 @@ func set_setting(key: String, value: Variant) -> void:
 		return
 	values[key] = value
 	if key == "graphics_preset":
-		_apply_preset_values(true)
+		_apply_preset_values()
 	apply_all()
 	save_settings()
 	settings_changed.emit()
@@ -89,15 +89,13 @@ func set_graphics_preset(preset: String) -> void:
 	save_settings()
 	settings_changed.emit()
 
-func _apply_preset_values(keep_preset: bool) -> void:
+func _apply_preset_values() -> void:
 	var preset: String = str(values.get("graphics_preset", "Medium"))
 	if not PRESETS.has(preset):
 		preset = "Medium"
 		values["graphics_preset"] = preset
 	for key in PRESETS[preset]:
 		values[key] = PRESETS[preset][key]
-	if not keep_preset:
-		return
 
 func apply_all() -> void:
 	_apply_display()
@@ -147,7 +145,6 @@ func _set_bus_volume(bus_name: String, linear: float) -> void:
 
 func reset_defaults() -> void:
 	values = DEFAULTS.duplicate(true)
-	_apply_preset_values(false)
 	apply_all()
 	save_settings()
 	settings_changed.emit()
@@ -156,6 +153,15 @@ func active_renderer_name() -> String:
 	return str(ProjectSettings.get_setting("rendering/renderer/rendering_method", "unknown"))
 
 func active_driver_name() -> String:
-	if RenderingServer.get_rendering_device() != null:
-		return str(RenderingServer.get_rendering_device().get_device_name())
+	var device := RenderingServer.get_rendering_device()
+	if device != null:
+		return str(device.get_device_name())
 	return "OpenGL / Compatibility"
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and bool(values.get("mute_on_focus_loss", true)):
+		var master := AudioServer.get_bus_index("Master")
+		if master >= 0:
+			AudioServer.set_bus_mute(master, true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_apply_audio()
