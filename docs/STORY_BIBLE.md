@@ -6,7 +6,7 @@
 - الاسم: INSOMNIA: THE HOLLOW CITY (الأرق: المدينة الجوفاء)
 - النوع: 2D Top-Down Psychological Thriller / Stealth / Action
 - الفن: 2-Bit / 4-Color Monochromatic Pixel Art، رمادي مزرق داكن
-- المحرك: Construct 3
+- المحرك المعتمد حالياً: Godot 4 (قرار تقني لاحق؛ لا يغيّر محتوى القصة)
 - المدة المستهدفة: 4–6 ساعات
 - البنية: 8 فصول، مهام تحقيق جانبية، 3 نهايات
 
