@@ -73,4 +73,4 @@ func get_dialogue_text(dialogue_id: String, line_index: int, fallback: String) -
 
 func get_voice_language() -> String:
 	var selected := str(SettingsManager.get_setting("voice_language", "en"))
-	return selected if selected in get_language_ids() else "en"
+	return selected if selected in ["ar", "en"] else "en"
