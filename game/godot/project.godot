@@ -8,6 +8,8 @@ config/features=PackedStringArray("4.4")
 
 [autoload]
 SettingsManager="*res://scripts/settings_manager.gd"
+LocalizationManager="*res://scripts/localization_manager.gd"
+VoiceManager="*res://scripts/voice_manager.gd"
 GameState="*res://scripts/game_state.gd"
 InputRouter="*res://scripts/input_router.gd"
 SaveManager="*res://scripts/save_manager.gd"
