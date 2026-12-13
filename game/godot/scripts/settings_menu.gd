@@ -207,7 +207,7 @@ func _add_slider(caption: String, key: String, minimum: float, maximum: float, s
 	slider.max_value = maximum
 	slider.step = step
 	var current := float(SettingsManager.get_setting(key, 1.0))
-	slider.value = current * 100.0 if maximum <= 300.0 and key in ["master_volume", "music_volume", "sfx_volume", "ambience_volume", "effect_density", "mouse_sensitivity", "controller_aim_sensitivity"] else current
+	slider.value = current * 100.0 if key in ["master_volume", "music_volume", "sfx_volume", "ambience_volume", "effect_density", "mouse_sensitivity", "controller_aim_sensitivity", "controller_deadzone"] else current
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.add_child(slider)
 	var value_label := Label.new()
@@ -216,7 +216,7 @@ func _add_slider(caption: String, key: String, minimum: float, maximum: float, s
 	holder.add_child(value_label)
 	slider.value_changed.connect(func(value: float):
 		value_label.text = str(roundi(value)) + suffix
-		var stored := value / 100.0 if key in ["master_volume", "music_volume", "sfx_volume", "ambience_volume", "effect_density", "mouse_sensitivity", "controller_aim_sensitivity"] else value
+		var stored := value / 100.0 if key in ["master_volume", "music_volume", "sfx_volume", "ambience_volume", "effect_density", "mouse_sensitivity", "controller_aim_sensitivity", "controller_deadzone"] else value
 		SettingsManager.set_setting(key, stored)
 	)
 	_add_row(caption, holder)
@@ -240,7 +240,13 @@ func _action_key_name(action: String) -> String:
 	return "Unassigned"
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if _rebind_action.is_empty() or not event is InputEventKey or not event.pressed or event.echo:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if event.keycode == KEY_ESCAPE and _rebind_action.is_empty():
+		close_menu()
+		get_viewport().set_input_as_handled()
+		return
+	if _rebind_action.is_empty():
 		return
 	if event.keycode == KEY_ESCAPE:
 		_rebind_action = ""
