@@ -21,11 +21,11 @@ This is the new native game project. Open **this folder** in Godot 4.4 or newer.
 - Settings menu: `scenes/settings_menu.tscn`, opened with Esc; categories include Options, Gameplay, Display, Graphics, Audio, Mouse & Keyboard and Controller.
 - Graphics presets Low / Medium / High / Ultra apply to 2D lights, shadows, CPU/GPU particles and effect groups (`insomnia_ambient_effects`, `insomnia_post_processing`).
 - Display mode/resolution/VSync/FPS cap, dedicated Master/Music/SFX/Ambience/Dialogue audio buses and persistent keyboard rebinding.
-- Localization catalogue: `data/localization.json` with UI labels for English, Simplified Chinese, Spanish, French, German, Russian, Japanese, Korean and Arabic; Arabic UI switches to RTL layout.
+- Typography: `scripts/typography_manager.gd` applies a restrained terminal-style UI font with script-specific fallbacks when bundled fonts are present. Run `../../tools/download_insomnia_fonts.ps1` from the repository root in PowerShell to download the licensed Noto font set into `fonts/`; keep `fonts/OFL.txt` with the assets. Missing font files safely fall back to Godot's default font.\n- Localization catalogue: `data/localization.json` with UI labels for English, Simplified Chinese, Spanish, French, German, Russian, Japanese, Korean and Arabic; Arabic UI switches to RTL layout.
 - Localization and recording completion gates: `../../docs/LOCALIZATION_AND_VOICE_PLAN.md`.
 - Independent interface, subtitle and voice language preferences. Voice language is currently English or Arabic.
 - Voice playback service: `scripts/voice_manager.gd`; recording manifest: `data/voice_manifest.json`. Expected files: `audio/voice/{ar|en}/{speaker}/{dialogue_id}_{line_number}.ogg`.
-- The current UI catalogue is translated; narrative dialogue translation tables and recorded Arabic/English performances are still content-production tasks. Missing translated lines retain their canonical source text, and missing recordings do not interrupt dialogue.
+- The UI catalogue is translated; English, Spanish, French and German narrative dialogue tables are complete. Simplified Chinese, Russian, Japanese and Korean dialogue translations remain content-production tasks. Recorded Arabic/English performances are still outstanding. Missing translated lines retain their canonical source text, and missing recordings do not interrupt dialogue.
 
 ## Controls
 - WASD / arrows: move
