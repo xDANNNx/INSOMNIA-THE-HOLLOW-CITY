@@ -19,6 +19,7 @@ var ambient_time := 0.0
 var header_label: Label
 var prompt_label: Label
 var message_label: Label
+var interact_button: Button
 var message_timer := 0.0
 var focused_point := -1
 
@@ -94,6 +95,15 @@ func _build_hud() -> void:
 	message_label.text = ""
 	message_label.visible = false
 	layer.add_child(message_label)
+	if DisplayServer.is_touchscreen_available():
+		interact_button = Button.new()
+		interact_button.text = "فحص"
+		interact_button.position = Vector2(548, 278)
+		interact_button.size = Vector2(70, 46)
+		interact_button.add_theme_font_size_override("font_size", 10)
+		interact_button.disabled = true
+		interact_button.pressed.connect(_on_interact_button_pressed)
+		layer.add_child(interact_button)
 
 func _update_interaction_focus() -> void:
 	focused_point = -1
@@ -106,6 +116,11 @@ func _update_interaction_focus() -> void:
 			focused_point = index
 	if prompt_label:
 		prompt_label.text = "E / A  —  فحص" if focused_point >= 0 else ""
+	if interact_button:
+		interact_button.disabled = focused_point < 0
+
+func _on_interact_button_pressed() -> void:
+	_inspect_focused_point()
 
 func _inspect_focused_point() -> void:
 	if focused_point < 0 or focused_point >= INSPECTION_POINTS.size():
