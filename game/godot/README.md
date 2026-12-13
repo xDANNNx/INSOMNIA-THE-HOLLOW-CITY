@@ -6,6 +6,7 @@ This is the new native game project. Open **this folder** in Godot 4 (Compatibil
 - Main scene: `scenes/main.tscn`
 - Unified keyboard/gamepad action map: `scripts/input_router.gd`
 - Canonical JSON loader: `scripts/content_database.gd` and `data/`
+- Data-driven dialogue and choices: `scripts/dialogue_manager.gd`
 - Shared story state: `scripts/game_state.gd`
 - Platform-neutral save API: `scripts/save_manager.gd`
 - Player walk/sprint/crouch and emitted footstep noise.
