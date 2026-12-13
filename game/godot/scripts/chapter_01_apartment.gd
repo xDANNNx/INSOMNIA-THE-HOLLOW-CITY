@@ -37,11 +37,14 @@ func _process(delta: float) -> void:
 		status_label.visible = status_timer > 0.0
 	if Input.is_action_just_pressed("interact"):
 		_try_interact()
-	if Input.is_action_just_pressed("pause") and (settings_menu == null or not is_instance_valid(settings_menu)):
-		_open_settings()
 	queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") and (settings_menu == null or not is_instance_valid(settings_menu)):
+		if not (event is InputEventKey and event.echo):
+			_open_settings()
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed:
 		if event.keycode == KEY_F5:
 			if SaveManager.save_game():
