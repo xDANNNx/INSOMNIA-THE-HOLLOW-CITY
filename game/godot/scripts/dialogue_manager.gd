@@ -45,7 +45,7 @@ func _build_ui() -> void:
 	_choice_box = VBoxContainer.new()
 	layout.add_child(_choice_box)
 	_advance_button = Button.new()
-	_advance_button.text = "Continue"
+	_advance_button.text = LocalizationManager.get_text("continue", "Continue")
 	_advance_button.pressed.connect(advance)
 	layout.add_child(_advance_button)
 
@@ -71,7 +71,7 @@ func start_choice(choice_id: String) -> bool:
 			_panel.visible = true
 			_choice_box.visible = true
 			_advance_button.visible = false
-			_speaker.text = "CHOICE"
+			_speaker.text = LocalizationManager.get_text("choice", "CHOICE")
 			_body.text = str(choice.get("prompt", ""))
 			_clear_choices()
 			for option in choice.get("options", []):
@@ -108,7 +108,8 @@ func _render_line() -> void:
 		return
 	var line: Dictionary = lines[_line_index]
 	_speaker.text = str(line.get("speaker", ""))
-	_body.text = str(line.get("text", ""))
+	_body.text = LocalizationManager.get_dialogue_text(str(_active_dialogue.get("id", "")), _line_index, str(line.get("text", "")))
+	VoiceManager.play_dialogue_line(str(_active_dialogue.get("id", "")), _line_index, str(line.get("speaker", "")))
 
 func _find_dialogue(dialogue_id: String) -> Dictionary:
 	for entry in ContentDatabase.dialogue_and_quests.get("dialogueGroups", []):
