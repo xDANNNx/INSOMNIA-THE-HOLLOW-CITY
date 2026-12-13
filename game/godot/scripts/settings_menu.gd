@@ -241,7 +241,7 @@ func _add_slider(caption: String, key: String, minimum: float, maximum: float, s
 	slider.max_value = maximum
 	slider.step = step
 	var current := float(SettingsManager.get_setting(key, 1.0))
-	slider.value = current * 100.0 if key in ["master_volume", "music_volume", "sfx_volume", "ambience_volume", "effect_density", "mouse_sensitivity", "controller_aim_sensitivity", "controller_deadzone"] else current
+	slider.value = current * 100.0 if key in ["master_volume", "music_volume", "sfx_volume", "ambience_volume", "voice_volume", "effect_density", "mouse_sensitivity", "controller_aim_sensitivity", "controller_deadzone"] else current
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.add_child(slider)
 	var value_label := Label.new()
@@ -250,7 +250,7 @@ func _add_slider(caption: String, key: String, minimum: float, maximum: float, s
 	holder.add_child(value_label)
 	slider.value_changed.connect(func(value: float):
 		value_label.text = str(roundi(value)) + suffix
-		var stored := value / 100.0 if key in ["master_volume", "music_volume", "sfx_volume", "ambience_volume", "effect_density", "mouse_sensitivity", "controller_aim_sensitivity", "controller_deadzone"] else value
+		var stored := value / 100.0 if key in ["master_volume", "music_volume", "sfx_volume", "ambience_volume", "voice_volume", "effect_density", "mouse_sensitivity", "controller_aim_sensitivity", "controller_deadzone"] else value
 		SettingsManager.set_setting(key, stored)
 	)
 	_add_row(caption, holder)
