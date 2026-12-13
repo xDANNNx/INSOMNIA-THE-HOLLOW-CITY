@@ -6,6 +6,11 @@ config/name="INSOMNIA: THE HOLLOW CITY"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
+[autoload]
+GameState="*res://scripts/game_state.gd"
+InputRouter="*res://scripts/input_router.gd"
+SaveManager="*res://scripts/save_manager.gd"
+
 [display]
 window/size/viewport_width=640
 window/size/viewport_height=360
