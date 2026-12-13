@@ -19,6 +19,14 @@ const DEFAULT_KEYBINDS := {
 }
 const DEFAULTS := {
 	"graphics_preset": "Medium",
+	"interface_language": "en",
+	"subtitle_language": "en",
+	"voice_language": "en",
+	"voice_volume": 1.0,
+	"interface_language": "en",
+	"subtitle_language": "en",
+	"voice_language": "en",
+	"voice_volume": 1.0,
 	"resolution": "1280x720",
 	"display_mode": "Windowed",
 	"vsync": true,
@@ -195,6 +203,8 @@ func _apply_audio() -> void:
 	_set_bus_volume("Music", float(values.get("music_volume", 0.8)))
 	_set_bus_volume("SFX", float(values.get("sfx_volume", 1.0)))
 	_set_bus_volume("Ambience", float(values.get("ambience_volume", 0.85)))
+	_set_bus_volume("Dialogue", float(values.get("voice_volume", 1.0)))
+	_set_bus_volume("Dialogue", float(values.get("voice_volume", 1.0)))
 
 func _set_bus_volume(bus_name: String, linear: float) -> void:
 	var index := AudioServer.get_bus_index(bus_name)
