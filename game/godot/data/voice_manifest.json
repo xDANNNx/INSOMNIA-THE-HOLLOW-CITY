@@ -1,34 +1,558 @@
 {
   "schema_version": 1,
-  "languages": [
+  "project": "INSOMNIA: THE HOLLOW CITY",
+  "voice_languages": [
     "ar",
     "en"
   ],
-  "format": "OGG Vorbis, mono or stereo, normalized dialogue loudness",
-  "asset_path": "audio/voice/{language}/{speaker}/{dialogue_id}_{line_number_2_digits}.ogg",
-  "speakers": [
-    "alex",
-    "kai",
-    "maya",
-    "vance",
-    "cross",
-    "marcus"
-  ],
+  "audio_format": "OGG Vorbis",
   "dialogue_groups": [
-    "D01_CLINIC_MAYA",
-    "D01_KAI_RUINS",
-    "D02_BASEMENT_MARCUS",
-    "D03_VANCE_INTERROGATION",
-    "D04_CROSS_REVELATION",
-    "D05_KAI_METRO_HALLUCINATION",
-    "D06_MARCUS_BETRAYAL",
-    "D07_VANCE_FLOOR20",
-    "D08_KAI_FINAL"
+    {
+      "id": "D01_MAYA_CLINIC",
+      "line_count": 4
+    },
+    {
+      "id": "D02_KAI_BURNING_APARTMENT",
+      "line_count": 5
+    },
+    {
+      "id": "D03_BASEMENT_MARCUS",
+      "line_count": 4
+    },
+    {
+      "id": "D04_VANCE_INTERROGATION",
+      "line_count": 5
+    },
+    {
+      "id": "D05_CROSS_REVELATION",
+      "line_count": 6
+    },
+    {
+      "id": "D06_KAI_METRO_HALLUCINATION",
+      "line_count": 5
+    },
+    {
+      "id": "D07_MARCUS_BETRAYAL",
+      "line_count": 4
+    },
+    {
+      "id": "D08_VANCE_FLOOR_20",
+      "line_count": 5
+    },
+    {
+      "id": "D09_KAI_FINAL_TRUTH",
+      "line_count": 4
+    }
   ],
-  "recordings_status": "not_recorded",
+  "required_recordings": [
+    {
+      "dialogue_id": "D01_MAYA_CLINIC",
+      "line_number": 1,
+      "line_index": 0,
+      "speaker": "maya",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/maya/d01_maya_clinic_01.ogg",
+        "en": "audio/voice/en/maya/d01_maya_clinic_01.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D01_MAYA_CLINIC",
+      "line_number": 2,
+      "line_index": 1,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d01_maya_clinic_02.ogg",
+        "en": "audio/voice/en/alex/d01_maya_clinic_02.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D01_MAYA_CLINIC",
+      "line_number": 3,
+      "line_index": 2,
+      "speaker": "maya",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/maya/d01_maya_clinic_03.ogg",
+        "en": "audio/voice/en/maya/d01_maya_clinic_03.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D01_MAYA_CLINIC",
+      "line_number": 4,
+      "line_index": 3,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d01_maya_clinic_04.ogg",
+        "en": "audio/voice/en/alex/d01_maya_clinic_04.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D02_KAI_BURNING_APARTMENT",
+      "line_number": 1,
+      "line_index": 0,
+      "speaker": "kai",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/kai/d02_kai_burning_apartment_01.ogg",
+        "en": "audio/voice/en/kai/d02_kai_burning_apartment_01.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D02_KAI_BURNING_APARTMENT",
+      "line_number": 2,
+      "line_index": 1,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d02_kai_burning_apartment_02.ogg",
+        "en": "audio/voice/en/alex/d02_kai_burning_apartment_02.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D02_KAI_BURNING_APARTMENT",
+      "line_number": 3,
+      "line_index": 2,
+      "speaker": "kai",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/kai/d02_kai_burning_apartment_03.ogg",
+        "en": "audio/voice/en/kai/d02_kai_burning_apartment_03.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D02_KAI_BURNING_APARTMENT",
+      "line_number": 4,
+      "line_index": 3,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d02_kai_burning_apartment_04.ogg",
+        "en": "audio/voice/en/alex/d02_kai_burning_apartment_04.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D02_KAI_BURNING_APARTMENT",
+      "line_number": 5,
+      "line_index": 4,
+      "speaker": "kai",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/kai/d02_kai_burning_apartment_05.ogg",
+        "en": "audio/voice/en/kai/d02_kai_burning_apartment_05.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D03_BASEMENT_MARCUS",
+      "line_number": 1,
+      "line_index": 0,
+      "speaker": "marcus",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/marcus/d03_basement_marcus_01.ogg",
+        "en": "audio/voice/en/marcus/d03_basement_marcus_01.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D03_BASEMENT_MARCUS",
+      "line_number": 2,
+      "line_index": 1,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d03_basement_marcus_02.ogg",
+        "en": "audio/voice/en/alex/d03_basement_marcus_02.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D03_BASEMENT_MARCUS",
+      "line_number": 3,
+      "line_index": 2,
+      "speaker": "marcus",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/marcus/d03_basement_marcus_03.ogg",
+        "en": "audio/voice/en/marcus/d03_basement_marcus_03.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D03_BASEMENT_MARCUS",
+      "line_number": 4,
+      "line_index": 3,
+      "speaker": "kai",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/kai/d03_basement_marcus_04.ogg",
+        "en": "audio/voice/en/kai/d03_basement_marcus_04.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D04_VANCE_INTERROGATION",
+      "line_number": 1,
+      "line_index": 0,
+      "speaker": "vance",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/vance/d04_vance_interrogation_01.ogg",
+        "en": "audio/voice/en/vance/d04_vance_interrogation_01.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D04_VANCE_INTERROGATION",
+      "line_number": 2,
+      "line_index": 1,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d04_vance_interrogation_02.ogg",
+        "en": "audio/voice/en/alex/d04_vance_interrogation_02.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D04_VANCE_INTERROGATION",
+      "line_number": 3,
+      "line_index": 2,
+      "speaker": "vance",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/vance/d04_vance_interrogation_03.ogg",
+        "en": "audio/voice/en/vance/d04_vance_interrogation_03.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D04_VANCE_INTERROGATION",
+      "line_number": 4,
+      "line_index": 3,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d04_vance_interrogation_04.ogg",
+        "en": "audio/voice/en/alex/d04_vance_interrogation_04.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D04_VANCE_INTERROGATION",
+      "line_number": 5,
+      "line_index": 4,
+      "speaker": "vance",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/vance/d04_vance_interrogation_05.ogg",
+        "en": "audio/voice/en/vance/d04_vance_interrogation_05.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D05_CROSS_REVELATION",
+      "line_number": 1,
+      "line_index": 0,
+      "speaker": "cross",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/cross/d05_cross_revelation_01.ogg",
+        "en": "audio/voice/en/cross/d05_cross_revelation_01.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D05_CROSS_REVELATION",
+      "line_number": 2,
+      "line_index": 1,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d05_cross_revelation_02.ogg",
+        "en": "audio/voice/en/alex/d05_cross_revelation_02.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D05_CROSS_REVELATION",
+      "line_number": 3,
+      "line_index": 2,
+      "speaker": "cross",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/cross/d05_cross_revelation_03.ogg",
+        "en": "audio/voice/en/cross/d05_cross_revelation_03.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D05_CROSS_REVELATION",
+      "line_number": 4,
+      "line_index": 3,
+      "speaker": "maya",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/maya/d05_cross_revelation_04.ogg",
+        "en": "audio/voice/en/maya/d05_cross_revelation_04.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D05_CROSS_REVELATION",
+      "line_number": 5,
+      "line_index": 4,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d05_cross_revelation_05.ogg",
+        "en": "audio/voice/en/alex/d05_cross_revelation_05.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D05_CROSS_REVELATION",
+      "line_number": 6,
+      "line_index": 5,
+      "speaker": "cross",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/cross/d05_cross_revelation_06.ogg",
+        "en": "audio/voice/en/cross/d05_cross_revelation_06.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
+      "line_number": 1,
+      "line_index": 0,
+      "speaker": "kai",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/kai/d06_kai_metro_hallucination_01.ogg",
+        "en": "audio/voice/en/kai/d06_kai_metro_hallucination_01.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
+      "line_number": 2,
+      "line_index": 1,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d06_kai_metro_hallucination_02.ogg",
+        "en": "audio/voice/en/alex/d06_kai_metro_hallucination_02.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
+      "line_number": 3,
+      "line_index": 2,
+      "speaker": "kai",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/kai/d06_kai_metro_hallucination_03.ogg",
+        "en": "audio/voice/en/kai/d06_kai_metro_hallucination_03.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
+      "line_number": 4,
+      "line_index": 3,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d06_kai_metro_hallucination_04.ogg",
+        "en": "audio/voice/en/alex/d06_kai_metro_hallucination_04.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D06_KAI_METRO_HALLUCINATION",
+      "line_number": 5,
+      "line_index": 4,
+      "speaker": "kai",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/kai/d06_kai_metro_hallucination_05.ogg",
+        "en": "audio/voice/en/kai/d06_kai_metro_hallucination_05.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D07_MARCUS_BETRAYAL",
+      "line_number": 1,
+      "line_index": 0,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d07_marcus_betrayal_01.ogg",
+        "en": "audio/voice/en/alex/d07_marcus_betrayal_01.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D07_MARCUS_BETRAYAL",
+      "line_number": 2,
+      "line_index": 1,
+      "speaker": "marcus",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/marcus/d07_marcus_betrayal_02.ogg",
+        "en": "audio/voice/en/marcus/d07_marcus_betrayal_02.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D07_MARCUS_BETRAYAL",
+      "line_number": 3,
+      "line_index": 2,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d07_marcus_betrayal_03.ogg",
+        "en": "audio/voice/en/alex/d07_marcus_betrayal_03.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D07_MARCUS_BETRAYAL",
+      "line_number": 4,
+      "line_index": 3,
+      "speaker": "marcus",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/marcus/d07_marcus_betrayal_04.ogg",
+        "en": "audio/voice/en/marcus/d07_marcus_betrayal_04.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D08_VANCE_FLOOR_20",
+      "line_number": 1,
+      "line_index": 0,
+      "speaker": "vance",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/vance/d08_vance_floor_20_01.ogg",
+        "en": "audio/voice/en/vance/d08_vance_floor_20_01.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D08_VANCE_FLOOR_20",
+      "line_number": 2,
+      "line_index": 1,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d08_vance_floor_20_02.ogg",
+        "en": "audio/voice/en/alex/d08_vance_floor_20_02.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D08_VANCE_FLOOR_20",
+      "line_number": 3,
+      "line_index": 2,
+      "speaker": "vance",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/vance/d08_vance_floor_20_03.ogg",
+        "en": "audio/voice/en/vance/d08_vance_floor_20_03.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D08_VANCE_FLOOR_20",
+      "line_number": 4,
+      "line_index": 3,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d08_vance_floor_20_04.ogg",
+        "en": "audio/voice/en/alex/d08_vance_floor_20_04.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D08_VANCE_FLOOR_20",
+      "line_number": 5,
+      "line_index": 4,
+      "speaker": "vance",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/vance/d08_vance_floor_20_05.ogg",
+        "en": "audio/voice/en/vance/d08_vance_floor_20_05.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D09_KAI_FINAL_TRUTH",
+      "line_number": 1,
+      "line_index": 0,
+      "speaker": "kai",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/kai/d09_kai_final_truth_01.ogg",
+        "en": "audio/voice/en/kai/d09_kai_final_truth_01.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D09_KAI_FINAL_TRUTH",
+      "line_number": 2,
+      "line_index": 1,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d09_kai_final_truth_02.ogg",
+        "en": "audio/voice/en/alex/d09_kai_final_truth_02.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D09_KAI_FINAL_TRUTH",
+      "line_number": 3,
+      "line_index": 2,
+      "speaker": "kai",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/kai/d09_kai_final_truth_03.ogg",
+        "en": "audio/voice/en/kai/d09_kai_final_truth_03.ogg"
+      },
+      "recording_status": "not_recorded"
+    },
+    {
+      "dialogue_id": "D09_KAI_FINAL_TRUTH",
+      "line_number": 4,
+      "line_index": 3,
+      "speaker": "alex",
+      "text_source": "Arabic canonical",
+      "files": {
+        "ar": "audio/voice/ar/alex/d09_kai_final_truth_04.ogg",
+        "en": "audio/voice/en/alex/d09_kai_final_truth_04.ogg"
+      },
+      "recording_status": "not_recorded"
+    }
+  ],
   "notes": [
-    "Every dialogue line needs separate Arabic and English performances.",
-    "No synthetic or placeholder voice file should be treated as final character acting.",
-    "When a selected voice asset is missing, keep subtitles active and continue silently."
+    "The speaker must perform the same canonical character intention in both languages.",
+    "Arabic and English are separate recorded performances, not machine-generated placeholder clips.",
+    "When a selected clip is missing, subtitles remain the fallback; do not block dialogue progression."
   ]
 }
