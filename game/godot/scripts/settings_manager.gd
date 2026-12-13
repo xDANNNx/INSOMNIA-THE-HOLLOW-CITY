@@ -107,7 +107,7 @@ func set_graphics_preset(preset: String) -> void:
 	if not PRESETS.has(preset):
 		return
 	values["graphics_preset"] = preset
-	_apply_preset_values(true)
+	_apply_preset_values()
 	apply_all()
 	save_settings()
 	settings_changed.emit()
@@ -124,13 +124,16 @@ func apply_all() -> void:
 	_apply_display()
 	_apply_audio()
 	Engine.max_fps = int(values.get("fps_limit", 120))
+	apply_input_settings()
+	# Rendering API/renderer changes are startup-only in Godot. The selected
+	# preference is persisted and shown in the UI; it is never hot-switched.
+	# Runtime effect systems read the quality values from this autoload.
+
+func apply_input_settings() -> void:
 	var deadzone := clampf(float(values.get("controller_deadzone", 0.18)), 0.05, 0.5)
 	for action in ["move_left", "move_right", "move_up", "move_down"]:
 		if InputMap.has_action(action):
 			InputMap.action_set_deadzone(action, deadzone)
-	# Rendering API/renderer changes are startup-only in Godot. The selected
-	# preference is persisted and shown in the UI; it is never hot-switched.
-	# Runtime effect systems read the quality values from this autoload.
 
 func _apply_display() -> void:
 	if not is_inside_tree():
