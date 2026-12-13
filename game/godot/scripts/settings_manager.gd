@@ -124,6 +124,10 @@ func apply_all() -> void:
 	_apply_display()
 	_apply_audio()
 	Engine.max_fps = int(values.get("fps_limit", 120))
+	var deadzone := clampf(float(values.get("controller_deadzone", 0.18)), 0.05, 0.5)
+	for action in ["move_left", "move_right", "move_up", "move_down"]:
+		if InputMap.has_action(action):
+			InputMap.action_set_deadzone(action, deadzone)
 	# Rendering API/renderer changes are startup-only in Godot. The selected
 	# preference is persisted and shown in the UI; it is never hot-switched.
 	# Runtime effect systems read the quality values from this autoload.
