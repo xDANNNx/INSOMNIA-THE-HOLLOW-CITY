@@ -1,6 +1,6 @@
 # INSOMNIA: THE HOLLOW CITY
 
-**حالة المشروع:** نموذج HTML5 أولي للفصل الأول قيد التطوير (لغز أدلة واستنتاج، دليل اختياري، حوار Maya متغير، وتحكم Keyboard/Mouse/Touch/Gamepad تجريبي)، مع وثائق تصميم وأنظمة معتمدة. لا يحتوي المستودع بعد على نسخة لعبة مكتملة أو ملف Construct 3 صالح للتشغيل.
+**حالة المشروع:** نموذج HTML5 أولي للفصل الأول قيد التطوير (لغز أدلة واستنتاج، دليل اختياري، حوار Maya متغير، حفظ/استعادة بإصدار بيانات، وتحكم Keyboard/Mouse/Touch/Gamepad تجريبي)، مع وثائق تصميم وأنظمة معتمدة. لا يحتوي المستودع بعد على نسخة لعبة مكتملة أو ملف Construct 3 صالح للتشغيل.
 
 لعبة تشويق نفسي وتسلل ثنائية الأبعاد بمنظور علوي مائل، تدور حول Alex في مدينة كئيبة تتغير مع تصاعد الأرق.
 
@@ -29,6 +29,8 @@
 - [Module 5 — الاستكشاف والغموض دون Hints](docs/MODULE_05_DISCOVERY_FIRST_GAMEPLAY.md)
 - [Module 6 — الحوارات والاختيارات والألغاز](docs/MODULE_06_PUZZLES_DIALOGUE_AND_CHOICES.md)
 - [Module 7 — تنفيذ لغز الفصل الأول وتبعات الاختيارات](docs/MODULE_07_CH01_PUZZLE_IMPLEMENTATION.md)
+- [Module 8 — نظام الحفظ والاستعادة](docs/MODULE_08_SAVE_SYSTEM.md)
+- [Save Schema v1](data/save_schema_v1.json)
 - [استراتيجية المنصات — Windows-first](docs/PLATFORM_STRATEGY.md)
 - [تصميم الألغاز والحوارات (JSON)](data/puzzles_and_dialogue_design.json)
 
