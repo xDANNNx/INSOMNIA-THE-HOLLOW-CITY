@@ -15,6 +15,7 @@
 ## هيكل المستودع
 - `docs/` — وثائق التصميم والمواصفات وخطة التطوير.
 - `prototype/chapter-01/` — نموذج HTML5 أولي للفصل الأول.
+- `prototype/chapter-02/` — نموذج HTML5 مستقل للفصل الثاني (لغز القواعد السبع).
 - `project/construct3/` — تعليمات وملفات مشروع Construct 3 عند إنشائها واختبارها.
 
 ## تنبيه
@@ -32,7 +33,10 @@
 - [Module 8 — نظام الحفظ والاستعادة](docs/MODULE_08_SAVE_SYSTEM.md)
 - [Module 9 — ملف الأدلة وفحص المستندات](docs/MODULE_09_EVIDENCE_CASE_FILE.md)
 - [تأثير التفاعل عند الاقتراب الشديد](docs/INTERACTION_PROXIMITY_FX.md)
-- [Module 10 — الفصل الثاني: القواعد السبع والاستثناء](docs/MODULE_10_CHAPTER_02_SEVEN_RULES.md)
+- [Module 10 — تصميم الفصل الثاني: القواعد السبع والاستثناء](docs/MODULE_10_CHAPTER_02_SEVEN_RULES.md)
+- [Module 11 — تنفيذ النموذج الأولي للفصل الثاني](docs/MODULE_11_CHAPTER_02_PROTOTYPE.md)
+- [فتح نموذج Chapter 02](prototype/chapter-02/index.html)
+- [بيانات لغز القواعد السبع](data/chapter_02_seven_rules.json)
 - [Save Schema v1](data/save_schema_v1.json)
 - [استراتيجية المنصات — Windows-first](docs/PLATFORM_STRATEGY.md)
 - [تصميم الألغاز والحوارات (JSON)](data/puzzles_and_dialogue_design.json)
