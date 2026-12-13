@@ -20,12 +20,20 @@
 | Crouch | Ctrl | قابل لإعادة التعيين | زر اختياري |
 | Pause | Esc | Menu | Pause button |
 
+## Rendering / GPU compatibility
+- Desktop target: Godot 4.4+ Forward+; Vulkan is preferred where supported, with Godot's Direct3D 12 fallback path on Windows.
+- Compatibility renderer uses OpenGL and is the broad-compatibility fallback; Windows Direct3D 11 translation requires an ANGLE-enabled build and is not a native Godot 4 renderer.
+- NVIDIA and AMD GPUs are supported through the graphics APIs their drivers expose; Intel integrated GPUs are eligible when they meet the renderer requirements.
+- Intel Core and AMD Ryzen CPUs use the same x86-64 build; no vendor-specific CPU branch is required.
+- Never expose an API as a live in-game switch unless the exported launcher/build can actually start with that driver.
+
 ## Windows UX
 - نافذة قابلة لتغيير الحجم، مع Fullscreen عند التصدير.
 - نسبة 16:9 مرجعية ودقة منطقية 640×360.
 - Keyboard focus للقوائم ودعم الماوس وGamepad.
 - عدم إظهار Touch controls على الكمبيوتر.
 - إعدادات للصوت وحجم النص وإعادة تعيين المفاتيح.
+- قوائم Options / Gameplay / Display / Graphics / Audio / Mouse & Keyboard / Controller.
 
 ## الهاتف والويب
 - إظهار Touch UI عند اكتشاف اللمس أو اختياره يدوياً.
