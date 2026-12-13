@@ -11,6 +11,7 @@
 `game/godot/project.godot`
 
 دليل المشروع: [game/godot/README.md](game/godot/README.md)  
+تنفيذ الشقة: [docs/GODOT_MODULE_01_CHAPTER_01_APARTMENT.md](docs/GODOT_MODULE_01_CHAPTER_01_APARTMENT.md)  
 خطة النقل: [docs/MIGRATION_TO_GODOT_4.md](docs/MIGRATION_TO_GODOT_4.md)
 
 ## ما أُنشئ في نواة Godot
@@ -19,6 +20,7 @@
 - Player Controller: حركة walk / sprint / crouch وإصدار أصوات خطوات مجردة.
 - Guard AI أولي: patrol / investigate / search / return، مع رؤية اتجاهية وLine of Sight.
 - تفاعل قريب مع قاعدة 28 وحدة.
+- مشهد الشقة في الفصل الأول: روتين الصباح، ظهور المرآة الخاطف، وعناصر تفاعل قريبة.
 - ContentDatabase لتحميل ملفات JSON الأصلية داخل مشروع Godot.
 - DialogueManager للحوارات والاختيارات وآثارها.
 - QuestManager لتتبع الأهداف والتقدم وحفظه.
