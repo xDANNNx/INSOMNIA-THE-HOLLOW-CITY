@@ -26,5 +26,7 @@
 - [فتح نموذج Chapter 01](prototype/chapter-01/index.html)
 - [تفاصيل Module 4](docs/MODULE_04_CHAPTER_01_VERTICAL_SLICE.md)
 - [Module 5 — الاستكشاف والغموض دون Hints](docs/MODULE_05_DISCOVERY_FIRST_GAMEPLAY.md)
+- [Module 6 — الحوارات والاختيارات والألغاز](docs/MODULE_06_PUZZLES_DIALOGUE_AND_CHOICES.md)
+- [تصميم الألغاز والحوارات (JSON)](data/puzzles_and_dialogue_design.json)
 
 > هذا النموذج معاينة HTML5 مستقلة، وليس مشروع Construct 3 بصيغة .c3p ولا يمثل اللعبة المكتملة.
