@@ -21,7 +21,9 @@ The canonical story and dialogue source remains `data/dialogue_and_quests.json`.
 
 Current status:
 - Settings interface labels have initial translations for all nine locales.
-- Narrative dialogue translation tables are not yet populated. Until each line is professionally translated and reviewed, the game preserves the canonical Arabic source line rather than pretending an untranslated line is localized.
+- English (`en`) is now populated for all 9 canonical dialogue groups and all 42 lines.
+- Simplified Chinese, Spanish, French, German, Russian, Japanese and Korean dialogue tables remain pending. Arabic remains the canonical source.
+- Until a locale's line is translated, the game preserves the canonical Arabic source line rather than pretending an untranslated line is localized.
 - Fonts with Arabic, Latin, Cyrillic, kana, Hangul and Simplified Chinese glyph coverage must be bundled and assigned as explicit font fallbacks before release exports. Do not rely on whichever fonts happen to be installed on a player's operating system.
 - UI clipping, line wrapping, punctuation, RTL mixed-script names and subtitle safe areas must be reviewed per locale.
 
@@ -46,7 +48,7 @@ The exact required recordings, speakers, dialogue IDs and source lines are liste
 
 ## Completion gates
 
-1. Translate every canonical dialogue line into all eight non-source locales and review terminology, character voice and narrative continuity.
+1. Complete and review the remaining seven non-source dialogue locales (Simplified Chinese, Spanish, French, German, Russian, Japanese and Korean), preserving dialogue IDs and zero-based line indices.
 2. Record and edit every required Arabic and English performance, then place the OGG files at the manifest paths.
 3. Bundle licensed font families/fallbacks for every script and test glyph coverage in exported Windows builds.
 4. Test interface switching, subtitle switching, RTL layout, voice selection, missing-file fallback, subtitle size and audio levels in an actual Godot runtime.
