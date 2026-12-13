@@ -1,6 +1,6 @@
 # INSOMNIA — Godot 4 project
 
-This is the new native game project. Open **this folder** in Godot 4 (Compatibility renderer).
+This is the new native game project. Open **this folder** in Godot 4.4 or newer. Desktop defaults to Forward+; mobile uses Compatibility as a fallback-oriented profile.
 
 ## First playable foundation
 - Boot scene: `scenes/chapter_01_apartment.tscn` (Chapter 01 apartment routine)
@@ -17,6 +17,9 @@ This is the new native game project. Open **this folder** in Godot 4 (Compatibil
 - Initial cover zones and a basic touch directional pad and interaction controls.
 - Close-range interactions with the established 28-unit design radius.
 - Chapter 01 apartment: morning routine quest, one-time mirror apparition, diegetic props and nearest-only interaction FX.
+- Persistent settings service: `scripts/settings_manager.gd` (`user://insomnia_settings.cfg`).
+- Settings menu: `scenes/settings_menu.tscn`, opened with Esc; categories include Options, Gameplay, Display, Graphics, Audio, Mouse & Keyboard and Controller.
+- Graphics presets Low / Medium / High / Ultra, display mode/resolution/VSync/FPS cap, audio sliders and keyboard rebinding.
 
 ## Controls
 - WASD / arrows: move
@@ -24,7 +27,8 @@ This is the new native game project. Open **this folder** in Godot 4 (Compatibil
 - Shift: sprint
 - Ctrl: crouch
 - I: case-file status
+- Esc: settings / pause menu
 - Ctrl+F5: save; Ctrl+F9: load
 
 ## Important
-This is the first migration foundation and a small systems test room, not the completed eight-chapter game. Existing HTML prototypes and canonical JSON/story documents remain in the repository as migration references. No final Windows/mobile export is claimed yet.
+This is the first migration foundation and a small systems test room, not the completed eight-chapter game. Existing HTML prototypes and canonical JSON/story documents remain in the repository as migration references. Graphics API selection is a startup/build-level preference, not a live renderer switch. Direct3D 12 is available to Forward+/Mobile on Godot 4.4+; Compatibility uses OpenGL, with Direct3D 11 translation only where an ANGLE-enabled build is provided. Several advanced graphics toggles are configuration hooks for effect systems still to be implemented. No final Windows/mobile export is claimed yet.
