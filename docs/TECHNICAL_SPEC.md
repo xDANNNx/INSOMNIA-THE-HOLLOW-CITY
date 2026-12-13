@@ -50,7 +50,8 @@ Insomnia، Trust_Maya، Influence_Kai، Suspicion_Vance، Clues_Collected، Aler
 - ملفات Low/Medium/High/Ultra تتحكم بقيم جودة الإضاءة والظلال والمؤثرات والجسيمات.
 - Resolution، Window Mode، VSync، FPS cap، ومستويات الصوت تطبق عبر خدمات Godot.
 - Graphics API/Renderer اختيار بدء تشغيل/build؛ لا يمكن تبديله أثناء التشغيل.
-- إعدادات التأثيرات المتقدمة تبقى hooks حتى اكتمال أنظمة المؤثرات الفعلية.
+- SettingsManager يطبق ملفات الجودة على `GPUParticles2D` و`CPUParticles2D` و`Light2D`، وعلى مجموعات `insomnia_ambient_effects` و`insomnia_post_processing`.
+- لا تزال المشاهد الحالية تفتقر إلى معظم مؤثرات الإضاءة والجسيمات النهائية؛ ربط العقد لا يعني أن المؤثرات الفنية نفسها اكتملت.
 
 ## معايير القبول
 - لا تزيد سرعة الحركة القطرية.
