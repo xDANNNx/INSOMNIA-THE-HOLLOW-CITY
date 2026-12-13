@@ -96,6 +96,7 @@ func advance() -> void:
 	_render_line()
 
 func close() -> void:
+	VoiceManager.stop_voice()
 	_panel.visible = false
 	_active_dialogue.clear()
 	_active_choice.clear()
@@ -108,6 +109,8 @@ func _render_line() -> void:
 		return
 	var line: Dictionary = lines[_line_index]
 	_speaker.text = str(line.get("speaker", ""))
+	_body.visible = bool(SettingsManager.get_setting("subtitles", true))
+	_body.add_theme_font_size_override("normal_font_size", roundi(16.0 * float(SettingsManager.get_setting("subtitle_size", 100)) / 100.0))
 	_body.text = LocalizationManager.get_dialogue_text(str(_active_dialogue.get("id", "")), _line_index, str(line.get("text", "")))
 	VoiceManager.play_dialogue_line(str(_active_dialogue.get("id", "")), _line_index, str(line.get("speaker", "")))
 
