@@ -14,13 +14,13 @@
 <script>
 (()=>{'use strict';
 const FALLBACK={schema_version:"1.0.0",chapter_id:"chapter_02",interaction_radius:28,fragments:[
-{id:"rule_01",title:"Fragment I",rule:"No one stands above the circle.",placement:1},
-{id:"rule_02",title:"Fragment II",rule:"A debt shared is a debt endured.",placement:2},
-{id:"rule_03",title:"Fragment III",rule:"Keep the names of the forgotten.",placement:3},
-{id:"rule_04",title:"Fragment IV",rule:"Never trade a brother's silence.",placement:4},
-{id:"rule_05",title:"Fragment V",rule:"The city hears what the walls conceal.",placement:5},
-{id:"rule_06",title:"Fragment VI",rule:"No promise survives an empty hand.",placement:6},
-{id:"rule_07",title:"Fragment VII",rule:"When one doubts the path, silence them before the next step.",placement:7,rewritten:true,older_wording:"When one doubts the path, hear them before the next step."}],
+{id:"rule_01",title:"Fragment I",rule:"No one stands above the circle.",left_edge:"cut_a",right_edge:"cut_b",placement:1},
+{id:"rule_02",title:"Fragment II",rule:"A debt shared is a debt endured.",left_edge:"cut_b",right_edge:"cut_c",placement:2},
+{id:"rule_03",title:"Fragment III",rule:"Keep the names of the forgotten.",left_edge:"cut_c",right_edge:"cut_d",placement:3},
+{id:"rule_04",title:"Fragment IV",rule:"Never trade a brother's silence.",left_edge:"cut_d",right_edge:"cut_e",placement:4},
+{id:"rule_05",title:"Fragment V",rule:"The city hears what the walls conceal.",left_edge:"cut_e",right_edge:"cut_f",placement:5},
+{id:"rule_06",title:"Fragment VI",rule:"No promise survives an empty hand.",left_edge:"cut_f",right_edge:"cut_g",placement:6},
+{id:"rule_07",title:"Fragment VII",rule:"When one doubts the path, silence them before the next step.",left_edge:"cut_g",right_edge:"cut_h",placement:7,rewritten:true,older_wording:"When one doubts the path, hear them before the next step."}],
 sources:{
 noticeboard:{observation:"Six fragments share the same paper stock and pin spacing. The torn edges carry shallow impressions."},
 locker:{observation:"Graphite dust is fresh around the seventh fragment. A pressure mark beneath it preserves a different sentence."},
@@ -55,7 +55,8 @@ if(o.id==='board'){openBoard();return}
 if(o.id==='marcus'){if(state.ledgerRead&&state.lockerRead){state.marcusDoubt=true;showDialogue(DATA.dialogue.marcus_evidence)}else showDialogue(DATA.dialogue.marcus_guarded);return}}
 function openBoard(){$('board').style.display='block';renderBoard()}
 function closeBoard(){$('board').style.display='none';selectedFragment=''}
-function renderBoard(){const grid=$('boardGrid'),pool=$('fragmentPool');grid.innerHTML='';pool.innerHTML='';state.slots.forEach((id,i)=>{const f=DATA.fragments.find(x=>x.id===id),b=document.createElement('button');b.className='slot';b.dataset.slot=i;b.innerHTML='<small>POSITION '+(i+1)+'</small>'+(f?f.title:'EMPTY');if(selectedFragment&&id===selectedFragment)b.classList.add('selected');grid.appendChild(b)});DATA.fragments.filter(f=>state.inspected.includes(f.id)).forEach(f=>{const b=document.createElement('button');b.className='fragment'+(selectedFragment===f.id?' selected':'');b.dataset.fragment=f.id;b.textContent=f.title+(state.slots.includes(f.id)?' · PLACED':'');pool.appendChild(b)})}
+function edgeGlyph(id){return ({cut_a:'⌜',cut_b:'⌞',cut_c:'⌝',cut_d:'⌟',cut_e:'⊂',cut_f:'⊃',cut_g:'⊏',cut_h:'⊐'})[id]||'·'}
+function renderBoard(){const grid=$('boardGrid'),pool=$('fragmentPool');grid.innerHTML='';pool.innerHTML='';state.slots.forEach((id,i)=>{const f=DATA.fragments.find(x=>x.id===id),b=document.createElement('button');b.className='slot';b.dataset.slot=i;b.innerHTML='<small>POSITION '+(i+1)+'</small>'+(f?edgeGlyph(f.left_edge)+'　'+f.title+'　'+edgeGlyph(f.right_edge):'EMPTY');if(selectedFragment&&id===selectedFragment)b.classList.add('selected');grid.appendChild(b)});DATA.fragments.filter(f=>state.inspected.includes(f.id)).forEach(f=>{const b=document.createElement('button');b.className='fragment'+(selectedFragment===f.id?' selected':'');b.dataset.fragment=f.id;b.innerHTML='<small>'+edgeGlyph(f.left_edge)+'　　'+edgeGlyph(f.right_edge)+'</small>'+f.title+(state.slots.includes(f.id)?' · PLACED':'');pool.appendChild(b)})}
 function chooseFragment(id){selectedFragment=id;renderBoard()}
 function compareBoard(){const expected=DATA.fragments.slice().sort((a,b)=>a.placement-b.placement).map(f=>f.id);return state.slots.every((id,i)=>id===expected[i])}
 function recordInsight(){if(state.insightRecorded)return;state.insightRecorded=true;toast('Alex keeps the reconstructed page in the case file.');save(true)}
