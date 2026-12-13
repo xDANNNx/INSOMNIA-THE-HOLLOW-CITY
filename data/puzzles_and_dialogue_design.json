@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0.0",
+  "project": "INSOMNIA: THE HOLLOW CITY",
+  "source_of_truth": "docs/STORY_BIBLE.md",
+  "design_contract": {
+    "no_direct_hints": true,
+    "no_waypoints": true,
+    "no_glowing_solution_markers": true,
+    "clues_must_be_diegetic": true,
+    "critical_puzzles_require_independent_clue_channels": 2,
+    "optional_puzzles_may_be_missed": true,
+    "no_pixel_perfect_interactions": true,
+    "solutions_never_depend_on_random_guessing": true
+  },
+  "puzzle_systems": {
+    "clue_channels": [
+      "visual",
+      "audio",
+      "document",
+      "behavior",
+      "spatial",
+      "dialogue"
+    ],
+    "failure_policy": "Failure changes time, noise, suspicion, access, or NPC attitude; never produces a scolding hint or permanently blocks the main story.",
+    "journal_policy": "The journal stores exact observations and player annotations only. It never combines clues or proposes a solution.",
+    "accessibility": "Offer adjustable contrast, text size, audio subtitle transcription, and optional puzzle-input simplification without revealing answers."
+  },
+  "puzzles": [
+    {
+      "id": "CH01_PZ01",
+      "chapter": 1,
+      "title": "The Clean Report",
+      "location": "OmniCorp — claims archive",
+      "type": "documentary_deduction",
+      "narrative_purpose": "Expose the gap between Henderson's polished report and the contaminated water evidence; make the report choice feel informed rather than arbitrary.",
+      "player_facing_setup": "Three physical records are present: a laboratory sample slip, a shift log, and the final incident report. Their dates and wording do not agree.",
+      "clue_chain": [
+        {
+          "source": "sample_slip",
+          "channel": "document",
+          "observation": "The sample was logged after the factory's official shutdown time."
+        },
+        {
+          "source": "shift_log",
+          "channel": "document",
+          "observation": "A maintenance crew remained inside after the recorded shutdown."
+        },
+        {
+          "source": "incident_report",
+          "channel": "document",
+          "observation": "The report claims the site was empty before the sample was taken."
+        },
+        {
+          "source": "printer_tray",
+          "channel": "visual",
+          "observation": "A discarded draft contains a corrected timestamp beneath a fresh page."
+        }
+      ],
+      "reasoning": "Compare the timeline across independent records; identify that the report's timeline cannot be true.",
+      "interaction": "The player can arrange the records on a desk or leave them in place and inspect them. No combination UI announces correctness.",
+      "outcome": "Unlocks a more specific, evidence-based dialogue response to Henderson and records an optional clue. The canonical forged/refused decision remains intact.",
+      "failure": "Submitting an unsupported accusation makes Henderson defensive and may raise later suspicion; the player can revisit the records before leaving.",
+      "optional": false,
+      "solution_internal": "The maintenance shift proves the facility was active after the claimed shutdown; the final report was altered to hide that overlap."
+    },
+    {
+      "id": "CH02_PZ01",
+      "chapter": 2,
+      "title": "Seven Rules, One Exception",
+      "location": "The basement — old bar service corridor",
+      "type": "environmental_pattern",
+      "narrative_purpose": "Introduce the group's rules as social control and foreshadow that Kai's doctrine contains a contradiction.",
+      "player_facing_setup": "Seven handwritten rule fragments are scattered between a noticeboard, a locker, a table and a torn ledger. One fragment has been rewritten in a different hand.",
+      "clue_chain": [
+        {
+          "source": "noticeboard",
+          "channel": "visual",
+          "observation": "Six rules share the same paper stock and pin pattern."
+        },
+        {
+          "source": "ledger",
+          "channel": "document",
+          "observation": "A seventh rule appears in an older ledger entry with different wording."
+        },
+        {
+          "source": "locker",
+          "channel": "visual",
+          "observation": "The rewritten fragment has fresh graphite and a pressure mark from writing on the sheet beneath it."
+        },
+        {
+          "source": "Marcus",
+          "channel": "behavior",
+          "observation": "Marcus avoids reading the final line aloud."
+        }
+      ],
+      "reasoning": "Reconstruct the original order from matching torn edges and paper impressions, then notice the changed final rule.",
+      "interaction": "Physical fragments can be rotated and placed on a board. Incorrect arrangements remain possible and can be revised.",
+      "outcome": "Optional insight into Marcus's doubts; later dialogue can acknowledge that Alex noticed the contradiction.",
+      "failure": "No hard fail. Leaving the board incomplete simply means the player misses this optional context.",
+      "optional": true,
+      "solution_internal": "The original seventh rule was altered after Kai's instruction; the organization is already changing its doctrine to justify obedience."
+    },
+    {
+      "id": "CH03_PZ01",
+      "chapter": 3,
+      "title": "The Empty Platform",
+      "location": "Abandoned freight metro tunnel",
+      "type": "audio_spatial_navigation",
+      "narrative_purpose": "Turn Alex's memory gaps into a playable uncertainty while teaching players to read the city through sound rather than map markers.",
+      "player_facing_setup": "The tunnel has three branches, old platform signage, a damaged public-address speaker, and intermittent train echoes.",
+      "clue_chain": [
+        {
+          "source": "platform_signs",
+          "channel": "visual",
+          "observation": "Two signs point to destinations that were removed from the current route map."
+        },
+        {
+          "source": "speaker",
+          "channel": "audio",
+          "observation": "A repeating announcement loses one word at the same point each cycle."
+        },
+        {
+          "source": "wall_marks",
+          "channel": "visual",
+          "observation": "Fresh ash smears appear only on the branch whose floor carries recent footprints."
+        },
+        {
+          "source": "echo",
+          "channel": "audio",
+          "observation": "The correct branch returns a short metallic echo; the dead-end absorbs the sound."
+        }
+      ],
+      "reasoning": "Combine the surviving station information with the recurring announcement and physical signs of recent passage.",
+      "interaction": "The player can pause and listen, inspect signage, and test the branches. The route is not shown on a minimap.",
+      "outcome": "Correct route preserves time and reduces the chance of a pursuit escalation; a wrong route creates a short search encounter, not a reset.",
+      "failure": "Wrong turns cost time and increase pressure, but the player can backtrack using remembered environmental evidence.",
+      "optional": false,
+      "solution_internal": "The route with fresh ash and the matching announcement fragment leads toward the disused maintenance exit."
+    },
+    {
+      "id": "CH04_PZ01",
+      "chapter": 4,
+      "title": "The Patient Who Wasn't There",
+      "location": "Dr. Cross's abandoned office archive",
+      "type": "chronology_and_identity",
+      "narrative_purpose": "Let the player independently approach the truth about Kai without revealing it before Cross's canonical confession.",
+      "player_facing_setup": "A drawer contains appointment cards, a session cassette index, and a pharmacy receipt. Several entries appear to refer to different patients but share a repeated administrative anomaly.",
+      "clue_chain": [
+        {
+          "source": "appointment_cards",
+          "channel": "document",
+          "observation": "The same appointment slot is booked twice under different initials."
+        },
+        {
+          "source": "cassette_index",
+          "channel": "document",
+          "observation": "One recording is indexed as a dialogue session but lists only one microphone channel."
+        },
+        {
+          "source": "pharmacy_receipt",
+          "channel": "document",
+          "observation": "A medication purchase is signed by Alex, not by a second patient."
+        },
+        {
+          "source": "office_mirror",
+          "channel": "visual",
+          "observation": "The player's reflection is alone even while the audio track contains two voices."
+        }
+      ],
+      "reasoning": "Build a timeline and compare who is physically documented with who is heard in the recordings.",
+      "interaction": "A corkboard lets players connect records with thread; it accepts incomplete theories and stores the player's own links.",
+      "outcome": "Optional evidence strengthens Maya's later explanation and can unlock a more grounded response to Cross.",
+      "failure": "An incorrect theory remains in the journal as an unconfirmed note; it does not alter the canonical reveal.",
+      "optional": true,
+      "solution_internal": "The records consistently document Alex alone. The second voice exists in recordings but has no independent patient identity."
+    },
+    {
+      "id": "CH05_PZ01",
+      "chapter": 5,
+      "title": "Three Silent Stations",
+      "location": "Emergency infrastructure network",
+      "type": "abstract_signal_routing",
+      "narrative_purpose": "Make the Zero Day threat feel like a city-wide system rather than a generic keypad; test observation under time pressure.",
+      "player_facing_setup": "Three fictional control consoles show incomplete line diagrams, maintenance labels, and different status rhythms. The puzzle is an abstract game interface, not a real-world device procedure.",
+      "clue_chain": [
+        {
+          "source": "maintenance_diagram",
+          "channel": "document",
+          "observation": "The printed diagram identifies which station reports status to another."
+        },
+        {
+          "source": "console_lights",
+          "channel": "visual",
+          "observation": "A repeating pulse pattern shows which line is currently acknowledged."
+        },
+        {
+          "source": "technician_note",
+          "channel": "document",
+          "observation": "A handwritten note records the order in which the network was last tested."
+        },
+        {
+          "source": "station_audio",
+          "channel": "audio",
+          "observation": "A confirmation tone is heard only when the displayed status agrees with the note."
+        }
+      ],
+      "reasoning": "Reconstruct the fictional network's dependency order and align the three status displays with the evidence.",
+      "interaction": "A tactile signal-routing board with abstract nodes and no real electrical or explosive instructions.",
+      "outcome": "Success disables one fictional network stage and preserves time for the next location.",
+      "failure": "Incorrect configurations trigger a loud fault tone, increase pursuit pressure, and reset only the current board.",
+      "optional": false,
+      "solution_internal": "The stations must be acknowledged in the dependency order recorded in the maintenance diagram; the exact order is derived from the in-game documents."
+    },
+    {
+      "id": "CH06_PZ01",
+      "chapter": 6,
+      "title": "The Room That Remembers",
+      "location": "Project Ash basement",
+      "type": "social_deduction_and_environment",
+      "narrative_purpose": "Show that the organization has absorbed Alex's language and rituals; let the player find a route through a hostile crowd using observation.",
+      "player_facing_setup": "The basement has rearranged furniture, a roster, a torn speech draft, and members repeating phrases from earlier chapters.",
+      "clue_chain": [
+        {
+          "source": "roster",
+          "channel": "document",
+          "observation": "Several members have been assigned positions that contradict their stated duties."
+        },
+        {
+          "source": "speech_draft",
+          "channel": "document",
+          "observation": "The draft contains a phrase Alex remembers saying, but the handwriting is unfamiliar."
+        },
+        {
+          "source": "members",
+          "channel": "behavior",
+          "observation": "Two members repeat the same line with identical pauses, as if following a rehearsed cue."
+        },
+        {
+          "source": "furniture",
+          "channel": "spatial",
+          "observation": "A narrow passage is left open behind the seat reserved for the absent leader."
+        }
+      ],
+      "reasoning": "Notice the crowd's rehearsed behavior and compare it with the roster and room arrangement to infer the least watched route.",
+      "interaction": "The player can observe, wait for a repeated behavior cycle, or attempt to cross at a risky moment.",
+      "outcome": "A careful route avoids an extra combat wave and preserves the secret-ending stealth condition if no detection occurs.",
+      "failure": "Detection starts a combat encounter but does not remove the main story route.",
+      "optional": false,
+      "solution_internal": "The crowd is performing a ritual around an empty leader's seat; the least watched passage is behind that seat."
+    },
+    {
+      "id": "CH07_PZ01",
+      "chapter": 7,
+      "title": "Forty Floors of Paper",
+      "location": "OmniCorp Tower — records and service floors",
+      "type": "document_order_and_route",
+      "narrative_purpose": "Make the climb through the tower a reconstruction of the cover-up, not a sequence of arbitrary locked doors.",
+      "player_facing_setup": "Service access is interrupted. The player finds maintenance logs, evacuation notices, and incident reports from different floors.",
+      "clue_chain": [
+        {
+          "source": "maintenance_logs",
+          "channel": "document",
+          "observation": "A service lift was repeatedly taken out of operation on floors linked to the incident reports."
+        },
+        {
+          "source": "evacuation_notices",
+          "channel": "document",
+          "observation": "The official evacuation sequence contradicts the times recorded by the building staff."
+        },
+        {
+          "source": "stairwell",
+          "channel": "spatial",
+          "observation": "Wear on the handrail and dust on the landings show which route has been used recently."
+        },
+        {
+          "source": "intercom",
+          "channel": "audio",
+          "observation": "A damaged announcement repeats one floor number that does not appear in the official report."
+        }
+      ],
+      "reasoning": "Reconstruct the true sequence of the building's emergency response and identify the service route that was concealed.",
+      "interaction": "Arrange incident records on a wall map, then physically navigate the discovered route. The map contains no player marker.",
+      "outcome": "A correct reconstruction provides a quieter route and additional context for the Vance confrontation.",
+      "failure": "The player may take a longer stair route and face added pressure; no softlock.",
+      "optional": false,
+      "solution_internal": "The discrepancies identify the unreported service-floor connection; the route is inferred from logs, wear patterns, and the intercom fragment."
+    },
+    {
+      "id": "CH08_PZ01",
+      "chapter": 8,
+      "title": "The Mirror Has No Second Shadow",
+      "location": "OmniCorp Tower — control room",
+      "type": "perception_and_memory_reconstruction",
+      "narrative_purpose": "Turn the final reveal into a culmination of details the player has learned, not a final arbitrary code.",
+      "player_facing_setup": "Several camera feeds, audio channels, and reflective surfaces show subtly different versions of the same moments from earlier chapters.",
+      "clue_chain": [
+        {
+          "source": "camera_feeds",
+          "channel": "visual",
+          "observation": "Every recording shows Alex alone in spaces where the player remembers Kai standing."
+        },
+        {
+          "source": "audio_channels",
+          "channel": "audio",
+          "observation": "The second voice has no independent room position and follows Alex's movements."
+        },
+        {
+          "source": "mirror_wall",
+          "channel": "visual",
+          "observation": "The reflection reproduces Alex's gestures with a slight delay, then resolves into one figure."
+        },
+        {
+          "source": "collected_evidence",
+          "channel": "memory",
+          "observation": "Earlier documents and observations can be revisited; the player recognizes repeated contradictions."
+        }
+      ],
+      "reasoning": "Select and arrange the earlier observations that contradict Kai's physical existence. The final interaction is an act of recognition, not a keypad code.",
+      "interaction": "A memory wall lets the player place previously discovered evidence beside matching camera moments. Missing optional clues can be replaced by the mandatory evidence found in the control room.",
+      "outcome": "The scene preserves the canonical Kai reveal and supports the ending decision without changing the three established endings.",
+      "failure": "An incomplete reconstruction causes the scene to pause on unresolved footage; the player can inspect the room again. No random guessing.",
+      "optional": false,
+      "solution_internal": "Kai has no independent physical presence; Alex's actions, voice, and reflection account for every apparent interaction."
+    }
+  ],
+  "dialogue_design": {
+    "principles": [
+      "Subtext over exposition: characters avoid saying what they know when fear, shame, or self-interest gives them a reason.",
+      "Silence is a valid response and can reveal more than a spoken line.",
+      "Choices express motive and method, not a visible good/evil score.",
+      "NPCs remember specific evidence and prior behavior, not just a single global relationship number.",
+      "Contradictions persist until the player has enough evidence to challenge them."
+    ],
+    "choice_types": [
+      "speak",
+      "stay_silent",
+      "deflect",
+      "confront_with_evidence",
+      "lie",
+      "admit_uncertainty",
+      "observe_before_answering"
+    ],
+    "consequence_dimensions": [
+      "relationship",
+      "access",
+      "evidence_integrity",
+      "suspicion",
+      "kai_influence",
+      "future_dialogue",
+      "scene_timing"
+    ],
+    "presentation": "No consequence popups such as +5 trust. Convey changes through changed posture, delayed replies, withheld information, altered routines, and later callbacks."
+  }
+}
