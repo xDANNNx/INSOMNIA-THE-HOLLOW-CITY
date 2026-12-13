@@ -91,6 +91,7 @@ func _update_vision(delta: float) -> void:
 		suspicion = maxf(0.0, suspicion - delta * 13.0)
 	if suspicion >= 100.0:
 		alert_count += 1
+		GameState.set_value("Alerts", int(GameState.values["Alerts"]) + 1)
 		suspicion = 55.0
 		player.global_position = Vector2(74, 292)
 
