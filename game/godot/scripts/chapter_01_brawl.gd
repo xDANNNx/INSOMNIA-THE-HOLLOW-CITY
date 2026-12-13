@@ -21,6 +21,9 @@ var kai_strike_flash := 0.0
 var successful_dodge := false
 var finished := false
 var hit_count := 0
+var punch_fx := 0.0
+var block_fx := 0.0
+var dodge_fx := 0.0
 
 func _ready() -> void:
 	QuestManager.start_quest("Q01_TUTORIAL_BRAWL")
@@ -35,6 +38,9 @@ func _process(delta: float) -> void:
 	status_timer = maxf(0.0, status_timer - delta)
 	dodge_window = maxf(0.0, dodge_window - delta)
 	kai_strike_flash = maxf(0.0, kai_strike_flash - delta)
+	punch_fx = maxf(0.0, punch_fx - delta)
+	block_fx = maxf(0.0, block_fx - delta)
+	dodge_fx = maxf(0.0, dodge_fx - delta)
 	if status_label:
 		status_label.visible = status_timer > 0.0
 	if not finished:
@@ -83,14 +89,17 @@ func _build_hud() -> void:
 func _read_combat_input() -> void:
 	if Input.is_action_just_pressed("attack") and not punched:
 		punched = true
+		punch_fx = 0.24
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_punch")
 		_show_status("Punch registered. Kai barely moves.")
 	if Input.is_action_just_pressed("block") and not blocked:
 		blocked = true
+		block_fx = 0.9
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_block")
 		_show_status("Block held. Keep your guard up.")
 	if Input.is_action_just_pressed("dodge") and not dodged:
 		dodged = true
+		dodge_fx = 0.42
 		dodge_window = 0.85
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_dodge")
 		_show_status("Dodge. Move before the strike lands.")
@@ -141,6 +150,16 @@ func _draw() -> void:
 		draw_line(Vector2(x, 38), Vector2(x - 22, 310), Color("#34454A", 0.8), 1.0)
 	draw_rect(Rect2(30, 40, 580, 6), PALETTE.shadow)
 	draw_rect(Rect2(30, 304, 580, 6), PALETTE.shadow)
+	# Alex action effects: sharp, short-lived pixel strokes, never screen-filling.
+	if punch_fx > 0.0:
+		draw_line(Vector2(204, 238), Vector2(248, 226), Color("#D8E2DC", minf(1.0, punch_fx * 5.0)), 3.0)
+		draw_line(Vector2(244, 220), Vector2(252, 232), PALETTE.mid, 2.0)
+	if block_fx > 0.0:
+		draw_arc(Vector2(196, 236), 27.0, -1.1, 1.1, 12, Color("#9DB4C0", minf(0.9, block_fx)), 2.0)
+		draw_line(Vector2(210, 218), Vector2(225, 230), PALETTE.light, 2.0)
+	if dodge_fx > 0.0:
+		draw_rect(Rect2(176, 236, 12, 24), Color("#9DB4C0", dodge_fx * 0.28))
+		draw_line(Vector2(190, 246), Vector2(168, 260), Color("#D8E2DC", dodge_fx), 2.0)
 	# Kai's silhouette.
 	draw_rect(Rect2(424, 246, 20, 8), Color("#182326"))
 	draw_rect(Rect2(428, 220, 12, 28), PALETTE.deep)
