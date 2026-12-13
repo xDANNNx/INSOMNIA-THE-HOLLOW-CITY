@@ -1,0 +1,31 @@
+extends Node
+## Plays localized character voice assets when the matching recorded file exists.
+## Missing voice files intentionally fall back to subtitles without interrupting play.
+
+var _player: AudioStreamPlayer
+
+func _ready() -> void:
+	_player = AudioStreamPlayer.new()
+	_player.bus = "Dialogue"
+	add_child(_player)
+
+func play_dialogue_line(dialogue_id: String, line_index: int, speaker: String) -> bool:
+	if _player.playing:
+		_player.stop()
+	var language := LocalizationManager.get_voice_language()
+	var path := "res://audio/voice/%s/%s/%s_%02d.ogg" % [language, _safe_speaker(speaker), dialogue_id.to_lower(), line_index + 1]
+	if not ResourceLoader.exists(path):
+		return false
+	var stream: Resource = load(path)
+	if not stream is AudioStream:
+		return false
+	_player.stream = stream
+	_player.play()
+	return true
+
+func stop_voice() -> void:
+	if _player != null and _player.playing:
+		_player.stop()
+
+func _safe_speaker(speaker: String) -> String:
+	return speaker.strip_edges().to_lower().replace(" ", "_")
