@@ -13,6 +13,8 @@ var record: Interactable
 var status_text := "WASD / Arrows · E Interact · Shift Sprint · Ctrl Crouch"
 var _message_timer := 0.0
 var touch_layer: CanvasLayer
+var alert_message := ""
+var alert_message_timer := 0.0
 
 func _ready() -> void:
 	_build_room()
@@ -25,6 +27,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_message_timer = maxf(0.0, _message_timer - delta)
+	alert_message_timer = maxf(0.0, alert_message_timer - delta)
 	if Input.is_action_just_pressed("interact"):
 		_try_interact()
 	if Input.is_action_just_pressed("case_file"):
@@ -94,6 +97,7 @@ func _build_guard() -> void:
 	guard.add_child(collision)
 	add_child(guard)
 	guard.set_player(player)
+	guard.alert_triggered.connect(_on_guard_alert)
 
 func _build_record() -> void:
 	record = Interactable.new()
@@ -145,6 +149,8 @@ func _build_touch_controls() -> void:
 	_add_touch_action(root, "↑", "move_up", Vector2(56, 220), Vector2(42, 42))
 	_add_touch_action(root, "↓", "move_down", Vector2(56, 312), Vector2(42, 42))
 	_add_touch_action(root, "E", "interact", Vector2(548, 280), Vector2(64, 64))
+	_add_touch_action(root, "RUN", "sprint", Vector2(500, 208), Vector2(54, 42))
+	_add_touch_action(root, "HIDE", "crouch", Vector2(500, 254), Vector2(54, 42))
 
 func _add_touch_action(root: Control, caption: String, action_name: String, at: Vector2, button_size: Vector2) -> void:
 	var button := Button.new()
@@ -160,6 +166,11 @@ func _add_touch_action(root: Control, caption: String, action_name: String, at: 
 	button.button_down.connect(func(): Input.action_press(action_name))
 	button.button_up.connect(func(): Input.action_release(action_name))
 	root.add_child(button)
+
+func _on_guard_alert(alert_total: int) -> void:
+	alert_message = "DETECTED  ·  ALERT %02d" % alert_total
+	alert_message_timer = 3.0
+	_show_message("The guard has your position. Break line of sight and hide.")
 
 func _on_player_noise(source: Vector2, radius: float) -> void:
 	guard.hear_noise(source, radius)
@@ -185,7 +196,15 @@ func _draw() -> void:
 	draw_rect(Rect2(478, 270, 62, 35), Color("#43565D"))
 	draw_rect(Rect2(254, 282, 52, 30), Color("#43565D"))
 	draw_string(ThemeDB.fallback_font, Vector2(42, 48), "OMNICORP  /  RECORDS LEVEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(42, 62), "SUSPICION  %02d%%     ALERTS  %02d" % [roundi(guard.suspicion) if guard else 0, guard.alert_count if guard else 0], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	draw_string(ThemeDB.fallback_font, Vector2(42, 62), "GUARD  %s     ALERTS  %02d" % [guard.get_state_label() if guard else "—", guard.alert_count if guard else 0], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	var suspicion_value := guard.suspicion if guard else 0.0
+	draw_rect(Rect2(460, 42, 142, 8), Color("#182326"))
+	draw_rect(Rect2(460, 42, 142 * suspicion_value / 100.0, 8), Color("#C97863") if suspicion_value >= 65.0 else Color("#D8B36A"))
+	draw_rect(Rect2(460, 42, 142, 8), PALETTE.mid, false, 1.0)
+	draw_string(ThemeDB.fallback_font, Vector2(460, 36), "SUSPICION %02d%%" % roundi(suspicion_value), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PALETTE.light)
+	if alert_message_timer > 0.0:
+		draw_rect(Rect2(190, 78, 260, 22), Color("#3A2020", 0.92))
+		draw_string(ThemeDB.fallback_font, Vector2(202, 93), alert_message, HORIZONTAL_ALIGNMENT_LEFT, 240, 9, Color("#F0B6A7"))
 	if _message_timer > 0.0 and not status_text.is_empty():
 		draw_rect(Rect2(18, 310, 604, 34), Color("#182326"))
 		draw_rect(Rect2(18, 310, 604, 34), PALETTE.mid, false, 1.0)
