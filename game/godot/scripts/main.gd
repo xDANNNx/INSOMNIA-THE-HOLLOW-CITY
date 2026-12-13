@@ -140,11 +140,11 @@ func _build_touch_controls() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.visible = DisplayServer.is_touchscreen_available()
 	touch_layer.add_child(root)
-	_add_touch_action(root, "←", "move_left", Vector2(18, 286), Vector2(46, 46))
-	_add_touch_action(root, "→", "move_right", Vector2(112, 286), Vector2(46, 46))
-	_add_touch_action(root, "↑", "move_up", Vector2(65, 240), Vector2(46, 46))
-	_add_touch_action(root, "↓", "move_down", Vector2(65, 332), Vector2(46, 46))
-	_add_touch_action(root, "E", "interact", Vector2(548, 286), Vector2(70, 70))
+	_add_touch_action(root, "←", "move_left", Vector2(10, 266), Vector2(42, 42))
+	_add_touch_action(root, "→", "move_right", Vector2(102, 266), Vector2(42, 42))
+	_add_touch_action(root, "↑", "move_up", Vector2(56, 220), Vector2(42, 42))
+	_add_touch_action(root, "↓", "move_down", Vector2(56, 312), Vector2(42, 42))
+	_add_touch_action(root, "E", "interact", Vector2(548, 280), Vector2(64, 64))
 
 func _add_touch_action(root: Control, caption: String, action_name: String, at: Vector2, button_size: Vector2) -> void:
 	var button := Button.new()
