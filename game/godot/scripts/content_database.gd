@@ -14,7 +14,7 @@ func _ready() -> void:
 	ok = _load_json("res://data/puzzles_and_dialogue_design.json", puzzle_design) and ok
 	ok = _load_json("res://data/chapter_02_seven_rules.json", chapter_02) and ok
 	ok = _load_json("res://data/save_schema_v1.json", save_schema) and ok
-\tok = _load_json("res://data/save_schema_godot_v1.json", godot_save_schema) and ok
+	ok = _load_json("res://data/save_schema_godot_v1.json", godot_save_schema) and ok
 	loaded = ok
 
 func _load_json(path: String, target: Dictionary) -> bool:
