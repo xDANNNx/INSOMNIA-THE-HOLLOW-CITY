@@ -670,7 +670,68 @@
     }
   },
   "dialogue": {
-    "en": {},
+    "en": {
+      "D01_MAYA_CLINIC": {
+        "0": "If you're looking for sleeping pills, you're a whole day too late. Dr. Cross disappeared last night, and the police say it was just a burglary.",
+        "1": "But he's my doctor... I haven't slept in eight months. I can't stop thinking.",
+        "2": "The strange thing is, the thieves didn't take the medicine or the money. They took just one file from his cabinet... a patient's file. The name was A. Mercer. Does that mean anything to you?",
+        "3": "No... It might just be a coincidence."
+      },
+      "D02_KAI_BURNING_APARTMENT": {
+        "0": "You know what's funny, Alex? You spent five years paying off that gray sofa. And now it's nothing but smoke in the sky.",
+        "1": "Who are you? How do you know my name?",
+        "2": "I'm the person you've wished you could be for years. Your apartment burned down, your job is slowly killing you, and your mind can't take any more. Come with me... I know a place where no one asks your name or how much you owe.",
+        "3": "Where?",
+        "4": "To the basement. But before we go in, I have one request... Hit me."
+      },
+      "D03_BASEMENT_MARCUS": {
+        "0": "The whole city is talking about the blackout, sir. The banks lost millions in just two hours! What's our next move?",
+        "1": "Wait. We never agreed to destroy infrastructure. Kai, tell him it was only meant to be a warning.",
+        "2": "Why are you talking to the dark corner, sir? We're waiting for your orders.",
+        "3": "Let him think you're in charge, Alex. It makes things easier. Tell him to gather the men tomorrow at midnight."
+      },
+      "D04_VANCE_INTERROGATION": {
+        "0": "Mr. Alex Mercer. Six years of spotless employment records. No traffic violations, no friends, an apartment burned under mysterious circumstances... and suddenly, a string of coordinated terrorist attacks begins across the city.",
+        "1": "And what does any of that have to do with me, Detective?",
+        "2": "The chemicals stolen from your company's lab last night... The wounded guard said the attackers' leader wore a loosened tie and kept whispering one name to himself: Kai. Does that ring a bell?",
+        "3": "Kai... Kai is the one leading them! He's dangerous. I tried to stop him!",
+        "4": "Strange... because the corridor cameras recorded only one person entering and leaving that lab. And he was carrying your access badge, Alex."
+      },
+      "D05_CROSS_REVELATION": {
+        "0": "Alex... You finally came. I tried to warn you before your men kidnapped me.",
+        "1": "My men?! They were Kai's men, Doctor! He sent them so you wouldn't reveal where he was!",
+        "2": "Listen carefully, son. Eight months ago, when you came to me suffering from insomnia, your mind began creating a defense mechanism to escape the pressure. Kai isn't flesh and blood. Kai is the darker side of your mind... He's you when your conscience falls asleep!",
+        "3": "Alex, this explains everything! It explains why no one else ever saw him, and why the security cameras kept recording you everywhere!",
+        "4": "No! That's impossible! I hit him with my own hands. I talked to him. He saved me from my burning apartment!",
+        "5": "You set your apartment on fire, Alex... You bought the explosives under your own name two days before the incident. The receipt is in my desk drawer."
+      },
+      "D06_KAI_METRO_HALLUCINATION": {
+        "0": "Why are you running, Alex? We're only hours away from making our dream come true. Tomorrow there will be no rich or poor, no debt, no slavery.",
+        "1": "You're not real! Dr. Cross told me everything. You're just an illness in my head!",
+        "2": "An illness? Look around you. Before I appeared, you were nothing but an insect in a gray office, afraid of your manager and crying in the dark. I gave you strength. I made thousands follow you. Kill me, and you'll become that miserable, weak person again.",
+        "3": "I'd rather be weak than a murderer!",
+        "4": "It's too late, Alex. I'm the one in control of this body when you close your eyes... And you're very tired now."
+      },
+      "D07_MARCUS_BETRAYAL": {
+        "0": "Listen to me, everyone! The operation is cancelled! Stop everything, now!",
+        "1": "I'm sorry, sir. We can't do that.",
+        "2": "What do you mean? I founded this place! I made these rules!",
+        "3": "Yes. And yesterday you gave us the final rule yourself... Your exact words were: 'If I come to you tomorrow and ask you to stop the plan, it means I've lost my nerve. You must stop me by force, even if it costs you your lives.'"
+      },
+      "D08_VANCE_FLOOR_20": {
+        "0": "Freeze, Alex. Don't take another step. Snipers have the building surrounded.",
+        "1": "Shoot if you want, Detective. But in twelve minutes this building and four other towers will collapse on thousands of people. I'm the only one with the disarm code.",
+        "2": "Why should I believe you? You're the one who planted those bombs!",
+        "3": "Yes... A part of me did. The part that had grown tired of this world. But I'm here now to undo what I did. Look me in the eyes, Detective. Do you see a terrorist, or a man fighting a ghost inside his own head?",
+        "4": "You have ten minutes, Alex. If those timers don't stop, I'll kill you myself."
+      },
+      "D09_KAI_FINAL_TRUTH": {
+        "0": "Playtime is over, Alex. Four minutes until the new world begins.",
+        "1": "The gun... It's in my hand. You were never the one holding it.",
+        "2": "It was always you, Alex. I'm just the name you invented to justify what you did. You wanted to destroy the building. You wanted to be free!",
+        "3": "No... You don't control me anymore. It's time to sleep."
+      }
+    },
     "zh_CN": {},
     "es": {},
     "fr": {},
@@ -686,7 +747,7 @@
   ],
   "voice_path_pattern": "res://audio/voice/{language}/{speaker}/{dialogue_id}_{line_index}.ogg",
   "dialogue_translation_status": {
-    "en": "pending",
+    "en": "completed",
     "zh_CN": "pending",
     "es": "pending",
     "fr": "pending",
