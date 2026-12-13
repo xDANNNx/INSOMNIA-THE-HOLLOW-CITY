@@ -13,7 +13,18 @@
       "timbre": "soft mid-low baritone, slightly dry and tired, restrained breathiness",
       "delivery": "hesitant, inward, measured; under stress the breath shortens and words fracture; gradually gains resolve without becoming a generic action hero",
       "arabic": "أداء عربي طبيعي واضح بلكنة عربية بيضاء محايدة، لا مبالغة إذاعية",
-      "english": "Natural contemporary English, restrained and intimate; no exaggerated accent"
+      "english": "Natural contemporary English, restrained and intimate; no exaggerated accent",
+      "provider": "HeyGen",
+      "voice_mode": "public_instant",
+      "provider_voice_ids": {
+        "en": "80b17a1be1594e578b92c0ddf4a37fc8",
+        "ar": "b6acb681a363406b9c63e3c531bde7a3"
+      },
+      "provider_voice_names": {
+        "en": "Lewis - Imaginative & Expressive",
+        "ar": "Marwan - Smooth & Measured"
+      },
+      "assignment_status": "provisional_pending_pilot_approval"
     },
     "kai": {
       "voice_id": "insomnia_kai_v1",
@@ -22,7 +33,18 @@
       "timbre": "low resonant baritone, smooth and close, faint gravel at phrase ends",
       "delivery": "charismatic, controlled, darkly amused; intimate persuasion that can turn cold and authoritarian; deliberate pauses and quiet menace",
       "arabic": "عربية فصيحة معاصرة، مخارج واضحة ونبرة واثقة منخفضة",
-      "english": "Low, confident contemporary English; controlled menace, never a theatrical monster voice"
+      "english": "Low, confident contemporary English; controlled menace, never a theatrical monster voice",
+      "provider": "HeyGen",
+      "voice_mode": "public_instant",
+      "provider_voice_ids": {
+        "en": "b5c5b28db1ea408abc7d851202983bdb",
+        "ar": "dc4ee8e4f0bc4099ad5be2a8431ca556"
+      },
+      "provider_voice_names": {
+        "en": "Roderic - Authoritative & Refined",
+        "ar": "Fouad - Deep & Evocative"
+      },
+      "assignment_status": "provisional_pending_pilot_approval"
     },
     "maya": {
       "voice_id": "insomnia_maya_v1",
@@ -31,7 +53,18 @@
       "timbre": "clear warm mezzo, focused consonants, grounded resonance",
       "delivery": "intelligent, observant, empathetic but not fragile; investigative urgency with firm resolve",
       "arabic": "صوت نسائي عربي واضح ودافئ، حازم دون افتعال",
-      "english": "Clear contemporary English, warm but decisive"
+      "english": "Clear contemporary English, warm but decisive",
+      "provider": "HeyGen",
+      "voice_mode": "public_instant",
+      "provider_voice_ids": {
+        "en": "330290724a1b470fb63153f34d4c0183",
+        "ar": "033e70e372284077883e538608b65b69"
+      },
+      "provider_voice_names": {
+        "en": "Annie - Lifelike",
+        "ar": "Lamia - Clear & Professional"
+      },
+      "assignment_status": "provisional_pending_pilot_approval"
     },
     "vance": {
       "voice_id": "insomnia_vance_v1",
@@ -40,7 +73,18 @@
       "timbre": "weathered low baritone, slightly gravelly, steady chest resonance",
       "delivery": "measured authority, forensic precision, controlled suspicion; rarely raises volume",
       "arabic": "عربية فصيحة رصينة بصوت رجولي ناضج وخشن قليلاً",
-      "english": "Mature measured English, authoritative and slightly weathered"
+      "english": "Mature measured English, authoritative and slightly weathered",
+      "provider": "HeyGen",
+      "voice_mode": "public_instant",
+      "provider_voice_ids": {
+        "en": "08dd93144fd74effb732d209d030078c",
+        "ar": "c608a49ede95433cbba6209bc8cf3f4b"
+      },
+      "provider_voice_names": {
+        "en": "Hershel - Seasoned & Trustworthy",
+        "ar": "Mahmoud - Deep & Measured"
+      },
+      "assignment_status": "provisional_pending_pilot_approval"
     },
     "cross": {
       "voice_id": "insomnia_cross_v1",
@@ -49,7 +93,18 @@
       "timbre": "mature warm bass-baritone, soft grain, calm resonance",
       "delivery": "clinical calm with humane warmth; careful pacing; guilt and urgency surface subtly when revealing the truth",
       "arabic": "عربية فصيحة هادئة، نبرة طبيب خبير ومتعاطف",
-      "english": "Mature calm English, precise diction, restrained compassion"
+      "english": "Mature calm English, precise diction, restrained compassion",
+      "provider": "HeyGen",
+      "voice_mode": "public_instant",
+      "provider_voice_ids": {
+        "en": "a3a4aa242aaf431ea8ec2c4b3bb332fa",
+        "ar": "c19db6ce9a434e15bdab3e5bcd4c88cc"
+      },
+      "provider_voice_names": {
+        "en": "Wade - Resonant & Narrative",
+        "ar": "Turki - Full & Measured"
+      },
+      "assignment_status": "provisional_pending_pilot_approval"
     },
     "marcus": {
       "voice_id": "insomnia_marcus_v1",
@@ -58,13 +113,30 @@
       "timbre": "solid mid-low baritone, broad and slightly rough",
       "delivery": "direct, loyal, physically grounded; earnest obedience that hardens into intimidating certainty",
       "arabic": "عربية طبيعية خشنة قليلاً، مباشرة وقوية",
-      "english": "Direct contemporary English, sturdy and grounded"
+      "english": "Direct contemporary English, sturdy and grounded",
+      "provider": "HeyGen",
+      "voice_mode": "public_instant",
+      "provider_voice_ids": {
+        "en": "f49763c1a284420b8f25f16472d8738e",
+        "ar": "24c7556125674f17bc2c4904074827e5"
+      },
+      "provider_voice_names": {
+        "en": "Garret - Bold & Persuasive",
+        "ar": "Bilal - Smart & Engaging"
+      },
+      "assignment_status": "provisional_pending_pilot_approval"
     }
   },
   "global_rules": {
     "production_rule": "Create original AI voice performances, not TTS translations. Each character keeps one stable voice identity across every line and scene. Record Arabic and English as separate performances of the same canonical intent. Never substitute one character voice for another.",
-    "audio_delivery": "One clean line per file; dry studio voice, no music or ambience baked in; consistent loudness; natural breaths; preserve dramatic pauses; export OGG Vorbis mono 48 kHz.",
+    "audio_delivery": "One clean line per file; mono 48 kHz; convert provider MP3 to OGG Vorbis for Godot; no music or ambience baked in.",
     "language_policy": "Only Arabic and English voice tracks. Interface and subtitle localization remains independent and supports every locale in localization.json.",
     "fallback": "If the selected language file is missing, play the English take; if that is also missing, continue with subtitles without interrupting dialogue."
+  },
+  "provider_constraints": {
+    "provider": "HeyGen",
+    "account_tier": "Free",
+    "custom_voice_design": "unavailable_on_current_plan",
+    "note": "Public instant voices are provisional. Custom character voice design requires a paid plan. Pilot audio must be reviewed before batch generation."
   }
 }
