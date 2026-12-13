@@ -92,6 +92,10 @@ The story bible mentions a fictional attack on electrical infrastructure. Any fu
 - [ ] Chapter 01 save data remains readable after the future save migration.
 - [ ] The chapter is tested in a real browser before it is described as playable.
 
+## Content status
+
+The exact wording of the seven rule sentences and the new dialogue lines is not supplied verbatim by the story canon. The prototype's wording is a provisional writing proposal stored in `data/chapter_02_seven_rules.json` and must be approved or revised before becoming immutable canon.
+
 ## Verification status
 
-Design and implementation contract only. No Chapter 02 playable runtime, final art, Construct 3 project, or platform build is claimed yet.
+The design contract has a separate HTML5 Chapter 02 prototype slice documented in `docs/MODULE_11_CHAPTER_02_PROTOTYPE.md`. The slice is not a completed chapter, final-art build, Construct 3 project, or platform release.
