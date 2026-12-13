@@ -19,6 +19,9 @@
 - Player Controller: حركة walk / sprint / crouch وإصدار أصوات خطوات مجردة.
 - Guard AI أولي: patrol / investigate / search / return، مع رؤية اتجاهية وLine of Sight.
 - تفاعل قريب مع قاعدة 28 وحدة.
+- ContentDatabase لتحميل ملفات JSON الأصلية داخل مشروع Godot.
+- DialogueManager للحوارات والاختيارات وآثارها.
+- QuestManager لتتبع الأهداف والتقدم وحفظه.
 - GameState موحد لمتغيرات القصة والأدلة والمهام.
 - SaveManager بحفظ JSON داخل `user://`.
 
