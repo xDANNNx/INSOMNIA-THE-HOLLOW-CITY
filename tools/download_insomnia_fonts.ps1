@@ -12,7 +12,8 @@ $Files = @(
 )
 foreach ($Item in $Files) {
   $Destination = Join-Path $Root $Item.Name
-  $Url = "$Base/$($Item.Path)"
+  $EncodedPath = $Item.Path.Replace("[", "%5B").Replace("]", "%5D")
+  $Url = "$Base/$EncodedPath"
   Write-Host "Downloading $($Item.Name)..."
   Invoke-WebRequest -Uri $Url -OutFile $Destination
   if ((Get-Item $Destination).Length -lt 10000) { throw "Font download looks incomplete: $($Item.Name)" }
