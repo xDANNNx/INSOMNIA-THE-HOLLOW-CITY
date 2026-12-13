@@ -122,6 +122,8 @@ func _find_dialogue(dialogue_id: String) -> Dictionary:
 
 func _on_choice_selected(option: Dictionary) -> void:
 	_apply_effects(option.get("effects", {}))
+	if str(_active_choice.get("id", "")) == "C01_REPORT_CHOICE":
+		QuestManager.complete_objective("Q01_OMNICORP_REPORT", "choose_forge_or_refuse")
 	close()
 
 func _apply_completion(effects: Variant) -> void:
