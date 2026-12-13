@@ -795,7 +795,68 @@
         "3": "No... Ya no tienes el control sobre mí. Es hora de dormir."
       }
     },
-    "fr": {},
+    "fr": {
+      "D01_MAYA_CLINIC": {
+        "0": "Si vous cherchez des somnifères, vous arrivez avec un jour de retard. Le docteur Cross a disparu hier soir, et la police parle d'un simple cambriolage.",
+        "1": "Mais c'est mon médecin... Cela fait huit mois que je ne dors pas. Je n'arrive pas à arrêter de penser.",
+        "2": "Ce qui est étrange, c'est que les voleurs n'ont pris ni les médicaments ni l'argent. Ils n'ont volé qu'un seul dossier dans son armoire... celui d'un patient nommé « A. Mercer ». Ce nom vous dit quelque chose ?",
+        "3": "Non... Ce n'est peut-être qu'une coïncidence."
+      },
+      "D02_KAI_BURNING_APARTMENT": {
+        "0": "Tu sais ce qui est drôle, Alex ? Tu as passé cinq ans à payer ce canapé gris. Et maintenant, il ne reste que de la fumée dans le ciel.",
+        "1": "Qui es-tu ? Comment connais-tu mon nom ?",
+        "2": "Je suis celui que tu rêves d'être depuis des années. Ton appartement a brûlé, ton travail te tue à petit feu et ton esprit n'en peut plus. Viens avec moi... Je connais un endroit où personne ne demande ton nom ni ce que tu dois.",
+        "3": "Où ça ?",
+        "4": "Au sous-sol. Mais avant d'entrer, j'ai une demande... Frappe-moi."
+      },
+      "D03_BASEMENT_MARCUS": {
+        "0": "Toute la ville parle de la panne de courant, monsieur. Les banques ont perdu des millions en seulement deux heures ! Quelle est la prochaine étape ?",
+        "1": "Attends. Nous n'avons jamais convenu de détruire les infrastructures. Kai, dis-lui que ce n'était qu'un avertissement.",
+        "2": "Pourquoi parlez-vous au coin sombre, monsieur ? Nous attendons vos ordres.",
+        "3": "Laisse-le croire que tu commandes, Alex. Ce sera plus simple. Dis-lui de rassembler les hommes demain à minuit."
+      },
+      "D04_VANCE_INTERROGATION": {
+        "0": "Monsieur Alex Mercer. Six années d'un parcours professionnel irréprochable. Aucune infraction routière, aucun ami, un appartement incendié dans des circonstances mystérieuses... et soudain, une série d'attentats coordonnés frappe la ville.",
+        "1": "Et quel rapport avec moi, inspecteur ?",
+        "2": "Les produits chimiques volés hier soir dans le laboratoire de votre entreprise... Le gardien blessé a dit que le chef des assaillants portait une cravate desserrée et répétait sans cesse un nom à voix basse : Kai. Cela vous évoque quelque chose ?",
+        "3": "Kai... C'est Kai qui les dirige ! Il est dangereux. J'ai essayé de l'arrêter !",
+        "4": "Étrange... Les caméras du couloir n'ont filmé qu'une seule personne entrant dans ce laboratoire et en ressortant. Et cette personne portait votre badge d'accès, Alex."
+      },
+      "D05_CROSS_REVELATION": {
+        "0": "Alex... Tu es enfin venu. J'ai essayé de te prévenir avant que tes hommes ne m'enlèvent.",
+        "1": "Mes hommes ?! C'étaient les hommes de Kai, docteur ! C'est lui qui les a envoyés pour que vous ne révéliez pas où il se trouvait !",
+        "2": "Écoute-moi bien, mon garçon. Il y a huit mois, lorsque tu es venu me voir pour ton insomnie, ton esprit a commencé à créer un mécanisme de défense pour échapper à la pression. « Kai » n'est pas une personne faite de chair et de sang. Kai est le côté obscur de ton esprit... C'est toi quand ta conscience s'endort !",
+        "3": "Alex, cela explique tout ! Cela explique pourquoi personne d'autre ne l'a jamais vu et pourquoi les caméras de surveillance ne te filmaient que toi !",
+        "4": "Non ! C'est impossible ! Je l'ai frappé de mes propres mains. Je lui ai parlé. Il m'a sauvé de mon appartement en flammes !",
+        "5": "C'est toi qui as incendié ton appartement, Alex... Tu as acheté les explosifs sous ton propre nom deux jours avant l'incident. Le reçu est dans le tiroir de mon bureau."
+      },
+      "D06_KAI_METRO_HALLUCINATION": {
+        "0": "Pourquoi cours-tu, Alex ? Nous ne sommes qu'à quelques heures de réaliser notre rêve. Demain, il n'y aura plus de riches ni de pauvres, plus de dettes ni d'esclavage.",
+        "1": "Tu n'es pas réel ! Le docteur Cross m'a tout expliqué. Tu n'es qu'une maladie dans ma tête !",
+        "2": "Une maladie ? Regarde autour de toi. Avant mon apparition, tu n'étais qu'un insecte dans un bureau gris, terrifié par ton supérieur et pleurant dans le noir. Je t'ai donné de la force. J'ai fait en sorte que des milliers de personnes te suivent. Tue-moi, et tu redeviendras cette personne misérable et faible.",
+        "3": "Je préfère être faible plutôt qu'un meurtrier !",
+        "4": "Il est trop tard, Alex. C'est moi qui contrôle ce corps quand tu fermes les yeux... Et tu es très fatigué maintenant."
+      },
+      "D07_MARCUS_BETRAYAL": {
+        "0": "Écoutez-moi tous ! L'opération est annulée ! Arrêtez tout, immédiatement !",
+        "1": "Je suis désolé, monsieur. Nous ne pouvons pas faire ça.",
+        "2": "Qu'est-ce que tu racontes ? C'est moi qui ai fondé cet endroit ! C'est moi qui ai établi ces règles !",
+        "3": "Oui. Et hier, vous nous avez vous-même donné la dernière règle... Voici vos mots exacts : « Si demain je viens vous demander d'arrêter le plan, cela voudra dire que j'ai perdu mon courage. Vous devrez m'arrêter par la force, même si cela vous coûte la vie. »"
+      },
+      "D08_VANCE_FLOOR_20": {
+        "0": "Ne bouge plus, Alex. Ne fais pas un pas de plus. Des tireurs d'élite encerclent le bâtiment.",
+        "1": "Tirez si vous le voulez, inspecteur. Mais dans douze minutes, ce bâtiment et quatre autres tours s'effondreront sur des milliers de personnes. Je suis le seul à connaître le code de désactivation.",
+        "2": "Pourquoi devrais-je vous croire ? C'est vous qui avez posé ces bombes !",
+        "3": "Oui... Une partie de moi l'a fait. Celle qui était lasse de ce monde. Mais je suis ici maintenant pour réparer ce que j'ai fait. Regardez-moi dans les yeux, inspecteur. Voyez-vous un terroriste ou un homme qui lutte contre un fantôme dans sa propre tête ?",
+        "4": "Vous avez dix minutes, Alex. Si ces minuteries ne s'arrêtent pas, je vous tuerai moi-même."
+      },
+      "D09_KAI_FINAL_TRUTH": {
+        "0": "Le jeu est terminé, Alex. Plus que quatre minutes avant le début du monde nouveau.",
+        "1": "L'arme... Elle est dans ma main. Ce n'est jamais toi qui la tenais.",
+        "2": "Ça a toujours été toi, Alex. Je ne suis que le nom que tu as inventé pour justifier tes actes. Tu voulais détruire le bâtiment. Tu voulais être libre !",
+        "3": "Non... Tu ne me contrôles plus. Il est temps de dormir."
+      }
+    },
     "de": {},
     "ru": {},
     "ja": {},
@@ -811,7 +872,7 @@
     "en": "completed",
     "zh_CN": "pending",
     "es": "completed",
-    "fr": "pending",
+    "fr": "completed",
     "de": "pending",
     "ru": "pending",
     "ja": "pending",
