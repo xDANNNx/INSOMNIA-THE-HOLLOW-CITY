@@ -128,7 +128,7 @@ func _show_status(message: String) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if finished and event.is_action_pressed("interact"):
-		get_tree().change_scene_to_file("res://scenes/chapter_01_basement.tscn")
+		get_tree().change_scene_to_file("res://scenes/chapter_02_basement.tscn")
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
