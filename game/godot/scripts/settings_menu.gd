@@ -7,6 +7,7 @@ const EDGE := Color("#5C6B73")
 const TEXT := Color("#D8E2DC")
 const MUTED := Color("#9DB4C0")
 const CATEGORIES := ["Options", "Gameplay", "Display", "Graphics", "Audio", "Mouse & Keyboard", "Controller"]
+const LANGUAGE_IDS := ["en", "zh_CN", "es", "fr", "de", "ru", "ja", "ko", "ar"]
 
 var category_picker: OptionButton
 var content: VBoxContainer
@@ -16,11 +17,13 @@ var _rebind_button: Button
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	LocalizationManager.locale_changed.connect(_on_locale_changed)
 	_build_ui()
 	_show_category("Options")
 
 func _build_ui() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
 	var shade := ColorRect.new()
 	shade.color = Color(0.025, 0.04, 0.045, 0.94)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -49,19 +52,19 @@ func _build_ui() -> void:
 	var header := HBoxContainer.new()
 	outer.add_child(header)
 	var title := Label.new()
-	title.text = "INSOMNIA  /  SETTINGS"
+	title.text = "INSOMNIA  /  " + _t("settings")
 	title.add_theme_color_override("font_color", TEXT)
 	title.add_theme_font_size_override("font_size", 18)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	var close := Button.new()
-	close.text = "BACK  [ESC]"
+	close.text = _t("back")
 	close.pressed.connect(close_menu)
 	header.add_child(close)
 
 	category_picker = OptionButton.new()
 	for category in CATEGORIES:
-		category_picker.add_item(category)
+		category_picker.add_item(_category_label(category))
 	category_picker.item_selected.connect(func(index: int): _show_category(CATEGORIES[index]))
 	outer.add_child(category_picker)
 
@@ -87,18 +90,38 @@ func _build_ui() -> void:
 	var footer := HBoxContainer.new()
 	outer.add_child(footer)
 	var reset := Button.new()
-	reset.text = "RESTORE DEFAULTS"
+	reset.text = _t("restore_defaults")
 	reset.pressed.connect(func():
 		SettingsManager.reset_defaults()
 		_show_category(CATEGORIES[category_picker.selected])
-		_set_status("Default settings restored.")
+		_set_status(_t("restore_defaults"))
 	)
 	footer.add_child(reset)
 	var done := Button.new()
-	done.text = "DONE"
+	done.text = _t("done")
 	done.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	done.pressed.connect(close_menu)
 	footer.add_child(done)
+
+func _t(key: String) -> String:
+	return LocalizationManager.get_text(key)
+
+func _category_label(category: String) -> String:
+	var keys := {"Options":"options", "Gameplay":"gameplay", "Display":"display", "Graphics":"graphics", "Audio":"audio", "Mouse & Keyboard":"mouse_keyboard", "Controller":"controller"}
+	return _t(str(keys.get(category, category)))
+
+func _on_locale_changed(_locale: String) -> void:
+	call_deferred("_rebuild_for_locale")
+
+func _rebuild_for_locale() -> void:
+	for child in get_children():
+		remove_child(child)
+		child.free()
+	category_picker = null
+	content = null
+	status_label = null
+	_build_ui()
+	_show_category("Options")
 
 func _clear_content() -> void:
 	for child in content.get_children():
@@ -108,51 +131,54 @@ func _show_category(category: String) -> void:
 	_clear_content()
 	match category:
 		"Options":
-			_add_check("Subtitles", "subtitles", "Show dialogue subtitles.")
-			_add_slider("Subtitle size", "subtitle_size", 75, 150, 5, "%")
-			_add_check("Auto save", "auto_save", "Enable automatic checkpoint saving when checkpoints are implemented.")
+			_add_option(_t("language"), "interface_language", LANGUAGE_IDS)
+			_add_option(_t("subtitle_language"), "subtitle_language", LANGUAGE_IDS)
+			_add_check(_t("subtitles"), "subtitles", "Show dialogue subtitles.")
+			_add_slider(_t("subtitle_size"), "subtitle_size", 75, 150, 5, "%")
+			_add_check(_t("auto_save"), "auto_save", "Enable automatic checkpoint saving when checkpoints are implemented.")
 		"Gameplay":
-			_add_check("Camera shake", "camera_shake", "Allow camera impact and movement feedback.")
-			_add_check("Screen flashes", "screen_flash", "Allow brief visual flashes. Disable for reduced visual intensity.")
-			_add_check("Hold to crouch", "hold_to_crouch", "Hold the crouch binding instead of toggling.")
+			_add_check(_t("camera_shake"), "camera_shake", "Allow camera impact and movement feedback.")
+			_add_check(_t("screen_flashes"), "screen_flash", "Allow brief visual flashes. Disable for reduced visual intensity.")
+			_add_check(_t("hold_to_crouch"), "hold_to_crouch", "Hold the crouch binding instead of toggling.")
 		"Display":
-			_add_option("Display mode", "display_mode", ["Windowed", "Borderless", "Fullscreen"])
-			_add_option("Resolution", "resolution", SettingsManager.RESOLUTIONS)
-			_add_check("Vertical sync", "vsync", "Synchronize frame presentation with the display.")
-			_add_option("Frame rate limit", "fps_limit", ["30", "60", "90", "120", "144", "165", "240", "Unlimited"])
-			_add_slider("Render scale", "render_scale", 50, 100, 5, "%")
+			_add_option(_t("display_mode"), "display_mode", ["Windowed", "Borderless", "Fullscreen"])
+			_add_option(_t("resolution"), "resolution", SettingsManager.RESOLUTIONS)
+			_add_check(_t("vsync"), "vsync", "Synchronize frame presentation with the display.")
+			_add_option(_t("fps_limit"), "fps_limit", ["30", "60", "90", "120", "144", "165", "240", "Unlimited"])
+			_add_slider(_t("render_scale"), "render_scale", 50, 100, 5, "%")
 			_add_note("Resolution and display mode apply immediately. Render scale is a stored quality target; pixel-art viewport scaling remains integer-safe.")
 		"Graphics":
-			_add_option("Graphics preset", "graphics_preset", ["Low", "Medium", "High", "Ultra"])
-			_add_check("Particles", "particles", "Controls atmospheric particle systems when present.")
-			_add_check("Ambient effects", "ambient_effects", "Controls fog, drifting dust and environmental overlays when present.")
-			_add_option("Lighting quality", "lighting", ["Off / Minimal", "Low", "High", "Ultra"])
-			_add_option("Shadow quality", "shadow_quality", ["Off", "Low", "High", "Ultra"])
-			_add_check("Post-processing", "post_processing", "Enable supported color grading and screen effects.")
-			_add_slider("Effect density", "effect_density", 0, 100, 5, "%")
+			_add_option(_t("graphics_preset"), "graphics_preset", ["Low", "Medium", "High", "Ultra"])
+			_add_check(_t("particles"), "particles", "Controls atmospheric particle systems when present.")
+			_add_check(_t("ambient_effects"), "ambient_effects", "Controls fog, drifting dust and environmental overlays when present.")
+			_add_option(_t("lighting"), "lighting", ["Off / Minimal", "Low", "High", "Ultra"])
+			_add_option(_t("shadow"), "shadow_quality", ["Off", "Low", "High", "Ultra"])
+			_add_check(_t("post_processing"), "post_processing", "Enable supported color grading and screen effects.")
+			_add_slider(_t("effect_density"), "effect_density", 0, 100, 5, "%")
 			_add_note("Windows graphics driver is selected by Godot at startup: Forward+ uses Vulkan or Direct3D 12. Compatibility uses OpenGL; Direct3D 11 is available only through an ANGLE-enabled build, not as a native renderer.")
 			_add_note("Renderer: %s  |  Driver: %s  |  GPU: %s (%s)" % [SettingsManager.active_renderer_name(), SettingsManager.active_driver_name(), SettingsManager.active_gpu_name(), SettingsManager.active_gpu_vendor()])
 		"Audio":
-			_add_slider("Master volume", "master_volume", 0, 100, 1, "%")
-			_add_slider("Music volume", "music_volume", 0, 100, 1, "%")
-			_add_slider("Sound effects", "sfx_volume", 0, 100, 1, "%")
-			_add_slider("Ambience", "ambience_volume", 0, 100, 1, "%")
-			_add_check("Mute when unfocused", "mute_on_focus_loss", "Mute audio while the game window is not active.")
+			_add_option(_t("voice_language"), "voice_language", ["en", "ar"])
+			_add_slider(_t("master_volume"), "master_volume", 0, 100, 1, "%")
+			_add_slider(_t("music_volume"), "music_volume", 0, 100, 1, "%")
+			_add_slider(_t("sfx_volume"), "sfx_volume", 0, 100, 1, "%")
+			_add_slider(_t("ambience"), "ambience_volume", 0, 100, 1, "%")
+			_add_check(_t("mute_focus"), "mute_on_focus_loss", "Mute audio while the game window is not active.")
 		"Mouse & Keyboard":
-			_add_slider("Mouse sensitivity", "mouse_sensitivity", 10, 300, 5, "%")
-			_add_check("Invert mouse Y", "invert_mouse_y", "Invert vertical mouse look where mouse-look is used.")
-			_add_rebind("Move up", "move_up")
-			_add_rebind("Move down", "move_down")
-			_add_rebind("Move left", "move_left")
-			_add_rebind("Move right", "move_right")
-			_add_rebind("Interact", "interact")
-			_add_rebind("Sprint", "sprint")
-			_add_rebind("Crouch", "crouch")
-			_add_rebind("Pause", "pause")
+			_add_slider(_t("mouse_sensitivity"), "mouse_sensitivity", 10, 300, 5, "%")
+			_add_check(_t("invert_mouse"), "invert_mouse_y", "Invert vertical mouse look where mouse-look is used.")
+			_add_rebind(_t("move_up"), "move_up")
+			_add_rebind(_t("move_down"), "move_down")
+			_add_rebind(_t("move_left"), "move_left")
+			_add_rebind(_t("move_right"), "move_right")
+			_add_rebind(_t("interact"), "interact")
+			_add_rebind(_t("sprint"), "sprint")
+			_add_rebind(_t("crouch"), "crouch")
+			_add_rebind(_t("pause"), "pause")
 		"Controller":
-			_add_slider("Stick deadzone", "controller_deadzone", 5, 50, 1, "%")
-			_add_slider("Aim sensitivity", "controller_aim_sensitivity", 10, 300, 5, "%")
-			_add_check("Controller vibration", "controller_vibration", "Enable vibration on supported controllers.")
+			_add_slider(_t("deadzone"), "controller_deadzone", 5, 50, 1, "%")
+			_add_slider(_t("aim_sensitivity"), "controller_aim_sensitivity", 10, 300, 5, "%")
+			_add_check(_t("vibration"), "controller_vibration", "Enable vibration on supported controllers.")
 			_add_note("Controller layouts are detected through Godot's InputMap. Button prompts and per-device remapping will be expanded with the controller UI pass.")
 
 func _add_row(label_text: String, control: Control, hint: String = "") -> void:
@@ -184,7 +210,10 @@ func _add_check(caption: String, key: String, hint: String = "") -> void:
 func _add_option(caption: String, key: String, options: Array) -> void:
 	var control := OptionButton.new()
 	for option in options:
-		control.add_item(str(option))
+		var option_label := LocalizationManager.language_name(str(option)) if key in ["interface_language", "subtitle_language", "voice_language"] else str(option)
+		if str(option) in ["Low", "Medium", "High", "Ultra"]:
+			option_label = _t(str(option).to_lower())
+		control.add_item(option_label)
 	var current := str(SettingsManager.get_setting(key, options[0]))
 	var selected := options.find(current)
 	if selected < 0:
@@ -197,6 +226,10 @@ func _add_option(caption: String, key: String, options: Array) -> void:
 		if key in ["lighting", "shadow_quality"]:
 			value = index
 		SettingsManager.set_setting(key, value)
+		if key == "interface_language":
+			LocalizationManager.set_interface_language(str(value))
+		elif key == "subtitle_language":
+			LocalizationManager.set_subtitle_language(str(value))
 	)
 	_add_row(caption, control)
 
@@ -223,13 +256,13 @@ func _add_slider(caption: String, key: String, minimum: float, maximum: float, s
 
 func _add_rebind(caption: String, action: String) -> void:
 	var button := Button.new()
-	button.text = _action_key_name(action) + "  ·  Change"
+	button.text = _action_key_name(action) + "  ·  " + _t("change")
 	button.set_meta("action_name", action)
 	button.pressed.connect(func():
 		_rebind_action = action
 		_rebind_button = button
-		button.text = "Press a key..."
-		_set_status("Press a keyboard key. Esc cancels.")
+		button.text = _t("press_key")
+		_set_status(_t("key_prompt"))
 	)
 	_add_row(caption, button)
 
@@ -249,9 +282,9 @@ func _input(event: InputEvent) -> void:
 		var action := _rebind_action
 		_rebind_action = ""
 		if is_instance_valid(_rebind_button):
-			_rebind_button.text = _action_key_name(action) + "  ·  Change"
+			_rebind_button.text = _action_key_name(action) + "  ·  " + _t("change")
 		_rebind_button = null
-		_set_status("Key binding cancelled.")
+		_set_status(_t("cancelled"))
 	else:
 		close_menu()
 	get_viewport().set_input_as_handled()
