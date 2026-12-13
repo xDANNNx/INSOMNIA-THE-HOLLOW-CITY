@@ -38,8 +38,6 @@ func _process(delta: float) -> void:
 		_try_interact()
 	if Input.is_action_just_pressed("pause"):
 		_show_status("PAUSED")
-	if Input.is_key_pressed(KEY_CTRL) and Input.is_key_pressed(KEY_F5):
-
 	queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
