@@ -1,6 +1,9 @@
 extends Node
 ## Data-driven dialogue and choice presentation shared by all chapters.
 
+signal dialogue_completed(dialogue_id: String)
+signal choice_resolved(choice_id: String, option_id: String)
+
 var _active_dialogue: Dictionary = {}
 var _active_choice: Dictionary = {}
 var _line_index := 0
@@ -90,8 +93,10 @@ func advance() -> void:
 	_line_index += 1
 	var lines: Array = _active_dialogue.get("lines", [])
 	if _line_index >= lines.size():
+		var completed_id := str(_active_dialogue.get("id", ""))
 		_apply_completion(_active_dialogue.get("on_complete", []))
 		close()
+		dialogue_completed.emit(completed_id)
 		return
 	_render_line()
 
@@ -125,10 +130,13 @@ func _find_dialogue(dialogue_id: String) -> Dictionary:
 	return {}
 
 func _on_choice_selected(option: Dictionary) -> void:
+	var resolved_choice_id := str(_active_choice.get("id", ""))
+	var resolved_option_id := str(option.get("id", ""))
 	_apply_effects(option.get("effects", {}), true)
-	if str(_active_choice.get("id", "")) == "C01_REPORT_CHOICE":
+	if resolved_choice_id == "C01_REPORT_CHOICE":
 		QuestManager.complete_objective("Q01_OMNICORP_REPORT", "choose_forge_or_refuse")
 	close()
+	choice_resolved.emit(resolved_choice_id, resolved_option_id)
 
 func _apply_completion(effects: Variant) -> void:
 	if effects is Array:
