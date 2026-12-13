@@ -17,6 +17,7 @@ var status_timer := 0.0
 var hud_layer: CanvasLayer
 var status_label: Label
 var exit_door: Interactable
+var settings_menu: Control
 
 func _ready() -> void:
 	GameState.set_value("CurrentChapter", 1)
@@ -36,8 +37,8 @@ func _process(delta: float) -> void:
 		status_label.visible = status_timer > 0.0
 	if Input.is_action_just_pressed("interact"):
 		_try_interact()
-	if Input.is_action_just_pressed("pause"):
-		_show_status("PAUSED")
+	if Input.is_action_just_pressed("pause") and (settings_menu == null or not is_instance_valid(settings_menu)):
+		_open_settings()
 	queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -48,6 +49,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_F9:
 			if SaveManager.load_game():
 				_show_status("Progress restored.")
+
+func _open_settings() -> void:
+	settings_menu = load("res://scenes/settings_menu.tscn").instantiate()
+	get_tree().root.add_child(settings_menu)
+	get_tree().paused = true
 
 func _build_apartment() -> void:
 	_add_wall(Rect2(0, 0, 640, 22))
