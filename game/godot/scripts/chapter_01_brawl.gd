@@ -28,6 +28,7 @@ var dodge_fx := 0.0
 
 func _ready() -> void:
 	y_sort_enabled = true
+	NoirWorldTreatment.install(self)
 	QuestManager.start_quest("Q01_TUTORIAL_BRAWL")
 	QuestManager.complete_objective("Q01_APARTMENT_FIRE", "follow_kai_to_alley")
 	_build_player()
