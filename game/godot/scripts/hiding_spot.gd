@@ -26,7 +26,6 @@ func interact() -> void:
 		return
 	if occupied and player_ref.is_hidden_in_spot:
 		player_ref.leave_hiding_spot()
-		occupied = false
 	else:
 		if player_ref.is_hidden_in_spot:
 			player_ref.leave_hiding_spot()
