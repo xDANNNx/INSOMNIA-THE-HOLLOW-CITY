@@ -30,6 +30,8 @@ var _moving := false
 const MAX_HEALTH := 100.0
 const MAX_STAMINA := 100.0
 const STAMINA_RECOVERY := 18.0
+const SPRINT_STAMINA_DRAIN := 24.0
+const MIN_SPRINT_STAMINA := 8.0
 const DAMAGE_INVULNERABILITY := 0.72
 var health := 100.0
 var stamina := 100.0
@@ -51,7 +53,16 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_invulnerability_timer = maxf(0.0, _invulnerability_timer - delta)
-	stamina = minf(MAX_STAMINA, stamina + STAMINA_RECOVERY * delta)
+	_update_stamina(delta)
+
+func _update_stamina(delta: float) -> void:
+	if is_sprinting and _moving:
+		stamina = maxf(0.0, stamina - SPRINT_STAMINA_DRAIN * delta)
+		if stamina <= 0.0:
+			is_sprinting = false
+			movement_mode = "walk"
+	else:
+		stamina = minf(MAX_STAMINA, stamina + STAMINA_RECOVERY * delta)
 	var rounded_stamina := roundi(stamina)
 	if rounded_stamina != _last_saved_stamina:
 		_last_saved_stamina = rounded_stamina
@@ -64,7 +75,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	is_crouching = Input.is_action_pressed("crouch")
-	is_sprinting = Input.is_action_pressed("sprint") and not is_crouching
+	is_sprinting = Input.is_action_pressed("sprint") and not is_crouching and stamina >= MIN_SPRINT_STAMINA
 	movement_mode = "sprint" if is_sprinting else ("crouch" if is_crouching else "walk")
 	var speed := WALK_SPEED
 	if movement_mode == "sprint":
