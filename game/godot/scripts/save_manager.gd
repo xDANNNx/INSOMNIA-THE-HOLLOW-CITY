@@ -15,7 +15,9 @@ var _notification_label: Label
 var _notification_timer := 0.0
 var _death_layer: CanvasLayer
 var _death_panel: PanelContainer
+var _death_heading: Label
 var _death_message: Label
+var _death_hint: Label
 var _retry_button: Button
 
 func _ready() -> void:
@@ -34,10 +36,10 @@ func _refresh_localized_ui(_locale: String = "") -> void:
 		var checkpoint_available := has_checkpoint()
 		_death_message.text = LocalizationManager.get_text("death_return_checkpoint", "Return to your last saved checkpoint.") if checkpoint_available else LocalizationManager.get_text("death_no_checkpoint", "No checkpoint exists. Restart this scene from its beginning.")
 		_retry_button.text = LocalizationManager.get_text("retry_checkpoint", "RETRY LAST CHECKPOINT [R]") if checkpoint_available else LocalizationManager.get_text("restart_scene", "RESTART SCENE [R]")
-	if is_instance_valid(_death_panel):
-		var heading := _death_panel.find_child("*", true, false) as Label
-		if heading != null:
-			heading.text = LocalizationManager.get_text("death_heading", "ALEX IS DOWN")
+	if is_instance_valid(_death_heading):
+		_death_heading.text = LocalizationManager.get_text("death_heading", "ALEX IS DOWN")
+	if is_instance_valid(_death_hint):
+		_death_hint.text = LocalizationManager.get_text("death_story_preserved", "Story, evidence and completed objectives are preserved.")
 
 
 func _on_scene_changed(_scene_root: Node) -> void:
@@ -128,12 +130,12 @@ func _build_death_ui() -> void:
 	content.add_theme_constant_override("separation", 12)
 	_death_panel.add_child(content)
 
-	var heading := Label.new()
-	heading.text = LocalizationManager.get_text("death_heading", "ALEX IS DOWN")
-	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heading.add_theme_font_size_override("font_size", 18)
-	heading.add_theme_color_override("font_color", Color("#D8E2DC"))
-	content.add_child(heading)
+	_death_heading = Label.new()
+	_death_heading.text = LocalizationManager.get_text("death_heading", "ALEX IS DOWN")
+	_death_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_death_heading.add_theme_font_size_override("font_size", 18)
+	_death_heading.add_theme_color_override("font_color", Color("#D8E2DC"))
+	content.add_child(_death_heading)
 
 	_death_message = Label.new()
 	_death_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -148,12 +150,12 @@ func _build_death_ui() -> void:
 	_retry_button.pressed.connect(retry_after_death)
 	content.add_child(_retry_button)
 
-	var hint := Label.new()
-	hint.text = LocalizationManager.get_text("death_story_preserved", "Story, evidence and completed objectives are preserved.")
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 8)
-	hint.add_theme_color_override("font_color", Color("#9DB4C0"))
-	content.add_child(hint)
+	_death_hint = Label.new()
+	_death_hint.text = LocalizationManager.get_text("death_story_preserved", "Story, evidence and completed objectives are preserved.")
+	_death_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_death_hint.add_theme_font_size_override("font_size", 8)
+	_death_hint.add_theme_color_override("font_color", Color("#9DB4C0"))
+	content.add_child(_death_hint)
 
 func has_compatible_save() -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
