@@ -28,6 +28,7 @@ func _ready() -> void:
 	_build_distractions()
 	_build_record()
 	_build_environmental_props()
+	_build_hiding_spots()
 	_build_pushable_props()
 	_build_cover_zones()
 	_build_touch_controls()
@@ -188,6 +189,25 @@ func _build_record() -> void:
 	record.activated.connect(func(_id: String): _show_message(record.observation))
 	add_child(record)
 
+
+func _build_hiding_spots() -> void:
+	_add_hiding_spot("omnicorp_storage_niche", Vector2(145, 270), "Storage niche")
+	_add_hiding_spot("omnicorp_records_alcove", Vector2(548, 150), "Records alcove")
+
+func _add_hiding_spot(spot_id: String, at: Vector2, label: String) -> void:
+	var spot := HidingSpot.new()
+	spot.spot_id = spot_id
+	spot.display_name = label
+	spot.position = at
+	var collision := CollisionShape2D.new()
+	var shape := CircleShape2D.new()
+	shape.radius = 28.0
+	collision.shape = shape
+	spot.add_child(collision)
+	spot.hiding_state_changed.connect(func(_id: String, occupied: bool):
+		_show_message("Hidden. Stay quiet." if occupied else "You left the hiding place.")
+	)
+	add_child(spot)
 
 func _build_environmental_props() -> void:
 	# A neutral storage interaction used to exercise the reusable open/close system.
@@ -351,7 +371,7 @@ func _on_player_noise(source: Vector2, radius: float, stimulus_kind: String) -> 
 func _try_interact() -> void:
 	var nearest: Node = null
 	var nearest_distance := INF
-	for candidate in get_tree().get_nodes_in_group("interactables") + get_tree().get_nodes_in_group("noise_distractions") + get_tree().get_nodes_in_group("environmental_props") + get_tree().get_nodes_in_group("pushable_props"):
+	for candidate in get_tree().get_nodes_in_group("interactables") + get_tree().get_nodes_in_group("noise_distractions") + get_tree().get_nodes_in_group("environmental_props") + get_tree().get_nodes_in_group("pushable_props") + get_tree().get_nodes_in_group("hiding_spots"):
 		if candidate.has_method("can_interact") and candidate.can_interact():
 			var distance: float = player.global_position.distance_to(candidate.global_position)
 			if distance < nearest_distance:
