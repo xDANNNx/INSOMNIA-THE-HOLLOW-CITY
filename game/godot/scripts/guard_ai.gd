@@ -149,6 +149,7 @@ func _update_state(delta: float) -> void:
 					_begin_search(search_duration, _last_known_player_position, 1.0, 54.0)
 		State.SEARCH:
 			search_time -= delta
+			_inspect_nearby_hiding_spots()
 			if _search_point_index < _search_points.size():
 				var search_target := _search_points[_search_point_index]
 				_move_toward(search_target, investigate_speed * 0.78, delta)
@@ -167,6 +168,22 @@ func _update_state(delta: float) -> void:
 				global_position = home_position
 				_set_state(State.PATROL)
 				facing = 1.0
+
+func _inspect_nearby_hiding_spots() -> void:
+	if player == null or not is_instance_valid(player) or not player.is_hidden_in_spot:
+		return
+	if player.active_hiding_spot == null or not is_instance_valid(player.active_hiding_spot):
+		return
+	if global_position.distance_to(player.active_hiding_spot.global_position) > 22.0:
+		return
+	# A hiding place is checked only when the search reaches its immediate vicinity.
+	var evidence_score := maxf(_guard_report_priority, _search_evidence)
+	if suspicion >= 62.0 or evidence_score >= 0.78:
+		player.leave_hiding_spot()
+		_last_known_player_position = player.global_position
+		target_position = _last_known_player_position
+		_set_state(State.CHASE)
+		_lost_sight_timer = 0.0
 
 func _begin_search(duration: float, center: Vector2, evidence_strength: float = 0.5, evidence_radius: float = 36.0) -> void:
 	_set_state(State.SEARCH)
