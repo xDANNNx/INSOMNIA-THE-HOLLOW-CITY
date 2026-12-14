@@ -9,6 +9,8 @@ const PALETTE := {
 
 var player: PlayerController
 var guard: GuardAI
+var security_alarm: SecurityAlarm
+var security_cameras: Array[SecurityCamera] = []
 var record: Interactable
 var status_text := "WASD / Arrows · E Interact · Shift Sprint · Ctrl Crouch"
 var _message_timer := 0.0
@@ -21,6 +23,7 @@ func _ready() -> void:
 	_build_room_lighting()
 	_build_player()
 	_build_guard()
+	_build_security_system()
 	_build_record()
 	_build_cover_zones()
 	_build_touch_controls()
@@ -100,6 +103,35 @@ func _build_guard() -> void:
 	add_child(guard)
 	guard.set_player(player)
 	guard.alert_triggered.connect(_on_guard_alert)
+
+
+func _build_security_system() -> void:
+	security_alarm = SecurityAlarm.new()
+	add_child(security_alarm)
+	security_alarm.alarm_triggered.connect(_on_security_alarm)
+	security_alarm.alarm_state_changed.connect(func(_level: float, _active: bool): queue_redraw())
+	_add_security_camera("OMNI_CAM_01", Vector2(78, 82), 0.28)
+	_add_security_camera("OMNI_CAM_02", Vector2(562, 82), 2.86)
+
+func _add_security_camera(camera_id: String, at: Vector2, angle: float) -> void:
+	var sensor := SecurityCamera.new()
+	sensor.camera_id = camera_id
+	sensor.position = at
+	sensor.rotation = angle
+	sensor.view_distance = 210.0
+	sensor.view_half_angle = 0.48
+	sensor.configure(player, security_alarm)
+	sensor.detection_changed.connect(func(_value: float): queue_redraw())
+	security_cameras.append(sensor)
+	add_child(sensor)
+
+func _on_security_alarm(camera_id: String, source_position: Vector2) -> void:
+	alert_message = "CAMERA ALERT  ·  %s" % camera_id
+	alert_message_timer = 4.0
+	_show_message("Security camera detected movement. Break line of sight and reach cover.")
+	if guard != null:
+		guard.respond_to_security_alert(source_position)
+	queue_redraw()
 
 func _build_record() -> void:
 	record = Interactable.new()
@@ -230,7 +262,10 @@ func _draw() -> void:
 	draw_rect(Rect2(478, 270, 62, 35), Color("#43565D"))
 	draw_rect(Rect2(254, 246, 52, 30), Color("#43565D"))
 	draw_string(ThemeDB.fallback_font, Vector2(42, 48), "OMNICORP  /  RECORDS LEVEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(42, 62), "GUARD  %s     ALERTS  %02d" % [guard.get_state_label() if guard else "—", guard.alert_count if guard else 0], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	draw_string(ThemeDB.fallback_font, Vector2(42, 62), "GUARD  %s     ALERTS  %02d" % [guard.get_state_label() if guard else "—", int(GameState.values.get("Alerts", 0))], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	var alarm_label := "SECURITY  /  ALARM ACTIVE" if security_alarm and security_alarm.is_active else "SECURITY  /  MONITORING"
+	var alarm_color := Color("#C97863") if security_alarm and security_alarm.is_active else PALETTE.mid
+	draw_string(ThemeDB.fallback_font, Vector2(460, 62), alarm_label, HORIZONTAL_ALIGNMENT_LEFT, 170, 8, alarm_color)
 	var suspicion_value := guard.suspicion if guard else 0.0
 	draw_rect(Rect2(460, 42, 142, 8), Color("#182326"))
 	draw_rect(Rect2(460, 42, 142 * suspicion_value / 100.0, 8), Color("#C97863") if suspicion_value >= 65.0 else Color("#D8B36A"))
