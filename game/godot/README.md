@@ -86,3 +86,5 @@ This is the first migration foundation and a small systems test room, not the co
 
 ## Save data validation — Batch 42
 Save import now validates values, quest/evidence arrays, evidence records, puzzle flags, and active quest/objective structures before applying any restored state. Continue validation rejects incomplete envelopes using the same active-quest structure check. Headless CI is pending for this change; interactive save/restore and Windows export remain unverified.
+
+- Headless save-state test: `tests/save_state_validation.gd` covers valid import, malformed active quest rejection, atomic state preservation, and invalid evidence-record rejection. It is now part of the Godot CI workflow; check the latest Actions run for its result.
