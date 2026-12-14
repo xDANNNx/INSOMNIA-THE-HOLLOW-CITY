@@ -74,7 +74,14 @@ func _effective_detection_rate() -> float:
 		if source is StealthLight:
 			exposure = maxf(exposure, source.get_exposure_at(player.global_position))
 	multiplier *= lerpf(0.48, 1.0, exposure)
-	return detection_rate * multiplier
+	var network_multiplier := 1.0
+	if alarm_manager != null:
+		match alarm_manager.security_level:
+			SecurityAlarm.SecurityLevel.ELEVATED:
+				network_multiplier = 1.18
+			SecurityAlarm.SecurityLevel.LOCKDOWN:
+				network_multiplier = 1.38
+	return detection_rate * multiplier * network_multiplier
 
 func _draw() -> void:
 	var cone_color := Color("#C97863", 0.12) if detection >= 65.0 else Color("#9DB4C0", 0.085)
