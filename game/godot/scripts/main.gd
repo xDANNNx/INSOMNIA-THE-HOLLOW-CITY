@@ -69,15 +69,6 @@ func _build_room_lighting() -> void:
 		add_child(lamp)
 
 
-func _build_room_lighting() -> void:
-	# Reusable light fields for the stealth test room; chapter scenes can place the same node type.
-	for lamp_position in [Vector2(145, 105), Vector2(345, 184), Vector2(535, 112)]:
-		var lamp := StealthLight.new()
-		lamp.position = lamp_position
-		lamp.radius = 132.0
-		lamp.intensity = 0.82
-		add_child(lamp)
-
 func _build_player() -> void:
 	player = PlayerController.new()
 	player.position = Vector2(74, 292)
