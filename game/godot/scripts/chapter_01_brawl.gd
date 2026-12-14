@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 	dodge_fx = maxf(0.0, dodge_fx - delta)
 	if status_label:
 		status_label.visible = status_timer > 0.0
-	if not finished:
+	if not finished and not player.is_defeated:
 		_update_kai_attack(delta)
 		_read_combat_input()
 		_update_progress()
@@ -120,7 +120,7 @@ func _read_combat_input() -> void:
 		punch_fx = 0.24
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_punch")
 		_show_status("Punch registered. Kai barely moves.")
-	if Input.is_action_just_pressed("block") and not blocked:
+	if Input.is_action_just_pressed("block"):
 		if not player.spend_stamina(8.0):
 			_show_status("Too exhausted to raise your guard.")
 			return
@@ -129,7 +129,7 @@ func _read_combat_input() -> void:
 		block_fx = 0.9
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_block")
 		_show_status("Block held. Keep your guard up.")
-	if Input.is_action_just_pressed("dodge") and not dodged:
+	if Input.is_action_just_pressed("dodge"):
 		if not player.spend_stamina(22.0):
 			_show_status("Not enough stamina to dodge.")
 			return
@@ -168,7 +168,7 @@ func _on_health_changed(current: float, maximum: float) -> void:
 	_show_status("VITALS  %d / %d" % [roundi(current), roundi(maximum)])
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
-	if instruction_label:
+	if instruction_label and not finished and not player.is_defeated:
 		instruction_label.text = "HP %d   ·   STAMINA %d   ·   J PUNCH  K BLOCK  L DODGE" % [roundi(player.health), roundi(current)]
 
 func _on_player_defeated() -> void:
