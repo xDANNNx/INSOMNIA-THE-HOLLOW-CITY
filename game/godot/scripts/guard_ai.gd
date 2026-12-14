@@ -99,6 +99,8 @@ func _update_vision(delta: float) -> void:
 	var in_cone := distance <= view_distance and absf(facing_vector.angle_to(offset)) <= view_half_angle
 	var detected := in_cone and _has_line_of_sight(player.global_position) and not player.is_in_group("hidden")
 	var gain_rate := 28.0
+	# Darkness lowers suspicion growth but never makes a visible player undetectable.
+	gain_rate *= lerpf(0.42, 1.0, _get_player_light_exposure())
 	if player.is_crouching:
 		gain_rate *= crouch_detection_multiplier
 	elif player.is_sprinting:
@@ -155,3 +157,10 @@ func _draw() -> void:
 	draw_rect(Rect2(-3, -23, 6, 6), Color("#D8E2DC"))
 	var indicator := Color("#C97863") if state == State.SEARCH else Color("#D8B36A") if state == State.INVESTIGATE else Color("#9DB4C0")
 	draw_circle(Vector2(0, -29), 2.5, indicator)
+
+func _get_player_light_exposure() -> float:
+	var strongest_exposure := 0.0
+	for source in get_tree().get_nodes_in_group("stealth_lights"):
+		if source is StealthLight:
+			strongest_exposure = maxf(strongest_exposure, source.get_exposure_at(player.global_position))
+	return strongest_exposure
