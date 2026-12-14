@@ -18,6 +18,7 @@ var status_timer := 0.0
 var mission_complete := false
 
 func _ready() -> void:
+	y_sort_enabled = true
 	GameState.set_value("CurrentChapter", 2)
 	QuestManager.start_quest("Q02_FINANCIAL_BLACKOUT")
 	QuestManager.complete_objective("Q02_FINANCIAL_BLACKOUT", "reach_financial_district")
