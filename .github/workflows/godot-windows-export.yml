@@ -1,0 +1,54 @@
+name: Godot 4.4 Windows Export
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game/godot/project.godot"
+      - "game/godot/export_presets.cfg"
+      - "game/godot/scenes/**"
+      - "game/godot/scripts/**"
+      - "game/godot/data/**"
+      - "game/godot/audio/**"
+      - "game/godot/fonts/**"
+      - ".github/workflows/godot-windows-export.yml"
+  workflow_dispatch:
+
+jobs:
+  export-windows:
+    name: Export Windows x86_64 build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.4 and export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.0
+          use-dotnet: false
+          include-templates: true
+
+      - name: Import project resources
+        run: godot --headless --editor --path game/godot --quit
+
+      - name: Export Windows release
+        run: |
+          mkdir -p game/godot/build
+          godot --headless --path game/godot --export-release "Windows Desktop" build/INSOMNIA.exe
+          test -s game/godot/build/INSOMNIA.exe
+          test -s game/godot/build/INSOMNIA.pck
+
+      - name: Package Windows build
+        run: |
+          cd game/godot/build
+          zip -9 -r ../../../INSOMNIA-Windows-x86_64.zip INSOMNIA.exe INSOMNIA.pck
+          test -s ../../../INSOMNIA-Windows-x86_64.zip
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: INSOMNIA-Windows-x86_64
+          path: INSOMNIA-Windows-x86_64.zip
+          if-no-files-found: error
+          retention-days: 14
