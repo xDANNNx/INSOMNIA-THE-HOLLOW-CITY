@@ -96,7 +96,7 @@ func _build_screen() -> void:
 	layout.add_child(status_label)
 	new_game_button.grab_focus()
 
-func _refresh_localized_text() -> void:
+func _refresh_localized_text(_locale: String = "") -> void:
 	if not is_instance_valid(new_game_button):
 		return
 	new_game_button.text = LocalizationManager.get_text("new_game", "NEW GAME")
