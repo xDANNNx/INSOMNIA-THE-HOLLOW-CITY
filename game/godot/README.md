@@ -100,5 +100,6 @@ The static validator now requires every `chapter_01`–`chapter_08` scene file t
 
 ## Windows x86_64 export
 - Preset: `export_presets.cfg` → `Windows Desktop`.
-- Workflow: `../../.github/workflows/godot-windows-export.yml` installs Godot 4.4 export templates, imports resources, exports a release executable, verifies the `.exe` and external `.pck`, and uploads `INSOMNIA-Windows-x86_64` as a 14-day Actions artifact.
-- First export run succeeded: [GitHub Actions run 1](https://github.com/xDANNNx/INSOMNIA-THE-HOLLOW-CITY/actions/runs/49266761621). The ZIP contains a portable EXE + PCK, not an installer. A real Windows-device launch/playtest and code signing have not been completed.
+- Workflow: `../../.github/workflows/godot-windows-export.yml` installs Godot 4.4 export templates, exports a release executable and external PCK, then uploads `INSOMNIA-Windows-x86_64` for 90 days.
+- Export run 2 succeeded, including a Windows runner smoke test that extracted the ZIP and launched `INSOMNIA.exe --headless --quit-after 180`: [GitHub Actions run 2](https://github.com/xDANNNx/INSOMNIA-THE-HOLLOW-CITY/actions/runs/49267156569).
+- The artifact is a portable EXE + PCK, not an installer. This verifies Windows startup in headless mode; interactive gameplay testing and code signing remain outstanding.
