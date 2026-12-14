@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "game/godot/**"
+      - "tools/validate_content_refs.py"
       - ".github/workflows/godot-validation.yml"
   workflow_dispatch:
 
