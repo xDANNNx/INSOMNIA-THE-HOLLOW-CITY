@@ -16,6 +16,7 @@ var punched := false
 var blocked := false
 var dodged := false
 var dodge_window := 0.0
+var block_window := 0.0
 var kai_windup := 1.6
 var kai_strike_flash := 0.0
 var successful_dodge := false
@@ -30,6 +31,9 @@ func _ready() -> void:
 	QuestManager.complete_objective("Q01_APARTMENT_FIRE", "follow_kai_to_alley")
 	_build_player()
 	_build_hud()
+	player.health_changed.connect(_on_health_changed)
+	player.stamina_changed.connect(_on_stamina_changed)
+	player.defeated.connect(_on_player_defeated)
 	_show_status("KAI: Show me what you can do.")
 	queue_redraw()
 
@@ -37,6 +41,7 @@ func _process(delta: float) -> void:
 	ambient_time += delta
 	status_timer = maxf(0.0, status_timer - delta)
 	dodge_window = maxf(0.0, dodge_window - delta)
+	block_window = maxf(0.0, block_window - delta)
 	kai_strike_flash = maxf(0.0, kai_strike_flash - delta)
 	punch_fx = maxf(0.0, punch_fx - delta)
 	block_fx = maxf(0.0, block_fx - delta)
@@ -82,7 +87,7 @@ func _build_hud() -> void:
 	instruction_label.add_theme_font_size_override("font_size", 10)
 	instruction_label.add_theme_color_override("font_color", PALETTE.mid)
 	layer.add_child(instruction_label)
-	instruction_label.text = "J  PUNCH     K  BLOCK     L  DODGE"
+	instruction_label.text = "J  PUNCH     K  BLOCK     L  DODGE  ·  R RETRY"
 	if DisplayServer.is_touchscreen_available():
 		var touch_row := HBoxContainer.new()
 		touch_row.anchor_left = 0.28
@@ -116,11 +121,18 @@ func _read_combat_input() -> void:
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_punch")
 		_show_status("Punch registered. Kai barely moves.")
 	if Input.is_action_just_pressed("block") and not blocked:
+		if not player.spend_stamina(8.0):
+			_show_status("Too exhausted to raise your guard.")
+			return
 		blocked = true
+		block_window = 0.72
 		block_fx = 0.9
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_block")
 		_show_status("Block held. Keep your guard up.")
 	if Input.is_action_just_pressed("dodge") and not dodged:
+		if not player.spend_stamina(22.0):
+			_show_status("Not enough stamina to dodge.")
+			return
 		dodged = true
 		dodge_fx = 0.42
 		dodge_window = 0.85
@@ -136,9 +148,12 @@ func _update_kai_attack(delta: float) -> void:
 	if dodge_window > 0.0:
 		successful_dodge = true
 		_show_status("You slipped past Kai's strike.")
+	elif block_window > 0.0:
+		player.apply_damage(2.0, Vector2(434, 230), 35.0)
+		_show_status("Your guard absorbs most of the impact.")
 	else:
 		hit_count += 1
-		GameState.set_value("Health", maxi(0, int(GameState.values.get("Health", 100)) - 8))
+		player.apply_damage(12.0, Vector2(434, 230), 115.0)
 		_show_status("Kai's strike catches your shoulder. Dodge during the wind-up.")
 
 func _update_progress() -> void:
@@ -148,10 +163,18 @@ func _update_progress() -> void:
 		_show_status("KAI: Good. Now you understand the first rule.")
 		instruction_label.text = "TRAINING COMPLETE  ·  PRESS E TO CONTINUE"
 		return
-	if hit_count >= 4:
-		hit_count = 0
-		GameState.set_value("Health", 100)
-		_show_status("Kai steps back. Try timing the dodge with his wind-up.")
+
+func _on_health_changed(current: float, maximum: float) -> void:
+	_show_status("VITALS  %d / %d" % [roundi(current), roundi(maximum)])
+
+func _on_stamina_changed(current: float, maximum: float) -> void:
+	if instruction_label:
+		instruction_label.text = "HP %d   ·   STAMINA %d   ·   J PUNCH  K BLOCK  L DODGE" % [roundi(player.health), roundi(current)]
+
+func _on_player_defeated() -> void:
+	finished = false
+	instruction_label.text = "KNOCKED DOWN  ·  PRESS R TO RETRY"
+	_show_status("Alex cannot continue. Retry the training.")
 
 func _show_status(message: String) -> void:
 	status_label.text = message
@@ -159,6 +182,18 @@ func _show_status(message: String) -> void:
 	status_timer = 2.8
 
 func _unhandled_input(event: InputEvent) -> void:
+	if player != null and player.is_defeated and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+		player.reset_combat_state()
+		hit_count = 0
+		successful_dodge = false
+		punched = false
+		blocked = false
+		dodged = false
+		finished = false
+		kai_windup = 1.6
+		_show_status("KAI: Again. Watch my shoulders.")
+		instruction_label.text = "J  PUNCH     K  BLOCK     L  DODGE  ·  R RETRY"
+		return
 	if finished and event.is_action_pressed("interact"):
 		get_tree().change_scene_to_file("res://scenes/chapter_02_basement.tscn")
 
