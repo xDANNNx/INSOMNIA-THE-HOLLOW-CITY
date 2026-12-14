@@ -346,7 +346,7 @@ func _dispatch_noise_to_guards(source: Vector2, radius: float, stimulus_kind: St
 
 
 func _on_player_noise(source: Vector2, radius: float, stimulus_kind: String) -> void:
-	guard.hear_noise(source, radius, stimulus_kind, 1.0, 0.72)
+	_dispatch_noise_to_guards(source, radius, stimulus_kind, 1.0, 0.72)
 
 func _try_interact() -> void:
 	var nearest: Node = null
