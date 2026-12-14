@@ -17,6 +17,13 @@ func _ready() -> void:
 	GameState.set_value("CurrentChapter", 7)
 	if entering_chapter:
 		GameState.set_value("Insomnia", 95.0)
+		GameState.puzzle_flags.erase("CH07_PROGRESS")
+	else:
+		var saved_progress: Variant = GameState.puzzle_flags.get("CH07_PROGRESS", {})
+		if saved_progress is Dictionary:
+			stage = clampi(int(saved_progress.get("stage", 0)), 0, 4)
+			floor_index = clampi(int(saved_progress.get("floor_index", 0)), 0, FLOOR_STOPS.size())
+			current_floor = clampi(int(saved_progress.get("current_floor", 0)), 0, 40)
 	QuestManager.start_quest("Q07_TOWER_ASCENT")
 	player = PlayerController.new()
 	player.position = Vector2(76, 278)
@@ -38,6 +45,12 @@ func _ready() -> void:
 	status = _make_label(layer, Vector2(20, 12), "CHAPTER 07  /  ASCENDING INTO HELL")
 	prompt = _make_label(layer, Vector2(20, 326), "MAYA IS DRAWING THE POLICE AWAY  /  REACH THE TOWER")
 	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
+	if not entering_chapter and current_floor == 20:
+		var vance_progress := QuestManager.get_quest_progress("Q07_VANCE_CONFRONTATION")
+		var vance_objectives: Dictionary = vance_progress.get("objectives", {})
+		if not bool(vance_objectives.get("confront_vance_floor_20", false)):
+			dialogue_active = DialogueManager.start_dialogue("D08_VANCE_FLOOR_20")
+	_save_chapter_progress()
 	queue_redraw()
 
 func _make_label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
@@ -64,6 +77,14 @@ func _process(_delta: float) -> void:
 			_process_control_access()
 		4:
 			_process_final_access()
+	_save_chapter_progress()
+
+func _save_chapter_progress() -> void:
+	GameState.puzzle_flags["CH07_PROGRESS"] = {
+		"stage": stage,
+		"floor_index": floor_index,
+		"current_floor": current_floor
+	}
 
 func _process_lobby() -> void:
 	var near := player.global_position.distance_to(Vector2(548, 278)) <= 38.0
@@ -114,6 +135,7 @@ func _on_dialogue_completed(dialogue_id: String) -> void:
 	status.text = "VANCE STANDS DOWN  /  TEN MINUTES"
 	prompt.text = "CONTINUE UP THE SERVICE STAIRS  /  FLOOR 30"
 	floor_index = 2
+	_save_chapter_progress()
 
 func _process_control_access() -> void:
 	var near := player.global_position.distance_to(Vector2(548, 104)) <= 42.0
