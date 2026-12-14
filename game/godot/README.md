@@ -106,3 +106,11 @@ The static validator now requires every `chapter_01`–`chapter_08` scene file t
 - CI verifies the portable executable, compiles the installer, silently installs it, checks the EXE/PCK files, launches the installed game Headless with no Godot runtime errors, uninstalls it, and verifies that the installation directory is removed.
 - Artifacts: `INSOMNIA-Windows-Installer-x64` and `INSOMNIA-Windows-x86_64`, retained for 90 days (until 14 March 2027).
 - This is an automated Headless startup check, not interactive playtesting. Code signing is still outstanding; the game is not a final release.
+
+
+## Opening cinematic — implementation update
+- The opening sequence is now a 90-second, eight-shot procedural cinematic: clock, New-Veron skyline, Alex's apartment, mirror apparition, personal-object inserts, subway, surveillance wall, and title reveal.
+- The sequence preserves the four-colour pixel-noir direction, supports keyboard/mouse/touch/gamepad skip input, and transitions into the Chapter 01 apartment.
+- The opening tagline and skip prompt now read from the global localization catalogue in all nine UI languages.
+- The content-reference validator checks that the eight shot durations sum to the declared total and that every locale contains both opening strings.
+- CI validation for this latest source update is pending. This is source implementation, not a claim of new runtime certification. The latest previously recorded Windows installer workflow passed its export, launch, installation and uninstall checks, but does not constitute interactive campaign playtesting.
