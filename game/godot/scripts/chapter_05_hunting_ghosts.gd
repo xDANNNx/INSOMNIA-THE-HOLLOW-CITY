@@ -15,7 +15,7 @@ var file_step := 0
 var site_entered := false
 var device_found := false
 var dialogue_active := false
-var interact_position := Vector2(500, 178)
+var file_positions := [Vector2(500, 178), Vector2(320, 104), Vector2(142, 210)]
 var site_device_position := Vector2(510, 178)
 var site_exit_position := Vector2(88, 286)
 var _flash := 0.0
@@ -71,7 +71,7 @@ func _process(delta: float) -> void:
 
 func _process_files() -> void:
 	var labels := ["REVIEW DR. CROSS'S FILES","IDENTIFY THE FIVE TARGET TOWERS","OBTAIN THE BOMB-SITE MAP"]
-	var near := player.global_position.distance_to(interact_position) <= 34.0
+	var near := player.global_position.distance_to(file_positions[file_step]) <= 34.0
 	prompt.text = "E / A  —  " + labels[file_step] if near else "SEARCH THE SAFE ROUTE  /  REVIEW THE THREE FILE ENTRIES"
 	if near and Input.is_action_just_pressed("interact"):
 		var objectives := ["review_cross_files","identify_five_target_towers","obtain_bomb_site_map"]
@@ -161,12 +161,14 @@ func _draw_curfew() -> void:
 		draw_circle(p, 8, C.mid)
 		draw_rect(Rect2(p.x-7,p.y+8,14,30), C.shadow)
 		draw_circle(p, 5, C.deep)
-	draw_rect(Rect2(454,112,116,84), C.shadow)
-	draw_rect(Rect2(464,122,96,64), C.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(472,146), "CROSS FILES", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.light)
-	draw_rect(Rect2(474,158,76,5), C.mid)
-	if _flash > 0.0:
-		draw_arc(Vector2(512,154), 40, 0, TAU, 24, C.light, 2.0)
+	for i in range(3):
+		var p: Vector2 = file_positions[i]
+		draw_rect(Rect2(p.x-38,p.y-22,76,44), C.shadow)
+		draw_rect(Rect2(p.x-32,p.y-16,64,32), C.deep)
+		draw_string(ThemeDB.fallback_font, p+Vector2(-25,2), "FILE %d" % (i+1), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.light)
+		draw_rect(Rect2(p.x-24,p.y+8,48,3), C.mid)
+		if i < file_step:
+			draw_rect(Rect2(p.x-5,p.y-5,10,10), C.light)
 
 func _draw_metro() -> void:
 	for x in range(48,600,48):
