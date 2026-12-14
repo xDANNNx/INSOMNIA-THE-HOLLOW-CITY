@@ -42,3 +42,6 @@ This is the first migration foundation and a small systems test room, not the co
 - Chapter 03 gameplay: `chapter_03_office.tscn` → `chapter_03_car_chase.tscn` → `chapter_03_metro.tscn` → `chapter_03_police_interview.tscn`. The chase uses its own driving controller; the interrogation loads canonical dialogue `D04_VANCE_INTERROGATION`.
 
 - Chapter 04 scene flow: `chapter_04_safehouse.tscn` → `chapter_04_sewer_approach.tscn` → `chapter_04_hospital_basement.tscn`. The hospital scene uses canonical dialogue `D05_CROSS_REVELATION` and records the explosives receipt as evidence.
+
+
+- Chapter 05: scenes/chapter_05_hunting_ghosts.tscn — curfew investigation, canonical Kai metro hallucination, and the three CH05 primary-device sites. Entry is connected from the Chapter 04 hospital receipt sequence. The chapter records ZeroDayDisarmed and Chapter05Complete after all three sites.
