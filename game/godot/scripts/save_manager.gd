@@ -381,7 +381,19 @@ func _restore_checkpoint_after_scene_change() -> void:
 			push_warning("Could not restore checkpoint scene: %s" % target_scene)
 			_restoring_checkpoint = false
 			return
-		await get_tree().scene_changed
+		# Godot 4.8 SceneTree does not expose a scene_changed signal.
+		# Wait for the requested scene to become current without relying on a signal.
+		var scene_ready := false
+		for frame_index in range(RESTORE_WAIT_FRAMES):
+			await get_tree().process_frame
+			current_scene = get_tree().current_scene
+			if current_scene != null and current_scene.scene_file_path == target_scene:
+				scene_ready = true
+				break
+		if not scene_ready:
+			push_warning("Timed out while waiting for checkpoint scene: %s" % target_scene)
+			_restoring_checkpoint = false
+			return
 
 	var player: PlayerController = null
 	for frame_index in range(RESTORE_WAIT_FRAMES):
