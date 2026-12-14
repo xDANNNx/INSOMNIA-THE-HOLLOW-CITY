@@ -26,6 +26,7 @@ func _ready() -> void:
 	_build_security_system()
 	_build_distractions()
 	_build_record()
+	_build_environmental_props()
 	_build_cover_zones()
 	_build_touch_controls()
 	queue_redraw()
@@ -175,6 +176,26 @@ func _build_record() -> void:
 	record.activated.connect(func(_id: String): _show_message(record.observation))
 	add_child(record)
 
+
+func _build_environmental_props() -> void:
+	# A neutral storage interaction used to exercise the reusable open/close system.
+	var drawer := EnvironmentalProp.new()
+	drawer.prop_id = "omnicorp_filing_drawer"
+	drawer.display_name = "Filing drawer"
+	drawer.interaction_type = "drawer"
+	drawer.observation = "A metal filing drawer. Its contents are not assumed to be evidence."
+	drawer.position = Vector2(570, 260)
+	var collision := CollisionShape2D.new()
+	var shape := CircleShape2D.new()
+	shape.radius = 28.0
+	collision.shape = shape
+	drawer.add_child(collision)
+	drawer.activated.connect(func(_id: String, _is_open: bool):
+		_show_message(drawer.get_interaction_message())
+	)
+	add_child(drawer)
+
+
 func _build_cover_zones() -> void:
 	_add_cover_zone(Rect2(112, 148, 52, 35))
 	_add_cover_zone(Rect2(478, 270, 62, 35))
@@ -281,7 +302,7 @@ func _on_player_noise(source: Vector2, radius: float) -> void:
 func _try_interact() -> void:
 	var nearest: Node = null
 	var nearest_distance := INF
-	for candidate in get_tree().get_nodes_in_group("interactables") + get_tree().get_nodes_in_group("noise_distractions"):
+	for candidate in get_tree().get_nodes_in_group("interactables") + get_tree().get_nodes_in_group("noise_distractions") + get_tree().get_nodes_in_group("environmental_props"):
 		if candidate.has_method("can_interact") and candidate.can_interact():
 			var distance: float = player.global_position.distance_to(candidate.global_position)
 			if distance < nearest_distance:
