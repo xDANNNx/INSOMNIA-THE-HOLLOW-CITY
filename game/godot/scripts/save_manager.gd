@@ -278,9 +278,11 @@ func save_game() -> bool:
 	return _write_payload_atomically(payload)
 
 
-func _write_payload_atomically(payload: Dictionary) -> bool:
-	var temporary_path := SAVE_PATH + ".tmp"
-	var backup_path := SAVE_PATH + ".bak"
+func _write_payload_atomically(payload: Dictionary, destination_path: String = SAVE_PATH) -> bool:
+	# The optional destination keeps the exact production write path testable without
+	# touching a player's real save file from automated validation.
+	var temporary_path := destination_path + ".tmp"
+	var backup_path := destination_path + ".bak"
 	var file := FileAccess.open(temporary_path, FileAccess.WRITE)
 	if file == null:
 		push_error("Could not open temporary save file: %s" % FileAccess.get_open_error())
@@ -294,10 +296,10 @@ func _write_payload_atomically(payload: Dictionary) -> bool:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(temporary_path))
 		return false
 
-	var destination := ProjectSettings.globalize_path(SAVE_PATH)
+	var destination := ProjectSettings.globalize_path(destination_path)
 	var temporary := ProjectSettings.globalize_path(temporary_path)
 	var backup := ProjectSettings.globalize_path(backup_path)
-	var had_previous_save := FileAccess.file_exists(SAVE_PATH)
+	var had_previous_save := FileAccess.file_exists(destination_path)
 	if FileAccess.file_exists(backup_path):
 		DirAccess.remove_absolute(backup)
 	if had_previous_save:
