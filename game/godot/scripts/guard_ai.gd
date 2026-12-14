@@ -47,6 +47,9 @@ var _avoidance_direction := Vector2.ZERO
 var _investigation_position := Vector2.ZERO
 var _noise_priority := 0.0
 var _noise_memory_timer := 0.0
+var _investigation_radius := 36.0
+var _search_center := Vector2.ZERO
+var _search_evidence := 0.5
 
 func _ready() -> void:
 	add_to_group("guards")
@@ -91,6 +94,7 @@ func hear_noise(source_position: Vector2, radius: float, stimulus_kind: String =
 	_noise_memory_timer = 2.8
 	_noise_retarget_cooldown = 0.42
 	_investigation_position = source_position
+	_investigation_radius = effective_radius
 	target_position = source_position
 	search_time = 4.5
 	if state != State.CHASE or not _can_see_player():
@@ -122,7 +126,7 @@ func _update_state(delta: float) -> void:
 		State.INVESTIGATE:
 			_move_toward(target_position, investigate_speed, delta)
 			if global_position.distance_to(target_position) < 6.0:
-				_begin_search(4.5, _investigation_position)
+				_begin_search(4.5, _investigation_position, _noise_priority, _investigation_radius)
 		State.CHASE:
 			if _can_see_player():
 				_lost_sight_timer = 0.0
@@ -133,19 +137,18 @@ func _update_state(delta: float) -> void:
 				_lost_sight_timer += delta
 				_move_toward(_last_known_player_position, investigate_speed, delta)
 				if _lost_sight_timer >= lost_sight_grace:
-					_begin_search(search_duration, _last_known_player_position)
+					_begin_search(search_duration, _last_known_player_position, 1.0, 54.0)
 		State.SEARCH:
 			search_time -= delta
-			if _search_points.is_empty():
-				velocity = Vector2.ZERO
-			else:
+			if _search_point_index < _search_points.size():
 				var search_target := _search_points[_search_point_index]
 				_move_toward(search_target, investigate_speed * 0.78, delta)
 				if global_position.distance_to(search_target) < 7.0:
 					_search_point_index += 1
-					if _search_point_index >= _search_points.size():
-						_search_point_index = 0
-						facing *= -1.0
+					facing *= -1.0
+			else:
+				# The guard has completed the sweep; it waits briefly instead of retracing it.
+				velocity = Vector2.ZERO
 			if search_time <= 0.0:
 				_set_state(State.RETURN)
 				target_position = HOME
@@ -156,13 +159,30 @@ func _update_state(delta: float) -> void:
 				_set_state(State.PATROL)
 				facing = 1.0
 
-func _begin_search(duration: float, center: Vector2) -> void:
+func _begin_search(duration: float, center: Vector2, evidence_strength: float = 0.5, evidence_radius: float = 36.0) -> void:
 	_set_state(State.SEARCH)
-	search_time = duration
+	_search_center = center
+	_search_evidence = clampf(evidence_strength, 0.0, 1.0)
 	_search_point_index = 0
 	_search_points.clear()
-	for offset in SEARCH_OFFSETS:
-		_search_points.append(center + offset)
+	# Stronger and more reliable evidence justifies a wider, longer sweep.
+	var sweep_radius := clampf(evidence_radius * (0.16 + _search_evidence * 0.18), 18.0, 58.0)
+	var rotation_angle := 0.0 if facing >= 0.0 else PI * 0.5
+	var offsets := [
+		Vector2.ZERO,
+		Vector2(sweep_radius, 0.0),
+		Vector2(0.0, sweep_radius),
+		Vector2(-sweep_radius, 0.0),
+		Vector2(0.0, -sweep_radius),
+		Vector2(sweep_radius * 0.72, sweep_radius * 0.72),
+		Vector2(-sweep_radius * 0.72, sweep_radius * 0.72),
+		Vector2(-sweep_radius * 0.72, -sweep_radius * 0.72),
+		Vector2(sweep_radius * 0.72, -sweep_radius * 0.72)
+	]
+	for offset in offsets:
+		_search_points.append(center + offset.rotated(rotation_angle))
+	# Never cycle through completed points: each sweep visits every point once.
+	search_time = clampf(maxf(duration, 5.0) * (0.72 + _search_evidence * 0.55), 5.0, 14.0)
 	target_position = center
 	velocity = Vector2.ZERO
 
