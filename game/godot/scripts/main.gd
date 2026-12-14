@@ -33,6 +33,7 @@ func _ready() -> void:
 	queue_redraw()
 
 func _process(delta: float) -> void:
+	_refresh_player_cover()
 	_message_timer = maxf(0.0, _message_timer - delta)
 	alert_message_timer = maxf(0.0, alert_message_timer - delta)
 	if Input.is_action_just_pressed("interact"):
@@ -259,16 +260,22 @@ func _add_cover_zone(rect: Rect2) -> void:
 	)
 	add_child(zone)
 
-func _refresh_player_cover(body: PlayerController) -> void:
-	var remains_covered := false
+func _refresh_player_cover(body: PlayerController = null) -> void:
+	var target := player if body == null else body
+	if target == null or not is_instance_valid(target) or guard == null:
+		return
+	var inside_cover_zone := false
 	for zone in get_tree().get_nodes_in_group("cover_zones"):
-		if zone is Area2D and zone.overlaps_body(body):
-			remains_covered = true
+		if zone is Area2D and zone.overlaps_body(target):
+			inside_cover_zone = true
 			break
-	if remains_covered:
-		body.add_to_group("hidden")
-	elif body.is_in_group("hidden"):
-		body.remove_from_group("hidden")
+	# A cover pocket alone is not enough: the guard's actual ray must be blocked.
+	var line_blocked := not guard._has_line_of_sight(target.global_position)
+	if inside_cover_zone and line_blocked:
+		if not target.is_in_group("hidden"):
+			target.add_to_group("hidden")
+	elif target.is_in_group("hidden"):
+		target.remove_from_group("hidden")
 
 func _build_touch_controls() -> void:
 	touch_layer = CanvasLayer.new()
