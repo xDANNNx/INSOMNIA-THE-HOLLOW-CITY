@@ -24,7 +24,7 @@ func _draw() -> void:
 	if not enabled:
 		return
 	# Hard-edged concentric bands preserve the project's nearest-neighbour aesthetic.
-	draw_circle(Vector2.ZERO, radius, Color("#9DB4C0", 0.025 * intensity))
-	draw_circle(Vector2.ZERO, radius * 0.72, Color("#9DB4C0", 0.035 * intensity))
-	draw_circle(Vector2.ZERO, radius * 0.42, Color("#D8E2DC", 0.045 * intensity))
-	draw_circle(Vector2.ZERO, 5.0, Color("#D8E2DC", 0.32 * intensity))
+	draw_circle(Vector2.ZERO, radius, Color("#4A707A", 0.025 * intensity))
+	draw_circle(Vector2.ZERO, radius * 0.72, Color("#4A707A", 0.035 * intensity))
+	draw_circle(Vector2.ZERO, radius * 0.42, Color("#94B0B7", 0.045 * intensity))
+	draw_circle(Vector2.ZERO, 5.0, Color("#94B0B7", 0.32 * intensity))
