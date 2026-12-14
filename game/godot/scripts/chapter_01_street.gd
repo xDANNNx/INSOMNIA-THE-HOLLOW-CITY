@@ -19,6 +19,7 @@ var kai_triggered := false
 
 func _ready() -> void:
 	y_sort_enabled = true
+	NoirWorldTreatment.install(self)
 	GameState.set_value("CurrentChapter", 1)
 	_build_world()
 	_build_player()
