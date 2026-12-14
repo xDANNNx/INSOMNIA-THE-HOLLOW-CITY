@@ -9,6 +9,7 @@ var map_position := Vector2(500, 178)
 var started := false
 
 func _ready() -> void:
+	y_sort_enabled = true
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 4
 	GameState.set_value("CurrentChapter", 4)
 	if entering_chapter:
