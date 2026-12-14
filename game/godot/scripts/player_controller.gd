@@ -108,7 +108,7 @@ func reset_combat_state() -> void:
 	health_changed.emit(health, MAX_HEALTH)
 	stamina_changed.emit(stamina, MAX_STAMINA)
 
-func _update_footsteps(delta: float, moving: bool) -> void
+func _update_footsteps(delta: float, moving: bool) -> void:
 	if not moving:
 		_footstep_clock = 0.0
 		return
