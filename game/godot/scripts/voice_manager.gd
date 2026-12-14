@@ -5,7 +5,7 @@ extends Node
 var _player: AudioStreamPlayer
 
 func _ready() -> void:
-	call_deferred("_initialize_player")
+	_initialize_player()
 
 func _initialize_player() -> void:
 	if is_instance_valid(_player):
