@@ -30,6 +30,8 @@ const DEFAULTS := {
 	"Chapter05Complete": false,
 	"Chapter06Complete": false,
 	"Chapter07Complete": false,
+	"Chapter08Complete": false,
+	"EndingId": "undecided",
 	"BombMapSecured": false,
 	"Mission02Compromised": false
 }
