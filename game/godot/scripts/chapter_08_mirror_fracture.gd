@@ -27,8 +27,10 @@ var ending_id := "undecided"
 var flash_alpha := 0.0
 
 func _ready() -> void:
+	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 8
 	GameState.set_value("CurrentChapter", 8)
-	GameState.set_value("Insomnia", 99.0)
+	if entering_chapter:
+		GameState.set_value("Insomnia", 99.0)
 	for key in PUZZLE_KEYS:
 		if bool(GameState.puzzle_flags.get(key, false)):
 			puzzle_progress += 1
