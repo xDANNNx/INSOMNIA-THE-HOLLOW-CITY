@@ -192,6 +192,13 @@ func _is_compatible_payload(parsed: Variant) -> bool:
 		return false
 	if not GameState._is_valid_active_quests(game_data["active_quests"]):
 		return false
+	# Continue must be disabled for payloads that pass the outer envelope but fail
+	# GameState import rules (types, numeric ranges, finite values, and list contents).
+	var state_validator: Node = load("res://scripts/game_state.gd").new()
+	var state_payload_valid: bool = state_validator.import_save(game_data)
+	state_validator.free()
+	if not state_payload_valid:
+		return false
 	var scene_path := str(checkpoint.get("scene_path", ""))
 	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
 		return false
