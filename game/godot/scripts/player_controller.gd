@@ -34,6 +34,8 @@ const DAMAGE_INVULNERABILITY := 0.72
 var health := 100.0
 var stamina := 100.0
 var is_defeated := false
+var is_hidden_in_spot := false
+var active_hiding_spot: Node2D = null
 var _invulnerability_timer := 0.0
 var _knockback_velocity := Vector2.ZERO
 
@@ -51,7 +53,7 @@ func _process(delta: float) -> void:
 	stamina_changed.emit(stamina, MAX_STAMINA)
 
 func _physics_process(delta: float) -> void:
-	if is_defeated:
+	if is_defeated or is_hidden_in_spot:
 		velocity = Vector2.ZERO
 		return
 	var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -73,6 +75,25 @@ func _physics_process(delta: float) -> void:
 		_animation_clock = fposmod(_animation_clock, TAU)
 	move_and_slide()
 	_update_footsteps(delta, _moving)
+	queue_redraw()
+
+func enter_hiding_spot(spot: Node2D) -> void:
+	if is_defeated or spot == null:
+		return
+	active_hiding_spot = spot
+	is_hidden_in_spot = true
+	is_crouching = true
+	is_sprinting = false
+	if not is_in_group("hidden"):
+		add_to_group("hidden")
+	velocity = Vector2.ZERO
+	queue_redraw()
+
+func leave_hiding_spot() -> void:
+	is_hidden_in_spot = false
+	active_hiding_spot = null
+	if is_in_group("hidden"):
+		remove_from_group("hidden")
 	queue_redraw()
 
 func spend_stamina(amount: float) -> bool:
