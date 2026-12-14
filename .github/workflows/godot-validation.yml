@@ -34,6 +34,9 @@ jobs:
       - name: Smoke-test the configured starting scene
         run: godot --headless --path game/godot --quit-after 180
 
+      - name: Test save-state validation and atomic restore
+        run: godot --headless --path game/godot --script res://tests/save_state_validation.gd
+
       - name: Smoke-test every packaged scene
         shell: bash
         run: |
