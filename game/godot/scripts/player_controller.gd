@@ -37,6 +37,12 @@ var is_defeated := false
 var _invulnerability_timer := 0.0
 var _knockback_velocity := Vector2.ZERO
 
+func _ready() -> void:
+	health = clampf(float(GameState.values.get("Health", MAX_HEALTH)), 0.0, MAX_HEALTH)
+	stamina = MAX_STAMINA
+	health_changed.emit(health, MAX_HEALTH)
+	stamina_changed.emit(stamina, MAX_STAMINA)
+
 func _process(delta: float) -> void:
 	_invulnerability_timer = maxf(0.0, _invulnerability_timer - delta)
 	stamina = minf(MAX_STAMINA, stamina + STAMINA_RECOVERY * delta)
