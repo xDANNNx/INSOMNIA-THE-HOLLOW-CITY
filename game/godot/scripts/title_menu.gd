@@ -135,7 +135,7 @@ func _make_button(caption: String) -> Button:
 
 func _start_new_game() -> void:
 	GameState.reset_new_game()
-	var error := get_tree().change_scene_to_file("res://scenes/chapter_01_apartment.tscn")
+	var error := get_tree().change_scene_to_file("res://scenes/intro_cinematic.tscn")
 	if error != OK:
 		status_label.text = "COULD NOT START THE GAME  /  " + error_string(error)
 
