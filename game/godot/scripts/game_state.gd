@@ -28,6 +28,7 @@ const DEFAULTS := {
 	"Chapter03Complete": false,
 	"Chapter04Complete": false,
 	"Chapter05Complete": false,
+	"Chapter06Complete": false,
 	"Mission02Compromised": false
 }
 
