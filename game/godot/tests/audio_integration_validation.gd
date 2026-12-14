@@ -1,11 +1,12 @@
 extends SceneTree
 
-const AudioSystem = preload("res://insomnia_audio/audio.gd")
+
 
 func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
+	var AudioSystem = load("res://insomnia_audio/audio.gd")
 	var audio := root.get_node("InsomniaAudio")
 	audio.set_process(false)
 	assert(audio.spatial_voices.size() == 8)
