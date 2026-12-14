@@ -41,6 +41,9 @@ var _lost_sight_timer := 0.0
 var _search_points: Array[Vector2] = []
 var _search_point_index := 0
 var _noise_retarget_cooldown := 0.0
+var _blocked_time := 0.0
+var _avoidance_timer := 0.0
+var _avoidance_direction := Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("guards")
@@ -75,6 +78,7 @@ func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
 	_noise_retarget_cooldown = maxf(0.0, _noise_retarget_cooldown - delta)
+	_avoidance_timer = maxf(0.0, _avoidance_timer - delta)
 	_update_state(delta)
 	_update_vision(delta)
 	queue_redraw()
@@ -91,7 +95,7 @@ func _update_state(delta: float) -> void:
 				global_position.x = PATROL_LEFT
 				facing = 1.0
 		State.INVESTIGATE:
-			_move_toward(target_position, investigate_speed)
+			_move_toward(target_position, investigate_speed, delta)
 			if global_position.distance_to(target_position) < 6.0:
 				_begin_search(4.5)
 		State.CHASE:
@@ -99,10 +103,10 @@ func _update_state(delta: float) -> void:
 				_lost_sight_timer = 0.0
 				_last_known_player_position = player.global_position
 				target_position = _last_known_player_position
-				_move_toward(target_position, chase_speed)
+				_move_toward(target_position, chase_speed, delta)
 			else:
 				_lost_sight_timer += delta
-				_move_toward(_last_known_player_position, investigate_speed)
+				_move_toward(_last_known_player_position, investigate_speed, delta)
 				if _lost_sight_timer >= lost_sight_grace:
 					_begin_search(search_duration)
 		State.SEARCH:
@@ -111,7 +115,7 @@ func _update_state(delta: float) -> void:
 				velocity = Vector2.ZERO
 			else:
 				var search_target := _search_points[_search_point_index]
-				_move_toward(search_target, investigate_speed * 0.78)
+				_move_toward(search_target, investigate_speed * 0.78, delta)
 				if global_position.distance_to(search_target) < 7.0:
 					_search_point_index += 1
 					if _search_point_index >= _search_points.size():
@@ -121,7 +125,7 @@ func _update_state(delta: float) -> void:
 				_set_state(State.RETURN)
 				target_position = HOME
 		State.RETURN:
-			_move_toward(HOME, return_speed)
+			_move_toward(HOME, return_speed, delta)
 			if global_position.distance_to(HOME) < 5.0:
 				global_position = HOME
 				_set_state(State.PATROL)
@@ -137,12 +141,66 @@ func _begin_search(duration: float) -> void:
 	target_position = _last_known_player_position
 	velocity = Vector2.ZERO
 
-func _move_toward(point: Vector2, speed: float) -> void:
-	var direction := global_position.direction_to(point)
+func _move_toward(point: Vector2, speed: float, delta: float) -> void:
+	var to_target := point - global_position
+	if to_target.length() <= 2.0:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		_blocked_time = 0.0
+		return
+	var direct_direction := to_target.normalized()
+	var direction := _get_obstacle_aware_direction(direct_direction)
 	if absf(direction.x) > 0.05:
 		facing = 1.0 if direction.x >= 0.0 else -1.0
 	velocity = direction * speed
+	var previous_position := global_position
 	move_and_slide()
+	var travelled := global_position.distance_to(previous_position)
+	if travelled < speed * delta * 0.18 and to_target.length() > 12.0:
+		_blocked_time += delta
+	else:
+		_blocked_time = maxf(0.0, _blocked_time - delta * 2.0)
+	if _blocked_time >= 0.34:
+		_avoidance_direction = _choose_clear_side(direct_direction)
+		_avoidance_timer = 0.72
+		_blocked_time = 0.0
+
+func _get_obstacle_aware_direction(direct_direction: Vector2) -> Vector2:
+	if _avoidance_timer > 0.0 and _avoidance_direction != Vector2.ZERO:
+		var blended := direct_direction + _avoidance_direction * 0.72
+		if blended.length_squared() > 0.001:
+			return blended.normalized()
+	if _is_path_clear(direct_direction, 30.0):
+		return direct_direction
+	return _choose_clear_side(direct_direction)
+
+func _choose_clear_side(direct_direction: Vector2) -> Vector2:
+	var best_direction := direct_direction
+	var best_score := -INF
+	for angle in [-1.25, 1.25, -0.78, 0.78, -1.57, 1.57]:
+		var candidate := direct_direction.rotated(angle)
+		var query := PhysicsRayQueryParameters2D.create(global_position, global_position + candidate * 38.0)
+		query.exclude = [get_rid()]
+		if player != null and is_instance_valid(player):
+			query.exclude.append(player.get_rid())
+		query.collide_with_areas = false
+		var hit := get_world_2d().direct_space_state.intersect_ray(query)
+		var clearance := 1.0 if hit.is_empty() else global_position.distance_to(hit.position) / 38.0
+		var score := candidate.dot(direct_direction) * 1.6 + clearance
+		if hit.is_empty():
+			score += 0.35
+		if score > best_score:
+			best_score = score
+			best_direction = candidate
+	return best_direction.normalized()
+
+func _is_path_clear(direction: Vector2, distance: float) -> bool:
+	var query := PhysicsRayQueryParameters2D.create(global_position, global_position + direction * distance)
+	query.exclude = [get_rid()]
+	if player != null and is_instance_valid(player):
+		query.exclude.append(player.get_rid())
+	query.collide_with_areas = false
+	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 func _can_see_player() -> bool:
 	if player == null or player.is_defeated or player.is_in_group("hidden"):
