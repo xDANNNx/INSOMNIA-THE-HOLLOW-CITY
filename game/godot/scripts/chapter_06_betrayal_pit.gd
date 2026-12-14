@@ -1,0 +1,295 @@
+extends Node2D
+## Chapter 06 — Betrayal in the Pit. Canonical CH06 objectives and dialogue.
+
+const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+var player: PlayerController
+var status: Label
+var prompt: Label
+var stage := 0
+var enemies: Array[Dictionary] = []
+var wave_number := 0
+var attack_cooldown := 0.0
+var marcus_hp := 3
+var marcus_windup := 2.0
+var marcus_recovery := 0.0
+var block_window := 0.0
+var dodge_window := 0.0
+var case_taken := false
+var dialogue_active := false
+var exit_position := Vector2(548, 286)
+var storage_position := Vector2(510, 118)
+var map_case_position := Vector2(510, 178)
+var arena_center := Vector2(320, 180)
+var marcus_position := Vector2(500, 170)
+var hit_flash := 0.0
+
+func _ready() -> void:
+	GameState.set_value("CurrentChapter", 6)
+	GameState.set_value("Insomnia", 92.0)
+	GameState.set_value("Chapter06Complete", false)
+	QuestManager.start_quest("Q06_GET_BOMB_MAP")
+	QuestManager.complete_objective("Q06_GET_BOMB_MAP", "return_to_basement")
+	player = PlayerController.new()
+	player.position = Vector2(84, 286)
+	var collision := CollisionShape2D.new()
+	var shape := CapsuleShape2D.new()
+	shape.radius = 5.0
+	shape.height = 18.0
+	collision.shape = shape
+	player.add_child(collision)
+	add_child(player)
+	var camera := Camera2D.new()
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = 640
+	camera.limit_bottom = 360
+	player.add_child(camera)
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	status = _make_label(layer, Vector2(20, 12), "CHAPTER 06  /  BETRAYAL IN THE PIT")
+	prompt = _make_label(layer, Vector2(20, 326), "RETURN TO THE PROJECT ASH BASEMENT")
+	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
+	queue_redraw()
+
+func _make_label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
+	var label := Label.new()
+	label.position = at
+	label.text = value
+	label.add_theme_font_size_override("font_size", 10)
+	label.add_theme_color_override("font_color", C.light if at.y < 40 else C.mid)
+	layer.add_child(label)
+	return label
+
+func _process(delta: float) -> void:
+	attack_cooldown = maxf(0.0, attack_cooldown-delta)
+	marcus_windup = maxf(0.0, marcus_windup-delta)
+	marcus_recovery = maxf(0.0, marcus_recovery-delta)
+	block_window = maxf(0.0, block_window-delta)
+	dodge_window = maxf(0.0, dodge_window-delta)
+	hit_flash = maxf(0.0, hit_flash-delta)
+	if player.is_defeated:
+		prompt.text = "ALEX DOWN  /  PRESS R TO RETRY"
+		queue_redraw()
+		return
+	if dialogue_active:
+		queue_redraw()
+		return
+	match stage:
+		0:
+			_process_basement_entry()
+		1:
+			_process_storage()
+		2:
+			_process_case_pickup()
+		3:
+			prompt.text = "THE HOLLOW CROWD WAITS  /  APPROACH THE PLATFORM"
+		4, 5:
+			_process_hollow_wave(delta)
+		6:
+			_process_marcus(delta)
+		7:
+			_process_escape()
+	queue_redraw()
+
+func _process_basement_entry() -> void:
+	var near := player.global_position.distance_to(storage_position) <= 38.0
+	prompt.text = "E / A  —  REACH THE STORAGE ROOM" if near else "THE BASEMENT  /  FIND THE STORAGE ROOM"
+	if near and Input.is_action_just_pressed("interact"):
+		QuestManager.complete_objective("Q06_GET_BOMB_MAP", "reach_storage_room")
+		stage = 1
+		status.text = "PROJECT ASH  /  STORAGE ROOM"
+
+func _process_storage() -> void:
+	var near := player.global_position.distance_to(map_case_position) <= 36.0
+	prompt.text = "E / A  —  TAKE THE BOMB MAP AND CODE CASE" if near else "SEARCH THE STORAGE ROOM"
+	if near and Input.is_action_just_pressed("interact"):
+		QuestManager.complete_objective("Q06_GET_BOMB_MAP", "take_bomb_map_and_code_case")
+		case_taken = true
+		GameState.set_value("BombMapSecured", true)
+		GameState.add_evidence("zero_day_detonator_code_case", "Detonator code case", "The code case recovered from the Project Ash basement.")
+		stage = 2
+		player.position = Vector2(320, 286)
+		status.text = "MAP AND CODE CASE SECURED  /  THE ARENA IS AHEAD"
+
+func _process_case_pickup() -> void:
+	var near := player.global_position.distance_to(arena_center) <= 52.0
+	prompt.text = "E / A  —  ANNOUNCE THE OPERATION IS CANCELLED" if near else "THE MEMBERS ARE GATHERED  /  STEP ONTO THE PLATFORM"
+	if near and Input.is_action_just_pressed("interact"):
+		dialogue_active = DialogueManager.start_dialogue("D07_MARCUS_BETRAYAL")
+		if not dialogue_active:
+			prompt.text = "DIALOGUE DATA MISSING  /  CHECK CH06 CONTENT"
+
+func _on_dialogue_completed(dialogue_id: String) -> void:
+	if dialogue_id != "D07_MARCUS_BETRAYAL" or stage != 2:
+		return
+	dialogue_active = false
+	QuestManager.start_quest("Q06_SURVIVAL_ARENA")
+	QuestManager.complete_objective("Q06_SURVIVAL_ARENA", "announce_operation_cancelled")
+	stage = 4
+	_start_wave(1)
+
+func _start_wave(number: int) -> void:
+	wave_number = number
+	enemies.clear()
+	var count := 3 if number == 1 else 4
+	for i in range(count):
+		var spawn := Vector2(104 + (i%2)*430, 90 + int(i/2)*170)
+		enemies.append({"position":spawn, "hp":2, "cooldown":0.7+float(i)*0.22})
+	status.text = "THE HOLLOWS  /  WAVE %d" % number
+
+func _process_hollow_wave(delta: float) -> void:
+	_update_enemies(delta)
+	if Input.is_action_just_pressed("attack"):
+		_attack_nearest_hollow()
+	if enemies.is_empty():
+		if stage == 4:
+			QuestManager.complete_objective("Q06_SURVIVAL_ARENA", "survive_hollow_wave_1")
+			stage = 5
+			_start_wave(2)
+		else:
+			QuestManager.complete_objective("Q06_SURVIVAL_ARENA", "survive_hollow_wave_2")
+			stage = 6
+			marcus_hp = 3
+			marcus_windup = 2.0
+			status.text = "MARCUS STEPS INTO THE PIT  /  WATCH HIS WIND-UP"
+
+func _update_enemies(delta: float) -> void:
+	for i in range(enemies.size()):
+		var enemy: Dictionary = enemies[i]
+		var pos: Vector2 = enemy["position"]
+		var cooldown := maxf(0.0, float(enemy["cooldown"])-delta)
+		if pos.distance_to(player.global_position) > 25.0:
+			pos = pos.move_toward(player.global_position, 42.0*delta)
+		elif cooldown <= 0.0:
+			player.apply_damage(5.0, pos, 42.0)
+			cooldown = 1.15
+		enemy["position"] = pos
+		enemy["cooldown"] = cooldown
+		enemies[i] = enemy
+
+func _attack_nearest_hollow() -> void:
+	if attack_cooldown > 0.0:
+		return
+	var target_index := -1
+	var best_distance := 58.0
+	for i in range(enemies.size()):
+		var distance: float = player.global_position.distance_to(enemies[i]["position"])
+		if distance < best_distance:
+			best_distance = distance
+			target_index = i
+	if target_index >= 0:
+		attack_cooldown = 0.42
+		var enemy: Dictionary = enemies[target_index]
+		enemy["hp"] = int(enemy["hp"])-1
+		if int(enemy["hp"]) <= 0:
+			enemies.remove_at(target_index)
+		else:
+			enemies[target_index] = enemy
+
+func _process_marcus(_delta: float) -> void:
+	marcus_position = marcus_position.move_toward(player.global_position, 34.0*_delta)
+	if Input.is_action_just_pressed("attack") and marcus_recovery <= 0.0 and player.global_position.distance_to(marcus_position) < 72.0:
+		marcus_hp -= 1
+		marcus_recovery = 0.58
+		hit_flash = 0.22
+		status.text = "MARCUS  /  %d HITS REMAIN" % maxi(0, marcus_hp)
+		if marcus_hp <= 0:
+			QuestManager.complete_objective("Q06_SURVIVAL_ARENA", "defeat_marcus")
+			stage = 7
+			status.text = "MARCUS DEFEATED  /  ESCAPE WITH THE CODE CASE"
+	if Input.is_action_just_pressed("block") and player.spend_stamina(7.0):
+		block_window = 0.82
+	if Input.is_action_just_pressed("dodge") and player.spend_stamina(18.0):
+		dodge_window = 0.72
+	if marcus_windup <= 0.0 and stage == 6:
+		marcus_windup = 2.4
+		if player.global_position.distance_to(marcus_position) < 112.0:
+			if dodge_window > 0.0:
+				status.text = "MARCUS MISSES  /  COUNTER"
+			elif block_window > 0.0:
+				player.apply_damage(3.0, marcus_position, 24.0)
+				status.text = "BLOCKED  /  REDUCED IMPACT"
+			else:
+				player.apply_damage(11.0, marcus_position, 82.0)
+				status.text = "MARCUS STRIKES  /  BLOCK OR DODGE"
+
+func _process_escape() -> void:
+	var near := player.global_position.distance_to(exit_position) <= 38.0
+	prompt.text = "E / A  —  ESCAPE THE BASEMENT" if near else "THE CODE CASE IS SECURED  /  REACH THE EXIT"
+	if near and Input.is_action_just_pressed("interact"):
+		QuestManager.complete_objective("Q06_SURVIVAL_ARENA", "escape_with_code_case")
+		GameState.set_value("Chapter06Complete", true)
+		status.text = "CHAPTER 06 COMPLETE  /  THE BASEMENT ESCAPED"
+		stage = 8
+
+func _unhandled_input(event: InputEvent) -> void:
+	if player != null and player.is_defeated and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+		player.reset_combat_state()
+		if stage == 4 or stage == 5:
+			_start_wave(1 if stage == 4 else 2)
+		elif stage == 6:
+			marcus_hp = 3
+			marcus_windup = 2.0
+			marcus_position = Vector2(500,170)
+
+func _draw() -> void:
+	draw_rect(Rect2(0,0,640,360), C.deep)
+	draw_rect(Rect2(18,18,604,324), Color("#34454A"))
+	draw_rect(Rect2(32,42,576,276), Color("#182326"))
+	if stage <= 1:
+		_draw_storage()
+	elif stage == 2 or stage == 3:
+		_draw_arena_crowd()
+	elif stage == 4 or stage == 5:
+		_draw_arena()
+	elif stage == 6:
+		_draw_arena()
+		_draw_marcus()
+	elif stage >= 7:
+		_draw_escape()
+	draw_rect(Rect2(18,18,604,324), Color("#9DB4C0",0.55), false, 1.0)
+
+func _draw_storage() -> void:
+	for x in range(62,590,76):
+		draw_rect(Rect2(x,60,12,238), C.shadow)
+		draw_rect(Rect2(x+18,78,44,14), C.deep)
+	draw_rect(Rect2(storage_position.x-30,storage_position.y-26,60,52), C.shadow)
+	draw_rect(Rect2(storage_position.x-24,storage_position.y-20,48,40), C.deep)
+	draw_string(ThemeDB.fallback_font, Vector2(470,86), "STORAGE", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.light)
+	if stage == 1:
+		draw_rect(Rect2(map_case_position.x-20,map_case_position.y-16,40,32), C.mid)
+		draw_rect(Rect2(map_case_position.x-14,map_case_position.y-10,28,20), C.deep)
+
+func _draw_arena_crowd() -> void:
+	_draw_arena()
+	for i in range(7):
+		var p := Vector2(92+i*74, 82+(i%2)*18)
+		draw_rect(Rect2(p.x-7,p.y-10,14,26), C.shadow)
+		draw_circle(p+Vector2(0,-15),7,C.deep)
+	draw_rect(Rect2(196,130,248,98), C.shadow)
+	draw_rect(Rect2(206,140,228,78), C.deep)
+	draw_string(ThemeDB.fallback_font, Vector2(258,182), "PROJECT ASH / PLATFORM", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.mid)
+
+func _draw_arena() -> void:
+	draw_rect(Rect2(54,62,532,230), Color("#253237"))
+	for x in range(84,570,80):
+		draw_rect(Rect2(x,76,10,200), C.shadow)
+		draw_rect(Rect2(x+15,88,34,12), C.deep)
+	for enemy in enemies:
+		var p: Vector2 = enemy["position"]
+		draw_rect(Rect2(p.x-8,p.y-12,16,26), C.shadow)
+		draw_rect(Rect2(p.x-6,p.y-22,12,12), C.deep)
+		draw_rect(Rect2(p.x-4,p.y-18,8,3), C.mid)
+	draw_circle(player.global_position, 2.5, C.light)
+
+func _draw_marcus() -> void:
+	draw_rect(Rect2(marcus_position.x-12,marcus_position.y-10,24,32), C.deep)
+	draw_rect(Rect2(marcus_position.x-10,marcus_position.y-26,20,16), C.shadow)
+	if hit_flash > 0.0:
+		draw_arc(marcus_position,30,0,TAU,18,C.light,2.0)
+
+func _draw_escape() -> void:
+	_draw_arena()
+	draw_rect(Rect2(exit_position.x-20,exit_position.y-30,40,48), C.mid)
+	draw_rect(Rect2(exit_position.x-14,exit_position.y-24,28,36), C.deep)
+	draw_string(ThemeDB.fallback_font, Vector2(420,248), "EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
