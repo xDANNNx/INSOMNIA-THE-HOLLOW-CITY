@@ -207,7 +207,7 @@ func _ending_prompt() -> String:
 		choices.append("IF THE COUNTDOWN EXPIRES  /  CITY OF ASH")
 	if choices.is_empty():
 		return "NO ENDING CONDITION MET  /  RELOAD AND CHANGE EARLIER DECISIONS"
-	return "   ".join(choices)
+	return "   ".join(PackedStringArray(choices))
 
 func _ending_flags() -> Dictionary:
 	var clues := int(GameState.values.get("Clues_Collected", 0))
@@ -215,7 +215,8 @@ func _ending_flags() -> Dictionary:
 	var influence := float(GameState.values.get("Influence_Kai", 0.0))
 	var alerts := int(GameState.values.get("Alerts", 0))
 	var secret := alerts == 0 and clues >= 25 and _all_stealth_quests_complete()
-	GameState.set_value("SecretStealthRunComplete", secret)
+	if bool(GameState.values.get("SecretStealthRunComplete", false)) != secret:
+		GameState.set_value("SecretStealthRunComplete", secret)
 	return {
 		"secret": secret,
 		"awakening": clues > 18 and trust > 75.0,
@@ -247,6 +248,8 @@ func _finish_ending(result: String) -> void:
 	GameState.set_value("Chapter08Complete", true)
 	GameState.puzzle_flags["ending_id"] = result
 	if result == "city_of_ash":
+		GameState.set_value("CountdownStopped", false)
+		GameState.set_value("ZeroDayDisarmed", false)
 		QuestManager.fail_quest("Q08_STOP_ZERO_DAY")
 		status.text = "CITY OF ASH  /  ZERO DAY"
 	else:
