@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 		blackout_started = true
 		blackout_timer = 1.35
 		QuestManager.complete_objective("Q03_BLACKOUT_ESCAPE", "trigger_office_blackout")
-		GameState.set_value("Insomnia", 78.0)
+		GameState.set_value("Insomnia", 70.0)
 		status_label.text = "MEMORY GAP  /  SIGNAL LOST"
 	queue_redraw()
 
