@@ -57,8 +57,8 @@ func _show_notification(message: String) -> void:
 
 func _capture_checkpoint() -> void:
 	var scene := get_tree().current_scene
-	var player := get_tree().get_first_node_in_group("player")
-	if scene == null or scene.scene_file_path.is_empty() or player == null or not player is PlayerController:
+	var player := get_tree().get_first_node_in_group("player") as PlayerController
+	if scene == null or scene.scene_file_path.is_empty() or player == null:
 		return
 	_checkpoint = {
 		"scene_path": scene.scene_file_path,
@@ -125,13 +125,13 @@ func _restore_checkpoint_after_scene_change() -> void:
 			return
 		await get_tree().scene_changed
 
-	var player: Node = null
+	var player: PlayerController = null
 	for frame_index in range(RESTORE_WAIT_FRAMES):
-		player = get_tree().get_first_node_in_group("player")
-		if player is PlayerController:
+		player = get_tree().get_first_node_in_group("player") as PlayerController
+		if player != null:
 			break
 		await get_tree().process_frame
-	if not player is PlayerController:
+	if player == null:
 		push_warning("Checkpoint loaded, but no PlayerController joined the player group.")
 		return
 
