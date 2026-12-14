@@ -191,7 +191,13 @@ func _is_compatible_payload(parsed: Variant) -> bool:
 	var stamina: Variant = checkpoint.get("stamina", null)
 	if not (health is int or health is float) or not (stamina is int or stamina is float):
 		return false
-	return is_finite(float(health)) and is_finite(float(stamina))
+	if not is_finite(float(health)) or not is_finite(float(stamina)):
+		return false
+	if float(health) < 0.0 or float(health) > PlayerController.MAX_HEALTH:
+		return false
+	if float(stamina) < 0.0 or float(stamina) > PlayerController.MAX_STAMINA:
+		return false
+	return true
 
 func has_checkpoint() -> bool:
 	if _checkpoint.is_empty():
@@ -254,12 +260,50 @@ func save_game() -> bool:
 		"game_state": GameState.export_save(),
 		"checkpoint": _checkpoint.duplicate(true)
 	}
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	return _write_payload_atomically(payload)
+
+
+func _write_payload_atomically(payload: Dictionary) -> bool:
+	var temporary_path := SAVE_PATH + ".tmp"
+	var backup_path := SAVE_PATH + ".bak"
+	var file := FileAccess.open(temporary_path, FileAccess.WRITE)
 	if file == null:
-		push_error("Could not open save file for writing: %s" % FileAccess.get_open_error())
+		push_error("Could not open temporary save file: %s" % FileAccess.get_open_error())
 		return false
 	file.store_string(JSON.stringify(payload, "\t"))
+	file.flush()
+	var write_error := file.get_error()
 	file.close()
+	if write_error != OK:
+		push_error("Temporary save write failed: %s" % error_string(write_error))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(temporary_path))
+		return false
+
+	var destination := ProjectSettings.globalize_path(SAVE_PATH)
+	var temporary := ProjectSettings.globalize_path(temporary_path)
+	var backup := ProjectSettings.globalize_path(backup_path)
+	var had_previous_save := FileAccess.file_exists(SAVE_PATH)
+	if FileAccess.file_exists(backup_path):
+		DirAccess.remove_absolute(backup)
+	if had_previous_save:
+		var backup_error := DirAccess.rename_absolute(destination, backup)
+		if backup_error != OK:
+			push_error("Could not preserve the previous save: %s" % error_string(backup_error))
+			DirAccess.remove_absolute(temporary)
+			return false
+
+	var commit_error := DirAccess.rename_absolute(temporary, destination)
+	if commit_error != OK:
+		push_error("Could not commit the new save: %s" % error_string(commit_error))
+		if had_previous_save:
+			var rollback_error := DirAccess.rename_absolute(backup, destination)
+			if rollback_error != OK:
+				push_error("Save rollback also failed: %s" % error_string(rollback_error))
+		DirAccess.remove_absolute(temporary)
+		return false
+
+	if FileAccess.file_exists(backup_path):
+		DirAccess.remove_absolute(backup)
 	return true
 
 func load_game() -> bool:
