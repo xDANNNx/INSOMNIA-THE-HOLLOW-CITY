@@ -22,6 +22,8 @@ var message_label: Label
 var interact_button: Button
 var message_timer := 0.0
 var focused_point := -1
+var marcus_interaction: Interactable
+var basement_dialogue_started := false
 
 func _ready() -> void:
 	GameState.set_value("CurrentChapter", 2)
@@ -30,6 +32,8 @@ func _ready() -> void:
 	_build_player()
 	_build_world()
 	_build_hud()
+	_build_marcus_interaction()
+	DialogueManager.dialogue_completed.connect(_on_basement_dialogue_completed)
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -38,9 +42,39 @@ func _process(delta: float) -> void:
 	if message_label:
 		message_label.visible = message_timer > 0.0
 	_update_interaction_focus()
-	if Input.is_action_just_pressed("interact") and focused_point >= 0:
-		_inspect_focused_point()
+	if Input.is_action_just_pressed("interact"):
+		if marcus_interaction != null and marcus_interaction.can_interact():
+			marcus_interaction.interact()
+		elif focused_point >= 0:
+			_inspect_focused_point()
 	queue_redraw()
+
+
+func _build_marcus_interaction() -> void:
+	marcus_interaction = Interactable.new()
+	marcus_interaction.interactable_id = "meet_marcus_after_briefing"
+	marcus_interaction.observation = "Marcus waits beside the gathering table."
+	marcus_interaction.one_shot = false
+	marcus_interaction.position = Vector2(184, 210)
+	var collision := CollisionShape2D.new()
+	var shape := CircleShape2D.new()
+	shape.radius = 30.0
+	collision.shape = shape
+	marcus_interaction.add_child(collision)
+	marcus_interaction.activated.connect(_on_marcus_interacted)
+	add_child(marcus_interaction)
+
+func _on_marcus_interacted(_id: String) -> void:
+	if basement_dialogue_started:
+		return
+	basement_dialogue_started = DialogueManager.start_dialogue("D03_BASEMENT_MARCUS")
+
+func _on_basement_dialogue_completed(dialogue_id: String) -> void:
+	if dialogue_id != "D03_BASEMENT_MARCUS":
+		return
+	QuestManager.complete_objective("Q02_BASEMENT_INTRO", "listen_to_kai")
+	QuestManager.complete_objective("Q02_BASEMENT_INTRO", "meet_marcus")
+	get_tree().change_scene_to_file("res://scenes/chapter_02_omnicorp.tscn")
 
 func _build_player() -> void:
 	player = PlayerController.new()
