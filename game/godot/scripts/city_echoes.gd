@@ -146,7 +146,7 @@ func _process(delta: float) -> void:
 func _film_frame() -> void:
 	var index := TAPES.keys().find(key)
 	var plates := [6,1,2,6,7,1,9,6,11,4,8,7,10,3,5,11,6,12]
-	var t := 6-playback if SettingsManager.get_setting("ambient_effects",true) else 2.0
+	var t := 6-playback if not SettingsManager.get_setting("reduced_motion",false) and SettingsManager.get_setting("ambient_effects",true) else 2.0
 	film.draw_set_transform(Vector2(-12-floorf(t*5),-18),0,Vector2(0.26,0.26))
 	Art.vista(film,plates[index])
 	film.draw_set_transform(Vector2.ZERO)

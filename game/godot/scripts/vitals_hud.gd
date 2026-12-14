@@ -1,10 +1,10 @@
 extends CanvasLayer
 ## Persistent pixel-noir vitals HUD shared by every campaign scene.
 
-const LIGHT := Color("#94B0B7")
-const MID := Color("#4A707A")
-const SHADOW := Color("#1C3144")
-const LOW_HEALTH := Color("#94B0B7")
+const LIGHT := Color("#D8E2DC")
+const MID := Color("#9DB4C0")
+const SHADOW := Color("#5C6B73")
+const LOW_HEALTH := Color("#D8E2DC")
 
 var _player: PlayerController
 var _health_bar: ProgressBar
@@ -113,7 +113,7 @@ func _build_hud() -> void:
 	_add_icon(health_row, "health")
 	var health_caption := _make_caption(LocalizationManager.get_text("health", "HEALTH"))
 	health_row.add_child(health_caption)
-	_health_bar = _make_bar(Color("#4A707A"))
+	_health_bar = _make_bar(Color("#9DB4C0"))
 	health_row.add_child(_health_bar)
 	_health_value = _make_value()
 	health_row.add_child(_health_value)
@@ -184,7 +184,7 @@ func _make_bar(fill_color: Color) -> ProgressBar:
 	bar.max_value = 100.0
 	bar.show_percentage = false
 	var background := StyleBoxFlat.new()
-	background.bg_color = Color("#0B131E")
+	background.bg_color = Color("#253237")
 	background.set_border_width_all(1)
 	background.border_color = SHADOW
 	var fill := StyleBoxFlat.new()
@@ -195,7 +195,7 @@ func _make_bar(fill_color: Color) -> ProgressBar:
 
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#0B131E")
+	style.bg_color = Color("#253237")
 	style.border_color = SHADOW
 	style.set_border_width_all(1)
 	style.set_content_margin_all(4)
@@ -209,7 +209,7 @@ func _on_health_changed(current: float, maximum: float) -> void:
 	_health_bar.value = current
 	_health_value.text = "%d" % roundi(current)
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = LOW_HEALTH if current <= maximum * 0.25 else Color("#4A707A")
+	fill.bg_color = LOW_HEALTH if current <= maximum * 0.25 else Color("#9DB4C0")
 	_health_bar.add_theme_stylebox_override("fill", fill)
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
@@ -235,5 +235,5 @@ func _update_insomnia(value: Variant) -> void:
 	_insomnia_bar.value = level
 	_insomnia_value.text = "%d" % roundi(level)
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("#4A707A") if level < 50.0 else MID if level < 75.0 else Color("#94B0B7")
+	fill.bg_color = Color("#9DB4C0") if level < 50.0 else MID if level < 75.0 else Color("#D8E2DC")
 	_insomnia_bar.add_theme_stylebox_override("fill", fill)

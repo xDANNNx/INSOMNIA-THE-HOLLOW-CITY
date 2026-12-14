@@ -67,8 +67,8 @@ func _draw() -> void:
 		if not is_nearest:
 			break
 	if can_interact() and is_nearest:
-		var c := Color("#94B0B7")
-		draw_rect(Rect2(-7,-26,14,14), Color("#0B131E"))
+		var c := Color("#D8E2DC")
+		draw_rect(Rect2(-7,-26,14,14), Color("#253237"))
 		draw_string(ThemeDB.fallback_font, Vector2(-3,-15), "E", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, c)
 		draw_line(Vector2(-12, -10), Vector2(-7, -10), c, 1.0)
 		draw_line(Vector2(-12, -10), Vector2(-12, -5), c, 1.0)

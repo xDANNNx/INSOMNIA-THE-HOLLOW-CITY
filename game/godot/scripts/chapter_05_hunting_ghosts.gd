@@ -2,7 +2,7 @@ extends Node2D
 const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 05 — canonical Zero Day sequence. IDs and objectives are sourced from dialogue_and_quests.json.
 
-const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
+const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
 const SITE_DATA := [
 	{"quest":"Q05_POWER_STATION","name":"POWER STATION","enter":"enter_power_station","device":"PRIMARY DEVICE","entry":"ENTER POWER STATION"},
 	{"quest":"Q05_COMMUNICATIONS_TOWER","name":"COMMUNICATIONS TOWER","enter":"climb_communications_tower","device":"PRIMARY DEVICE","entry":"CLIMB COMMUNICATIONS TOWER"},
@@ -187,8 +187,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _draw() -> void:
 	if not NeoVironWorld.has_stage_ground(self):
 		draw_rect(Rect2(0,0,640,360), C.deep)
-		draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
-		draw_rect(Rect2(32,42,576,276), Color("#0B131E"))
+		draw_rect(Rect2(18,18,604,324), Color("#5C6B73"))
+		draw_rect(Rect2(32,42,576,276), Color("#253237"))
 		NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
 	if stage == 0:
 		_draw_curfew()
@@ -229,5 +229,4 @@ func _draw_complete() -> void:
 	draw_rect(Rect2(124,100,392,148), C.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(170,152), "ZERO DAY / PRIMARY DEVICES SAFE", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, C.light)
 	draw_string(ThemeDB.fallback_font, Vector2(206,184), "CHAPTER 05 COMPLETE", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.mid)
-	draw_rect(Rect2(chapter_exit_position.x-18,chapter_exit_position.y-26,36,42), C.mid)
-	draw_rect(Rect2(chapter_exit_position.x-12,chapter_exit_position.y-20,24,30), C.deep)
+	Art.asset_prop(self,"Security",chapter_exit_position+Vector2(0,6),49,true)

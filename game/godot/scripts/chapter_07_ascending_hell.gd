@@ -2,7 +2,7 @@ extends Node2D
 const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 07 — Ascending into Hell. Canonical CH07 objectives and D08 dialogue only.
 
-const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
+const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
 const FLOOR_STOPS: Array[int] = [10, 20, 30, 40]
 var player: PlayerController
 var status: Label
@@ -175,8 +175,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _draw() -> void:
 	if not NeoVironWorld.has_stage_ground(self):
 		draw_rect(Rect2(0, 0, 640, 360), C.deep)
-		draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-		draw_rect(Rect2(32, 42, 576, 276), Color("#0B131E"))
+		draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
+		draw_rect(Rect2(32, 42, 576, 276), Color("#253237"))
 		NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
 	if stage == 0:
 		_draw_lobby()
@@ -201,9 +201,9 @@ func _draw_stairs() -> void:
 		draw_rect(Rect2(p.x - 18, p.y - 14, 36, 28), C.mid if active else C.shadow)
 		draw_string(ThemeDB.fallback_font, p + Vector2(-12, 4), str(floor_no), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.deep)
 	if current_floor == 20:
-		draw_rect(Rect2(210, 112, 220, 110), C.shadow)
-		draw_rect(Rect2(220, 122, 200, 90), C.deep)
-		draw_string(ThemeDB.fallback_font, Vector2(252, 170), "VANCE  /  FLOOR 20", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
+		Art.person(self,Vector2(401,163),"Vance")
+		Art.asset_prop(self,"Case",Vector2(363,178),37)
+		Art.sign_at(self,Vector2(394,101),"VANCE   /   20")
 	if stage >= 3:
 		draw_string(ThemeDB.fallback_font, Vector2(460, 106), "CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.deep)
-	draw_circle(player.global_position, 4.0, C.light)
+

@@ -31,7 +31,7 @@ static func draw_asset_floor(
 	bounds: Rect2,
 	texture: Texture2D,
 	tile_size: Vector2 = Vector2(116.0, 80.0),
-	base_color: Color = Color("#0B131E")
+	base_color: Color = Color("#253237")
 ) -> void:
 	if texture == null or bounds.size.x <= 0.0 or bounds.size.y <= 0.0:
 		return

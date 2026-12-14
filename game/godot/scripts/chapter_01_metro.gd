@@ -3,10 +3,10 @@ const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 01 — New-Veron metro platform. The player boards the train for OmniCorp.
 
 const PALETTE := {
-	"light": Color("#94B0B7"),
-	"mid": Color("#4A707A"),
-	"shadow": Color("#1C3144"),
-	"deep": Color("#0B131E")
+	"light": Color("#D8E2DC"),
+	"mid": Color("#9DB4C0"),
+	"shadow": Color("#5C6B73"),
+	"deep": Color("#253237")
 }
 var player: PlayerController
 var train_door: Interactable
@@ -110,10 +110,10 @@ func _draw() -> void:
 	Art.prop(self,"booth",596,310,62)
 	# Train slowly enters and settles at the platform.
 	var tx := 300.0 + train_offset
-	draw_rect(Rect2(tx, 86, 300, 104), Color("#0B131E"))
-	draw_rect(Rect2(tx + 8, 94, 284, 84), Color("#1C3144"))
+	draw_rect(Rect2(tx, 86, 300, 104), Color("#253237"))
+	draw_rect(Rect2(tx + 8, 94, 284, 84), Color("#5C6B73"))
 	for i in range(3):
-		draw_rect(Rect2(tx + 22 + i * 68, 104, 52, 46), Color("#0B131E"))
+		draw_rect(Rect2(tx + 22 + i * 68, 104, 52, 46), Color("#253237"))
 		draw_rect(Rect2(tx + 26 + i * 68, 108, 44, 38), PALETTE.mid)
 	draw_rect(Rect2(tx + 8, 154, 284, 8), PALETTE.deep)
 	# Riveted roof, rain reflections, sliding double door and boarding strip.

@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Subtle, non-interactive perception treatment driven only by the narrative Insomnia value.
 
-const CALM_COLOR := Color("#0B131E")
+const CALM_COLOR := Color("#253237")
 const MAX_LEVEL := 100.0
 
 var _overlay: ColorRect
@@ -12,7 +12,7 @@ var _insomnia_level := 0.0
 var _pulse_clock := 0.0
 
 func _ready() -> void:
-	layer = 10
+	layer = 1
 	call_deferred("_initialize_effects")
 
 func _initialize_effects() -> void:
@@ -24,7 +24,7 @@ func _initialize_effects() -> void:
 func _process(delta: float) -> void:
 	_pulse_clock += delta
 	var target := _target_intensity
-	var reduced := not bool(SettingsManager.get_setting("screen_flash", true)) or not bool(SettingsManager.get_setting("camera_shake", true))
+	var reduced := bool(SettingsManager.get_setting("reduced_motion",false)) or not bool(SettingsManager.get_setting("screen_flash", true)) or not bool(SettingsManager.get_setting("camera_shake", true))
 	var scene := get_tree().current_scene
 	var gameplay := scene != null and scene.scene_file_path.get_file().get_basename() not in ["title_menu", "intro_cinematic", "MainMenu"]
 	if not gameplay or not bool(SettingsManager.get_setting("ambient_effects", true)):
@@ -34,8 +34,9 @@ func _process(delta: float) -> void:
 		target += 0.012 * (0.5 + 0.5 * sin(_pulse_clock * 0.42))
 	_intensity = move_toward(_intensity, target, delta * 0.22)
 	if is_instance_valid(_material):
-		_material.set_shader_parameter("strength", _intensity)
-		_material.set_shader_parameter("grain_strength", 0.0 if reduced or not bool(SettingsManager.get_setting("post_processing", false)) else _intensity * 0.23)
+		var strength := _intensity * (3.4 if SettingsManager.get_setting("post_processing",false) else 1.8)
+		_material.set_shader_parameter("strength", strength)
+		_material.set_shader_parameter("reduced_motion",reduced)
 		_overlay.visible = _intensity > 0.001
 
 func get_insomnia_level() -> float:
@@ -62,23 +63,8 @@ func _build_overlay() -> void:
 	_overlay.color = Color.WHITE
 	_overlay.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
-	var shader := Shader.new()
-	shader.code = """
-shader_type canvas_item;
-render_mode unshaded;
-uniform float strength : hint_range(0.0, 0.2) = 0.0;
-uniform float grain_strength = 0.0;
-void fragment() {
-	vec2 centered = (UV - vec2(0.5)) * 2.0;
-	float radius = length(centered * vec2(0.82, 1.0));
-	float edge = smoothstep(0.34, 1.18, radius);
-	float grain = fract(sin(dot(floor(FRAGCOORD.xy / 3.0), vec2(12.9898, 78.233))) * 43758.5453);
-	float alpha = clamp(edge * strength + grain * grain_strength, 0.0, 0.22);
-	COLOR = vec4(vec3(0.035, 0.055, 0.06), alpha);
-}
-"""
 	_material = ShaderMaterial.new()
-	_material.shader = shader
-	_material.set_shader_parameter("strength", 0.0)
+	_material.shader = load("res://insomnia_vfx/noise.gdshader") as Shader
+	_material.set_shader_parameter("strength",0.0)
 	_overlay.material = _material
 	add_child(_overlay)

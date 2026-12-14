@@ -3,10 +3,10 @@ const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 02 — night sabotage at the financial district and central bank.
 
 const PALETTE := {
-	"light": Color("#94B0B7"),
-	"mid": Color("#4A707A"),
-	"shadow": Color("#1C3144"),
-	"deep": Color("#0B131E")
+	"light": Color("#D8E2DC"),
+	"mid": Color("#9DB4C0"),
+	"shadow": Color("#5C6B73"),
+	"deep": Color("#253237")
 }
 
 var player: PlayerController
@@ -175,6 +175,6 @@ func _draw() -> void:
 
 	# The Ash mark appears only after the player completes the interaction.
 	if painted:
-		draw_line(Vector2(474,94),Vector2(522,126),Color("#94B0B7"),4.0)
-		draw_line(Vector2(522,126),Vector2(570,88),Color("#94B0B7"),4.0)
-		draw_line(Vector2(488,126),Vector2(550,82),Color("#4A707A"),2.0)
+		draw_line(Vector2(474,94),Vector2(522,126),Color("#D8E2DC"),4.0)
+		draw_line(Vector2(522,126),Vector2(570,88),Color("#D8E2DC"),4.0)
+		draw_line(Vector2(488,126),Vector2(550,82),Color("#9DB4C0"),2.0)

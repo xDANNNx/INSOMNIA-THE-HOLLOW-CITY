@@ -13,10 +13,10 @@ const CROUCH_SPEED := 54.0
 const FOOTSTEP_INTERVAL := {"walk": 0.58, "sprint": 0.34, "crouch": 0.90}
 const NOISE_RADIUS := {"walk": 88.0, "sprint": 165.0, "crouch": 38.0}
 const PALETTE := {
-	"light": Color("#94B0B7"),
-	"mid": Color("#4A707A"),
-	"shadow": Color("#1C3144"),
-	"deep": Color("#0B131E")
+	"light": Color("#D8E2DC"),
+	"mid": Color("#9DB4C0"),
+	"shadow": Color("#5C6B73"),
+	"deep": Color("#253237")
 }
 
 var movement_mode := "walk"

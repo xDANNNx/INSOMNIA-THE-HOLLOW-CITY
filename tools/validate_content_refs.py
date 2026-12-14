@@ -77,7 +77,7 @@ def main() -> int:
             dialogue_line_counts[dialogue_id] = len(lines)
 
     errors: list[str] = []
-    allowed_art_colors = {"94B0B7", "4A707A", "1C3144", "0B131E"}
+    allowed_art_colors = {"D8E2DC", "9DB4C0", "5C6B73", "253237"}
     for script_path in sorted(SCRIPTS_DIR.glob("*.gd")):
         source = script_path.read_text(encoding="utf-8")
         for color in re.findall(r"#([0-9A-Fa-f]{6})", source):

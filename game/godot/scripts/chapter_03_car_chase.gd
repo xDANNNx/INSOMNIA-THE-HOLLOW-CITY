@@ -2,7 +2,7 @@ extends Node2D
 const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 03 — dedicated top-down driving escape. No GuardAI dependency.
 
-const PALETTE := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
+const PALETTE := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
 var car_position := Vector2(320, 304)
 var car_speed := 188.0
 var distance_left := 275.0
@@ -91,8 +91,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(190, 0, 12, 360), Color("#1C3144"))
-	draw_rect(Rect2(438, 0, 12, 360), Color("#1C3144"))
+	draw_rect(Rect2(190, 0, 12, 360), Color("#5C6B73"))
+	draw_rect(Rect2(438, 0, 12, 360), Color("#5C6B73"))
 	NeoVironWorld.floor_region(self, Rect2(202, 0, 236, 360), "wet")
 	for y in range(-20, 380, 54):
 		draw_rect(Rect2(315, y + fposmod(elapsed * 130.0, 54.0), 10, 28), PALETTE.mid)
@@ -101,13 +101,13 @@ func _draw() -> void:
 		Art.prop(self,"boxes",obstacle.get_center().x,obstacle.end.y,obstacle.size.x)
 	# Police units close behind, but the chase remains recoverable rather than a fail-state.
 	for police in police_positions:
-		_draw_car(police, Color("#1C3144"), true)
+		_draw_car(police, Color("#5C6B73"), true)
 	_draw_car(car_position, PALETTE.light, false)
 	draw_rect(Rect2(190, 0, 260, 360), PALETTE.shadow, false, 2.0)
 	draw_string(ThemeDB.fallback_font, Vector2(214, 58), "FREIGHT LINE  /  EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
 
 func _draw_car(at: Vector2, body_color: Color, police: bool) -> void:
-	draw_rect(Rect2(at.x - 13, at.y - 20, 26, 40), Color("#0B131E"))
+	draw_rect(Rect2(at.x - 13, at.y - 20, 26, 40), Color("#253237"))
 	draw_rect(Rect2(at.x - 10, at.y - 17, 20, 34), body_color)
 	draw_rect(Rect2(at.x - 8, at.y - 11, 16, 10), PALETTE.deep)
 	draw_rect(Rect2(at.x - 8, at.y + 5, 16, 7), PALETTE.shadow)
@@ -118,5 +118,5 @@ func _draw_car(at: Vector2, body_color: Color, police: bool) -> void:
 	if police:
 		draw_rect(Rect2(at.x-8,at.y-1,16,3),PALETTE.deep)
 		draw_rect(Rect2(at.x-8+9*(int(elapsed*6)%2),at.y-1,7,3),PALETTE.light)
-		draw_rect(Rect2(at.x - 8, at.y - 19, 7, 3), Color("#4A707A"))
+		draw_rect(Rect2(at.x - 8, at.y - 19, 7, 3), Color("#9DB4C0"))
 		draw_rect(Rect2(at.x + 1, at.y - 19, 7, 3), PALETTE.mid)

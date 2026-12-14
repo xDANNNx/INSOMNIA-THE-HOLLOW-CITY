@@ -48,10 +48,10 @@ func _on_body_exited(body: Node2D) -> void:
 		queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(-12, -9, 24, 18), Color("#0B131E"))
-	draw_rect(Rect2(-10, -7, 20, 14), Color("#1C3144"))
-	draw_rect(Rect2(-7, -5, 14, 10), Color("#0B131E") if occupied else Color("#4A707A"))
-	draw_rect(Rect2(-12, -9, 24, 18), Color("#4A707A"), false, 1.0)
+	draw_rect(Rect2(-12, -9, 24, 18), Color("#253237"))
+	draw_rect(Rect2(-10, -7, 20, 14), Color("#5C6B73"))
+	draw_rect(Rect2(-7, -5, 14, 10), Color("#253237") if occupied else Color("#9DB4C0"))
+	draw_rect(Rect2(-12, -9, 24, 18), Color("#9DB4C0"), false, 1.0)
 	if can_interact():
-		draw_line(Vector2(-15, -13), Vector2(-9, -13), Color("#94B0B7"), 1.0)
-		draw_line(Vector2(9, -13), Vector2(15, -13), Color("#94B0B7"), 1.0)
+		draw_line(Vector2(-15, -13), Vector2(-9, -13), Color("#D8E2DC"), 1.0)
+		draw_line(Vector2(9, -13), Vector2(15, -13), Color("#D8E2DC"), 1.0)

@@ -94,8 +94,8 @@ func _build_notification_ui() -> void:
 	_notification_label = Label.new()
 	_notification_label.position = Vector2(18, 12)
 	_notification_label.add_theme_font_size_override("font_size", 10)
-	_notification_label.add_theme_color_override("font_color", Color("#94B0B7"))
-	_notification_label.add_theme_color_override("font_shadow_color", Color("#0B131E"))
+	_notification_label.add_theme_color_override("font_color", Color("#D8E2DC"))
+	_notification_label.add_theme_color_override("font_shadow_color", Color("#253237"))
 	_notification_label.add_theme_constant_override("shadow_offset_x", 1)
 	_notification_label.add_theme_constant_override("shadow_offset_y", 1)
 	_notification_label.visible = false
@@ -117,7 +117,7 @@ func _build_death_ui() -> void:
 
 	var dimmer := ColorRect.new()
 	dimmer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dimmer.color = Color("#0B131E")
+	dimmer.color = Color("#253237")
 	dimmer.mouse_filter = Control.MOUSE_FILTER_STOP
 	_death_layer.add_child(dimmer)
 
@@ -128,8 +128,8 @@ func _build_death_ui() -> void:
 	_death_panel = PanelContainer.new()
 	_death_panel.custom_minimum_size = Vector2(310, 174)
 	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color("#0B131E")
-	panel_style.border_color = Color("#1C3144")
+	panel_style.bg_color = Color("#253237")
+	panel_style.border_color = Color("#5C6B73")
 	panel_style.set_border_width_all(2)
 	panel_style.set_content_margin_all(18)
 	_death_panel.add_theme_stylebox_override("panel", panel_style)
@@ -143,14 +143,14 @@ func _build_death_ui() -> void:
 	_death_heading.text = LocalizationManager.get_text("death_heading", "ALEX IS DOWN")
 	_death_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_death_heading.add_theme_font_size_override("font_size", 18)
-	_death_heading.add_theme_color_override("font_color", Color("#94B0B7"))
+	_death_heading.add_theme_color_override("font_color", Color("#D8E2DC"))
 	content.add_child(_death_heading)
 
 	_death_message = Label.new()
 	_death_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_death_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_death_message.add_theme_font_size_override("font_size", 10)
-	_death_message.add_theme_color_override("font_color", Color("#4A707A"))
+	_death_message.add_theme_color_override("font_color", Color("#9DB4C0"))
 	content.add_child(_death_message)
 
 	_retry_button = Button.new()
@@ -163,7 +163,7 @@ func _build_death_ui() -> void:
 	_death_hint.text = LocalizationManager.get_text("death_story_preserved", "Story, evidence and completed objectives are preserved.")
 	_death_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_death_hint.add_theme_font_size_override("font_size", 8)
-	_death_hint.add_theme_color_override("font_color", Color("#4A707A"))
+	_death_hint.add_theme_color_override("font_color", Color("#9DB4C0"))
 	content.add_child(_death_hint)
 
 func has_compatible_save() -> bool:

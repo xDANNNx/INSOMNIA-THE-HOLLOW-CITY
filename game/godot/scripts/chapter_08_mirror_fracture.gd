@@ -4,10 +4,10 @@ const Endings = preload("res://scripts/ending_rules.gd")
 ## Chapter 08 — The Mirror Fracture.
 ## Canonical D09 dialogue, CH08_PZ01 perception puzzle, and three Story Bible endings.
 
-const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
+const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
 const PUZZLE_KEYS := ["CH08_CAMERA_REVEAL", "CH08_AUDIO_REVEAL", "CH08_MIRROR_REVEAL", "CH08_EVIDENCE_REVIEW"]
 const PUZZLE_LABELS := ["CAMERA FEEDS  /  ALEX IS ALONE", "AUDIO CHANNELS  /  NO SECOND POSITION", "MIRROR WALL  /  ONE FIGURE", "MEMORY RECORDS  /  REVIEW EVIDENCE"]
-const PUZZLE_POSITIONS := [Vector2(130, 112), Vector2(320, 112), Vector2(510, 112), Vector2(320, 248)]
+const PUZZLE_POSITIONS := [Vector2(130, 183), Vector2(320, 183), Vector2(510, 183), Vector2(320, 248)]
 
 var player: PlayerController
 var status: Label
@@ -20,6 +20,8 @@ var stage := 0:
 			queue_redraw()
 var countdown_seconds := 299.0
 var countdown_running := false
+var kai_body := Node2D.new()
+var pursuit := NavigationAgent2D.new()
 var kai_position := Vector2(486, 178)
 var kai_health := 5
 var kai_windup := 0.8
@@ -34,6 +36,17 @@ var ending_id := "undecided"
 var flash_alpha := 0.0
 
 func _ready() -> void:
+	# The raised surveillance gallery is behind the playable floor.
+	var region := NavigationRegion2D.new()
+	var nav := NavigationPolygon.new()
+	nav.vertices = PackedVector2Array([Vector2(36,130),Vector2(604,130),Vector2(604,312),Vector2(36,312)])
+	nav.add_polygon(PackedInt32Array([0,1,2,3]))
+	region.navigation_polygon = nav
+	add_child(region)
+	add_child(kai_body)
+	kai_body.add_child(pursuit)
+	pursuit.path_desired_distance = 3
+	pursuit.target_desired_distance = 23
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 8
@@ -96,6 +109,14 @@ func _make_label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
 	return label
 
 func _process(delta: float) -> void:
+	if stage in [0,2,4]:
+		var top := 195 if stage == 0 else 171 if stage == 2 else 145
+		player.position = player.position.clamp(Vector2(24,top),Vector2(616,313))
+	var cinematic := stage in [3,5,6]
+	player.visible = not cinematic
+	player.set_physics_process(not cinematic)
+	if cinematic:
+		player.velocity = Vector2.ZERO
 	# Resolve a valid final input while the displayed timer is still live.
 	if stage == 4 and countdown_running and _try_ending_input():
 		return
@@ -159,9 +180,14 @@ func _process_kai_boss(delta: float) -> void:
 	kai_attack_cooldown = maxf(0.0, kai_attack_cooldown - delta)
 	block_window = maxf(0.0, block_window - delta)
 	dodge_window = maxf(0.0, dodge_window - delta)
-	kai_position = kai_position.move_toward(player.global_position, 118.0 * delta)
-	kai_position.x = clampf(kai_position.x, 54.0, 586.0)
-	kai_position.y = clampf(kai_position.y, 62.0, 296.0)
+	player.position = player.position.clamp(Vector2(36,130),Vector2(604,312))
+	kai_body.position = kai_position
+	if NavigationServer2D.map_get_iteration_id(pursuit.get_navigation_map()) > 0:
+		if pursuit.target_position.distance_to(player.position)>6:
+			pursuit.target_position = player.position
+		var next := pursuit.get_next_path_position()
+		if kai_position.distance_to(player.position)>25:
+			kai_position = kai_position.move_toward(next,118.0*delta)
 	if Input.is_action_just_pressed("attack") and player_attack_cooldown <= 0.0:
 		if player.global_position.distance_to(kai_position) <= 62.0:
 			player.play_combat_pose("punch", 4.0 / 13.0, kai_position)
@@ -205,7 +231,7 @@ func _process_memory_wall() -> void:
 			nearest = i
 	if nearest >= 0:
 		var complete := bool(GameState.puzzle_flags.get(PUZZLE_KEYS[nearest], false))
-		prompt.text = "REVIEWED  /  " + PUZZLE_LABELS[nearest] if complete else "E  —  " + PUZZLE_LABELS[nearest]
+		prompt.text = "REVIEWED  /  " + PUZZLE_LABELS[nearest] if complete else "E   /   " + str(["CCTV","AUDIO","MIRROR","RECORDS"][nearest])
 		if not complete and Input.is_action_just_pressed("interact"):
 			if nearest == puzzle_progress:
 				GameState.puzzle_flags[PUZZLE_KEYS[nearest]] = true
@@ -363,8 +389,8 @@ func _format_countdown() -> String:
 func _draw() -> void:
 	if not NeoVironWorld.has_stage_ground(self):
 		draw_rect(Rect2(0, 0, 640, 360), C.deep)
-		draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-		draw_rect(Rect2(32, 42, 576, 276), Color("#0B131E"))
+		draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
+		draw_rect(Rect2(32, 42, 576, 276), Color("#253237"))
 		NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
 	match stage:
 		0:
@@ -401,28 +427,26 @@ func _draw_boss_room() -> void:
 	draw_rect(Rect2(42, 48, 112, 7), C.deep)
 	draw_rect(Rect2(42, 48, 112.0 * float(kai_health) / 5.0, 7), C.mid)
 	draw_rect(Rect2(42, 48, 112, 7), C.light, false, 1.0)
-	draw_circle(player.global_position, 4.0, C.light)
 
 func _draw_memory_wall() -> void:
 	Art.room(self,10,160)
 	for i in range(PUZZLE_POSITIONS.size()):
 		var p: Vector2 = PUZZLE_POSITIONS[i]
 		var done := bool(GameState.puzzle_flags.get(PUZZLE_KEYS[i], false))
-		draw_rect(Rect2(p.x - 54, p.y - 34, 108, 68), C.mid if done else C.shadow)
-		draw_rect(Rect2(p.x - 48, p.y - 28, 96, 56), C.deep)
-		if i != 2:
-			Art.asset_prop(self, "Dossier" if i == 3 else "Computer", p + Vector2(0, -6), 32, done)
-		draw_string(ThemeDB.fallback_font, p + Vector2(-42, 3), "REVIEWED" if done else "SOURCE %d" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, 90, 9, C.light)
-	draw_rect(Rect2(80, 286, 480, 18), C.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(92, 299), "CCTV  /  ALEX PUNCHES AIR  ·  CHOKES HIMSELF  ·  HITS GLASS", HORIZONTAL_ALIGNMENT_LEFT, 460, 8, C.mid)
-	draw_circle(player.global_position, 4.0, C.light)
+		if i == 2:
+			draw_texture_rect(NeoVironWorld.texture("res://neo_viron/props/TV1.png"),Rect2(p.x-42,p.y-75,84,76),false)
+			Art.person(self,p-Vector2(0,13),"Alex",player.position.x>p.x)
+		else:
+			Art.asset_prop(self,"Dossier" if i==3 else "Computer",p,51,done)
+		if player.position.distance_to(p) < 38:
+			Art.sign_at(self,p-Vector2(0,68),"REVIEWED" if done else "E")
 
 func _draw_mirror_cutscene() -> void:
 	draw_rect(Rect2(100, 64, 440, 230), C.shadow)
 	draw_rect(Rect2(110, 74, 420, 210), C.deep)
 	draw_rect(Rect2(308, 82, 4, 190), C.mid)
-	Art.person(self,Vector2(271,145),"Kai")
-	Art.person(self,Vector2(345,145),"Kai",true)
+	Art.person(self,Vector2(271,145),"Alex")
+	Art.person(self,Vector2(345,145),"Kai" if cutscene_timer>0.8 else "Alex",true)
 	draw_string(ThemeDB.fallback_font, Vector2(188, 168), "ONE BODY  /  ONE SHADOW", HORIZONTAL_ALIGNMENT_LEFT, 270, 12, C.light)
 	draw_string(ThemeDB.fallback_font, Vector2(172, 194), "ALEX SURVIVES  /  KAI FADES", HORIZONTAL_ALIGNMENT_LEFT, 300, 9, C.mid)
 	draw_circle(Vector2(320, 214), 8, C.mid)
@@ -434,11 +458,19 @@ func _draw_final_console() -> void:
 	Art.asset_prop(self, "Panel", Vector2(410, 213), 30, stage >= 5)
 	draw_string(ThemeDB.fallback_font, Vector2(226, 146), "ZERO DAY  /  CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C.light)
 	draw_string(ThemeDB.fallback_font, Vector2(226, 174), "EVIDENCE %02d  /  TRUST %02d" % [int(GameState.values.get("Clues_Collected", 0)), roundi(float(GameState.values.get("Trust_Maya", 0.0)))], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.mid)
-	draw_circle(player.global_position, 4.0, C.light)
 
 func _draw_ending_card() -> void:
-	draw_rect(Rect2(52, 54, 536, 252), Color("#0B131E"))
-	draw_rect(Rect2(52, 54, 536, 252), C.mid, false, 2.0)
+	var view: int = {"awakening":7,"city_of_ash":6,"new_phantom":2}.get(ending_id,12)
+	Art.vista(self,view)
+	draw_rect(Rect2(69,62,500,134),Color(C.deep,0.94))
+	draw_rect(Rect2(69,62,3,134),C.light)
+	if ending_id == "awakening":
+		Art.person(self,Vector2(289,274),"Maya")
+		Art.person(self,Vector2(359,276),"Vance",true)
+	elif ending_id == "new_phantom":
+		Art.person(self,Vector2(330,283),"HollowLong")
+	else:
+		Art.person(self,Vector2(334,262),"Kai",true)
 	match ending_id:
 		"awakening":
 			draw_string(ThemeDB.fallback_font, Vector2(92, 92), "THE AWAKENING", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, C.light)

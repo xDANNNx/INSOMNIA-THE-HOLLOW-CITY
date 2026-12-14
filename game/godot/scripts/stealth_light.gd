@@ -25,6 +25,6 @@ func _draw() -> void:
 		return
 	# Mark the fixture itself; visibility remains gameplay data, not a translucent
 	# circle painted over the room. This keeps every visible mark in the four tones.
-	draw_rect(Rect2(-4, -4, 8, 8), Color("#0B131E"))
-	draw_rect(Rect2(-2, -2, 4, 4), Color("#4A707A"))
-	draw_rect(Rect2(-1, -1, 2, 2), Color("#94B0B7"))
+	draw_rect(Rect2(-4, -4, 8, 8), Color("#253237"))
+	draw_rect(Rect2(-2, -2, 4, 4), Color("#9DB4C0"))
+	draw_rect(Rect2(-1, -1, 2, 2), Color("#D8E2DC"))

@@ -2,10 +2,10 @@ extends Node2D
 ## Chapter 01 — exterior street. Canon beat: Kai is seen briefly, then obscured by a passing truck.
 
 const PALETTE := {
-	"light": Color("#94B0B7"),
-	"mid": Color("#4A707A"),
-	"shadow": Color("#1C3144"),
-	"deep": Color("#0B131E")
+	"light": Color("#D8E2DC"),
+	"mid": Color("#9DB4C0"),
+	"shadow": Color("#5C6B73"),
+	"deep": Color("#253237")
 }
 
 var player: PlayerController

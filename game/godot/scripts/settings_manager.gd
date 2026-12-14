@@ -44,6 +44,7 @@ const DEFAULTS := {
 	"subtitles": true,
 	"subtitle_size": 100,
 	"camera_shake": true,
+	"reduced_motion": false,
 	"screen_flash": true,
 	"auto_save": true,
 	"hold_to_crouch": true,

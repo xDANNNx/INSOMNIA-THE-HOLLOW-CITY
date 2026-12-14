@@ -2,7 +2,7 @@ extends Node2D
 const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 06 — Betrayal in the Pit. Canonical CH06 objectives and dialogue.
 
-const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
+const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
 var player: PlayerController
 var status: Label
 var prompt: Label
@@ -315,8 +315,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _draw() -> void:
 	if not NeoVironWorld.has_stage_ground(self):
 		draw_rect(Rect2(0,0,640,360), C.deep)
-		draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
-		draw_rect(Rect2(32,42,576,276), Color("#0B131E"))
+		draw_rect(Rect2(18,18,604,324), Color("#5C6B73"))
+		draw_rect(Rect2(32,42,576,276), Color("#253237"))
 		NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
 	if stage <= 1:
 		_draw_storage()
@@ -340,15 +340,17 @@ func _draw_storage() -> void:
 func _draw_arena_crowd() -> void:
 	_draw_arena()
 	for i in range(7):
-		var p := Vector2(92+i*74, 82+(i%2)*18)
-		Art.person(self,p,"Vance",i%2==1)
-	draw_rect(Rect2(196,130,248,98), C.shadow)
-	draw_rect(Rect2(206,140,228,78), C.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(258,182), "PROJECT ASH / PLATFORM", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.mid)
+		var p := Vector2(92+i*74, 86+(i%2)*16)
+		Art.person(self,p,"HollowLong" if i%3==0 else "Hollow",i%2==1)
+	Art.person(self,arena_center+Vector2(0,-18),"Marcus",true)
+	Art.sign_at(self,arena_center+Vector2(0,-75),"PROJECT ASH")
 
 func _draw_arena() -> void:
 	Art.room(self,8,77)
-	draw_arc(arena_center,98,0,TAU,64,C.mid,2)
+	draw_set_transform(arena_center,0,Vector2(1,0.5))
+	draw_arc(Vector2.ZERO,139,0,TAU,64,C.mid,2)
+	draw_arc(Vector2.ZERO,145,0,TAU,64,C.shadow,2)
+	draw_set_transform(Vector2.ZERO)
 	for enemy in enemies:
 		var pos: Vector2 = enemy["position"]
 		Art.person(self,pos,"Guard",pos.x > player.position.x)

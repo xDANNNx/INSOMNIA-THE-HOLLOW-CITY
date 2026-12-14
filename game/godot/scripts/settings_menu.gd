@@ -1,11 +1,11 @@
 extends Control
 ## Runtime settings menu. Each control writes through SettingsManager.
 
-const BG := Color("#0B131E")
-const PANEL := Color("#0B131E")
-const EDGE := Color("#1C3144")
-const TEXT := Color("#94B0B7")
-const MUTED := Color("#4A707A")
+const BG := Color("#253237")
+const PANEL := Color("#253237")
+const EDGE := Color("#5C6B73")
+const TEXT := Color("#D8E2DC")
+const MUTED := Color("#9DB4C0")
 const CATEGORIES := ["Options", "Language", "Gameplay", "Display", "Graphics", "Audio", "Mouse & Keyboard", "Controller"]
 const LANGUAGE_IDS := ["en", "zh_CN", "es", "fr", "de", "ru", "ja", "ko", "ar"]
 const VOICE_LANGUAGE_IDS := ["en", "ar"]
@@ -28,7 +28,7 @@ func _build_ui() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
 	var shade := ColorRect.new()
-	shade.color = Color("#0B131E")
+	shade.color = Color("#253237")
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 
@@ -153,6 +153,7 @@ func _show_category(category: String) -> void:
 			_add_check(_t("subtitles"), "subtitles", "Show dialogue subtitles.")
 			_add_slider(_t("subtitle_size"), "subtitle_size", 75, 150, 5, "%")
 		"Gameplay":
+			_add_check("Reduced motion" if SettingsManager.get_setting("interface_language") != "ar" else "\u062a\u0642\u0644\u064a\u0644 \u0627\u0644\u062d\u0631\u0643\u0629", "reduced_motion", "Keep the image stable during insomnia episodes.")
 			_add_check(_t("camera_shake"), "camera_shake", "Allow camera impact and movement feedback.")
 			_add_check(_t("screen_flashes"), "screen_flash", "Allow brief visual flashes. Disable for reduced visual intensity.")
 			_add_check(_t("hold_to_crouch"), "hold_to_crouch", "Hold the crouch binding instead of toggling.")

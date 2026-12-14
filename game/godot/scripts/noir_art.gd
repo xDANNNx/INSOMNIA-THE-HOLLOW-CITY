@@ -1,9 +1,9 @@
 extends RefCounted
 ## Sprite origins are floor contacts. Source rectangles skip sheet borders and legends.
-const D := Color("#0B131E")
-const S := Color("#1C3144")
-const M := Color("#4A707A")
-const L := Color("#94B0B7")
+const D := Color("#253237")
+const S := Color("#5C6B73")
+const M := Color("#9DB4C0")
+const L := Color("#D8E2DC")
 const ROOT := "res://insomnia_hollow_city_assets_godot48/assets/"
 const PLATES := [ROOT+"world_concepts/concept_levels_5_to_8.png", ROOT+"world_concepts/concept_levels_1_to_4.png", ROOT+"world_concepts/concept_levels_9_to_12.png"]
 const SHEET := ROOT+"master_sheets/sheet_core_assets_transparent.png"
