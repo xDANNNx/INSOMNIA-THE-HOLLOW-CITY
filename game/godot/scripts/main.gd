@@ -32,14 +32,6 @@ func _process(delta: float) -> void:
 		_try_interact()
 	if Input.is_action_just_pressed("pause"):
 		_show_message("PAUSED  ·  F5 Save  ·  F9 Load")
-	if Input.is_key_pressed(KEY_F5) and Input.is_key_pressed(KEY_CTRL):
-		SaveManager.save_game()
-		_show_message("Progress saved.")
-	if Input.is_key_pressed(KEY_F9) and Input.is_key_pressed(KEY_CTRL):
-		if SaveManager.load_game():
-			_show_message("Progress restored.")
-		else:
-			_show_message("No compatible save found.")
 	queue_redraw()
 
 func _build_room() -> void:
