@@ -1,6 +1,6 @@
-# INSOMNIA — Godot 4 project
+# INSOMNIA — Godot 4.8 project
 
-This is the new native game project. Open **this folder** in Godot 4.4 or newer. Desktop defaults to Forward+; mobile uses Compatibility as a fallback-oriented profile.
+This is the new native game project. Open **this folder** in Godot 4.8-stable. The project and CI export target Godot 4.8. Desktop defaults to Forward+; mobile uses Compatibility as a fallback-oriented profile.
 
 ## First playable foundation
 - Boot scene: `scenes/title_menu.tscn` (New Game / Continue / Settings / Quit); New Game starts `scenes/chapter_01_apartment.tscn`.
@@ -37,7 +37,7 @@ This is the new native game project. Open **this folder** in Godot 4.4 or newer.
 - Ctrl+F5: save; Ctrl+F9: load
 
 ## Important
-This is the first migration foundation and a small systems test room, not the completed eight-chapter game. Existing HTML prototypes and canonical JSON/story documents remain in the repository as migration references. Graphics API selection is a startup/build-level preference, not a live renderer switch. Direct3D 12 is available to Forward+/Mobile on Godot 4.4+; Compatibility uses OpenGL, with Direct3D 11 translation only where an ANGLE-enabled build is provided. Several advanced graphics toggles are configuration hooks for effect systems still to be implemented. No final Windows/mobile export is claimed yet.
+This is the first migration foundation and a small systems test room, not the completed eight-chapter game. Existing HTML prototypes and canonical JSON/story documents remain in the repository as migration references. Graphics API selection is a startup/build-level preference, not a live renderer switch. Direct3D 12 is available to Forward+/Mobile on Godot 4.8+; Compatibility uses OpenGL, with Direct3D 11 translation only where an ANGLE-enabled build is provided. Several advanced graphics toggles are configuration hooks for effect systems still to be implemented. No final Windows/mobile export is claimed yet.
 
 - Chapter 03 gameplay: `chapter_03_office.tscn` → `chapter_03_car_chase.tscn` → `chapter_03_metro.tscn` → `chapter_03_police_interview.tscn`. The chase uses its own driving controller; the interrogation loads canonical dialogue `D04_VANCE_INTERROGATION`.
 
@@ -114,3 +114,12 @@ The static validator now requires every `chapter_01`–`chapter_08` scene file t
 - The opening tagline and skip prompt now read from the global localization catalogue in all nine UI languages.
 - The content-reference validator checks that the eight shot durations sum to the declared total and that every locale contains both opening strings.
 - CI validation for this latest source update is pending. This is source implementation, not a claim of new runtime certification. The latest previously recorded Windows installer workflow passed its export, launch, installation and uninstall checks, but does not constitute interactive campaign playtesting.
+
+
+## Godot 4.8 migration and local editor refresh
+- Required editor: Godot 4.8-stable (standard Windows x86_64 build; this project uses GDScript, not C#).
+- The project feature version is pinned to 4.8 and both CI validation and Windows export use Godot 4.8.0.
+- Do not copy an older `.godot/` cache into a new checkout. Close the editor, extract a fresh repository ZIP into a new folder, then import `game/godot/project.godot`.
+- The save manager intentionally does not use `SceneTree.scene_changed`. It observes root child entry and defers checkpoint capture until Godot assigns `current_scene`.
+- If an editor still shows a source line using `get_tree().scene_changed`, it is not reading the current `main` branch file. Verify the project path shown by Project Manager and open `game/godot/project.godot` from the freshly extracted checkout.
+- Passing CI import and scene smoke tests verifies parser/runtime startup only; it does not certify the complete campaign or all gameplay branches.

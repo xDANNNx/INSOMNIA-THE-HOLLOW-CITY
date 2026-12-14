@@ -1,4 +1,4 @@
-name: Godot 4.4 Windows Export
+name: Godot 4.8 Windows Export
 
 on:
   push:
@@ -23,15 +23,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Godot 4.4 and export templates
+      - name: Install Godot 4.8 and export templates
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.4.0
+          version: 4.8.0
           use-dotnet: false
           include-templates: true
 
-      - name: Import project resources
-        run: godot --headless --editor --path game/godot --quit
+      - name: Import project resources and fail on script errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --editor --path game/godot --quit 2>&1 | tee /tmp/godot-export-import.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:" /tmp/godot-export-import.log; then
+            echo "Godot 4.8 reported import or script errors."
+            exit 1
+          fi
 
       - name: Export Windows release
         run: |

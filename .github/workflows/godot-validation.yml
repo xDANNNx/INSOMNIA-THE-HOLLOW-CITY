@@ -1,4 +1,4 @@
-name: Godot 4.4 Validation
+name: Godot 4.8 Validation
 
 on:
   push:
@@ -23,15 +23,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Godot 4.4
+      - name: Install Godot 4.8
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.4.1
+          version: 4.8.0
           use-dotnet: false
           include-templates: false
 
       - name: Validate chapter references against canonical story data
         run: python3 tools/validate_content_refs.py
+
+      - name: Reject obsolete SceneTree scene_changed access
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -RIn --include='*.gd' 'get_tree().scene_changed\|SceneTree.*scene_changed' game/godot/scripts; then
+            echo "Obsolete SceneTree.scene_changed access found. Use SaveManager's root child observer."
+            exit 1
+          fi
+          grep -q 'config/features=PackedStringArray("4.8")' game/godot/project.godot
 
       - name: Import resources and parse project (fail on script errors)
         shell: bash
