@@ -24,6 +24,7 @@ func _ready() -> void:
 	_build_player()
 	_build_guard()
 	_build_security_system()
+	_build_distractions()
 	_build_record()
 	_build_cover_zones()
 	_build_touch_controls()
@@ -132,6 +133,29 @@ func _on_security_alarm(camera_id: String, source_position: Vector2) -> void:
 	_show_message("Security camera detected movement. Break line of sight and reach cover.")
 	if guard != null:
 		guard.respond_to_security_alert(source_position)
+	queue_redraw()
+
+
+func _build_distractions() -> void:
+	_add_noise_distraction("METAL_TRAY", Vector2(236, 286), "METAL", 225.0, 13.0)
+	_add_noise_distraction("FAULTY_RELAY", Vector2(448, 118), "ELECTRICAL", 165.0, 16.0)
+
+func _add_noise_distraction(device_id: String, at: Vector2, kind: String, radius: float, cooldown: float) -> void:
+	var device := NoiseDistraction.new()
+	device.device_id = device_id
+	device.noise_kind = kind
+	device.noise_radius = radius
+	device.cooldown_duration = cooldown
+	device.position = at
+	device.noise_emitted.connect(_on_distraction_noise)
+	add_child(device)
+
+func _on_distraction_noise(source: Vector2, radius: float, kind: String) -> void:
+	if guard != null:
+		guard.hear_noise(source, radius)
+	alert_message = "SOUND DECOY  ·  %s" % kind
+	alert_message_timer = 2.0
+	_show_message("Noise created. The guard may investigate its source.")
 	queue_redraw()
 
 func _build_record() -> void:
@@ -255,8 +279,16 @@ func _on_player_noise(source: Vector2, radius: float) -> void:
 	guard.hear_noise(source, radius)
 
 func _try_interact() -> void:
-	if record.can_interact():
-		record.interact()
+	var nearest: Node = null
+	var nearest_distance := INF
+	for candidate in get_tree().get_nodes_in_group("interactables") + get_tree().get_nodes_in_group("noise_distractions"):
+		if candidate.has_method("can_interact") and candidate.can_interact():
+			var distance: float = player.global_position.distance_to(candidate.global_position)
+			if distance < nearest_distance:
+				nearest = candidate
+				nearest_distance = distance
+	if nearest != null:
+		nearest.interact()
 	else:
 		_show_message("")
 
