@@ -114,6 +114,9 @@ func _process(delta: float) -> void:
 		player.position = player.position.clamp(Vector2(24,top),Vector2(616,313))
 	var cinematic := stage in [3,5,6]
 	player.visible = not cinematic
+	status.visible = stage != 5
+	prompt.visible = stage != 5
+	VitalsHUD.visible = not cinematic
 	player.set_physics_process(not cinematic)
 	if cinematic:
 		player.velocity = Vector2.ZERO
@@ -298,13 +301,13 @@ func _ending_prompt() -> String:
 	var flags := _ending_flags()
 	var choices: Array[String] = []
 	if bool(flags["awakening"]):
-		choices.append("E AT 00:02  /  THE AWAKENING")
+		choices.append("E   /   SHUTDOWN WINDOW   00:02")
 	if bool(flags["secret"]):
-		choices.append("I  /  THE NEW PHANTOM")
+		choices.append("I   /   ARCHIVE OVERRIDE")
 	if bool(flags["tragic"]):
-		choices.append("IF THE COUNTDOWN EXPIRES  /  CITY OF ASH")
+		choices.append("LET THE TIMER RUN")
 	if choices.is_empty():
-		return "NO ENDING CONDITION MET  /  RELOAD AND CHANGE EARLIER DECISIONS"
+		return "THE CONSOLE REJECTS THE FILE"
 	return "   ".join(PackedStringArray(choices))
 
 func _ending_flags() -> Dictionary:
@@ -375,6 +378,10 @@ func _restore_stage_presentation() -> void:
 		player.set_process(false)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if stage in [5,6] and event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		get_tree().change_scene_to_file("res://scenes/title_menu.tscn")
+		return
 	if player != null and player.is_defeated and stage == 1 and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
 		player.reset_combat_state()
 		kai_health = 5
@@ -407,8 +414,9 @@ func _draw() -> void:
 		draw_string(ThemeDB.fallback_font, Vector2(500, 34), _format_countdown(), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, C.light)
 	if stage == 5:
 		_draw_ending_card()
+		Art.sign_at(self,Vector2(320,336),"E   /   RETURN TO TITLE")
 	if stage == 6:
-		draw_string(ThemeDB.fallback_font, Vector2(120, 190), "RELOAD A SAVE TO REVISIT THE FINAL DECISION", HORIZONTAL_ALIGNMENT_LEFT, 410, 10, C.mid)
+		draw_string(ThemeDB.fallback_font, Vector2(120, 190), "E   /   RETURN TO TITLE", HORIZONTAL_ALIGNMENT_LEFT, 410, 10, C.mid)
 	if flash_alpha > 0.0 and stage == 3:
 		draw_line(Vector2(270, 92), Vector2(342, 184), C.light, 2.0, false)
 		draw_line(Vector2(342, 184), Vector2(302, 256), C.light, 1.0, false)
@@ -435,7 +443,8 @@ func _draw_memory_wall() -> void:
 		var done := bool(GameState.puzzle_flags.get(PUZZLE_KEYS[i], false))
 		if i == 2:
 			draw_texture_rect(NeoVironWorld.texture("res://neo_viron/props/TV1.png"),Rect2(p.x-42,p.y-75,84,76),false)
-			Art.person(self,p-Vector2(0,13),"Alex",player.position.x>p.x)
+			var portrait := NeoVironWorld.texture("res://insomnia_ui/portraits/Alex.png")
+			draw_texture_rect(portrait,Rect2(p.x-14,p.y-35,25,25),false)
 		else:
 			Art.asset_prop(self,"Dossier" if i==3 else "Computer",p,51,done)
 		if player.position.distance_to(p) < 38:
@@ -470,7 +479,7 @@ func _draw_ending_card() -> void:
 	elif ending_id == "new_phantom":
 		Art.person(self,Vector2(330,283),"HollowLong")
 	else:
-		Art.person(self,Vector2(334,262),"Kai",true)
+		Art.person(self,Vector2(401,283),"Kai",true)
 	match ending_id:
 		"awakening":
 			draw_string(ThemeDB.fallback_font, Vector2(92, 92), "THE AWAKENING", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, C.light)

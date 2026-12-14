@@ -101,7 +101,25 @@ func _save_chapter_progress() -> void:
 		"current_floor": current_floor
 	}
 
+const MAYA := Vector2(262,215)
+const RELAY := Vector2(420,262)
+const ECHOES = preload("res://scripts/city_echoes.gd")
+
 func _process_lobby() -> void:
+	var share := player.position.distance_to(MAYA)<31
+	var relay := player.position.distance_to(RELAY)<31
+	if (share or relay) and not GameState.puzzle_flags.has("tower_recipient"):
+		var ar: bool = SettingsManager.get_setting("interface_language") == "ar"
+		if share:
+			prompt.text = "E   /   SHARE RECORDINGS WITH MAYA" if not ar else "E   /   \u0634\u0627\u0631\u0643 \u0627\u0644\u062a\u0633\u062c\u064a\u0644\u0627\u062a \u0645\u0639 \u0645\u0627\u064a\u0627"
+		else:
+			prompt.text = "E   /   SEND THE FILE TO KAI INSTEAD" if not ar else "E   /   \u0623\u0631\u0633\u0644 \u0627\u0644\u0645\u0644\u0641 \u0625\u0644\u0649 \u0643\u0627\u064a"
+		if Input.is_action_just_pressed("interact"):
+			_send_archive(share,ar)
+		return
+
+	if not GameState.puzzle_flags.has("tower_recipient"):
+		status.text = "MAYA IS WAITING   /   KAI IS ON THE TERMINAL" if SettingsManager.get_setting("interface_language") != "ar" else "\u0645\u0627\u064a\u0627 \u062a\u0646\u062a\u0638\u0631\u0643   /   \u0643\u0627\u064a \u0639\u0644\u0649 \u0627\u0644\u062e\u0637"
 	var near := player.global_position.distance_to(Vector2(548, 278)) <= 38.0
 	prompt.text = "E / A  —  ENTER OMNICORP TOWER" if near else "MAYA'S DIVERSION IS ACTIVE  /  ENTER THE LOBBY"
 	if near and Input.is_action_just_pressed("interact"):
@@ -111,6 +129,29 @@ func _process_lobby() -> void:
 		current_floor = 0
 		status.text = "OMNICORP  /  SERVICE STAIRS"
 		prompt.text = "CLIMB THE SERVICE STAIRS  /  FLOOR 10"
+
+func _send_archive(share: bool, ar: bool) -> void:
+	if GameState.puzzle_flags.has("tower_recipient"):
+		return
+	if share:
+		var count := 0
+		for key in ECHOES.TAPES:
+			if not GameState.puzzle_flags.get("echo_"+key,false):
+				continue
+			var title := ("MAYA  /  %02d" % (count+1))
+			if GameState.add_evidence("verified_"+key,title,ECHOES.TAPES[key][3 if ar else 2]):
+				count += 1
+		if count == 0:
+			status.text = "NO RECORDINGS TO VERIFY"
+			return
+		GameState.set_value("Trust_Maya",float(GameState.values.Trust_Maya)+minf(24,4*count))
+		status.text = "MAYA   /   %02d RECORDINGS VERIFIED" % count
+	else:
+		GameState.set_value("Influence_Kai",float(GameState.values.Influence_Kai)+15)
+		status.text = "KAI   /   TRANSMISSION COMPLETE"
+	GameState.puzzle_flags["tower_recipient"] = "Maya" if share else "Kai"
+	InsomniaAudio.play_sfx("clue")
+	queue_redraw()
 
 func _process_floor_ascent() -> void:
 	var target: Vector2 = marker_positions[floor_index]
@@ -147,7 +188,7 @@ func _on_dialogue_completed(dialogue_id: String) -> void:
 	if float(GameState.values.get("Influence_Kai", 0.0)) > 80.0:
 		GameState.set_value("VancePersuaded", false)
 	stage = 1
-	status.text = "VANCE STANDS DOWN  /  TEN MINUTES"
+	status.text = "VANCE STANDS DOWN  /  TEN MINUTES" if GameState.values.get("VancePersuaded",false) else "VANCE REFUSES  /  MOVE NOW"
 	prompt.text = "CONTINUE UP THE SERVICE STAIRS  /  FLOOR 30"
 	floor_index = 2
 	_save_chapter_progress()
@@ -187,7 +228,8 @@ func _draw_lobby() -> void:
 	Art.vista(self,6)
 	Art.prop(self,"stairs",548,278,100)
 	Art.sign_at(self,Vector2(548,195),"OMNICORP")
-	Art.person(self,Vector2(262,215),"Maya")
+	Art.person(self,MAYA,"Maya")
+	Art.asset_prop(self,"Computer",RELAY,46,GameState.puzzle_flags.has("tower_recipient"))
 	Art.person(self,Vector2(304,212),"Guard",true)
 
 func _draw_stairs() -> void:
