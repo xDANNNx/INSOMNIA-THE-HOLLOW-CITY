@@ -2,6 +2,10 @@ extends CharacterBody2D
 class_name PlayerController
 
 signal noise_emitted(world_position: Vector2, radius: float)
+signal health_changed(current: float, maximum: float)
+signal stamina_changed(current: float, maximum: float)
+signal damaged(amount: float)
+signal defeated
 
 const WALK_SPEED := 104.0
 const SPRINT_SPEED := 154.0
@@ -23,7 +27,25 @@ var _facing := Vector2.DOWN
 var _animation_clock := 0.0
 var _moving := false
 
+const MAX_HEALTH := 100.0
+const MAX_STAMINA := 100.0
+const STAMINA_RECOVERY := 18.0
+const DAMAGE_INVULNERABILITY := 0.72
+var health := 100.0
+var stamina := 100.0
+var is_defeated := false
+var _invulnerability_timer := 0.0
+var _knockback_velocity := Vector2.ZERO
+
+func _process(delta: float) -> void:
+	_invulnerability_timer = maxf(0.0, _invulnerability_timer - delta)
+	stamina = minf(MAX_STAMINA, stamina + STAMINA_RECOVERY * delta)
+	stamina_changed.emit(stamina, MAX_STAMINA)
+
 func _physics_process(delta: float) -> void:
+	if is_defeated:
+		velocity = Vector2.ZERO
+		return
 	var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	is_crouching = Input.is_action_pressed("crouch")
 	is_sprinting = Input.is_action_pressed("sprint") and not is_crouching
@@ -33,7 +55,8 @@ func _physics_process(delta: float) -> void:
 		speed = SPRINT_SPEED
 	elif movement_mode == "crouch":
 		speed = CROUCH_SPEED
-	velocity = input_vector * speed
+	_knockback_velocity = _knockback_velocity.move_toward(Vector2.ZERO, 520.0 * delta)
+	velocity = input_vector * speed + _knockback_velocity
 	_moving = input_vector.length_squared() > 0.01
 	if _moving:
 		_facing = input_vector.normalized()
@@ -44,7 +67,48 @@ func _physics_process(delta: float) -> void:
 	_update_footsteps(delta, _moving)
 	queue_redraw()
 
-func _update_footsteps(delta: float, moving: bool) -> void:
+func spend_stamina(amount: float) -> bool:
+	if amount <= 0.0:
+		return true
+	if stamina < amount:
+		return false
+	stamina = maxf(0.0, stamina - amount)
+	stamina_changed.emit(stamina, MAX_STAMINA)
+	return true
+
+func apply_damage(amount: float, source_position: Vector2 = Vector2.ZERO, knockback_strength: float = 115.0) -> bool:
+	if is_defeated or amount <= 0.0 or _invulnerability_timer > 0.0:
+		return false
+	health = maxf(0.0, health - amount)
+	GameState.set_value("Health", health)
+	_invulnerability_timer = DAMAGE_INVULNERABILITY
+	if source_position != Vector2.ZERO:
+		var direction := global_position - source_position
+		if direction.length_squared() > 0.001:
+			_knockback_velocity = direction.normalized() * knockback_strength
+	damaged.emit(amount)
+	health_changed.emit(health, MAX_HEALTH)
+	if health <= 0.0:
+		is_defeated = true
+		defeated.emit()
+	return true
+
+func restore_health(amount: float) -> void:
+	health = minf(MAX_HEALTH, health + maxf(0.0, amount))
+	GameState.set_value("Health", health)
+	health_changed.emit(health, MAX_HEALTH)
+
+func reset_combat_state() -> void:
+	health = MAX_HEALTH
+	stamina = MAX_STAMINA
+	is_defeated = false
+	_invulnerability_timer = 0.0
+	_knockback_velocity = Vector2.ZERO
+	GameState.set_value("Health", health)
+	health_changed.emit(health, MAX_HEALTH)
+	stamina_changed.emit(stamina, MAX_STAMINA)
+
+func _update_footsteps(delta: float, moving: bool) -> void
 	if not moving:
 		_footstep_clock = 0.0
 		return
