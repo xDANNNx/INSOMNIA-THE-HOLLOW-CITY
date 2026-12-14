@@ -2,7 +2,7 @@ extends RigidBody2D
 class_name PushableProp
 ## A low-mass, zero-gravity prop that can be physically pushed once released.
 
-signal noise_emitted(world_position: Vector2, radius: float)
+signal noise_emitted(world_position: Vector2, radius: float, stimulus_kind: String)
 
 const PALETTE := {
 	"light": Color("#D8E2DC"),
@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
 		_noise_clock += delta
 		if _noise_clock >= NOISE_INTERVAL:
 			_noise_clock = 0.0
-			noise_emitted.emit(global_position, noise_radius)
+			noise_emitted.emit(global_position, noise_radius, "OBJECT_IMPACT")
 	else:
 		_noise_clock = 0.0
 	if global_position.distance_to(_last_noise_position) > 0.75:
