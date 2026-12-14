@@ -27,6 +27,13 @@ func _ready() -> void:
 	if entering_chapter:
 		GameState.set_value("Insomnia", 90.0)
 		GameState.set_value("Chapter05Complete", false)
+	else:
+		var saved_progress: Variant = GameState.puzzle_flags.get("CH05_PROGRESS", {})
+		if saved_progress is Dictionary:
+			stage = clampi(int(saved_progress.get("stage", 0)), 0, 5)
+			file_step = clampi(int(saved_progress.get("file_step", 0)), 0, 3)
+			site_entered = bool(saved_progress.get("site_entered", false))
+			device_found = bool(saved_progress.get("device_found", false))
 	QuestManager.start_quest("Q05_ZERO_DAY_FILES")
 	player = PlayerController.new()
 	player.position = Vector2(84, 286)
@@ -72,8 +79,18 @@ func _process(delta: float) -> void:
 		var near_exit := player.global_position.distance_to(chapter_exit_position) <= 36.0
 		prompt.text = "E / A  —  RETURN TO THE BASEMENT" if near_exit else "ZERO DAY PRIMARY DEVICES DISARMED  /  FIND THE EXIT"
 		if near_exit and Input.is_action_just_pressed("interact"):
+			_save_chapter_progress()
 			get_tree().change_scene_to_file("res://scenes/chapter_06_betrayal_pit.tscn")
+	_save_chapter_progress()
 	queue_redraw()
+
+func _save_chapter_progress() -> void:
+	GameState.puzzle_flags["CH05_PROGRESS"] = {
+		"stage": stage,
+		"file_step": file_step,
+		"site_entered": site_entered,
+		"device_found": device_found
+	}
 
 func _process_files() -> void:
 	var labels := ["REVIEW DR. CROSS'S FILES","IDENTIFY THE FIVE TARGET TOWERS","OBTAIN THE BOMB-SITE MAP"]
