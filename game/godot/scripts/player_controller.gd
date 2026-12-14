@@ -39,6 +39,7 @@ var _knockback_velocity := Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("player")
+	defeated.connect(SaveManager.show_death_screen)
 	health = clampf(float(GameState.values.get("Health", MAX_HEALTH)), 0.0, MAX_HEALTH)
 	stamina = MAX_STAMINA
 	health_changed.emit(health, MAX_HEALTH)
