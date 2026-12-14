@@ -40,6 +40,7 @@ var _last_known_player_position := Vector2.ZERO
 var _lost_sight_timer := 0.0
 var _search_points: Array[Vector2] = []
 var _search_point_index := 0
+var _noise_retarget_cooldown := 0.0
 
 func _ready() -> void:
 	add_to_group("guards")
@@ -48,22 +49,32 @@ func set_player(target: PlayerController) -> void:
 	player = target
 
 func hear_noise(source_position: Vector2, radius: float) -> void:
-	if state == State.SEARCH or state == State.INVESTIGATE or state == State.CHASE:
+	if player == null or not is_instance_valid(player) or _noise_retarget_cooldown > 0.0:
+		return
+	# A visible player is a stronger stimulus than footsteps.
+	if state == State.CHASE and _can_see_player():
 		return
 	var effective_radius := radius
-	if player != null and player.is_crouching:
+	if player.is_crouching:
 		effective_radius *= 0.65
+	# Walls dampen sound; unlike vision, they do not make sound propagation impossible.
+	var query := PhysicsRayQueryParameters2D.create(global_position, source_position)
+	query.exclude = [get_rid(), player.get_rid()]
+	if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
+		effective_radius *= 0.58
 	if global_position.distance_to(source_position) > effective_radius:
 		return
-	if not _has_line_of_sight(source_position):
-		return
+	_noise_retarget_cooldown = 0.65
+	_last_known_player_position = source_position
 	target_position = source_position
 	search_time = 4.5
-	_set_state(State.INVESTIGATE)
+	if state != State.CHASE:
+		_set_state(State.INVESTIGATE)
 
 func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
+	_noise_retarget_cooldown = maxf(0.0, _noise_retarget_cooldown - delta)
 	_update_state(delta)
 	_update_vision(delta)
 	queue_redraw()
