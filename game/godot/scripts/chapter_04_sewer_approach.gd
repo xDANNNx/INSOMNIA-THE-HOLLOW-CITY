@@ -14,6 +14,7 @@ var elapsed := 0.0
 
 func _ready() -> void:
 	y_sort_enabled = true
+	NoirWorldTreatment.install(self)
 	GameState.set_value("CurrentChapter", 4)
 	QuestManager.start_quest("Q04_RESCUE_CROSS")
 	QuestManager.complete_objective("Q04_RESCUE_CROSS", "infiltrate_abandoned_hospital")
