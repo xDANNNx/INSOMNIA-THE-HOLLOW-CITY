@@ -76,7 +76,7 @@ func _build_overlay_ui() -> void:
 	tagline_label.modulate.a = 0.0
 	root.add_child(tagline_label)
 	var tween := create_tween()
-	tween.tween_interval(24.0)
+	tween.tween_interval(84.0)
 	tween.tween_property(hint_label, "modulate:a", 0.0, 0.5)
 
 
