@@ -133,7 +133,8 @@
       "progress_restoring": "Progress restoring...",
       "no_compatible_save": "No compatible save found.",
       "intro_tagline": "Some things don't let you sleep.",
-      "skip_intro": "PRESS ANY BUTTON TO SKIP"
+      "skip_intro": "PRESS ANY BUTTON TO SKIP",
+      "voice_fallback_note": "Missing voice recordings fall back to English or visible subtitles."
     },
     "zh_CN": {
       "settings": "设置",
@@ -230,7 +231,8 @@
       "progress_restoring": "正在恢复进度……",
       "no_compatible_save": "未找到兼容的存档。",
       "intro_tagline": "有些事，让你无法入眠。",
-      "skip_intro": "按任意按钮跳过"
+      "skip_intro": "按任意按钮跳过",
+      "voice_fallback_note": "缺少录音时使用英语语音或显示字幕。"
     },
     "es": {
       "settings": "AJUSTES",
@@ -245,7 +247,7 @@
       "mouse_keyboard": "Ratón y teclado",
       "controller": "Mando",
       "language": "Idioma de la interfaz",
-      "subtitle_language": "Idioma de los subtítulos",
+      "subtitle_language": "Idioma de subtítulos",
       "voice_language": "Idioma de voz",
       "subtitles": "Subtítulos",
       "subtitle_size": "Tamaño de subtítulos",
@@ -327,7 +329,8 @@
       "progress_restoring": "Restaurando progreso...",
       "no_compatible_save": "No se encontró una partida compatible.",
       "intro_tagline": "Hay cosas que no te dejan dormir.",
-      "skip_intro": "PULSA CUALQUIER BOTÓN PARA OMITIR"
+      "skip_intro": "PULSA CUALQUIER BOTÓN PARA OMITIR",
+      "voice_fallback_note": "Si faltan grabaciones, se usa inglés o se muestran subtítulos."
     },
     "fr": {
       "settings": "PARAMÈTRES",
@@ -424,7 +427,8 @@
       "progress_restoring": "Restauration de la progression...",
       "no_compatible_save": "Aucune sauvegarde compatible trouvée.",
       "intro_tagline": "Certaines choses vous empêchent de dormir.",
-      "skip_intro": "APPUYEZ SUR UN BOUTON POUR PASSER"
+      "skip_intro": "APPUYEZ SUR UN BOUTON POUR PASSER",
+      "voice_fallback_note": "Si un enregistrement manque, la voix anglaise ou les sous-titres sont utilisés."
     },
     "de": {
       "settings": "EINSTELLUNGEN",
@@ -521,7 +525,8 @@
       "progress_restoring": "Spielstand wird wiederhergestellt...",
       "no_compatible_save": "Kein kompatibler Spielstand gefunden.",
       "intro_tagline": "Manche Dinge lassen dich nicht schlafen.",
-      "skip_intro": "BELIEBIGE TASTE ZUM ÜBERSPRINGEN"
+      "skip_intro": "BELIEBIGE TASTE ZUM ÜBERSPRINGEN",
+      "voice_fallback_note": "Fehlende Aufnahmen werden durch Englisch oder Untertitel ersetzt."
     },
     "ru": {
       "settings": "НАСТРОЙКИ",
@@ -618,7 +623,8 @@
       "progress_restoring": "Восстановление прогресса...",
       "no_compatible_save": "Совместимое сохранение не найдено.",
       "intro_tagline": "Некоторые вещи не дают тебе уснуть.",
-      "skip_intro": "НАЖМИТЕ ЛЮБУЮ КНОПКУ, ЧТОБЫ ПРОПУСТИТЬ"
+      "skip_intro": "НАЖМИТЕ ЛЮБУЮ КНОПКУ, ЧТОБЫ ПРОПУСТИТЬ",
+      "voice_fallback_note": "При отсутствии записи используется английская озвучка или субтитры."
     },
     "ja": {
       "settings": "設定",
@@ -715,7 +721,8 @@
       "progress_restoring": "進行状況を復元しています...",
       "no_compatible_save": "互換性のあるセーブデータが見つかりません。",
       "intro_tagline": "眠らせてくれないものがある。",
-      "skip_intro": "ボタンを押してスキップ"
+      "skip_intro": "ボタンを押してスキップ",
+      "voice_fallback_note": "音声がない場合は英語音声または字幕が表示されます。"
     },
     "ko": {
       "settings": "설정",
@@ -812,7 +819,8 @@
       "progress_restoring": "진행 상황을 복원하는 중...",
       "no_compatible_save": "호환되는 저장 파일을 찾을 수 없습니다.",
       "intro_tagline": "잠들지 못하게 하는 것들이 있다.",
-      "skip_intro": "아무 버튼이나 눌러 건너뛰기"
+      "skip_intro": "아무 버튼이나 눌러 건너뛰기",
+      "voice_fallback_note": "녹음이 없으면 영어 음성 또는 자막을 사용합니다."
     },
     "ar": {
       "settings": "الإعدادات",
@@ -827,7 +835,7 @@
       "mouse_keyboard": "الفأرة ولوحة المفاتيح",
       "controller": "وحدة التحكم",
       "language": "لغة الواجهة",
-      "subtitle_language": "لغة الترجمة النصية",
+      "subtitle_language": "لغة الترجمة",
       "voice_language": "لغة الأصوات",
       "subtitles": "الترجمة النصية",
       "subtitle_size": "حجم الترجمة",
@@ -909,7 +917,8 @@
       "progress_restoring": "جارٍ استعادة التقدم...",
       "no_compatible_save": "لم يتم العثور على ملف حفظ متوافق.",
       "intro_tagline": "هناك أشياء لا تسمح لك بالنوم.",
-      "skip_intro": "اضغط أي زر للتخطي"
+      "skip_intro": "اضغط أي زر للتخطي",
+      "voice_fallback_note": "عند عدم توفر التسجيل الصوتي، تُستخدم الإنجليزية أو تظهر الترجمة النصية."
     }
   },
   "dialogue": {

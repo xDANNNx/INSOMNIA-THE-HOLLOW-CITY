@@ -4,7 +4,7 @@ extends Node
 signal notification_requested(message: String)
 signal checkpoint_restored(scene_path: String)
 
-const SAVE_PATH := "user://insomnia_save_v1.json"
+var SAVE_PATH := "user://insomnia_validation_checkpoint.json" if OS.get_environment("INSOMNIA_QA") == "1" else "user://insomnia_save_v1.json"
 const FORMAT_VERSION := 2
 const RESTORE_WAIT_FRAMES := 120
 
@@ -345,6 +345,8 @@ func _write_payload_atomically(payload: Dictionary, destination_path: String = S
 	return true
 
 func load_game() -> bool:
+	if _restoring_checkpoint:
+		return false
 	if not FileAccess.file_exists(SAVE_PATH):
 		return false
 	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
@@ -379,26 +381,26 @@ func _restore_checkpoint_after_scene_change() -> void:
 		push_warning("Saved checkpoint scene is unavailable: %s" % target_scene)
 		_restoring_checkpoint = false
 		return
+	# Recreate even when loading the current chapter: node-local stages, timers,
+	# enemies and props must be rebuilt from the imported puzzle flags.
 	var current_scene := get_tree().current_scene
-	if current_scene == null or current_scene.scene_file_path != target_scene:
-		var error := get_tree().change_scene_to_file(target_scene)
-		if error != OK:
-			push_warning("Could not restore checkpoint scene: %s" % target_scene)
-			_restoring_checkpoint = false
-			return
-		# Godot 4.8 SceneTree does not expose a scene_changed signal.
-		# Wait for the requested scene to become current without relying on a signal.
-		var scene_ready := false
-		for frame_index in range(RESTORE_WAIT_FRAMES):
-			await get_tree().process_frame
-			current_scene = get_tree().current_scene
-			if current_scene != null and current_scene.scene_file_path == target_scene:
-				scene_ready = true
-				break
-		if not scene_ready:
-			push_warning("Timed out while waiting for checkpoint scene: %s" % target_scene)
-			_restoring_checkpoint = false
-			return
+	var old_instance_id: int = current_scene.get_instance_id() if is_instance_valid(current_scene) else 0
+	var error := get_tree().change_scene_to_file(target_scene)
+	if error != OK:
+		push_warning("Could not restore checkpoint scene: %s" % target_scene)
+		_restoring_checkpoint = false
+		return
+	var scene_ready := false
+	for frame_index in range(RESTORE_WAIT_FRAMES):
+		await get_tree().process_frame
+		current_scene = get_tree().current_scene
+		if is_instance_valid(current_scene) and current_scene.scene_file_path == target_scene and current_scene.get_instance_id() != old_instance_id:
+			scene_ready = true
+			break
+	if not scene_ready:
+		push_warning("Timed out while waiting for checkpoint scene: %s" % target_scene)
+		_restoring_checkpoint = false
+		return
 
 	var player: PlayerController = null
 	for frame_index in range(RESTORE_WAIT_FRAMES):

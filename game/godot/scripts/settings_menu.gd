@@ -98,6 +98,8 @@ func _build_ui() -> void:
 	reset.text = _t("restore_defaults")
 	reset.pressed.connect(func():
 		SettingsManager.reset_defaults()
+		LocalizationManager.set_subtitle_language("en")
+		LocalizationManager.set_interface_language("en")
 		_show_category(CATEGORIES[category_picker.selected])
 		_set_status(_t("restore_defaults"))
 	)
@@ -145,7 +147,9 @@ func _show_category(category: String) -> void:
 		"Language":
 			_add_note(_t("language_menu_description"))
 			_add_option(_t("language"), "interface_language", LANGUAGE_IDS)
-			_add_note("The selected language controls interface and subtitles together. Character voice packs are currently planned for Arabic and English; unsupported voice packs fall back to English until recorded assets are installed.")
+			_add_option(LocalizationManager.get_text("subtitle_language", "Subtitle language"), "subtitle_language", LANGUAGE_IDS)
+			_add_option(LocalizationManager.get_text("voice_language", "Voice language"), "voice_language", ["en", "ar"])
+			_add_note(LocalizationManager.get_text("voice_fallback_note", "Missing voice recordings fall back to English or visible subtitles."))
 			_add_check(_t("subtitles"), "subtitles", "Show dialogue subtitles.")
 			_add_slider(_t("subtitle_size"), "subtitle_size", 75, 150, 5, "%")
 		"Gameplay":
@@ -191,7 +195,7 @@ func _show_category(category: String) -> void:
 			_add_slider(_t("deadzone"), "controller_deadzone", 5, 50, 1, "%")
 			_add_slider(_t("aim_sensitivity"), "controller_aim_sensitivity", 10, 300, 5, "%")
 			_add_check(_t("vibration"), "controller_vibration", "Enable vibration on supported controllers.")
-			_add_note("Controller layouts are detected through Godot's InputMap. Button prompts and per-device remapping will be expanded with the controller UI pass.")
+			_add_note("LS / L3: Sprint   •   RS / R3: Crouch   •   LB / L1: Flashlight   •   RB / R1: Listen. Per-device remapping is not available yet.")
 
 func _add_row(label_text: String, control: Control, hint: String = "") -> void:
 	var row := VBoxContainer.new()
@@ -228,6 +232,10 @@ func _add_option(caption: String, key: String, options: Array) -> void:
 		control.add_item(option_label)
 	var current := str(SettingsManager.get_setting(key, options[0]))
 	var selected := options.find(current)
+	if key in ["lighting", "shadow_quality"]:
+		selected = clampi(int(SettingsManager.get_setting(key, 1)), 0, options.size() - 1)
+	elif key == "fps_limit" and current == "0":
+		selected = options.find("Unlimited")
 	if selected < 0:
 		selected = 0
 	control.select(selected)
@@ -240,10 +248,8 @@ func _add_option(caption: String, key: String, options: Array) -> void:
 		SettingsManager.set_setting(key, value)
 		if key == "interface_language":
 			LocalizationManager.set_interface_language(str(value))
+		elif key == "subtitle_language":
 			LocalizationManager.set_subtitle_language(str(value))
-			SettingsManager.set_setting("subtitle_language", str(value))
-			var selected_voice := "ar" if str(value) == "ar" else "en"
-			SettingsManager.set_setting("voice_language", selected_voice)
 	)
 	_add_row(caption, control)
 
@@ -289,7 +295,11 @@ func _action_key_name(action: String) -> String:
 	return "Unassigned"
 
 func _input(event: InputEvent) -> void:
-	var is_escape: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE
+	var is_escape: bool = event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_ESCAPE or event.physical_keycode == KEY_ESCAPE)
+	# Capture remapping before focused GUI buttons consume Space/Enter or other keys.
+	if not _rebind_action.is_empty() and event is InputEventKey and event.pressed and not event.echo and not is_escape:
+		_capture_rebind(event)
+		return
 	if not is_escape and not event.is_action_pressed("pause"):
 		return
 	if not _rebind_action.is_empty():
@@ -303,23 +313,18 @@ func _input(event: InputEvent) -> void:
 		close_menu()
 	get_viewport().set_input_as_handled()
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if _rebind_action.is_empty() or not event is InputEventKey or not event.pressed or event.echo:
-		return
+func _capture_rebind(event: InputEventKey) -> void:
 	var action := _rebind_action
-	_rebind_action = ""
-	for old_event in InputMap.action_get_events(action):
-		if old_event is InputEventKey:
-			InputMap.action_erase_event(action, old_event)
-	var replacement := InputEventKey.new()
-	replacement.physical_keycode = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-	InputMap.action_add_event(action, replacement)
-	SettingsManager.set_keybind(action, replacement.physical_keycode)
-	if is_instance_valid(_rebind_button):
-		_rebind_button.text = _action_key_name(action) + "  ·  Change"
-	_rebind_button = null
-	_set_status("%s is now %s." % [action, OS.get_keycode_string(replacement.physical_keycode)])
+	var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	get_viewport().set_input_as_handled()
+	if not SettingsManager.set_keybind(action, code):
+		_set_status("Key already assigned or reserved. Choose another key.")
+		return
+	_rebind_action = ""
+	if is_instance_valid(_rebind_button):
+		_rebind_button.text = _action_key_name(action) + "  ·  " + _t("change")
+	_rebind_button = null
+	_set_status("%s: %s" % [action, OS.get_keycode_string(code)])
 
 func _add_note(message: String) -> void:
 	var label := Label.new()

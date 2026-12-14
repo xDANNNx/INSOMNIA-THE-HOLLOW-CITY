@@ -1,0 +1,30 @@
+[gd_resource type="TileSet" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://neo_viron/tiles/ground_atlas.png" id="1"]
+
+[sub_resource type="TileSetAtlasSource" id="Atlas"]
+texture = ExtResource("1")
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "wet"
+1:0/0 = 0
+1:0/0/custom_data_0 = "concrete"
+2:0/0 = 0
+2:0/0/custom_data_0 = "ceramic"
+3:0/0 = 0
+3:0/0/custom_data_0 = "metal"
+4:0/0 = 0
+4:0/0/custom_data_0 = "wood"
+5:0/0 = 0
+5:0/0/custom_data_0 = "carpet"
+6:0/0 = 0
+6:0/0/custom_data_0 = "industrial"
+7:0/0 = 0
+7:0/0/custom_data_0 = "paving"
+
+[resource]
+tile_shape = 1
+tile_size = Vector2i(64, 32)
+custom_data_layer_0/name = "surface"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("Atlas")

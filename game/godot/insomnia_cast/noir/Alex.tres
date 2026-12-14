@@ -1,0 +1,130 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://insomnia_cast/noir/Alex.png" id="1"]
+[sub_resource type="AtlasTexture" id="p0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 192, 192)
+[sub_resource type="AtlasTexture" id="p1"]
+atlas = ExtResource("1")
+region = Rect2(192, 0, 192, 192)
+[sub_resource type="AtlasTexture" id="p2"]
+atlas = ExtResource("1")
+region = Rect2(384, 0, 192, 192)
+[sub_resource type="AtlasTexture" id="p3"]
+atlas = ExtResource("1")
+region = Rect2(576, 0, 192, 192)
+[sub_resource type="AtlasTexture" id="p4"]
+atlas = ExtResource("1")
+region = Rect2(768, 0, 192, 192)
+[sub_resource type="AtlasTexture" id="p5"]
+atlas = ExtResource("1")
+region = Rect2(960, 0, 192, 192)
+[sub_resource type="AtlasTexture" id="p6"]
+atlas = ExtResource("1")
+region = Rect2(1152, 0, 192, 192)
+[sub_resource type="AtlasTexture" id="p7"]
+atlas = ExtResource("1")
+region = Rect2(1344, 0, 192, 192)
+[sub_resource type="AtlasTexture" id="p8"]
+atlas = ExtResource("1")
+region = Rect2(0, 192, 192, 192)
+[sub_resource type="AtlasTexture" id="p9"]
+atlas = ExtResource("1")
+region = Rect2(192, 192, 192, 192)
+[sub_resource type="AtlasTexture" id="p10"]
+atlas = ExtResource("1")
+region = Rect2(384, 192, 192, 192)
+[sub_resource type="AtlasTexture" id="p11"]
+atlas = ExtResource("1")
+region = Rect2(576, 192, 192, 192)
+[sub_resource type="AtlasTexture" id="p12"]
+atlas = ExtResource("1")
+region = Rect2(768, 192, 192, 192)
+[sub_resource type="AtlasTexture" id="p13"]
+atlas = ExtResource("1")
+region = Rect2(960, 192, 192, 192)
+[sub_resource type="AtlasTexture" id="p14"]
+atlas = ExtResource("1")
+region = Rect2(1152, 192, 192, 192)
+[sub_resource type="AtlasTexture" id="p15"]
+atlas = ExtResource("1")
+region = Rect2(1344, 192, 192, 192)
+[sub_resource type="AtlasTexture" id="p16"]
+atlas = ExtResource("1")
+region = Rect2(0, 384, 192, 192)
+[sub_resource type="AtlasTexture" id="p17"]
+atlas = ExtResource("1")
+region = Rect2(192, 384, 192, 192)
+[sub_resource type="AtlasTexture" id="p18"]
+atlas = ExtResource("1")
+region = Rect2(384, 384, 192, 192)
+[sub_resource type="AtlasTexture" id="p19"]
+atlas = ExtResource("1")
+region = Rect2(576, 384, 192, 192)
+[sub_resource type="AtlasTexture" id="p20"]
+atlas = ExtResource("1")
+region = Rect2(768, 384, 192, 192)
+[sub_resource type="AtlasTexture" id="p21"]
+atlas = ExtResource("1")
+region = Rect2(960, 384, 192, 192)
+[sub_resource type="AtlasTexture" id="p22"]
+atlas = ExtResource("1")
+region = Rect2(1152, 384, 192, 192)
+[sub_resource type="AtlasTexture" id="p23"]
+atlas = ExtResource("1")
+region = Rect2(1344, 384, 192, 192)
+[sub_resource type="AtlasTexture" id="p24"]
+atlas = ExtResource("1")
+region = Rect2(0, 576, 192, 192)
+[sub_resource type="AtlasTexture" id="p25"]
+atlas = ExtResource("1")
+region = Rect2(192, 576, 192, 192)
+[sub_resource type="AtlasTexture" id="p26"]
+atlas = ExtResource("1")
+region = Rect2(384, 576, 192, 192)
+[sub_resource type="AtlasTexture" id="p27"]
+atlas = ExtResource("1")
+region = Rect2(576, 576, 192, 192)
+[sub_resource type="AtlasTexture" id="p28"]
+atlas = ExtResource("1")
+region = Rect2(768, 576, 192, 192)
+[sub_resource type="AtlasTexture" id="p29"]
+atlas = ExtResource("1")
+region = Rect2(960, 576, 192, 192)
+[sub_resource type="AtlasTexture" id="p30"]
+atlas = ExtResource("1")
+region = Rect2(1152, 576, 192, 192)
+[sub_resource type="AtlasTexture" id="p31"]
+atlas = ExtResource("1")
+region = Rect2(1344, 576, 192, 192)
+[resource]
+animations = [{"frames":[{"duration":1.0,"texture":SubResource("p0")}],"loop":true,"name":&"idle","speed":1.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p8")},{"duration":1.0,"texture":SubResource("p9")},{"duration":1.0,"texture":SubResource("p10")},{"duration":1.0,"texture":SubResource("p0")}],"loop":true,"name":&"walk","speed":8.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p14")},{"duration":1.0,"texture":SubResource("p11")},{"duration":1.0,"texture":SubResource("p9")},{"duration":1.0,"texture":SubResource("p15")}],"loop":true,"name":&"run","speed":12.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p12")},{"duration":1.0,"texture":SubResource("p16")}],"loop":true,"name":&"sneak","speed":5.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p13")}],"loop":true,"name":&"guard","speed":5.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p13")},{"duration":1.0,"texture":SubResource("p17")},{"duration":1.0,"texture":SubResource("p17")},{"duration":1.0,"texture":SubResource("p13")}],"loop":false,"name":&"punch","speed":13.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p18")},{"duration":1.0,"texture":SubResource("p18")},{"duration":1.0,"texture":SubResource("p13")}],"loop":false,"name":&"hit","speed":10.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p18")},{"duration":1.0,"texture":SubResource("p12")},{"duration":1.0,"texture":SubResource("p19")}],"loop":false,"name":&"down","speed":8.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p19")},{"duration":1.0,"texture":SubResource("p12")},{"duration":1.0,"texture":SubResource("p0")}],"loop":false,"name":&"rise","speed":8.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p13")},{"duration":1.0,"texture":SubResource("p12")},{"duration":1.0,"texture":SubResource("p16")},{"duration":1.0,"texture":SubResource("p12")},{"duration":1.0,"texture":SubResource("p13")}],"loop":false,"name":&"dodge","speed":12.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p0")},{"duration":1.0,"texture":SubResource("p12")}],"loop":false,"name":&"crouch","speed":8.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p3")}],"loop":true,"name":&"rear_idle","speed":1.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p20")},{"duration":1.0,"texture":SubResource("p21")},{"duration":1.0,"texture":SubResource("p22")},{"duration":1.0,"texture":SubResource("p31")}],"loop":true,"name":&"rear_walk","speed":8.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p30")},{"duration":1.0,"texture":SubResource("p23")},{"duration":1.0,"texture":SubResource("p21")},{"duration":1.0,"texture":SubResource("p20")}],"loop":true,"name":&"rear_run","speed":10.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p24")},{"duration":1.0,"texture":SubResource("p25")}],"loop":true,"name":&"rear_sneak","speed":5.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p26")}],"loop":true,"name":&"rear_guard","speed":5.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p26")},{"duration":1.0,"texture":SubResource("p27")},{"duration":1.0,"texture":SubResource("p27")},{"duration":1.0,"texture":SubResource("p26")}],"loop":false,"name":&"rear_punch","speed":13.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p28")},{"duration":1.0,"texture":SubResource("p28")},{"duration":1.0,"texture":SubResource("p26")}],"loop":false,"name":&"rear_hit","speed":10.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p28")},{"duration":1.0,"texture":SubResource("p25")},{"duration":1.0,"texture":SubResource("p29")}],"loop":false,"name":&"rear_down","speed":8.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p29")},{"duration":1.0,"texture":SubResource("p25")},{"duration":1.0,"texture":SubResource("p3")}],"loop":false,"name":&"rear_rise","speed":8.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p26")},{"duration":1.0,"texture":SubResource("p25")},{"duration":1.0,"texture":SubResource("p24")},{"duration":1.0,"texture":SubResource("p25")},{"duration":1.0,"texture":SubResource("p26")}],"loop":false,"name":&"rear_dodge","speed":12.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p3")},{"duration":1.0,"texture":SubResource("p25")}],"loop":false,"name":&"rear_crouch","speed":8.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p0")},{"duration":1.0,"texture":SubResource("p2")},{"duration":1.0,"texture":SubResource("p3")},{"duration":1.0,"texture":SubResource("p4")},{"duration":1.0,"texture":SubResource("p5")},{"duration":1.0,"texture":SubResource("p6")},{"duration":1.0,"texture":SubResource("p7")},{"duration":1.0,"texture":SubResource("p1")}],"loop":true,"name":&"turn","speed":7.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p0")}],"loop":true,"name":&"idle_s","speed":1.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p1")}],"loop":true,"name":&"idle_se","speed":1.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p2")}],"loop":true,"name":&"idle_e","speed":1.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p3")}],"loop":true,"name":&"idle_ne","speed":1.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p4")}],"loop":true,"name":&"idle_n","speed":1.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p5")}],"loop":true,"name":&"idle_nw","speed":1.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p6")}],"loop":true,"name":&"idle_w","speed":1.0},
+{"frames":[{"duration":1.0,"texture":SubResource("p7")}],"loop":true,"name":&"idle_sw","speed":1.0}]

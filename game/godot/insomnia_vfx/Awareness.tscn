@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://insomnia_vfx/awareness.gd" id="a"]
+[node name="Awareness" type="Node2D"]
+script = ExtResource("a")

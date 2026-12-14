@@ -56,8 +56,38 @@ var _guard_report_cooldown := 0.0
 var _guard_report_priority := 0.0
 var _guard_report_memory := 0.0
 
+var _cast_sprite: AnimatedSprite2D
+var _look_direction := Vector2.RIGHT
+var _patrol_blocked_time := 0.0
+var _awareness: Node2D
+
 func _ready() -> void:
 	add_to_group("guards")
+	_cast_sprite = AnimatedSprite2D.new()
+	_cast_sprite.sprite_frames = load("res://insomnia_cast/detail/HollowLong.tres") as SpriteFrames
+	_cast_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_cast_sprite.offset = Vector2(0, -88)
+	_cast_sprite.scale = Vector2.ONE * 0.30
+	add_child(_cast_sprite)
+	_cast_sprite.play("idle")
+	var awareness_scene := load("res://insomnia_vfx/Awareness.tscn") as PackedScene
+	_awareness = awareness_scene.instantiate() as Node2D
+	_awareness.set("state", 0)
+	_awareness.scale = Vector2.ONE * 0.55
+	_awareness.set("height", 110.0)
+	add_child(_awareness)
+
+func _update_cast(real_motion: Vector2) -> void:
+	if not is_instance_valid(_cast_sprite):
+		return
+	var anim := "idle" if real_motion.length_squared() < 4.0 else ("run" if state == State.CHASE else "walk")
+	CastMotion.pose(_cast_sprite, anim, _look_direction)
+	var awareness := 2 if state == State.CHASE else (1 if state in [State.INVESTIGATE, State.SEARCH] or suspicion >= 25.0 else 0)
+	if int(_awareness.get("state")) != awareness:
+		_awareness.set("state", awareness)
+		if awareness > 0:
+			InsomniaAudio.play_spatial("alert" if awareness == 2 else "suspicion", global_position)
+	_awareness.set("reduced_motion", not bool(SettingsManager.get_setting("ambient_effects", true)))
 
 func set_player(target: PlayerController) -> void:
 	player = target
@@ -123,27 +153,37 @@ func _physics_process(delta: float) -> void:
 	if _noise_memory_timer <= 0.0:
 		_noise_priority = maxf(0.0, _noise_priority - delta * 0.22)
 	_avoidance_timer = maxf(0.0, _avoidance_timer - delta)
+	var previous_position := global_position
 	_update_state(delta)
 	_update_vision(delta)
+	_update_cast((global_position - previous_position) / maxf(delta, 0.001))
 	queue_redraw()
 
 func _update_state(delta: float) -> void:
 	match state:
 		State.PATROL:
-			velocity = Vector2(facing * patrol_speed, 0)
+			_look_direction = Vector2(facing, 0)
+			velocity = _look_direction * patrol_speed
+			var previous := global_position
 			move_and_slide()
-			if global_position.x >= patrol_right:
-				global_position.x = patrol_right
-				facing = -1.0
-				_consider_memory_detour()
-			elif global_position.x <= patrol_left:
-				global_position.x = patrol_left
-				facing = 1.0
+			if global_position.distance_to(previous) < patrol_speed * delta * 0.18:
+				_patrol_blocked_time += delta
+			else:
+				_patrol_blocked_time = 0.0
+			if (facing > 0.0 and global_position.x >= patrol_right) or (facing < 0.0 and global_position.x <= patrol_left) or _patrol_blocked_time >= 0.45:
+				# Turn rather than teleporting through a collision or walking against a wall forever.
+				facing *= -1.0
+				_look_direction = Vector2(facing, 0)
+				_patrol_blocked_time = 0.0
 				_consider_memory_detour()
 		State.INVESTIGATE:
-			_move_toward(target_position, investigate_speed, delta)
-			if global_position.distance_to(target_position) < 6.0:
-				_begin_search(4.5, _investigation_position, _noise_priority, _investigation_radius)
+			search_time -= delta
+			if search_time <= 0.0 or global_position.distance_to(target_position) < 6.0:
+				# If the sound is unreachable, search the accessible vicinity instead.
+				var center := _investigation_position if global_position.distance_to(target_position) < 6.0 else global_position
+				_begin_search(4.5, center, maxf(_noise_priority, _guard_report_priority), _investigation_radius)
+			else:
+				_move_toward(target_position, investigate_speed, delta)
 		State.CHASE:
 			if _can_see_player():
 				_lost_sight_timer = 0.0
@@ -164,6 +204,7 @@ func _update_state(delta: float) -> void:
 				if global_position.distance_to(search_target) < 7.0:
 					_search_point_index += 1
 					facing *= -1.0
+					_look_direction = -_look_direction
 			else:
 				# The guard has completed the sweep; it waits briefly instead of retracing it.
 				velocity = Vector2.ZERO
@@ -176,6 +217,7 @@ func _update_state(delta: float) -> void:
 				global_position = home_position
 				_set_state(State.PATROL)
 				facing = 1.0
+				_look_direction = Vector2.RIGHT
 
 func _consider_memory_detour() -> void:
 	if behavior_memory == null or not is_instance_valid(behavior_memory) or _memory_retarget_cooldown > 0.0:
@@ -250,6 +292,7 @@ func _move_toward(point: Vector2, speed: float, delta: float) -> void:
 		return
 	var direct_direction := to_target.normalized()
 	var direction := _get_obstacle_aware_direction(direct_direction)
+	_look_direction = direction.normalized()
 	if absf(direction.x) > 0.05:
 		facing = 1.0 if direction.x >= 0.0 else -1.0
 	velocity = direction * speed
@@ -302,14 +345,17 @@ func _is_path_clear(direction: Vector2, distance: float) -> bool:
 	query.collide_with_areas = false
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
+func _is_in_view_cone(offset: Vector2) -> bool:
+	if offset.length_squared() > view_distance * view_distance:
+		return false
+	if offset.is_zero_approx():
+		return true
+	return absf(_look_direction.angle_to(offset)) <= view_half_angle
+
 func _can_see_player() -> bool:
-	if player == null or player.is_defeated or player.is_in_group("hidden"):
+	if not is_instance_valid(player) or player.is_defeated or player.is_hidden_in_spot or player.is_in_group("hidden"):
 		return false
-	var offset := player.global_position - global_position
-	if offset.length() > view_distance:
-		return false
-	var facing_vector := Vector2(facing, 0)
-	if absf(facing_vector.angle_to(offset)) > view_half_angle:
+	if not _is_in_view_cone(player.global_position - global_position):
 		return false
 	return _has_line_of_sight(player.global_position)
 
@@ -414,18 +460,6 @@ func _has_line_of_sight(point: Vector2) -> bool:
 	if player != null:
 		query.exclude.append(player.get_rid())
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
-
-func _draw() -> void:
-	var direction := 1.0 if facing >= 0.0 else -1.0
-	var edge_color := Color("#94B0B7") if state == State.CHASE else Color("#4A707A")
-	var left_edge := Vector2(cos(-view_half_angle) * view_distance * direction, sin(-view_half_angle) * view_distance)
-	var right_edge := Vector2(cos(view_half_angle) * view_distance * direction, sin(view_half_angle) * view_distance)
-	# Thin sight lines communicate detection range without washing out the floor.
-	draw_line(Vector2(0, -22), left_edge + Vector2(0, -22), edge_color, 1.0, false)
-	draw_line(Vector2(0, -22), right_edge + Vector2(0, -22), edge_color, 1.0, false)
-	preload("res://scripts/noir_art.gd").person(self,Vector2.ZERO,"Guard",direction < 0)
-	var indicator := Color("#94B0B7") if state == State.CHASE else Color("#4A707A") if state in [State.SEARCH, State.INVESTIGATE] else Color("#1C3144")
-	draw_circle(Vector2(0, -53), 2.5, indicator)
 
 func _get_player_light_exposure() -> float:
 	var strongest_exposure := 0.0

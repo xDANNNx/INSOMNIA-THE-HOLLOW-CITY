@@ -15,7 +15,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var menu := packed.instantiate()
 	var overlay := CanvasLayer.new()
-	overlay.layer = 90
+	overlay.layer = 110
 	overlay.process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().root.add_child(overlay)
 	menu.tree_exited.connect(overlay.queue_free)

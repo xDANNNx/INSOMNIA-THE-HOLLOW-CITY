@@ -18,6 +18,12 @@ var status_timer := 0.0
 var kai_triggered := false
 
 func _ready() -> void:
+	var rain := (load("res://insomnia_vfx/Rain.tscn") as PackedScene).instantiate() as Node2D
+	rain.position = Vector2(320, 180)
+	rain.set("area", Vector2(640, 360))
+	rain.set("intensity", 0.35)
+	rain.z_index = 8
+	add_child(rain)
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
 	GameState.set_value("CurrentChapter", 1)

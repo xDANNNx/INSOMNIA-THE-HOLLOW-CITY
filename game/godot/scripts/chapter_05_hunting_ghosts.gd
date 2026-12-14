@@ -11,7 +11,12 @@ const SITE_DATA := [
 var player: PlayerController
 var status: Label
 var prompt: Label
-var stage := 0
+var stage := 0:
+	set(value):
+		stage = value
+		if is_node_ready():
+			NeoVironWorld.sync_stage_ground(self, stage)
+			queue_redraw()
 var file_step := 0
 var site_entered := false
 var device_found := false
@@ -21,6 +26,8 @@ var site_device_position := Vector2(510, 178)
 var site_exit_position := Vector2(88, 286)
 var chapter_exit_position := Vector2(548, 286)
 var _flash := 0.0
+var _file_props: Array[Node2D] = []
+var _site_panel: Node2D
 
 func _ready() -> void:
 	y_sort_enabled = true
@@ -59,6 +66,12 @@ func _ready() -> void:
 	status = _label(layer, Vector2(20, 12), "CHAPTER 05  /  HUNTING GHOSTS")
 	prompt = _label(layer, Vector2(20, 326), "CURFEW IN EFFECT  /  FIND MAYA'S CASE FILES")
 	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
+	for i in range(file_positions.size()):
+		_file_props.append(Art.stage_asset(self, "FileCabinet%d" % i, "Files", file_positions[i] + Vector2(0, 12), 33, Vector2(23, 10), [0]))
+	_site_panel = Art.stage_asset(self, "SitePanel", "Panel", site_device_position + Vector2(0, 16), 36, Vector2(24, 10), [2, 3, 4])
+	_update_prop_frames()
+	NeoVironWorld.install_scene_edges(self)
+	NeoVironWorld.sync_stage_ground(self, stage)
 	queue_redraw()
 
 func _label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
@@ -85,8 +98,14 @@ func _process(delta: float) -> void:
 		if near_exit and Input.is_action_just_pressed("interact"):
 			_save_chapter_progress()
 			get_tree().change_scene_to_file("res://scenes/chapter_06_betrayal_pit.tscn")
+	_update_prop_frames()
 	_save_chapter_progress()
 	queue_redraw()
+
+func _update_prop_frames() -> void:
+	for i in range(_file_props.size()):
+		Art.stage_asset_frame(_file_props[i], i < file_step)
+	Art.stage_asset_frame(_site_panel, device_found)
 
 func _save_chapter_progress() -> void:
 	GameState.puzzle_flags["CH05_PROGRESS"] = {
@@ -166,10 +185,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			dialogue_active = DialogueManager.start_dialogue("D06_KAI_METRO_HALLUCINATION")
 
 func _draw() -> void:
-	draw_rect(Rect2(0,0,640,360), C.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
-	draw_rect(Rect2(32,42,576,276), Color("#0B131E"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
+	if not NeoVironWorld.has_stage_ground(self):
+		draw_rect(Rect2(0,0,640,360), C.deep)
+		draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
+		draw_rect(Rect2(32,42,576,276), Color("#0B131E"))
+		NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
 	if stage == 0:
 		_draw_curfew()
 	elif stage == 1:
@@ -183,7 +203,6 @@ func _draw_curfew() -> void:
 	Art.room(self,5,94)
 	for i in range(3):
 		var pos: Vector2 = file_positions[i]
-		Art.prop(self,"drawer",pos.x,pos.y,45)
 		Art.sign_at(self,pos+Vector2(0,-55),"FILE %02d" % (i+1) if i>=file_step else "READ")
 	Art.person(self,Vector2(219,181),"Guard")
 	Art.person(self,Vector2(409,252),"Vance",true)
@@ -196,15 +215,13 @@ func _draw_metro() -> void:
 func _draw_site(index: int) -> void:
 	var names := ["POWER GRID", "SIGNAL ARRAY", "STORAGE BAY"]
 	Art.room(self,[9,11,3][index],139)
-	Art.prop(self,"booth",510,186,67)
 	Art.prop(self,"stairs",88,285,87)
 	draw_string(ThemeDB.fallback_font, Vector2(460,106), names[index], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.mid)
 	if site_entered:
-		draw_rect(Rect2(site_device_position.x-13,site_device_position.y-16,26,32), C.light if _flash > 0.0 else C.mid)
-		draw_rect(Rect2(site_device_position.x-6,site_device_position.y-9,12,18), C.deep)
+		if _flash > 0.0:
+			draw_arc(site_device_position, 22, 0, TAU, 24, C.light, 1.0)
 	else:
-		draw_rect(Rect2(site_exit_position.x-18,site_exit_position.y-28,36,44), C.mid)
-		draw_rect(Rect2(site_exit_position.x-12,site_exit_position.y-22,24,32), C.deep)
+		Art.asset_prop(self, "Security", site_exit_position + Vector2(0, 12), 38)
 
 func _draw_complete() -> void:
 	Art.vista(self,5)

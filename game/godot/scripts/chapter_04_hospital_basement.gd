@@ -124,7 +124,9 @@ func _process(delta: float) -> void:
 
 func _update_boss_combat() -> void:
 	if Input.is_action_just_pressed("attack") and boss_recovery <= 0.0 and player.global_position.distance_to(marcus_position) < 78.0:
+		player.play_combat_pose("punch", 4.0 / 13.0, marcus_position)
 		boss_hp -= 1
+		InsomniaAudio.variant("punch")
 		boss_recovery = 0.55
 		boss_flash = 0.22
 		status.text = "HIT CONFIRMED  /  MARCUS %d" % maxi(0,boss_hp)
@@ -137,9 +139,11 @@ func _update_boss_combat() -> void:
 			status_timer = 3.0
 	if Input.is_action_just_pressed("block"):
 		if player.spend_stamina(7.0):
+			player.play_combat_pose("guard", 0.82, marcus_position)
 			block_window = 0.82
 	if Input.is_action_just_pressed("dodge"):
 		if player.spend_stamina(18.0):
+			player.play_combat_pose("dodge", 5.0 / 12.0, marcus_position)
 			dodge_window = 0.72
 	if boss_windup <= 0.0:
 		boss_windup = 2.55

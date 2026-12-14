@@ -13,7 +13,7 @@ config_version=5
 config/name="INSOMNIA: THE HOLLOW CITY"
 config/version="0.1.1"
 run/main_scene="res://scenes/title_menu.tscn"
-config/features=PackedStringArray("4.8", "GL Compatibility")
+config/features=PackedStringArray("4.8", "Forward Plus")
 
 [audio]
 
@@ -26,6 +26,7 @@ LocalizationManager="*res://scripts/localization_manager.gd"
 TypographyManager="*res://scripts/typography_manager.gd"
 VoiceManager="*res://scripts/voice_manager.gd"
 GameState="*res://scripts/game_state.gd"
+InsomniaAudio="*res://insomnia_audio/Audio.tscn"
 InputRouter="*res://scripts/input_router.gd"
 PauseManager="*res://scripts/pause_manager.gd"
 SaveManager="*res://scripts/save_manager.gd"
@@ -326,7 +327,7 @@ dodge={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-renderer/rendering_method="gl_compatibility"
+renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.043137, 0.07451, 0.117647, 1)
 rendering/rendering_device/fallback_to_opengl3=true

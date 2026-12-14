@@ -16,34 +16,14 @@ static func draw_iso_floor(
 	canvas: CanvasItem,
 	bounds: Rect2,
 	surface: Color,
-	seam: Color,
+	_seam: Color,
 	tile_size: Vector2 = TILE_SIZE
 ) -> void:
 	if bounds.size.x <= 0.0 or bounds.size.y <= 0.0 or tile_size.x <= 0.0 or tile_size.y <= 0.0:
 		return
 
 	canvas.draw_rect(bounds, surface)
-	var half_width := tile_size.x * 0.5
-	var half_height := tile_size.y * 0.5
-	var first_row := floori(bounds.position.y / tile_size.y) - 1
-	var last_row := ceili(bounds.end.y / tile_size.y) + 1
-	var first_column := floori(bounds.position.x / tile_size.x) - 1
-	var last_column := ceili(bounds.end.x / tile_size.x) + 1
-
-	for row in range(first_row, last_row + 1):
-		var stagger := float(posmod(row, 2)) * half_width
-		for column in range(first_column, last_column + 1):
-			var center := Vector2(float(column) * tile_size.x + stagger, float(row) * tile_size.y + half_height)
-			var corners := PackedVector2Array([
-				center + Vector2(0.0, -half_height),
-				center + Vector2(half_width, 0.0),
-				center + Vector2(0.0, half_height),
-				center + Vector2(-half_width, 0.0)
-			])
-			for edge in range(corners.size()):
-				var clipped := _clip_line(corners[edge], corners[(edge + 1) % corners.size()], bounds)
-				if clipped.size() == 2:
-					canvas.draw_line(clipped[0], clipped[1], seam, 1.0, false)
+	NeoVironWorld.floor_region(canvas, bounds, NeoVironWorld.material_for(canvas))
 
 
 static func draw_asset_floor(

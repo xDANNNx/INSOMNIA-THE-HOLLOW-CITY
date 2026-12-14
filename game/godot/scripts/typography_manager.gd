@@ -14,9 +14,20 @@ const FALLBACK_FILES := [
 var body_font: Font
 var mono_font: Font
 var fallback_fonts: Array[Font] = []
+var arabic_dialogue_font: Font
+var terminal_font: Font
 
 func _ready() -> void:
 	_load_fonts()
+	arabic_dialogue_font = load("res://insomnia_ui/fonts/NotoKufiArabic-Regular.ttf") as Font
+	terminal_font = load("res://insomnia_ui/fonts/VironTerminal.ttf") as Font
+	if arabic_dialogue_font is FontFile:
+		(arabic_dialogue_font as FontFile).fallbacks = fallback_fonts
+	if terminal_font is FontFile:
+		var terminal_fallbacks: Array[Font] = []
+		if mono_font != null:
+			terminal_fallbacks.append(mono_font)
+		(terminal_font as FontFile).fallbacks = terminal_fallbacks
 	_apply_default_theme()
 
 func _load_fonts() -> void:
@@ -53,3 +64,6 @@ func _apply_default_theme() -> void:
 		theme.set_font("font", "OptionButton", mono_font)
 		theme.set_font("font", "CheckButton", mono_font)
 	get_tree().root.theme = theme
+
+func dialogue_font(rtl: bool) -> Font:
+	return arabic_dialogue_font if rtl and arabic_dialogue_font != null else body_font

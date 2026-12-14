@@ -6,9 +6,10 @@
 shader = ExtResource("1_palette")
 
 [node name="PixelNoirPostProcess" type="CanvasLayer"]
-layer = 100
+layer = 8
 
-[node name="PaletteQuantizer" type="ColorRect" parent="."]
+[node name="PaletteQuantizer" type="ColorRect" parent="." groups=["insomnia_post_processing"]]
+visible = false
 material = SubResource("ShaderMaterial_palette")
 anchors_preset = 15
 anchor_right = 1.0

@@ -9,6 +9,7 @@ var blackout_started := false
 var blackout_timer := 0.0
 var status_label: Label
 var prompt_label: Label
+var furniture: Array[Node2D] = []
 
 func _ready() -> void:
 	y_sort_enabled = true
@@ -19,6 +20,9 @@ func _ready() -> void:
 		GameState.set_value("CurrentDayPhase", "day")
 		GameState.set_value("Insomnia", maxf(70.0, float(GameState.values.get("Insomnia", 70.0))))
 	QuestManager.start_quest("Q03_BLACKOUT_ESCAPE")
+	for x in [112, 241, 370, 520]:
+		furniture.append(NeoVironWorld.prop_sprite(self, "Desk%d" % x, "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png", Vector2(x, 190), 112, Vector2(80, 22)))
+		furniture.append(NeoVironWorld.prop_sprite(self, "Chair%d" % (x-44), "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_armchair.png", Vector2(x-44, 220), 49, Vector2(28, 16)))
 	player = PlayerIsometric.new()
 	player.position = Vector2(78, 278)
 	var collision := CollisionShape2D.new()
@@ -60,6 +64,12 @@ func _process(delta: float) -> void:
 	prompt_label.text = "E / A  —  CHECK THE DESK" if near_desk else ""
 	if near_desk and Input.is_action_just_pressed("interact"):
 		blackout_started = true
+		for prop in furniture:
+			if is_instance_valid(prop):
+				prop.hide()
+				if prop is StaticBody2D:
+					prop.set_deferred("collision_layer", 0)
+					prop.set_deferred("collision_mask", 0)
 		blackout_timer = 1.35
 		QuestManager.complete_objective("Q03_BLACKOUT_ESCAPE", "trigger_office_blackout")
 		GameState.set_value("Insomnia", 70.0)
@@ -68,9 +78,6 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	Art.room(self,6,150)
-	for x in [112,241,370,520]:
-		Art.prop(self,"desk",x,190,112)
-		Art.prop(self,"chair",x-44,220,49)
 	Art.sign_at(self,desk_position+Vector2(0,-85),"ALEX MERCER")
 	if blackout_started:
 		draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)

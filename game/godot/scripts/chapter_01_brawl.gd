@@ -118,8 +118,23 @@ func _on_touch_action_down(action_name: String) -> void:
 func _on_touch_action_up(action_name: String) -> void:
 	Input.action_release(action_name)
 
+func _combat_effect(effect_name: String, at: Vector2) -> void:
+	if not bool(SettingsManager.get_setting("particles", true)):
+		return
+	var packed := load("res://insomnia_vfx/" + effect_name + ".tscn") as PackedScene
+	if packed == null:
+		return
+	var fx := packed.instantiate() as Node2D
+	fx.position = at
+	fx.scale = Vector2.ONE * 0.5
+	fx.z_index = 10
+	fx.set("free_after", true)
+	add_child(fx)
+
 func _read_combat_input() -> void:
 	if Input.is_action_just_pressed("attack") and not punched:
+		player.play_combat_pose("punch", 4.0 / 13.0, Vector2(434, 253))
+		InsomniaAudio.variant("punch")
 		punched = true
 		punch_fx = 0.24
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_punch")
@@ -128,17 +143,21 @@ func _read_combat_input() -> void:
 		if not player.spend_stamina(8.0):
 			_show_status("Too exhausted to raise your guard.")
 			return
+		player.play_combat_pose("guard", 0.72, Vector2(434, 253))
 		blocked = true
 		block_window = 0.72
 		block_fx = 0.9
+		_combat_effect("Block", player.position + Vector2(0, -20))
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_block")
 		_show_status("Block held. Keep your guard up.")
 	if Input.is_action_just_pressed("dodge"):
 		if not player.spend_stamina(22.0):
 			_show_status("Not enough stamina to dodge.")
 			return
+		player.play_combat_pose("dodge", 5.0 / 12.0, Vector2(434, 253))
 		dodged = true
 		dodge_fx = 0.42
+		_combat_effect("Dodge", player.position + Vector2(0, -20))
 		dodge_window = 0.85
 		QuestManager.complete_objective("Q01_TUTORIAL_BRAWL", "perform_dodge")
 		_show_status("Dodge. Move before the strike lands.")
@@ -157,7 +176,8 @@ func _update_kai_attack(delta: float) -> void:
 		_show_status("Your guard absorbs most of the impact.")
 	else:
 		hit_count += 1
-		player.apply_damage(12.0, Vector2(434, 230), 115.0)
+		if player.apply_damage(12.0, Vector2(434, 230), 115.0):
+			_combat_effect("Impact", player.position + Vector2(0, -20))
 		_show_status("Kai's strike catches your shoulder. Dodge during the wind-up.")
 
 func _update_progress() -> void:

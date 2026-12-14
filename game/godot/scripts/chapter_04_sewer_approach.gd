@@ -78,8 +78,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	Art.vista(self,9)
-	draw_rect(Rect2(0,102,640,100),Art.S)
+	NeoVironWorld.floor_region(self, Rect2(0, 102, 640, 100), "metal")
 	for x in range(0,640,13):
 		draw_line(Vector2(x,103),Vector2(x-50,201),Art.D,2)
 	for y in [104,199]:

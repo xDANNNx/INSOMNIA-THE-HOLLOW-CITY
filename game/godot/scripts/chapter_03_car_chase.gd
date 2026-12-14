@@ -91,9 +91,9 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	Art.vista(self,8)
-	draw_rect(Rect2(190, 0, 260, 360), Color("#1C3144"))
-	draw_rect(Rect2(202, 0, 236, 360), Color("#0B131E"))
+	draw_rect(Rect2(190, 0, 12, 360), Color("#1C3144"))
+	draw_rect(Rect2(438, 0, 12, 360), Color("#1C3144"))
+	NeoVironWorld.floor_region(self, Rect2(202, 0, 236, 360), "wet")
 	for y in range(-20, 380, 54):
 		draw_rect(Rect2(315, y + fposmod(elapsed * 130.0, 54.0), 10, 28), PALETTE.mid)
 	for obstacle in obstacles:

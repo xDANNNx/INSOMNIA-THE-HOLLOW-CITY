@@ -19,6 +19,9 @@ func _ready() -> void:
 		GameState.set_value("Insomnia", 85.0)
 	QuestManager.start_quest("Q04_MAYA_SAFEHOUSE")
 	QuestManager.complete_objective("Q04_MAYA_SAFEHOUSE", "escape_omnicorp")
+	NeoVironWorld.prop_sprite(self, "Chair", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_armchair.png", Vector2(160, 230), 90, Vector2(56, 26))
+	NeoVironWorld.prop_sprite(self, "MapDesk", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png", Vector2(490, 188), 143, Vector2(100, 22))
+	NeoVironWorld.prop_sprite(self, "Locker", "res://neo_viron/props/Locker0.png", Vector2(570, 158), 36, Vector2(30, 14))
 	player = _make_player(Vector2(92, 282))
 	add_child(preload("res://scripts/city_echoes.gd").new())
 	var layer := CanvasLayer.new()
@@ -77,19 +80,10 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	Art.room(self,7,121)
 	var used := GameState.puzzle_flags.has("safehouse_kit")
-	draw_set_transform(KIT,0,Vector2.ONE)
-	draw_colored_polygon(PackedVector2Array([Vector2(-17,-14),Vector2(3,-24),Vector2(17,-17),Vector2(-3,-7)]),Art.D if used else Art.M)
-	draw_colored_polygon(PackedVector2Array([Vector2(-17,-14),Vector2(-3,-7),Vector2(-3,6),Vector2(-17,-1)]),Art.S)
-	draw_colored_polygon(PackedVector2Array([Vector2(-3,-7),Vector2(17,-17),Vector2(17,-4),Vector2(-3,6)]),Art.D)
-	if not used:
-		draw_rect(Rect2(-2,-20,4,10),Art.L)
-		draw_rect(Rect2(-7,-17,14,4),Art.L)
-		if player.position.distance_to(KIT)<40:
-			draw_set_transform(Vector2.ZERO)
-			Art.sign_at(self,KIT+Vector2(0,-31),"E   +35 HP" if player.health < player.MAX_HEALTH else "FULL HP")
-	draw_set_transform(Vector2.ZERO)
-	Art.prop(self,"chair",160,230,90)
-	Art.prop(self,"desk",490,188,143)
+	var kit_texture := NeoVironWorld.texture("res://neo_viron/props/Medkit1.png" if used else "res://neo_viron/props/Medkit0.png")
+	if kit_texture != null:
+		draw_texture_rect(kit_texture, Rect2(KIT - Vector2(32, 62), Vector2(64, 64)), false)
+	if not used and player.position.distance_to(KIT)<40:
+		Art.sign_at(self,KIT+Vector2(0,-31),"E   +35 HP" if player.health < player.MAX_HEALTH else "FULL HP")
 	Art.person(self,Vector2(411,195),"Maya")
-	Art.prop(self,"drawer",570,158,51)
 	Art.sign_at(self,map_position+Vector2(0,-100),"HOSPITAL    /    MAP")

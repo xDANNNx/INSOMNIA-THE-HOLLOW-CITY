@@ -3,6 +3,7 @@ extends Node
 ## Missing voice files intentionally fall back to subtitles without interrupting play.
 
 var _player: AudioStreamPlayer
+var playback_language := ""
 
 func _ready() -> void:
 	_initialize_player()
@@ -15,6 +16,7 @@ func _initialize_player() -> void:
 	add_child(_player)
 
 func play_dialogue_line(dialogue_id: String, line_index: int, speaker: String) -> bool:
+	playback_language = ""
 	if not is_instance_valid(_player):
 		return false
 	if _player.playing:
@@ -25,6 +27,7 @@ func play_dialogue_line(dialogue_id: String, line_index: int, speaker: String) -
 	# Use the selected language when its exact recording exists; otherwise fall back to English.
 	if not ResourceLoader.exists(path) and language != "en":
 		path = "res://audio/voice/en/%s" % relative_path
+		language = "en"
 	if not ResourceLoader.exists(path):
 		return false
 	var stream: Resource = load(path)
@@ -32,12 +35,13 @@ func play_dialogue_line(dialogue_id: String, line_index: int, speaker: String) -
 		push_warning("Voice asset could not be loaded: %s" % path)
 		return false
 	_player.stream = stream
-	var voice_volume := clampf(float(SettingsManager.get_setting("voice_volume", 1.0)), 0.0, 1.0)
-	_player.volume_db = linear_to_db(maxf(voice_volume, 0.0001))
+	_player.volume_db = 0.0 # Dialogue bus owns the user volume setting.
 	_player.play()
+	playback_language = language
 	return true
 
 func stop_voice() -> void:
+	playback_language = ""
 	if is_instance_valid(_player) and _player.playing:
 		_player.stop()
 

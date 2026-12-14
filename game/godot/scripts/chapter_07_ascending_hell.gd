@@ -7,7 +7,14 @@ const FLOOR_STOPS: Array[int] = [10, 20, 30, 40]
 var player: PlayerController
 var status: Label
 var prompt: Label
-var stage := 0
+var stage := 0:
+	set(value):
+		stage = value
+		if is_node_ready():
+			NeoVironWorld.sync_stage_ground(self, stage)
+			Art.stage_asset_frame(_security_prop, stage >= 4)
+			queue_redraw()
+var _security_prop: Node2D
 var floor_index := 0
 var dialogue_active := false
 var current_floor := 0
@@ -49,6 +56,10 @@ func _ready() -> void:
 	status = _make_label(layer, Vector2(20, 12), "CHAPTER 07  /  ASCENDING INTO HELL")
 	prompt = _make_label(layer, Vector2(20, 326), "MAYA IS DRAWING THE POLICE AWAY  /  REACH THE TOWER")
 	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
+	_security_prop = Art.stage_asset(self, "TowerSecurity", "Security", Vector2(510, 132), 38, Vector2.ZERO, [3, 4])
+	Art.stage_asset_frame(_security_prop, stage >= 4)
+	NeoVironWorld.install_scene_edges(self)
+	NeoVironWorld.sync_stage_ground(self, stage)
 	if not entering_chapter and current_floor == 20:
 		var vance_progress := QuestManager.get_quest_progress("Q07_VANCE_CONFRONTATION")
 		var vance_objectives: Dictionary = vance_progress.get("objectives", {})
@@ -162,10 +173,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.position = Vector2(76, 278)
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), C.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-	draw_rect(Rect2(32, 42, 576, 276), Color("#0B131E"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
+	if not NeoVironWorld.has_stage_ground(self):
+		draw_rect(Rect2(0, 0, 640, 360), C.deep)
+		draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
+		draw_rect(Rect2(32, 42, 576, 276), Color("#0B131E"))
+		NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
 	if stage == 0:
 		_draw_lobby()
 	else:
@@ -193,6 +205,5 @@ func _draw_stairs() -> void:
 		draw_rect(Rect2(220, 122, 200, 90), C.deep)
 		draw_string(ThemeDB.fallback_font, Vector2(252, 170), "VANCE  /  FLOOR 20", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
 	if stage >= 3:
-		draw_rect(Rect2(452, 74, 92, 58), C.mid)
 		draw_string(ThemeDB.fallback_font, Vector2(460, 106), "CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.deep)
 	draw_circle(player.global_position, 4.0, C.light)

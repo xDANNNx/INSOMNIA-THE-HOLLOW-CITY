@@ -47,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _can_see_player() -> bool:
-	if player.is_defeated:
+	if not is_instance_valid(player) or player.is_defeated or player.is_hidden_in_spot or player.is_in_group("hidden"):
 		return false
 	var offset := player.global_position - global_position
 	var distance := offset.length()

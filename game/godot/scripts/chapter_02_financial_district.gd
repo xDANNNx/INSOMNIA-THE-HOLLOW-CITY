@@ -47,6 +47,11 @@ func _add_wall(rect: Rect2) -> void:
 	shape.size = rect.size
 	collision.shape = shape
 	body.add_child(collision)
+	var half := rect.size * 0.5
+	var occluder := LightOccluder2D.new()
+	occluder.occluder = OccluderPolygon2D.new()
+	occluder.occluder.polygon = PackedVector2Array([Vector2(-half.x, -half.y), Vector2(half.x, -half.y), Vector2(half.x, half.y), Vector2(-half.x, half.y)])
+	body.add_child(occluder)
 	add_child(body)
 
 func _build_world() -> void:
@@ -159,14 +164,13 @@ func _show_status(message: String) -> void:
 	status_timer = 3.4
 
 func _draw() -> void:
-	Art.vista(self,6)
+	NeoVironWorld.floor_region(self, Rect2(0, 204, 640, 156), "wet")
 	Art.sign_at(self,Vector2(528,143),"CENTRAL BANK")
 	for x in [226,354]:
-		Art.prop(self,"drawer",x,194,45)
-		draw_rect(Rect2(x-10,155,20,12),PALETTE.deep)
-		for i in range(4):
-			draw_rect(Rect2(x-8+i*4,157,2,8),PALETTE.mid)
 		var off := bool(transformer_states["north" if x == 226 else "south"])
+		var panel := NeoVironWorld.texture("res://neo_viron/props/Panel0.png" if off else "res://neo_viron/props/Panel1.png")
+		if panel != null:
+			draw_texture_rect(panel, Rect2(x-44,110,88,88), false)
 		Art.sign_at(self,Vector2(x,130),"OFF" if off else "POWER")
 
 	# The Ash mark appears only after the player completes the interaction.

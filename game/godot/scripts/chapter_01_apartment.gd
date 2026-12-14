@@ -60,7 +60,7 @@ func _build_apartment() -> void:
 	_add_wall(Rect2(22, 22, 596, 112))
 	_add_wall(Rect2(235, 134, 120, 46))
 	_add_wall(Rect2(50,134,72,32))
-	_add_wall(Rect2(485,204,105,64))
+	NeoVironWorld.prop_sprite(self, "Wardrobe", "res://neo_viron/props/Wardrobe0.png", Vector2(537, 250), 105, Vector2(105, 36))
 	_add_prop_sprite("ApartmentDesk", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png", Vector2(158, 227), Vector2(0.40, 0.40), Vector2(44, 24))
 	_add_prop_sprite("ApartmentChair", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_armchair.png", Vector2(211, 262), Vector2(0.38, 0.38), Vector2(25, 20))
 	_add_prop_sprite("BedsideCabinet", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_filing_cabinet.png", Vector2(411, 152), Vector2(0.30, 0.30), Vector2(20, 18))
@@ -163,11 +163,14 @@ func _on_interactable_activated(object_id: String) -> void:
 		"take_sleeping_pills":
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "take_sleeping_pills")
 		"dress_for_work":
+			InsomniaAudio.play_sfx("door_wood_open")
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "dress_for_work")
 		"apartment_exit":
 			if GameState.completed_quests.has("Q01_APARTMENT_ROUTINE"):
+				InsomniaAudio.play_sfx("door_wood_open")
 				get_tree().change_scene_to_file("res://scenes/chapter_01_street.tscn")
 			else:
+				InsomniaAudio.play_sfx("door_wood_locked")
 				_show_status("The morning routine is not finished.")
 
 func _build_mirror_flash() -> void:
@@ -249,6 +252,7 @@ func _show_status(message: String) -> void:
 
 func _draw() -> void:
 	Art.room(self, 6, 129)
+	NeoVironWorld.floor_region(self, Rect2(34, 136, 110, 80), "ceramic")
 	Art.sign_at(self,Vector2(91,50),"C–4    /    07:10")
 	# Walnut bed frame and folded quilt.
 	draw_rect(Rect2(227,95,132,83),PALETTE.deep)
@@ -276,21 +280,6 @@ func _draw() -> void:
 		draw_rect(Rect2(405,113,11,17),PALETTE.light)
 		draw_rect(Rect2(406,108,9,5),PALETTE.deep)
 		draw_rect(Rect2(406,119,9,5),PALETTE.shadow)
-	# A double-door armoire. Local x runs down the face at 2:1.
-	draw_colored_polygon(PackedVector2Array([Vector2(485,145),Vector2(521,127),Vector2(589,161),Vector2(553,179)]),Art.M)
-	draw_colored_polygon(PackedVector2Array([Vector2(553,179),Vector2(589,161),Vector2(589,250),Vector2(553,268)]),Art.D)
-	draw_set_transform_matrix(Transform2D(Vector2(1,0.5), Vector2.DOWN, Vector2(485,145)))
-	draw_rect(Rect2(0,0,68,89),Art.D)
-	for x in [3,35]:
-		draw_rect(Rect2(x,4,30,79),Art.S)
-		draw_rect(Rect2(x+3,9,24,49),Art.D,false)
-		draw_rect(Rect2(x+3,63,24,16),Art.D,false)
-		for y in range(14,36,4):
-			draw_rect(Rect2(x+7,y,16,1),Art.M)
-		draw_rect(Rect2(x+1,5,1,76),Art.M)
-	for x in [28,38]:
-		draw_rect(Rect2(x,43,2,8),Art.L)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
 	Art.sign_at(self,Vector2(491,124),"WARDROBE")
 	draw_rect(Rect2(538,49,54,87),PALETTE.deep)
 	draw_rect(Rect2(543,53,44,79),PALETTE.shadow)

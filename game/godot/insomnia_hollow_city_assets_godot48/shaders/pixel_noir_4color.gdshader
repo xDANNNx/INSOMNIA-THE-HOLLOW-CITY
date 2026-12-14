@@ -7,5 +7,6 @@ void fragment() {
     vec3 ink = l > 0.53 ? vec3(148.,176.,183.) :
         l > 0.288 ? vec3(74.,112.,122.) :
         l > 0.125 ? vec3(28.,49.,68.) : vec3(11.,19.,30.);
-    COLOR = vec4(ink / 255.0, 1.0);
+    vec3 original = textureLod(screen_texture, SCREEN_UV, 0.0).rgb;
+    COLOR = vec4(mix(original, ink / 255.0, 0.18), 1.0);
 }

@@ -1,0 +1,65 @@
+{
+  "en": {
+    "C01_REPORT_CHOICE": {
+      "prompt": "What will Alex do with the chemical plant report?",
+      "forged": "Falsify the report",
+      "refused": "Refuse to falsify it and hide the file"
+    }
+  },
+  "ar": {
+    "C01_REPORT_CHOICE": {
+      "prompt": "ماذا سيفعل Alex بتقرير المصنع الكيميائي؟",
+      "forged": "تزوير التقرير",
+      "refused": "رفض التزوير وإخفاء الملف"
+    }
+  },
+  "zh_CN": {
+    "C01_REPORT_CHOICE": {
+      "prompt": "亚历克斯将如何处理化工厂的报告？",
+      "forged": "伪造报告",
+      "refused": "拒绝伪造并藏起文件"
+    }
+  },
+  "es": {
+    "C01_REPORT_CHOICE": {
+      "prompt": "¿Qué hará Alex con el informe de la planta química?",
+      "forged": "Falsificar el informe",
+      "refused": "Negarse a falsificarlo y ocultar el archivo"
+    }
+  },
+  "fr": {
+    "C01_REPORT_CHOICE": {
+      "prompt": "Que fera Alex du rapport de l’usine chimique ?",
+      "forged": "Falsifier le rapport",
+      "refused": "Refuser de le falsifier et cacher le dossier"
+    }
+  },
+  "de": {
+    "C01_REPORT_CHOICE": {
+      "prompt": "Was wird Alex mit dem Bericht der Chemiefabrik tun?",
+      "forged": "Den Bericht fälschen",
+      "refused": "Die Fälschung verweigern und die Akte verstecken"
+    }
+  },
+  "ru": {
+    "C01_REPORT_CHOICE": {
+      "prompt": "Что Алекс сделает с отчётом химического завода?",
+      "forged": "Подделать отчёт",
+      "refused": "Отказаться от подделки и спрятать файл"
+    }
+  },
+  "ja": {
+    "C01_REPORT_CHOICE": {
+      "prompt": "アレックスは化学工場の報告書をどうする？",
+      "forged": "報告書を改ざんする",
+      "refused": "改ざんを拒み、ファイルを隠す"
+    }
+  },
+  "ko": {
+    "C01_REPORT_CHOICE": {
+      "prompt": "알렉스는 화학 공장 보고서를 어떻게 처리할까?",
+      "forged": "보고서를 조작한다",
+      "refused": "조작을 거부하고 파일을 숨긴다"
+    }
+  }
+}

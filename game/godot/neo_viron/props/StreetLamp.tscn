@@ -1,0 +1,19 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://neo_viron/props/StreetLamp0.png" id="a"]
+[ext_resource type="Texture2D" path="res://neo_viron/props/StreetLamp1.png" id="b"]
+[ext_resource type="Script" path="res://neo_viron/props/item.gd" id="c"]
+[ext_resource type="Script" path="res://neo_viron/props/light.gd" id="d"]
+[node name="StreetLamp" type="Sprite2D"]
+texture_filter = 1
+scale = Vector2(0.84,0.84)
+offset = Vector2(0,-117)
+texture = ExtResource("a")
+script = ExtResource("c")
+active_texture = ExtResource("b")
+[node name="Light" type="PointLight2D" parent="."]
+visible = false
+position = Vector2(20,-103)
+color = Color(0.73,0.89,1,1)
+energy = 1.45
+shadow_enabled = true
+script = ExtResource("d")

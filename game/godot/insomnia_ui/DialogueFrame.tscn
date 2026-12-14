@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://insomnia_ui/Frame.gd" id="1"]
+[node name="DialogueFrame" type="Control"]
+offset_right = 832.0
+offset_bottom = 188.0
+mouse_filter = 2
+script = ExtResource("1")
+paper = true

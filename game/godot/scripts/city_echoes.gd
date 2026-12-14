@@ -23,7 +23,8 @@ const TAPES := {
 	"08_mirror_fracture":[548,272,"The final recording is silent until I stop breathing. Then it says my name.","التسجيل الأخير صامت حتى أحبس أنفاسي. عندها ينطق اسمي."]
 }
 var key: String
-var actor: CharacterBody2D
+const LISTEN_RADIUS := 40.0
+var actor: PlayerController
 var contact: Vector2
 var clock := 0.0
 var playback := 0.0
@@ -41,7 +42,11 @@ func _ready() -> void:
 	key = get_parent().get_script().resource_path.get_file().get_basename().trim_prefix("chapter_")
 	add_child(radio)
 	radio.bus = "SFX"
-	actor = get_parent().get("player")
+	actor = get_parent().get("player") as PlayerController
+	if not is_instance_valid(actor):
+		set_process(false)
+		set_process_unhandled_input(false)
+		return
 	wet = key in ["01_street","01_fire","01_clinic","01_brawl","04_sewer_approach"]
 	if not TAPES.has(key):
 		return
@@ -81,21 +86,28 @@ func _ready() -> void:
 	caption.hide()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if active and event.is_action_pressed("listen"):
+	if active and event.is_action_pressed("listen") and not event.is_echo():
 		_listen()
 		get_viewport().set_input_as_handled()
 
 func _listen() -> void:
-	if not active:
+	if not active or not is_instance_valid(actor) or actor.is_defeated or actor.is_hidden_in_spot or DialogueManager.is_presenting() or actor.position.distance_to(contact) > LISTEN_RADIUS:
 		return
 	GameState.puzzle_flags["echo_"+key] = true
 	playback = 6.0
 	radio.stream = _signal_tone()
 	radio.play()
-	caption.text = TAPES[key][3 if SettingsManager.get_setting("interface_language") == "ar" else 2]
+	var arabic := String(SettingsManager.get_setting("subtitle_language", "en")) == "ar"
+	caption.text = TAPES[key][3 if arabic else 2]
+	caption.text_direction = Control.TEXT_DIRECTION_RTL if arabic else Control.TEXT_DIRECTION_LTR
+	var font := TypographyManager.dialogue_font(arabic)
+	if font != null:
+		caption.add_theme_font_override("font", font)
 	GameState.state_changed.emit()
 
 func _process(delta: float) -> void:
+	if not is_instance_valid(actor):
+		return
 	clock += delta
 	playback = maxf(0,playback-delta)
 	if wet:
@@ -106,17 +118,22 @@ func _process(delta: float) -> void:
 		while not ripples.is_empty() and clock-ripples[0].z > 0.55:
 			ripples.pop_front()
 	if TAPES.has(key):
-		var allowed: bool = not actor.get("is_defeated") and not DialogueManager.is_presenting()
+		var allowed: bool = not actor.is_defeated and not actor.is_hidden_in_spot and not DialogueManager.is_presenting()
 		if "stage" in get_parent():
 			allowed = allowed and get_parent().get("stage") == 0
 		if not allowed:
 			radio.stop()
 			playback = 0
-		active = allowed and actor.position.distance_to(contact) <= 65
-		marker.visible = allowed and playback <= 0
+		active = allowed and actor.position.distance_to(contact) <= LISTEN_RADIUS
+		marker.visible = active and playback <= 0
 		marker.position = contact - Vector2(15,71 + roundf(2*sin(clock*3)))
-		marker.text = "Q  ♪" if active else "✓" if GameState.puzzle_flags.has("echo_"+key) else "♪"
+		var keys: Array = SettingsManager.get_keybinds("listen")
+		var key_label := OS.get_keycode_string(int(keys[0])) if not keys.is_empty() else "Q"
+		marker.text = key_label + " / RB  ♪" if not Input.get_connected_joypads().is_empty() else key_label + "  ♪"
+		if GameState.puzzle_flags.has("echo_"+key):
+			marker.text += " ✓"
 		marker.size = Vector2(30,21)
+		marker.position.x = contact.x - marker.size.x * 0.5
 		marker.mouse_filter = Control.MOUSE_FILTER_STOP if active else Control.MOUSE_FILTER_IGNORE
 		caption.visible = playback > 0
 		film.visible = caption.visible
@@ -162,17 +179,21 @@ func _draw() -> void:
 	if not SettingsManager.get_setting("ambient_effects",true):
 		return
 	if wet:
+		if not bool(SettingsManager.get_setting("particles", true)):
+			return
+		var density := clampf(float(SettingsManager.get_setting("effect_density", 0.55)), 0.0, 1.0)
 		for r in ripples:
 			var radius := roundf((clock-r.z)*23)
 			for side in [-1,1]:
 				draw_line(Vector2(r.x-radius,r.y),Vector2(r.x,r.y+side*radius*0.5),Art.M)
 				draw_line(Vector2(r.x,r.y+side*radius*0.5),Vector2(r.x+radius,r.y),Art.M)
-		for i in 52:
-			var y := int(clock*210+i*83)%360
-			var x := (i*193+640-y/4)%640
-			draw_line(Vector2(x,y),Vector2(x-1,y+4),Art.M)
+		if key != "01_street":
+			for i in range(roundi(52.0 * density)):
+				var y := int(clock*210+i*83)%360
+				var x := (i*193+640-y/4)%640
+				draw_line(Vector2(x,y),Vector2(x-1,y+4),Art.M)
 		if key == "01_fire":
-			for i in 31:
+			for i in range(roundi(31.0 * density)):
 				var rise := int(clock*28+i*17)%113
 				draw_rect(Rect2(81+(i*47)%157+int(sin(i+clock)*6)+rise/5,130-rise,2,2),Art.L)
 	elif key.ends_with("metro"):

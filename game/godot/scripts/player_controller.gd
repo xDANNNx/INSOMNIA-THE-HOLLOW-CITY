@@ -26,6 +26,8 @@ var _footstep_clock := 0.0
 var _facing := Vector2.RIGHT
 var _animation_clock := 0.0
 var _moving := false
+var _crouch_latched := false
+var _last_hold_mode := true
 
 const MAX_HEALTH := 100.0
 const MAX_STAMINA := 100.0
@@ -42,6 +44,10 @@ var _invulnerability_timer := 0.0
 var _knockback_velocity := Vector2.ZERO
 var _last_saved_stamina := -1
 var _art_sprite: AnimatedSprite2D
+var _combat_pose := ""
+var _pose_time := 0.0
+var _pose_direction := Vector2.RIGHT
+var _swing_pending := false
 var _flashlight: PointLight2D
 var _flashlight_on := true
 
@@ -58,40 +64,23 @@ func _ready() -> void:
 	_update_character_art()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("flashlight") and not event.is_echo():
+	if event.is_action_pressed("flashlight") and not event.is_echo() and not is_defeated and not DialogueManager.is_presenting():
 		_flashlight_on = not _flashlight_on
 		_flashlight.enabled = _flashlight_on
 		_update_character_art()
 		get_viewport().set_input_as_handled()
 
 func _build_character_art() -> void:
-	var frames := SpriteFrames.new()
-	frames.add_animation("idle")
-	frames.add_frame("idle", load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_idle.png"))
-	frames.set_animation_speed("idle", 1.0)
-	frames.set_animation_loop("idle", true)
-	frames.add_animation("walk")
-	frames.add_frame("walk", load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_walk.png"))
-	frames.add_frame("walk", frames.get_frame_texture("idle",0))
-	frames.set_animation_speed("walk", 5.5)
-	frames.add_animation("away")
-	frames.add_frame("away",preload("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_back_phone.png"))
-	frames.set_animation_loop("walk", true)
-	frames.add_animation("flashlight")
-	frames.add_frame("flashlight", load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_flashlight.png"))
-	frames.set_animation_speed("flashlight", 1.0)
-	frames.set_animation_loop("flashlight", true)
+	var frames := load("res://insomnia_cast/detail/Alex.tres") as SpriteFrames
 	_art_sprite = AnimatedSprite2D.new()
-	_art_sprite.name = "DetectiveSprite"
+	_art_sprite.name = "AlexSprite"
 	_art_sprite.sprite_frames = frames
-	_art_sprite.animation = "idle"
-	_art_sprite.position = Vector2(0, -23)
-	_art_sprite.scale = Vector2(0.30, 0.30)
-	_art_sprite.z_index = 1
-	var ink := ShaderMaterial.new()
-	ink.shader = preload("res://scripts/detective.gdshader")
-	_art_sprite.material = ink
+	_art_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_art_sprite.offset = Vector2(0, -88)
+	_art_sprite.scale = Vector2.ONE * 0.30
+	_art_sprite.play("idle")
 	add_child(_art_sprite)
+	_art_sprite.frame_changed.connect(_on_combat_frame)
 
 func _build_flashlight() -> void:
 	_flashlight = PointLight2D.new()
@@ -105,6 +94,7 @@ func _build_flashlight() -> void:
 	_flashlight.range_item_cull_mask = 1
 	_flashlight.shadow_item_cull_mask = 1
 	_flashlight.enabled = _flashlight_on
+	_flashlight.add_to_group("insomnia_gameplay_light")
 	add_child(_flashlight)
 
 func _make_flashlight_mask() -> Texture2D:
@@ -120,19 +110,57 @@ func _update_character_art() -> void:
 	if not is_instance_valid(_art_sprite):
 		return
 	_art_sprite.visible = not is_hidden_in_spot
-	_art_sprite.flip_h = _facing.x < -0.15
-	var next_animation := "walk" if _moving else "flashlight" if _flashlight_on else "idle"
-	if _facing.y < -0.7:
-		next_animation = "away"
-	_art_sprite.position.y = -24.0 - (roundf(absf(sin(_animation_clock))*2) if _moving else 0.0)
-	_art_sprite.speed_scale = 1.45 if is_sprinting else 1.0
-	if _art_sprite.animation != next_animation:
-		_art_sprite.play(next_animation)
+	var next_animation := "idle"
+	if _moving:
+		next_animation = "sneak" if is_crouching else "run" if is_sprinting else "walk"
+	elif is_crouching:
+		next_animation = "crouch"
+	if not _combat_pose.is_empty():
+		CastMotion.pose(_art_sprite, _combat_pose, _pose_direction)
+	else:
+		CastMotion.pose(_art_sprite, next_animation, _facing)
 	if is_instance_valid(_flashlight):
 		_flashlight.rotation = _facing.angle() - PI * 0.5
 
+# Called only after an existing combat action passes its gameplay checks.
+# This is a visual state, not a second damage, stamina or hitbox system.
+func play_combat_pose(action: String, duration: float, target: Vector2 = Vector2.INF) -> void:
+	if is_defeated or is_hidden_in_spot:
+		return
+	if _combat_pose == "hit" and _pose_time > 0.0 and action != "down":
+		return
+	_pose_direction = _facing
+	if target != Vector2.INF and not global_position.is_equal_approx(target):
+		_pose_direction = global_position.direction_to(target)
+	_combat_pose = action
+	_swing_pending = action == "punch"
+	_pose_time = duration
+	CastMotion.pose(_art_sprite, action, _pose_direction, true)
+
+func _on_combat_frame() -> void:
+	if not _swing_pending or _combat_pose != "punch" or _art_sprite.frame != 1:
+		return
+	_swing_pending = false
+	InsomniaAudio.variant("swing")
+	if not bool(SettingsManager.get_setting("particles", true)):
+		return
+	var scene := load("res://insomnia_vfx/Swing.tscn") as PackedScene
+	if scene == null:
+		return
+	var fx := scene.instantiate() as Node2D
+	fx.position = Vector2(0, -20)
+	fx.scale = Vector2.ONE * 0.5
+	fx.z_index = 10
+	fx.set("free_after", true)
+	add_child(fx)
+
 func _process(delta: float) -> void:
 	_invulnerability_timer = maxf(0.0, _invulnerability_timer - delta)
+	if not is_defeated and _pose_time > 0.0:
+		_pose_time = maxf(0.0, _pose_time - delta)
+		if _pose_time == 0.0:
+			_combat_pose = ""
+			_update_character_art()
 	_update_stamina(delta)
 
 func _update_stamina(delta: float) -> void:
@@ -150,14 +178,17 @@ func _update_stamina(delta: float) -> void:
 	stamina_changed.emit(stamina, MAX_STAMINA)
 
 func _physics_process(delta: float) -> void:
-	if is_defeated or is_hidden_in_spot:
+	if is_defeated or is_hidden_in_spot or DialogueManager.is_presenting():
 		velocity = Vector2.ZERO
+		_moving = false
+		_footstep_clock = 0.0
+		_update_character_art()
 		return
 	var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var isometric_input := Vector2(input_vector.x - input_vector.y, (input_vector.x + input_vector.y) * 0.5)
 	if not isometric_input.is_zero_approx():
 		isometric_input = isometric_input.normalized() * input_vector.length()
-	is_crouching = Input.is_action_pressed("crouch")
+	_update_crouch_input(bool(SettingsManager.get_setting("hold_to_crouch", true)), Input.is_action_pressed("crouch"), Input.is_action_just_pressed("crouch"))
 	is_sprinting = Input.is_action_pressed("sprint") and not is_crouching and stamina >= MIN_SPRINT_STAMINA
 	movement_mode = "sprint" if is_sprinting else ("crouch" if is_crouching else "walk")
 	var speed := WALK_SPEED
@@ -174,15 +205,33 @@ func _physics_process(delta: float) -> void:
 	else:
 		_animation_clock = fposmod(_animation_clock, TAU)
 	move_and_slide()
+	# A blocked character should not walk in place or emit phantom footsteps.
+	_moving = _moving and get_real_velocity().length_squared() > 1.0
 	_update_footsteps(delta, _moving)
 	_update_character_art()
 	queue_redraw()
+
+# Isolate the state transition so both keyboard and joypad use the same rules.
+func _update_crouch_input(hold_mode: bool, pressed: bool, just_pressed: bool) -> void:
+	if hold_mode != _last_hold_mode:
+		_crouch_latched = false
+		_last_hold_mode = hold_mode
+	if hold_mode:
+		_crouch_latched = false
+		is_crouching = pressed
+	else:
+		if just_pressed:
+			_crouch_latched = not _crouch_latched
+		is_crouching = _crouch_latched
 
 func enter_hiding_spot(spot: Node2D) -> void:
 	if is_defeated or spot == null:
 		return
 	active_hiding_spot = spot
+	_combat_pose = ""
+	_pose_time = 0.0
 	is_hidden_in_spot = true
+	_crouch_latched = false
 	is_crouching = true
 	is_sprinting = false
 	if not is_in_group("hidden"):
@@ -196,6 +245,8 @@ func leave_hiding_spot() -> void:
 		active_hiding_spot.occupied = false
 		active_hiding_spot.queue_redraw()
 	is_hidden_in_spot = false
+	_crouch_latched = false
+	is_crouching = false
 	active_hiding_spot = null
 	if is_in_group("hidden"):
 		remove_from_group("hidden")
@@ -218,6 +269,7 @@ func apply_damage(amount: float, source_position: Vector2 = Vector2.ZERO, knockb
 	health = maxf(0.0, health - amount)
 	GameState.set_value("Health", health)
 	_invulnerability_timer = DAMAGE_INVULNERABILITY
+	InsomniaAudio.variant("block" if amount <= 3.0 else "heavy")
 	if source_position != Vector2.ZERO:
 		var direction := global_position - source_position
 		if direction.length_squared() > 0.001:
@@ -225,8 +277,11 @@ func apply_damage(amount: float, source_position: Vector2 = Vector2.ZERO, knockb
 	damaged.emit(amount)
 	health_changed.emit(health, MAX_HEALTH)
 	if health <= 0.0:
+		play_combat_pose("down", 0.375, source_position if source_position != Vector2.ZERO else Vector2.INF)
 		is_defeated = true
 		defeated.emit()
+	elif _combat_pose != "guard" or amount > 3.0:
+		play_combat_pose("hit", 0.30, source_position if source_position != Vector2.ZERO else Vector2.INF)
 	return true
 
 func restore_health(amount: float) -> void:
@@ -239,6 +294,11 @@ func reset_combat_state() -> void:
 	stamina = MAX_STAMINA
 	GameState.set_value("Stamina", stamina)
 	is_defeated = false
+	_crouch_latched = false
+	is_crouching = false
+	_combat_pose = ""
+	_pose_time = 0.0
+	_update_character_art()
 	_invulnerability_timer = 0.0
 	_knockback_velocity = Vector2.ZERO
 	GameState.set_value("Health", health)
@@ -254,6 +314,8 @@ func _update_footsteps(delta: float, moving: bool) -> void:
 		_footstep_clock = 0.0
 		var stimulus_kind := "FOOTSTEP_CROUCH" if movement_mode == "crouch" else "FOOTSTEP_SPRINT" if movement_mode == "sprint" else "FOOTSTEP_WALK"
 		noise_emitted.emit(global_position, float(NOISE_RADIUS[movement_mode]), stimulus_kind)
+		var surface := NeoVironWorld.sound_material(get_tree().current_scene, global_position)
+		InsomniaAudio.step(surface)
 
 func _draw() -> void:
 	if is_hidden_in_spot:

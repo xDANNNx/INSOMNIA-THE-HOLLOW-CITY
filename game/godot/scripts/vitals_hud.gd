@@ -93,18 +93,24 @@ func _build_hud() -> void:
 	add_child(root)
 
 	var panel := PanelContainer.new()
-	panel.position = Vector2(8, 332)
+	root.add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	panel.offset_left = 8
+	panel.offset_right = -8
+	panel.offset_top = -24
+	panel.offset_bottom = -4
 	panel.custom_minimum_size = Vector2(0, 20)
 	panel.add_theme_stylebox_override("panel", _panel_style())
-	root.add_child(panel)
 
 	var stack := HBoxContainer.new()
 	stack.add_theme_constant_override("separation", 4)
+	stack.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
 	panel.add_child(stack)
 
 	var health_row := HBoxContainer.new()
 	health_row.add_theme_constant_override("separation", 7)
 	stack.add_child(health_row)
+	_add_icon(health_row, "health")
 	var health_caption := _make_caption(LocalizationManager.get_text("health", "HEALTH"))
 	health_row.add_child(health_caption)
 	_health_bar = _make_bar(Color("#4A707A"))
@@ -115,6 +121,7 @@ func _build_hud() -> void:
 	var stamina_row := HBoxContainer.new()
 	stamina_row.add_theme_constant_override("separation", 7)
 	stack.add_child(stamina_row)
+	_add_icon(stamina_row, "stamina")
 	var stamina_caption := _make_caption(LocalizationManager.get_text("stamina", "STAMINA"))
 	stamina_row.add_child(stamina_caption)
 	_stamina_bar = _make_bar(MID)
@@ -125,7 +132,8 @@ func _build_hud() -> void:
 	var insomnia_row := HBoxContainer.new()
 	insomnia_row.add_theme_constant_override("separation", 7)
 	stack.add_child(insomnia_row)
-	insomnia_row.add_child(_make_caption("INSOMNIA"))
+	_add_icon(insomnia_row, "insomnia")
+	insomnia_row.add_child(_make_caption(LocalizationManager.get_text("insomnia", "INSOMNIA")))
 	_insomnia_bar = _make_bar(MID)
 	insomnia_row.add_child(_insomnia_bar)
 	_insomnia_value = _make_value()
@@ -135,17 +143,27 @@ func _build_hud() -> void:
 		GameState.state_changed.connect(_on_game_state_changed)
 
 	_status_label = Label.new()
-	_status_label.position = Vector2(490, 334)
+	_status_label.position = Vector2(8, 314)
 	_status_label.add_theme_font_size_override("font_size", 9)
 	_status_label.add_theme_color_override("font_color", LOW_HEALTH)
 	_status_label.text = LocalizationManager.get_text("injury_reported", "INJURY REPORTED")
 	_status_label.visible = false
 	root.add_child(_status_label)
 
+func _add_icon(row: HBoxContainer, key: String) -> void:
+	var icon := TextureRect.new()
+	icon.texture = load("res://insomnia_ui/icons/" + key + ".png") as Texture2D
+	icon.custom_minimum_size = Vector2(10, 10)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	row.add_child(icon)
+
 func _make_caption(value: String) -> Label:
 	var label := Label.new()
 	label.text = value
-	label.custom_minimum_size.x = 42
+	label.custom_minimum_size.x = 32
 	label.add_theme_font_size_override("font_size", 8)
 	label.add_theme_color_override("font_color", LIGHT)
 	return label
@@ -160,7 +178,7 @@ func _make_value() -> Label:
 
 func _make_bar(fill_color: Color) -> ProgressBar:
 	var bar := ProgressBar.new()
-	bar.custom_minimum_size = Vector2(49, 7)
+	bar.custom_minimum_size = Vector2(42, 7)
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.min_value = 0.0
 	bar.max_value = 100.0

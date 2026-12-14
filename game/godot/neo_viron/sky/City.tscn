@@ -1,0 +1,34 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://neo_viron/sky/layer0.png" id="s0"]
+[ext_resource type="Texture2D" path="res://neo_viron/sky/layer1.png" id="s1"]
+[ext_resource type="Texture2D" path="res://neo_viron/sky/layer2.png" id="s2"]
+[ext_resource type="Texture2D" path="res://neo_viron/sky/layer3.png" id="s3"]
+[node name="NeoVironSky" type="Node2D"]
+[node name="Layer0" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.08,0)
+repeat_size = Vector2(3072,0)
+scroll_offset = Vector2(-180,0)
+[node name="Art" type="Sprite2D" parent="Layer0"]
+texture = ExtResource("s0")
+centered = false
+[node name="Layer1" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.17,0)
+repeat_size = Vector2(3072,0)
+scroll_offset = Vector2(-288,66)
+[node name="Art" type="Sprite2D" parent="Layer1"]
+texture = ExtResource("s1")
+centered = false
+[node name="Layer2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.32,0)
+repeat_size = Vector2(3072,0)
+scroll_offset = Vector2(-340,144)
+[node name="Art" type="Sprite2D" parent="Layer2"]
+texture = ExtResource("s2")
+centered = false
+[node name="Layer3" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.54,0)
+repeat_size = Vector2(3072,0)
+scroll_offset = Vector2(-50,210)
+[node name="Art" type="Sprite2D" parent="Layer3"]
+texture = ExtResource("s3")
+centered = false

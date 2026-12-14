@@ -3,7 +3,7 @@ extends Node
 
 signal settings_changed
 
-const FILE_PATH := "user://insomnia_settings.cfg"
+var FILE_PATH := "user://insomnia_validation_settings.cfg" if OS.get_environment("INSOMNIA_QA") == "1" else "user://insomnia_settings.cfg"
 const RESOLUTIONS := ["1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440", "3840x2160"]
 const PRESETS := {
 	"Low": {"particles": false, "ambient_effects": false, "lighting": 0, "shadow_quality": 0, "post_processing": false, "effect_density": 0.25},
@@ -46,7 +46,7 @@ const DEFAULTS := {
 	"camera_shake": true,
 	"screen_flash": true,
 	"auto_save": true,
-	"hold_to_crouch": false,
+	"hold_to_crouch": true,
 	"mouse_sensitivity": 1.0,
 	"invert_mouse_y": false,
 	"controller_deadzone": 0.18,
@@ -93,11 +93,19 @@ func get_setting(key: String, fallback: Variant = null) -> Variant:
 func get_keybinds(action: String) -> Array:
 	return keybinds.get(action, DEFAULT_KEYBINDS.get(action, [])).duplicate()
 
-func set_keybind(action: String, physical_keycode: int) -> void:
+func set_keybind(action: String, physical_keycode: int) -> bool:
 	if not DEFAULT_KEYBINDS.has(action) or physical_keycode <= KEY_NONE:
-		return
+		return false
+	# Esc remains a universal menu/rebind escape; do not assign it to gameplay.
+	if physical_keycode == KEY_ESCAPE and action != "pause":
+		return false
+	for other in DEFAULT_KEYBINDS:
+		if other != action and get_keybinds(other).has(physical_keycode):
+			return false
 	keybinds[action] = [physical_keycode]
+	InputRouter.apply_keyboard_bindings()
 	save_settings()
+	return true
 
 func set_setting(key: String, value: Variant) -> void:
 	if not DEFAULTS.has(key):
@@ -160,9 +168,15 @@ func _apply_graphics_to_node(node: Node) -> void:
 			node.set_meta("insomnia_base_energy", node.energy)
 		var light_levels := PackedFloat32Array([0.0, 0.55, 0.82, 1.0])
 		var light_level: float = light_levels[clampi(int(values.get("lighting", 1)), 0, 3)]
-		node.enabled = light_level > 0.0
+		if not node.has_meta("insomnia_base_shadows"):
+			node.set_meta("insomnia_base_shadows", node.shadow_enabled)
+		# Quality settings must not override the player's flashlight switch.
+		if node.is_in_group("insomnia_gameplay_light"):
+			light_level = maxf(0.55, light_level)
 		node.energy = float(node.get_meta("insomnia_base_energy")) * light_level
-		node.shadow_enabled = int(values.get("shadow_quality", 1)) > 0
+		var shadow_quality := clampi(int(values.get("shadow_quality", 1)), 0, 3)
+		node.shadow_enabled = bool(node.get_meta("insomnia_base_shadows")) and shadow_quality > 0
+		node.shadow_filter = Light2D.SHADOW_FILTER_PCF13 if shadow_quality == 3 else (Light2D.SHADOW_FILTER_PCF5 if shadow_quality == 2 else Light2D.SHADOW_FILTER_NONE)
 	if node is CanvasItem and node.is_in_group("insomnia_ambient_effects"):
 		node.visible = bool(values.get("ambient_effects", true))
 	if node is CanvasItem and node.is_in_group("insomnia_post_processing"):

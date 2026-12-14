@@ -10,7 +10,7 @@ func run() -> void:
 	for file in DirAccess.get_files_at("res://scenes"):
 		if not file.begins_with("chapter_") or not file.ends_with(".tscn"):
 			continue
-		change_scene_to_file("res://scenes/"+file)
+		assert(change_scene_to_file("res://scenes/"+file) == OK)
 		for i in 5:
 			await process_frame
 		var echo := current_scene.get_node_or_null("CityEchoes")
@@ -19,20 +19,25 @@ func run() -> void:
 		echo.actor.position = echo.contact + Vector2(0,25)
 		for i in 3:
 			await process_frame
+		assert(echo.active and echo.marker.visible)
+		state.puzzle_flags.erase("echo_"+echo.key)
 		var before := int(state.values.Clues_Collected)
-		var event := InputEventKey.new()
-		event.physical_keycode = KEY_Q
-		event.keycode = KEY_Q
+		var event := InputEventAction.new()
+		event.action = &"listen"
 		event.pressed = true
 		root.push_input(event)
-		event.pressed = false
-		root.push_input(event)
+		var release := InputEventAction.new()
+		release.action = &"listen"
+		release.pressed = false
+		root.push_input(release)
 		await process_frame
 		if not state.puzzle_flags.has("echo_"+echo.key) or before != int(state.values.Clues_Collected):
 			push_error("Echo failed: "+file)
 			continue
+		assert(not echo.marker.visible)
 		count += 1
-	current_scene.get_node("CityEchoes").radio.stop()
+		echo.radio.stop()
+		OS.delay_msec(30)
 	# Audio mixing uses wall time even under --fixed-fps.
 	OS.delay_msec(150)
 	unload_current_scene()

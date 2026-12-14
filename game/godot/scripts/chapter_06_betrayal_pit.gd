@@ -6,7 +6,12 @@ const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color(
 var player: PlayerController
 var status: Label
 var prompt: Label
-var stage := 0
+var stage := 0:
+	set(value):
+		stage = value
+		if is_node_ready():
+			NeoVironWorld.sync_stage_ground(self, stage)
+			queue_redraw()
 var enemies: Array[Dictionary] = []
 var wave_number := 0
 var attack_cooldown := 0.0
@@ -75,6 +80,12 @@ func _ready() -> void:
 	status = _make_label(layer, Vector2(20, 12), "CHAPTER 06  /  BETRAYAL IN THE PIT")
 	prompt = _make_label(layer, Vector2(20, 326), "RETURN TO THE PROJECT ASH BASEMENT")
 	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
+	for x in [105, 174, 272, 509]:
+		Art.stage_asset(self, "StorageLocker%d" % x, "Locker", Vector2(x, 126), 27, Vector2(20, 10), [0, 1])
+	for x in [83, 551]:
+		Art.stage_asset(self, "ArenaLamp%d" % x, "StreetLamp", Vector2(x, 236), 40, Vector2(12, 6), [2, 3, 4, 5, 6, 7, 8, 9])
+	NeoVironWorld.install_scene_edges(self)
+	NeoVironWorld.sync_stage_ground(self, stage)
 	queue_redraw()
 
 func _make_label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
@@ -232,7 +243,9 @@ func _attack_nearest_hollow() -> void:
 	if target_index >= 0:
 		attack_cooldown = 0.42
 		var enemy: Dictionary = enemies[target_index]
+		player.play_combat_pose("punch", 4.0 / 13.0, enemy["position"])
 		enemy["hp"] = int(enemy["hp"])-1
+		InsomniaAudio.variant("punch")
 		if int(enemy["hp"]) <= 0:
 			enemies.remove_at(target_index)
 		else:
@@ -241,7 +254,9 @@ func _attack_nearest_hollow() -> void:
 func _process_marcus(_delta: float) -> void:
 	marcus_position = marcus_position.move_toward(player.global_position, 34.0*_delta)
 	if Input.is_action_just_pressed("attack") and marcus_recovery <= 0.0 and player.global_position.distance_to(marcus_position) < 72.0:
+		player.play_combat_pose("punch", 4.0 / 13.0, marcus_position)
 		marcus_hp -= 1
+		InsomniaAudio.variant("punch")
 		marcus_recovery = 0.58
 		hit_flash = 0.22
 		status.text = "MARCUS  /  %d HITS REMAIN" % maxi(0, marcus_hp)
@@ -250,8 +265,10 @@ func _process_marcus(_delta: float) -> void:
 			stage = 7
 			status.text = "MARCUS DEFEATED  /  RECOVER THE DETONATOR CODE CASE"
 	if Input.is_action_just_pressed("block") and player.spend_stamina(7.0):
+		player.play_combat_pose("guard", 0.82, marcus_position)
 		block_window = 0.82
 	if Input.is_action_just_pressed("dodge") and player.spend_stamina(18.0):
+		player.play_combat_pose("dodge", 5.0 / 12.0, marcus_position)
 		dodge_window = 0.72
 	if marcus_windup <= 0.0 and stage == 6:
 		marcus_windup = 2.4
@@ -296,10 +313,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			marcus_position = Vector2(500,170)
 
 func _draw() -> void:
-	draw_rect(Rect2(0,0,640,360), C.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
-	draw_rect(Rect2(32,42,576,276), Color("#0B131E"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
+	if not NeoVironWorld.has_stage_ground(self):
+		draw_rect(Rect2(0,0,640,360), C.deep)
+		draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
+		draw_rect(Rect2(32,42,576,276), Color("#0B131E"))
+		NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
 	if stage <= 1:
 		_draw_storage()
 	elif stage == 2 or stage == 3:
@@ -314,13 +332,10 @@ func _draw() -> void:
 
 func _draw_storage() -> void:
 	Art.room(self,3,103)
-	for x in [105,174,272,509]:
-		Art.prop(self,"boxes",x,126,90)
 	Art.sign_at(self,Vector2(510,75),"STORAGE")
 	Art.prop(self,"desk",510,190,105)
 	if stage == 1:
-		draw_rect(Rect2(map_case_position.x-20,map_case_position.y-16,40,32), C.mid)
-		draw_rect(Rect2(map_case_position.x-14,map_case_position.y-10,28,20), C.deep)
+		Art.asset_prop(self, "Case", map_case_position + Vector2(0, 12), 42)
 
 func _draw_arena_crowd() -> void:
 	_draw_arena()
@@ -333,8 +348,6 @@ func _draw_arena_crowd() -> void:
 
 func _draw_arena() -> void:
 	Art.room(self,8,77)
-	Art.prop(self,"lamp",83,236,120)
-	Art.prop(self,"lamp",551,236,120)
 	draw_arc(arena_center,98,0,TAU,64,C.mid,2)
 	for enemy in enemies:
 		var pos: Vector2 = enemy["position"]
@@ -348,12 +361,10 @@ func _draw_marcus() -> void:
 func _draw_escape() -> void:
 	_draw_arena()
 	if stage == 7:
-		draw_rect(Rect2(map_case_position.x-20,map_case_position.y-16,40,32), C.mid)
-		draw_rect(Rect2(map_case_position.x-14,map_case_position.y-10,28,20), C.deep)
+		Art.asset_prop(self, "Case", map_case_position + Vector2(0, 12), 42)
 		draw_string(ThemeDB.fallback_font, Vector2(454,146), "CODE CASE", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.light)
 	else:
-		draw_rect(Rect2(exit_position.x-20,exit_position.y-30,40,48), C.mid)
-		draw_rect(Rect2(exit_position.x-14,exit_position.y-24,28,36), C.deep)
+		Art.asset_prop(self, "Security", exit_position + Vector2(0, 12), 42)
 		draw_string(ThemeDB.fallback_font, Vector2(420,248), "EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
 
 func _process_chapter_transition() -> void:

@@ -27,6 +27,11 @@ func _initialize_ui() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("case_file"):
+		var scene := get_tree().current_scene
+		if is_instance_valid(scene) and scene.has_method("reserves_case_file_action") and bool(scene.call("reserves_case_file_action")):
+			visible_state = false
+			visible = false
+			return
 		visible_state = not visible_state
 		visible = visible_state
 		if visible_state:

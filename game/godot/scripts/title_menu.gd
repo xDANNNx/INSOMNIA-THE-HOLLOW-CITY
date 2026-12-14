@@ -30,15 +30,28 @@ func _build_screen() -> void:
 	var background := ColorRect.new()
 	background.color = BG
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
+	var skyline := TextureRect.new()
+	skyline.texture = load("res://insomnia_ui/skyline.png") as Texture2D
+	skyline.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	skyline.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	skyline.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	skyline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	skyline.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	skyline.offset_top = -150.0
+	skyline.modulate = Color(0.55, 0.65, 0.72, 0.75)
+	add_child(skyline)
 
 	var frame := PanelContainer.new()
 	frame.custom_minimum_size = Vector2(390, 320)
 	frame.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	frame.size = Vector2(390, 320)
-	frame.position = Vector2(-195, -160)
+	frame.offset_left = -195.0
+	frame.offset_top = -160.0
+	frame.offset_right = 195.0
+	frame.offset_bottom = 160.0
 	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = PANEL
+	panel_style.bg_color = Color(0.043, 0.075, 0.118, 0.94)
 	panel_style.border_color = EDGE
 	panel_style.set_border_width_all(2)
 	panel_style.set_content_margin_all(24)
@@ -61,6 +74,8 @@ func _build_screen() -> void:
 	title.text = "INSOMNIA"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 32)
+	if TypographyManager.terminal_font != null:
+		title.add_theme_font_override("font", TypographyManager.terminal_font)
 	title.add_theme_color_override("font_color", LIGHT)
 	layout.add_child(title)
 

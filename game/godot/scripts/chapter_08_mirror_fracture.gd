@@ -1,5 +1,6 @@
 extends Node2D
 const Art = preload("res://scripts/noir_art.gd")
+const Endings = preload("res://scripts/ending_rules.gd")
 ## Chapter 08 — The Mirror Fracture.
 ## Canonical D09 dialogue, CH08_PZ01 perception puzzle, and three Story Bible endings.
 
@@ -11,7 +12,12 @@ const PUZZLE_POSITIONS := [Vector2(130, 112), Vector2(320, 112), Vector2(510, 11
 var player: PlayerController
 var status: Label
 var prompt: Label
-var stage := 0
+var stage := 0:
+	set(value):
+		stage = value
+		if is_node_ready():
+			NeoVironWorld.sync_stage_ground(self, stage)
+			queue_redraw()
 var countdown_seconds := 299.0
 var countdown_running := false
 var kai_position := Vector2(486, 178)
@@ -75,6 +81,9 @@ func _ready() -> void:
 	status = _make_label(layer, Vector2(20, 12), "CHAPTER 08  /  THE MIRROR FRACTURE")
 	prompt = _make_label(layer, Vector2(20, 326), "ENTER THE CONTROL ROOM  /  E")
 	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
+	NeoVironWorld.install_scene_edges(self)
+	NeoVironWorld.sync_stage_ground(self, stage)
+	_restore_stage_presentation()
 	queue_redraw()
 
 func _make_label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
@@ -87,10 +96,16 @@ func _make_label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
 	return label
 
 func _process(delta: float) -> void:
+	# Resolve a valid final input while the displayed timer is still live.
+	if stage == 4 and countdown_running and _try_ending_input():
+		return
 	if stage >= 1 and stage <= 4 and countdown_running:
 		countdown_seconds = maxf(0.0, countdown_seconds - delta)
 		if countdown_seconds <= 0.0:
 			_on_deadline()
+			_save_chapter_progress()
+			queue_redraw()
+			return
 	if player.is_defeated and stage == 1:
 		prompt.text = "ALEX DOWN  /  PRESS R TO RETRY THE FINAL FIGHT"
 		_save_chapter_progress()
@@ -149,12 +164,16 @@ func _process_kai_boss(delta: float) -> void:
 	kai_position.y = clampf(kai_position.y, 62.0, 296.0)
 	if Input.is_action_just_pressed("attack") and player_attack_cooldown <= 0.0:
 		if player.global_position.distance_to(kai_position) <= 62.0:
+			player.play_combat_pose("punch", 4.0 / 13.0, kai_position)
 			kai_health -= 1
+			InsomniaAudio.variant("punch")
 			player_attack_cooldown = 0.48
 			status.text = "KAI  /  %d MIRRORED MOVES REMAIN" % maxi(0, kai_health)
 	if Input.is_action_just_pressed("block") and player.spend_stamina(7.0):
+		player.play_combat_pose("guard", 0.78, kai_position)
 		block_window = 0.78
 	if Input.is_action_just_pressed("dodge") and player.spend_stamina(18.0):
+		player.play_combat_pose("dodge", 5.0 / 12.0, kai_position)
 		dodge_window = 0.72
 	if kai_attack_cooldown <= 0.0:
 		kai_windup -= delta
@@ -234,13 +253,18 @@ func _process_self_wound_cutscene(delta: float) -> void:
 	status.text = "KAI IS GONE  /  THE LAST DECISION IS YOURS"
 	prompt.text = _ending_prompt()
 
+func reserves_case_file_action() -> bool:
+	return stage == 4 and countdown_running and countdown_seconds > 0.0 and bool(_ending_flags()["secret"])
+
+func _try_ending_input() -> bool:
+	var result: String = Endings.choose(_ending_flags(), countdown_seconds, Input.is_action_just_pressed("case_file"), Input.is_action_just_pressed("interact"))
+	if result.is_empty():
+		return false
+	_finish_ending(result)
+	return true
+
 func _process_ending_decision() -> void:
-	var flags := _ending_flags()
-	if bool(flags["secret"]) and Input.is_action_just_pressed("case_file"):
-		_finish_ending("new_phantom")
-		return
-	if bool(flags["awakening"]) and countdown_seconds <= 2.0 and Input.is_action_just_pressed("interact"):
-		_finish_ending("awakening")
+	if countdown_running and _try_ending_input():
 		return
 	prompt.text = _ending_prompt()
 
@@ -262,14 +286,11 @@ func _ending_flags() -> Dictionary:
 	var trust := float(GameState.values.get("Trust_Maya", 0.0))
 	var influence := float(GameState.values.get("Influence_Kai", 0.0))
 	var alerts := int(GameState.values.get("Alerts", 0))
-	var secret := alerts == 0 and clues >= 25 and _all_stealth_quests_complete()
+	var flags: Dictionary = Endings.evaluate(clues, trust, influence, alerts, bool(GameState.values.get("VancePersuaded", false)), _all_stealth_quests_complete())
+	var secret := bool(flags["secret"])
 	if bool(GameState.values.get("SecretStealthRunComplete", false)) != secret:
 		GameState.set_value("SecretStealthRunComplete", secret)
-	return {
-		"secret": secret,
-		"awakening": clues > 18 and trust > 75.0,
-		"tragic": influence > 80.0 and not bool(GameState.values.get("VancePersuaded", false))
-	}
+	return flags
 
 func _all_stealth_quests_complete() -> bool:
 	for chapter in ContentDatabase.dialogue_and_quests.get("chapters", []):
@@ -282,12 +303,11 @@ func _all_stealth_quests_complete() -> bool:
 func _on_deadline() -> void:
 	countdown_running = false
 	var flags := _ending_flags()
-	if bool(flags["tragic"]):
+	if Endings.deadline(flags) == "city_of_ash":
 		_finish_ending("city_of_ash")
 	else:
 		stage = 6
-		status.text = "ZERO DAY DEADLINE PASSED"
-		prompt.text = "NO CANONICAL ENDING CONDITION WAS MET  /  RELOAD A SAVE"
+		_restore_stage_presentation()
 
 func _finish_ending(result: String) -> void:
 	ending_id = result
@@ -306,8 +326,27 @@ func _finish_ending(result: String) -> void:
 		GameState.set_value("ZeroDayDisarmed", true)
 		status.text = "ZERO DAY DISARMED"
 	stage = 5
-	prompt.text = "ENDING  /  " + result.to_upper()
+	_restore_stage_presentation()
 	_save_chapter_progress()
+
+func _restore_stage_presentation() -> void:
+	if stage == 4:
+		status.text = "KAI IS GONE  /  THE LAST DECISION IS YOURS"
+		prompt.text = _ending_prompt()
+	elif stage == 5:
+		countdown_running = false
+		status.text = "CITY OF ASH  /  ZERO DAY" if ending_id == "city_of_ash" else "ZERO DAY DISARMED"
+		prompt.text = "ENDING  /  " + ending_id.to_upper()
+		player.velocity = Vector2.ZERO
+		player.set_physics_process(false)
+		player.set_process(false)
+	elif stage == 6:
+		countdown_running = false
+		status.text = "ZERO DAY DEADLINE PASSED"
+		prompt.text = "NO CANONICAL ENDING CONDITION WAS MET  /  RELOAD A SAVE"
+		player.velocity = Vector2.ZERO
+		player.set_physics_process(false)
+		player.set_process(false)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player != null and player.is_defeated and stage == 1 and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
@@ -322,10 +361,11 @@ func _format_countdown() -> String:
 	return "%02d:%02d" % [int(seconds_left / 60), seconds_left % 60]
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), C.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-	draw_rect(Rect2(32, 42, 576, 276), Color("#0B131E"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
+	if not NeoVironWorld.has_stage_ground(self):
+		draw_rect(Rect2(0, 0, 640, 360), C.deep)
+		draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
+		draw_rect(Rect2(32, 42, 576, 276), Color("#0B131E"))
+		NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
 	match stage:
 		0:
 			_draw_control_room()
@@ -350,6 +390,7 @@ func _draw() -> void:
 func _draw_control_room() -> void:
 	Art.room(self,12,182)
 	Art.prop(self,"desk",548,272,139)
+	Art.asset_prop(self, "Computer", Vector2(548, 223), 44)
 	Art.sign_at(self,Vector2(548,181),"ZERO DAY  /  CONTROL")
 
 func _draw_boss_room() -> void:
@@ -369,6 +410,8 @@ func _draw_memory_wall() -> void:
 		var done := bool(GameState.puzzle_flags.get(PUZZLE_KEYS[i], false))
 		draw_rect(Rect2(p.x - 54, p.y - 34, 108, 68), C.mid if done else C.shadow)
 		draw_rect(Rect2(p.x - 48, p.y - 28, 96, 56), C.deep)
+		if i != 2:
+			Art.asset_prop(self, "Dossier" if i == 3 else "Computer", p + Vector2(0, -6), 32, done)
 		draw_string(ThemeDB.fallback_font, p + Vector2(-42, 3), "REVIEWED" if done else "SOURCE %d" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, 90, 9, C.light)
 	draw_rect(Rect2(80, 286, 480, 18), C.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(92, 299), "CCTV  /  ALEX PUNCHES AIR  ·  CHOKES HIMSELF  ·  HITS GLASS", HORIZONTAL_ALIGNMENT_LEFT, 460, 8, C.mid)
@@ -388,6 +431,7 @@ func _draw_final_console() -> void:
 	Art.room(self,12,132)
 	draw_rect(Rect2(192, 92, 256, 142), C.shadow)
 	draw_rect(Rect2(204, 104, 232, 118), C.deep)
+	Art.asset_prop(self, "Panel", Vector2(410, 213), 30, stage >= 5)
 	draw_string(ThemeDB.fallback_font, Vector2(226, 146), "ZERO DAY  /  CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C.light)
 	draw_string(ThemeDB.fallback_font, Vector2(226, 174), "EVIDENCE %02d  /  TRUST %02d" % [int(GameState.values.get("Clues_Collected", 0)), roundi(float(GameState.values.get("Trust_Maya", 0.0)))], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.mid)
 	draw_circle(player.global_position, 4.0, C.light)
