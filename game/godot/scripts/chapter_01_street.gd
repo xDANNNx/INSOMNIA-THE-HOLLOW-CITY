@@ -2,11 +2,12 @@ extends Node2D
 ## Chapter 01 — exterior street. Canon beat: Kai is seen briefly, then obscured by a passing truck.
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
+const ISO_ATLAS: Texture2D = preload("res://assets/iso/iso_asset_atlas.svg")
 
 var player: PlayerController
 var metro: Interactable
@@ -132,63 +133,79 @@ func _build_kai_event() -> void:
 	add_child(trigger)
 
 func _draw() -> void:
+	# The street is a ground-plane diamond field, not a flat orthographic rectangle.
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	# Sidewalk and asphalt bands, with a crisp 2:1 isometric tile grid.
-	draw_rect(Rect2(18, 18, 604, 105), Color("#5C6B73"))
-	draw_rect(Rect2(18, 124, 604, 218), Color("#253237"))
-	for y in range(130, 342, 24):
-		draw_line(Vector2(20, y), Vector2(620, y), Color("#5C6B73"), 1.0)
-	for x in range(24, 620, 64):
-		draw_line(Vector2(x, 124), Vector2(x + 26, 342), Color("#5C6B73", 0.75), 1.0)
-	# Building façades and boarded storefront.
-	draw_rect(Rect2(24, 24, 178, 86), Color("#253237"))
-	draw_rect(Rect2(32, 32, 162, 70), Color("#5C6B73"))
-	draw_rect(Rect2(42, 42, 54, 42), Color("#253237"))
-	draw_rect(Rect2(104, 42, 78, 42), Color("#253237"))
-	for i in range(5):
-		draw_line(Vector2(44 + i * 10, 43), Vector2(44 + i * 10, 83), Color("#9DB4C0", 0.45), 2.0)
-	draw_rect(Rect2(430, 24, 186, 72), Color("#253237"))
-	draw_rect(Rect2(438, 32, 170, 56), Color("#5C6B73"))
+	for row in range(-1, 12):
+		for col in range(-1, 12):
+			var center := Vector2(float(col * 64 + (row % 2) * 32), float(row * 32 + 16))
+			var region := Rect2(0, 0, 64, 32)
+			if center.y < 112.0:
+				region = Rect2(128, 0, 64, 32)
+			elif center.y > 144.0:
+				region = Rect2(64, 0, 64, 32)
+			draw_texture_rect_region(ISO_ATLAS, Rect2(center - Vector2(32, 16), Vector2(64, 32)), region)
+
+	# Rear buildings: top diamonds and two visible vertical planes establish the 2.5D mass.
+	draw_colored_polygon(PackedVector2Array([Vector2(100, 34), Vector2(184, 76), Vector2(100, 118), Vector2(16, 76)]), PALETTE.mid)
+	draw_colored_polygon(PackedVector2Array([Vector2(16, 76), Vector2(100, 118), Vector2(100, 178), Vector2(16, 136)]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(100, 118), Vector2(184, 76), Vector2(184, 136), Vector2(100, 178)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(100, 34), Vector2(184, 76), Vector2(100, 118), Vector2(16, 76)]), PALETTE.mid, false, 2.0)
+	# Facade windows follow the two isometric planes.
+	draw_colored_polygon(PackedVector2Array([Vector2(28, 82), Vector2(55, 96), Vector2(55, 119), Vector2(28, 105)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(66, 101), Vector2(91, 114), Vector2(91, 138), Vector2(66, 125)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(113, 111), Vector2(166, 85), Vector2(166, 106), Vector2(113, 132)]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(113, 142), Vector2(166, 116), Vector2(166, 137), Vector2(113, 163)]), PALETTE.shadow)
+
+	# OmniCorp block at the far end of the street.
+	draw_colored_polygon(PackedVector2Array([Vector2(492, 22), Vector2(578, 65), Vector2(492, 108), Vector2(406, 65)]), PALETTE.mid)
+	draw_colored_polygon(PackedVector2Array([Vector2(406, 65), Vector2(492, 108), Vector2(492, 166), Vector2(406, 123)]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(492, 108), Vector2(578, 65), Vector2(578, 123), Vector2(492, 166)]), PALETTE.deep)
+	for i in range(3):
+		var wy := 78.0 + float(i * 23)
+		draw_colored_polygon(PackedVector2Array([Vector2(500, wy), Vector2(558, wy - 29), Vector2(558, wy - 16), Vector2(500, wy + 13)]), PALETTE.shadow)
+		draw_line(Vector2(508, wy + 2), Vector2(550, wy - 19), PALETTE.light, 1.0)
+
+	# Generated atlas props: lamp, modular doorway, bin and parked compact sedan.
+	draw_texture_rect_region(ISO_ATLAS, Rect2(205, 55, 48, 112), Rect2(320, 0, 48, 112))
+	draw_texture_rect_region(ISO_ATLAS, Rect2(28, 72, 52, 92), Rect2(0, 128, 64, 112))
+	draw_texture_rect_region(ISO_ATLAS, Rect2(282, 218, 48, 64), Rect2(368, 0, 48, 64))
+	draw_texture_rect_region(ISO_ATLAS, Rect2(364, 222, 96, 80), Rect2(416, 0, 96, 80))
+
+	# Metro stairwell: a recessed isometric well with descending hard-edged steps.
+	draw_colored_polygon(PackedVector2Array([Vector2(500, 124), Vector2(590, 169), Vector2(500, 214), Vector2(410, 169)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(420, 169), Vector2(500, 209), Vector2(500, 224), Vector2(420, 184)]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(500, 209), Vector2(580, 169), Vector2(580, 184), Vector2(500, 224)]), PALETTE.shadow)
 	for i in range(4):
-		draw_rect(Rect2(446 + i * 40, 40, 28, 34), Color("#253237"))
-	# Streetlamp and telephone pole, overhead wire.
-	draw_rect(Rect2(218, 46, 5, 80), PALETTE.deep)
-	draw_rect(Rect2(210, 42, 22, 5), PALETTE.light)
-	draw_rect(Rect2(398, 28, 5, 112), PALETTE.deep)
-	draw_line(Vector2(400, 32), Vector2(318, 48), PALETTE.shadow, 1.0)
-	draw_line(Vector2(400, 32), Vector2(482, 46), PALETTE.shadow, 1.0)
-	# Drain, litter and crosswalk fragment.
-	draw_rect(Rect2(286, 292, 36, 10), Color("#5C6B73"))
+		var sy := 148.0 + float(i * 12)
+		draw_line(Vector2(438, sy + 21), Vector2(500, sy + 52), PALETTE.mid, 2.0)
+		draw_line(Vector2(500, sy + 52), Vector2(562, sy + 21), PALETTE.mid, 2.0)
+
+	# Drain, crosswalk fragments and sparse debris sit on the road plane.
+	draw_colored_polygon(PackedVector2Array([Vector2(250, 278), Vector2(286, 296), Vector2(250, 314), Vector2(214, 296)]), PALETTE.shadow)
 	for i in range(5):
-		draw_line(Vector2(290 + i * 7, 294), Vector2(290 + i * 7, 300), PALETTE.deep, 1.0)
+		draw_line(Vector2(226 + i * 9, 292 + i * 2), Vector2(226 + i * 9, 300 + i * 2), PALETTE.deep, 1.0)
 	for i in range(4):
-		draw_rect(Rect2(470 + i * 28, 312, 15, 4), Color("#9DB4C0", 0.5))
-	draw_rect(Rect2(246, 260, 8, 4), PALETTE.shadow)
-	draw_rect(Rect2(262, 272, 6, 3), PALETTE.shadow)
-	# Metro stairwell and railings.
-	draw_rect(Rect2(520, 112, 84, 86), Color("#253237"))
-	draw_rect(Rect2(528, 120, 68, 70), Color("#253237"))
-	for i in range(5):
-		draw_line(Vector2(534, 132 + i * 11), Vector2(590, 132 + i * 11), Color("#5C6B73"), 2.0)
-	draw_line(Vector2(530, 118), Vector2(530, 188), PALETTE.light, 2.0)
-	draw_line(Vector2(594, 118), Vector2(594, 188), PALETTE.light, 2.0)
-	# Rain: short pixel streaks, deliberately sparse.
+		var mark := Vector2(475 + float(i * 25), 290 + float(i * 12))
+		draw_colored_polygon(PackedVector2Array([mark, mark + Vector2(18, 9), mark + Vector2(10, 14), mark + Vector2(-8, 5)]), PALETTE.light)
+
+	# Rain remains sparse and pixel-sized; the palette pass quantizes every pixel.
 	for i in range(32):
 		var x := float((i * 71 + 19) % 620 + 10)
 		var y := fposmod(float((i * 53) % 360) + ambient_time * (38.0 + float(i % 7) * 4.0), 360.0)
-		draw_line(Vector2(x, y), Vector2(x - 2, y + 5), Color("#9DB4C0", 0.22), 1.0)
-	# Kai's brief appearance. The truck cuts across the sightline and hides him.
+		draw_line(Vector2(x, y), Vector2(x - 2, y + 5), PALETTE.light, 1.0)
+
+	# Kai's glimpse and the passing vehicle retain their original story timing.
 	if kai_flash > 0.0 and truck_pass <= 0.0:
-		draw_rect(Rect2(332, 170, 16, 24), PALETTE.deep)
-		draw_rect(Rect2(334, 158, 12, 13), PALETTE.shadow)
-		draw_rect(Rect2(332, 155, 16, 4), PALETTE.deep)
+		draw_colored_polygon(PackedVector2Array([Vector2(330, 186), Vector2(342, 180), Vector2(350, 184), Vector2(338, 190)]), PALETTE.deep)
+		draw_colored_polygon(PackedVector2Array([Vector2(330, 165), Vector2(340, 160), Vector2(350, 165), Vector2(340, 170)]), PALETTE.shadow)
+		draw_rect(Rect2(337, 163, 3, 2), PALETTE.light)
 	if truck_pass > 0.0:
 		var truck_x := lerpf(-190.0, 660.0, 1.0 - truck_pass / 1.15)
-		draw_rect(Rect2(truck_x, 150, 150, 64), Color("#253237"))
-		draw_rect(Rect2(truck_x + 12, 158, 92, 34), Color("#5C6B73"))
-		draw_rect(Rect2(truck_x + 106, 166, 34, 26), Color("#9DB4C0"))
-		draw_rect(Rect2(truck_x + 18, 207, 24, 8), PALETTE.deep)
-		draw_rect(Rect2(truck_x + 112, 207, 24, 8), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "NEW-VERON  /  C-4 DISTRICT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "07:24  ·  RAIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+		draw_colored_polygon(PackedVector2Array([Vector2(truck_x, 178), Vector2(truck_x + 96, 130), Vector2(truck_x + 150, 157), Vector2(truck_x + 54, 205)]), PALETTE.mid)
+		draw_colored_polygon(PackedVector2Array([Vector2(truck_x, 178), Vector2(truck_x + 54, 205), Vector2(truck_x + 54, 236), Vector2(truck_x, 209)]), PALETTE.shadow)
+		draw_colored_polygon(PackedVector2Array([Vector2(truck_x + 54, 205), Vector2(truck_x + 150, 157), Vector2(truck_x + 150, 188), Vector2(truck_x + 54, 236)]), PALETTE.deep)
+		draw_colored_polygon(PackedVector2Array([Vector2(truck_x + 70, 190), Vector2(truck_x + 126, 162), Vector2(truck_x + 126, 180), Vector2(truck_x + 70, 208)]), PALETTE.light)
+
+	draw_colored_polygon(PackedVector2Array([Vector2(18, 18), Vector2(320, 8), Vector2(622, 18), Vector2(622, 340), Vector2(320, 350), Vector2(18, 340)]), Color(PALETTE.light, 0.22), false, 1.0)
+	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "NEW-VERON / C-4 DISTRICT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.light)
+	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "07:24  /  RAIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
