@@ -41,6 +41,26 @@ func _run_validation() -> void:
 		return
 
 	state.set_value("Trust_Maya", 73.0)
+	state.set_value("Trust_Maya", "invalid")
+	if float(state.values.get("Trust_Maya", -1.0)) != 73.0:
+		push_error("A value with the wrong runtime type changed game state.")
+		quit(1)
+		return
+	state.set_value("Clues_Collected", 99)
+	if int(state.values.get("Clues_Collected", -1)) != 25:
+		push_error("Clue count did not clamp to the supported maximum.")
+		quit(1)
+		return
+	state.set_value("CurrentChapter", 99)
+	if int(state.values.get("CurrentChapter", -1)) != 8:
+		push_error("Current chapter did not clamp to the supported range.")
+		quit(1)
+		return
+	state.set_value("Insomnia", INF)
+	if not is_finite(float(state.values.get("Insomnia", INF))):
+		push_error("A non-finite runtime value entered game state.")
+		quit(1)
+		return
 	var malformed_payload: Dictionary = valid_payload.duplicate(true)
 	malformed_payload["active_quests"]["Q_TEST"]["objectives"]["reach_exit"] = "not-a-boolean"
 	if state.import_save(malformed_payload):
@@ -59,5 +79,19 @@ func _run_validation() -> void:
 		quit(1)
 		return
 
-	print("Save-state validation passed: valid restore, nested chapter progress restore, malformed quest rejection, atomic state preservation, and evidence-record rejection.")
+	malformed_payload = valid_payload.duplicate(true)
+	malformed_payload["values"]["Clues_Collected"] = 26
+	if state.import_save(malformed_payload):
+		push_error("Out-of-range clue count was accepted.")
+		quit(1)
+		return
+
+	malformed_payload = valid_payload.duplicate(true)
+	malformed_payload["values"]["CurrentChapter"] = 0
+	if state.import_save(malformed_payload):
+		push_error("Invalid current chapter was accepted.")
+		quit(1)
+		return
+
+	print("Save-state validation passed: nested chapter restore, strict value types and ranges, runtime clamping, malformed quest/evidence rejection, and atomic state preservation.")
 	quit(0)
