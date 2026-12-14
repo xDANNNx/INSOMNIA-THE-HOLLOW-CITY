@@ -124,6 +124,22 @@ func _build_death_ui() -> void:
 	hint.add_theme_color_override("font_color", Color("#9DB4C0"))
 	content.add_child(hint)
 
+func has_compatible_save() -> bool:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return false
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return false
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary or int(parsed.get("format_version", -1)) != FORMAT_VERSION:
+		return false
+	var checkpoint: Variant = parsed.get("checkpoint", {})
+	if not checkpoint is Dictionary:
+		return false
+	var scene_path := str(checkpoint.get("scene_path", ""))
+	return not scene_path.is_empty() and ResourceLoader.exists(scene_path)
+
 func has_checkpoint() -> bool:
 	if _checkpoint.is_empty():
 		return false
