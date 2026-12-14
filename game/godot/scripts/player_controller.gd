@@ -174,30 +174,44 @@ func _draw() -> void:
 		return
 	var step := sin(_animation_clock) * (2.0 if _moving else 0.0)
 	var lean := 1.0 if _facing.x > 0.35 else -1.0 if _facing.x < -0.35 else 0.0
-	# Contact shadow and feet.
-	draw_set_transform(Vector2(0, 9), 0.0, Vector2(1.0, 0.48))
-	draw_circle(Vector2.ZERO, 8.0, Color("#182326", 0.82))
+	var crouch_offset := 5.0 if is_crouching else 0.0
+	# Grounded 2.5D contact shadow.
+	draw_set_transform(Vector2(0, 8), 0.0, Vector2(1.35, 0.52))
+	draw_circle(Vector2.ZERO, 9.0, Color("#182326", 0.9))
 	draw_set_transform(Vector2.ZERO)
-	draw_set_transform(Vector2(0, 3 if is_crouching else 0), 0.0, Vector2(1.0, 0.78 if is_crouching else 1.0))
-	draw_rect(Rect2(-4 + step, -4, 3, 5), PALETTE.deep)
-	draw_rect(Rect2(1 - step, -4, 3, 5), PALETTE.deep)
-	# Dark trousers and a tired, slightly hunched shirt silhouette.
-	draw_rect(Rect2(-5, -12, 10, 10), PALETTE.deep)
-	draw_rect(Rect2(-5 + lean, -17, 10, 9), PALETTE.light)
-	draw_rect(Rect2(-6 + lean, -16, 2, 7), PALETTE.shadow)
-	draw_rect(Rect2(4 + lean, -16, 2, 7), PALETTE.shadow)
-	# Narrow tie, collar and head; facial detail is intentionally minimal at 32x48 scale.
-	draw_rect(Rect2(-1, -16, 2, 7), PALETTE.deep)
-	draw_rect(Rect2(-3, -20, 6, 5), PALETTE.mid)
-	draw_rect(Rect2(-3, -25, 6, 6), PALETTE.shadow)
-	draw_rect(Rect2(-2, -24, 4, 2), PALETTE.light)
-	# Hair and side profile vary with facing.
-	if _facing.y < -0.45:
-		draw_rect(Rect2(-4, -27, 8, 3), PALETTE.deep)
-	elif _facing.x > 0.35:
-		draw_rect(Rect2(-2, -27, 6, 3), PALETTE.deep)
-	elif _facing.x < -0.35:
-		draw_rect(Rect2(-4, -27, 6, 3), PALETTE.deep)
-	else:
-		draw_rect(Rect2(-4, -26, 8, 2), PALETTE.deep)
-	draw_set_transform(Vector2.ZERO)
+	# Separate feet and trouser planes create a readable walk cycle.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-5 + step, -5 + crouch_offset), Vector2(-1 + step, -5 + crouch_offset),
+		Vector2(-1, -13 + crouch_offset), Vector2(-5, -13 + crouch_offset)
+	]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(1 - step, -5 + crouch_offset), Vector2(5 - step, -5 + crouch_offset),
+		Vector2(5, -13 + crouch_offset), Vector2(1, -13 + crouch_offset)
+	]), PALETTE.deep)
+	# Long angular coat with a shaded side plane and cold rim light.
+	var coat_top := -28.0 + crouch_offset
+	var coat_bottom := -8.0 + crouch_offset
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-5 + lean, coat_top + 3), Vector2(-3 + lean, coat_top),
+		Vector2(4 + lean, coat_top), Vector2(7 + lean, coat_top + 5),
+		Vector2(5, coat_bottom), Vector2(-5, coat_bottom),
+		Vector2(-7 + lean, coat_top + 6)
+	]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-5 + lean, coat_top + 4), Vector2(-2 + lean, coat_top + 2),
+		Vector2(-2, coat_bottom - 1), Vector2(-5, coat_bottom)
+	]), PALETTE.shadow)
+	draw_line(Vector2(3 + lean, coat_top + 5), Vector2(4, coat_bottom - 2), PALETTE.mid, 1.0)
+	# Shirt collar and tie catch the scene light.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-4 + lean, coat_top + 3), Vector2(0 + lean, coat_top + 1),
+		Vector2(4 + lean, coat_top + 4), Vector2(1 + lean, coat_top + 9)
+	]), PALETTE.light)
+	draw_line(Vector2(lean, coat_top + 5), Vector2(lean, coat_top + 14), PALETTE.deep, 2.0)
+	# Three-quarter head silhouette and directional hair.
+	var head_center := Vector2(lean * 0.7, coat_top - 5)
+	draw_rect(Rect2(head_center + Vector2(-3, -3), Vector2(7, 8)), PALETTE.mid)
+	draw_rect(Rect2(head_center + Vector2(-4, -5), Vector2(8, 3)), PALETTE.deep)
+	draw_rect(Rect2(head_center + Vector2(2 if _facing.x > 0.0 else -4, 0), Vector2(2, 3)), PALETTE.shadow)
+	draw_rect(Rect2(head_center + Vector2(-2, 1), Vector2(3, 1)), PALETTE.light)
+	draw_line(Vector2(-4 + lean, coat_top + 5), Vector2(-3 + lean, coat_top + 12), PALETTE.mid, 1.0)
