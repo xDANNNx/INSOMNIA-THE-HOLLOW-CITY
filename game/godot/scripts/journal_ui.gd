@@ -7,12 +7,19 @@ var visible_state := false
 
 func _ready() -> void:
 	layer = 20
+	call_deferred("_initialize_ui")
+
+func _initialize_ui() -> void:
 	_build_ui()
 	visible = false
-	GameState.state_changed.connect(refresh)
-	QuestManager.quest_updated.connect(_on_quest_updated)
-	QuestManager.quest_started.connect(_on_quest_updated)
-	QuestManager.quest_completed.connect(_on_quest_updated)
+	if not GameState.state_changed.is_connected(refresh):
+		GameState.state_changed.connect(refresh)
+	if not QuestManager.quest_updated.is_connected(_on_quest_updated):
+		QuestManager.quest_updated.connect(_on_quest_updated)
+	if not QuestManager.quest_started.is_connected(_on_quest_updated):
+		QuestManager.quest_started.connect(_on_quest_updated)
+	if not QuestManager.quest_completed.is_connected(_on_quest_updated):
+		QuestManager.quest_completed.connect(_on_quest_updated)
 	refresh()
 
 func _unhandled_input(event: InputEvent) -> void:
