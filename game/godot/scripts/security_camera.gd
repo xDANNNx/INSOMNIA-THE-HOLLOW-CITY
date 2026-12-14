@@ -47,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _can_see_player() -> bool:
-	if player.is_in_group("hidden") or player.is_defeated:
+	if player.is_defeated:
 		return false
 	var offset := player.global_position - global_position
 	var distance := offset.length()
@@ -59,6 +59,8 @@ func _can_see_player() -> bool:
 	var query := PhysicsRayQueryParameters2D.create(global_position, player.global_position)
 	query.exclude = [player.get_rid()]
 	query.collide_with_areas = false
+	# Physical props (including released or secured crates) remain valid vision blockers.
+	query.collide_with_bodies = true
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 func _effective_detection_rate() -> float:
