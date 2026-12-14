@@ -206,6 +206,6 @@ func _draw() -> void:
 		draw_colored_polygon(PackedVector2Array([Vector2(truck_x + 54, 205), Vector2(truck_x + 150, 157), Vector2(truck_x + 150, 188), Vector2(truck_x + 54, 236)]), PALETTE.deep)
 		draw_colored_polygon(PackedVector2Array([Vector2(truck_x + 70, 190), Vector2(truck_x + 126, 162), Vector2(truck_x + 126, 180), Vector2(truck_x + 70, 208)]), PALETTE.light)
 
-	draw_colored_polygon(PackedVector2Array([Vector2(18, 18), Vector2(320, 8), Vector2(622, 18), Vector2(622, 340), Vector2(320, 350), Vector2(18, 340)]), Color(PALETTE.light, 0.22), false, 1.0)
+	draw_polyline(PackedVector2Array([Vector2(18, 18), Vector2(320, 8), Vector2(622, 18), Vector2(622, 340), Vector2(320, 350), Vector2(18, 340), Vector2(18, 18)]), Color(PALETTE.light, 0.22), 1.0)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "NEW-VERON / C-4 DISTRICT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.light)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "07:24  /  RAIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
