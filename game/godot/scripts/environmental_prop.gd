@@ -81,7 +81,7 @@ func _draw() -> void:
 	if not can_interact():
 		return
 	var nearest := true
-	for group_name in ["interactables", "noise_distractions", "environmental_props"]:
+	for group_name in ["interactables", "noise_distractions", "environmental_props", "pushable_props"]:
 		for candidate in get_tree().get_nodes_in_group(group_name):
 			if candidate == self or not candidate.has_method("can_interact") or not candidate.can_interact():
 				continue
