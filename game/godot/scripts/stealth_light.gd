@@ -23,8 +23,8 @@ func get_exposure_at(world_position: Vector2) -> float:
 func _draw() -> void:
 	if not enabled:
 		return
-	# Hard-edged concentric bands preserve the project's nearest-neighbour aesthetic.
-	draw_circle(Vector2.ZERO, radius, Color("#9DB4C0", 0.025 * intensity))
-	draw_circle(Vector2.ZERO, radius * 0.72, Color("#9DB4C0", 0.035 * intensity))
-	draw_circle(Vector2.ZERO, radius * 0.42, Color("#D8E2DC", 0.045 * intensity))
-	draw_circle(Vector2.ZERO, 5.0, Color("#D8E2DC", 0.32 * intensity))
+	# Mark the fixture itself; visibility remains gameplay data, not a translucent
+	# circle painted over the room. This keeps every visible mark in the four tones.
+	draw_rect(Rect2(-4, -4, 8, 8), Color("#0B131E"))
+	draw_rect(Rect2(-2, -2, 4, 4), Color("#4A707A"))
+	draw_rect(Rect2(-1, -1, 2, 2), Color("#94B0B7"))

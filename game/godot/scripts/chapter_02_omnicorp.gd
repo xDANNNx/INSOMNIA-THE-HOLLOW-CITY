@@ -2,10 +2,10 @@ extends Node2D
 ## Chapter 02 — daytime OmniCorp archive infiltration. All objectives use the canonical quest graph.
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 
 var player: PlayerController
@@ -61,7 +61,7 @@ func _build_geometry() -> void:
 		_add_wall(rect)
 
 func _build_player() -> void:
-	player = PlayerController.new()
+	player = PlayerIsometric.new()
 	player.position = Vector2(70, 292)
 	var collision := CollisionShape2D.new()
 	var shape := CapsuleShape2D.new()
@@ -132,7 +132,7 @@ func _mark_compromised(message: String) -> void:
 	GameState.set_value("Mission02Compromised", true)
 
 func _add_interactable(id: String, at: Vector2, observation: String) -> Interactable:
-	var item := Interactable.new()
+	var item := InteractableObject.new()
 	item.interactable_id = id
 	item.observation = observation
 	item.evidence_id = ""
@@ -226,18 +226,13 @@ func _show_status(message: String) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,360), PALETTE.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#5C6B73"))
-	for y in range(28,334,24):
-		draw_line(Vector2(22,y),Vector2(618,y),Color("#253237"),1.0)
-	for x in range(30,620,48):
-		draw_line(Vector2(x,22),Vector2(x,338),Color("#253237",0.45),1.0)
+	NoirWorldTreatment.draw_iso_floor(self, Rect2(18, 18, 604, 324), PALETTE.shadow, PALETTE.deep)
 	# Archive shelves and management glass.
 	for rect in [Rect2(42,82,82,42),Rect2(42,146,82,42),Rect2(286,92,66,34),Rect2(286,236,66,34),Rect2(510,92,84,30)]:
-		draw_rect(rect,Color("#253237"))
-		draw_rect(Rect2(rect.position+Vector2(4,5),rect.size-Vector2(8,10)),Color("#5C6B73"))
+		draw_rect(rect,Color("#0B131E"))
+		draw_rect(Rect2(rect.position+Vector2(4,5),rect.size-Vector2(8,10)),Color("#1C3144"))
 		for shelf_x in range(int(rect.position.x+10),int(rect.end.x-6),12):
-			draw_line(Vector2(shelf_x,rect.position.y+8),Vector2(shelf_x,rect.end.y-8),Color("#9DB4C0",0.35),1.0)
-	draw_rect(Rect2(18,18,604,324),Color("#9DB4C0",0.55),false,1.0)
+			draw_line(Vector2(shelf_x,rect.position.y+8),Vector2(shelf_x,rect.end.y-8),PALETTE.mid,1.0,false)
 	draw_string(ThemeDB.fallback_font,Vector2(34,48),"OMICORP  /  ARCHIVE & RECORDS",HORIZONTAL_ALIGNMENT_LEFT,-1,10,PALETTE.mid)
 	draw_string(ThemeDB.fallback_font,Vector2(34,62),"DAY SHIFT  ·  WATER QUALITY FILE",HORIZONTAL_ALIGNMENT_LEFT,-1,9,PALETTE.light)
-	draw_string(ThemeDB.fallback_font,Vector2(470,48),"SECURITY  /  %s" % (alarm.get_level_label() if alarm else "NORMAL"),HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("#9DB4C0") if mission_compromised else PALETTE.mid)
+	draw_string(ThemeDB.fallback_font,Vector2(470,48),"SECURITY  /  %s" % (alarm.get_level_label() if alarm else "NORMAL"),HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("#4A707A") if mission_compromised else PALETTE.mid)

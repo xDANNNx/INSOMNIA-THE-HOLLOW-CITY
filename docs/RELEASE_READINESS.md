@@ -2,24 +2,13 @@
 
 **Status:** Active development. The project is not yet a complete, release-ready game.
 
-## Previous verified baseline
-
-- Godot 4.4 project import and script parsing passed.
-- Configured title screen launched in headless mode.
-- Save-state validation and atomic restore tests passed.
-- All 24 scene files launched individually in headless smoke tests.
-- Windows x86_64 export completed.
-- Exported Windows executable launched in the Windows runner without reported Godot runtime errors.
-- Installer build/install/launch/uninstall workflow is still running for the latest revision; do not mark it passed until the workflow reports success.
-
-The recorded run above used Godot 4.4 and predates the current Godot 4.8 workflow. A fresh run for the current source has not been confirmed.
-
 ## Current source checks
 
 - The project is configured for Godot 4.8-stable and Windows x86_64 export.
-- Chapter scripts use the four approved cold art colors and install the shared isometric noir treatment; the content validator enforces both rules.
-- Godot 4.8 local import, configured title startup, dialogue and save-state harnesses, all 24 packaged scenes, Windows x86_64 export, and a headless launch of the exported executable passed on 14 December 2026.
+- Chapter scripts register the four approved cold art colors. Their isometric floor tiles are drawn inside scene-specific ground bounds beneath architecture and actors; the content validator checks the chapter treatment and palette.
+- Godot 4.8 local import, configured title startup, dialogue and save-state harnesses, all 30 packaged scenes, Windows x86_64 export, and a headless launch of the exported executable passed on 14 December 2026. Re-run these checks after the latest art and HUD edits.
 - `tools/validate_content_refs.py` passes against the current source, including palette, chapter treatment, story references and reachability.
+- The tag-triggered GitHub Actions workflow builds and smoke-tests the portable export, builds and installs the Windows installer, launches and uninstalls it, then publishes both packages with SHA-256 checksums as a GitHub pre-release.
 
 ## Implemented source, not yet proven as a complete playthrough
 

@@ -1,7 +1,7 @@
 extends Node2D
 ## Chapter 04 — rescue Marcus's captive and reveal the canonical truth.
 
-const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 var player: PlayerController
 var status: Label
 var prompt: Label
@@ -29,7 +29,7 @@ func _ready() -> void:
 	GameState.set_value("CurrentChapter", 4)
 	QuestManager.start_quest("Q04_RESCUE_CROSS")
 	QuestManager.complete_objective("Q04_RESCUE_CROSS", "find_cross")
-	player = PlayerController.new()
+	player = PlayerIsometric.new()
 	player.position = Vector2(94, 278)
 	var collision := CollisionShape2D.new()
 	var shape := CapsuleShape2D.new()
@@ -194,11 +194,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,360),C.deep)
-	draw_rect(Rect2(18,18,604,324),Color("#5C6B73"))
-	draw_rect(Rect2(32,42,576,276),Color("#253237"))
+	draw_rect(Rect2(18,18,604,324),Color("#1C3144"))
+	draw_rect(Rect2(32,42,576,276),Color("#0B131E"))
+	NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 214, 576, 104), C.shadow, C.deep)
 	for x in range(52,600,64):
 		draw_rect(Rect2(x,54,8,246),C.shadow)
-	draw_rect(Rect2(62,86,230,164),Color("#253237"))
+	draw_rect(Rect2(62,86,230,164),Color("#0B131E"))
 	draw_rect(Rect2(76,98,202,140),C.shadow)
 	draw_rect(Rect2(90,112,174,112),C.deep)
 	draw_rect(Rect2(448,64,132,116),C.shadow)
@@ -213,9 +214,8 @@ func _draw() -> void:
 	draw_rect(Rect2(marcus_position.x-10,marcus_position.y-26,20,16),C.shadow)
 	draw_rect(Rect2(marcus_position.x-9,marcus_position.y-24,18,5),C.deep)
 	if not boss_defeated and boss_windup < 0.9:
-		draw_arc(marcus_position,34,-1.2,1.2,14,Color("#D8E2DC",0.35+0.5*(0.9-boss_windup)),2.0)
+		draw_arc(marcus_position,34,-1.2,1.2,14,C.light,1.0,false)
 	if boss_flash > 0.0:
 		draw_line(marcus_position+Vector2(-22,-8),marcus_position+Vector2(-48,18),C.light,3.0)
 	if boss_defeated:
 		draw_line(marcus_position+Vector2(-18,20),marcus_position+Vector2(18,20),C.mid,2.0)
-	draw_rect(Rect2(18,18,604,324),Color("#9DB4C0",0.55),false,1.0)

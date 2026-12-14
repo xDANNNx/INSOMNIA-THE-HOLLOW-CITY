@@ -12,6 +12,7 @@ const DEFAULTS := {
 	"Clues_Collected": 0,
 	"Alerts": 0,
 	"CurrentChapter": 1,
+	"CurrentLevel": 1,
 	"CurrentDayPhase": "day",
 	"Health": 100.0,
 	"Stamina": 100.0,
@@ -40,6 +41,7 @@ var values: Dictionary = {}
 var completed_quests: Array[String] = []
 var collected_evidence: Array[String] = []
 var evidence_records: Array[Dictionary] = []
+var inventory_items: Array[String] = []
 var puzzle_flags: Dictionary = {}
 var active_quests: Dictionary = {}
 
@@ -51,6 +53,7 @@ func reset_new_game() -> void:
 	completed_quests.clear()
 	collected_evidence.clear()
 	evidence_records.clear()
+	inventory_items.clear()
 	puzzle_flags.clear()
 	active_quests.clear()
 	state_changed.emit()
@@ -76,6 +79,8 @@ func set_value(key: String, value: Variant) -> void:
 				value = clampi(roundi(numeric), 0, 25)
 			"CurrentChapter":
 				value = clampi(roundi(numeric), 1, 8)
+			"CurrentLevel":
+				value = clampi(roundi(numeric), 1, 12)
 			"Alerts":
 				value = maxi(0, roundi(numeric))
 			_:
@@ -113,6 +118,7 @@ func export_save() -> Dictionary:
 		"completed_quests": completed_quests.duplicate(),
 		"collected_evidence": collected_evidence.duplicate(),
 		"evidence_records": evidence_records.duplicate(true),
+		"inventory_items": inventory_items.duplicate(),
 		"puzzle_flags": puzzle_flags.duplicate(true),
 		"active_quests": active_quests.duplicate(true)
 	}
@@ -124,13 +130,16 @@ func import_save(data: Dictionary) -> bool:
 	var incoming_completed: Variant = data.get("completed_quests", null)
 	var incoming_evidence: Variant = data.get("collected_evidence", null)
 	var incoming_records: Variant = data.get("evidence_records", null)
+	var incoming_inventory: Variant = data.get("inventory_items", [])
 	var incoming_puzzles: Variant = data.get("puzzle_flags", null)
 	var incoming_active: Variant = data.get("active_quests", null)
 	if not incoming is Dictionary:
 		return false
 	if not _is_string_array(incoming_completed) or not _is_string_array(incoming_evidence):
 		return false
-	if not incoming_records is Array or not incoming_puzzles is Dictionary or not incoming_active is Dictionary:
+	if not incoming_records is Array or not _is_string_array(incoming_inventory):
+		return false
+	if not incoming_puzzles is Dictionary or not incoming_active is Dictionary:
 		return false
 	for record in incoming_records:
 		if not record is Dictionary:
@@ -157,6 +166,9 @@ func import_save(data: Dictionary) -> bool:
 				"CurrentChapter":
 					if numeric < 1.0 or numeric > 8.0 or not is_equal_approx(numeric, roundf(numeric)):
 						return false
+				"CurrentLevel":
+					if numeric < 1.0 or numeric > 12.0 or not is_equal_approx(numeric, roundf(numeric)):
+						return false
 				"Alerts":
 					if numeric < 0.0 or not is_equal_approx(numeric, roundf(numeric)):
 						return false
@@ -180,10 +192,16 @@ func import_save(data: Dictionary) -> bool:
 	var restored_records: Array[Dictionary] = []
 	for record in incoming_records:
 		restored_records.append(record.duplicate(true))
+	var restored_inventory: Array[String] = []
+	for item_id in incoming_inventory:
+		if restored_inventory.has(item_id):
+			return false
+		restored_inventory.append(item_id)
 	values = restored_values
 	completed_quests = restored_completed
 	collected_evidence = restored_evidence
 	evidence_records = restored_records
+	inventory_items = restored_inventory
 	puzzle_flags = incoming_puzzles.duplicate(true)
 	active_quests = incoming_active.duplicate(true)
 	state_changed.emit()

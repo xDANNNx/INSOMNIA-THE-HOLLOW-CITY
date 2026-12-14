@@ -13,17 +13,17 @@ const CROUCH_SPEED := 54.0
 const FOOTSTEP_INTERVAL := {"walk": 0.58, "sprint": 0.34, "crouch": 0.90}
 const NOISE_RADIUS := {"walk": 88.0, "sprint": 165.0, "crouch": 38.0}
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 
 var movement_mode := "walk"
 var is_crouching := false
 var is_sprinting := false
 var _footstep_clock := 0.0
-var _facing := Vector2.DOWN
+var _facing := Vector2.RIGHT
 var _animation_clock := 0.0
 var _moving := false
 
@@ -41,15 +41,85 @@ var active_hiding_spot: Node2D = null
 var _invulnerability_timer := 0.0
 var _knockback_velocity := Vector2.ZERO
 var _last_saved_stamina := -1
+var _art_sprite: AnimatedSprite2D
+var _flashlight: PointLight2D
+var _flashlight_on := true
 
 func _ready() -> void:
 	add_to_group("player")
+	_build_character_art()
+	_build_flashlight()
 	defeated.connect(SaveManager.show_death_screen)
 	health = clampf(float(GameState.values.get("Health", MAX_HEALTH)), 0.0, MAX_HEALTH)
 	stamina = clampf(float(GameState.values.get("Stamina", MAX_STAMINA)), 0.0, MAX_STAMINA)
 	_last_saved_stamina = roundi(stamina)
 	health_changed.emit(health, MAX_HEALTH)
 	stamina_changed.emit(stamina, MAX_STAMINA)
+	_update_character_art()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("flashlight") and not event.is_echo():
+		_flashlight_on = not _flashlight_on
+		_flashlight.enabled = _flashlight_on
+		_update_character_art()
+		get_viewport().set_input_as_handled()
+
+func _build_character_art() -> void:
+	var frames := SpriteFrames.new()
+	frames.add_animation("idle")
+	frames.add_frame("idle", load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_idle.png"))
+	frames.set_animation_speed("idle", 1.0)
+	frames.set_animation_loop("idle", true)
+	frames.add_animation("walk")
+	frames.add_frame("walk", load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_walk.png"))
+	frames.set_animation_speed("walk", 1.0)
+	frames.set_animation_loop("walk", true)
+	frames.add_animation("flashlight")
+	frames.add_frame("flashlight", load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_flashlight.png"))
+	frames.set_animation_speed("flashlight", 1.0)
+	frames.set_animation_loop("flashlight", true)
+	_art_sprite = AnimatedSprite2D.new()
+	_art_sprite.name = "DetectiveSprite"
+	_art_sprite.sprite_frames = frames
+	_art_sprite.animation = "idle"
+	_art_sprite.position = Vector2(0, -23)
+	_art_sprite.scale = Vector2(0.30, 0.30)
+	_art_sprite.z_index = 1
+	add_child(_art_sprite)
+
+func _build_flashlight() -> void:
+	_flashlight = PointLight2D.new()
+	_flashlight.name = "HardEdgeFlashlight"
+	_flashlight.texture = _make_flashlight_mask()
+	_flashlight.texture_scale = 1.6
+	_flashlight.color = PALETTE.light
+	_flashlight.energy = 0.85
+	_flashlight.shadow_enabled = true
+	_flashlight.shadow_filter = 0
+	_flashlight.range_item_cull_mask = 1
+	_flashlight.shadow_item_cull_mask = 1
+	_flashlight.enabled = _flashlight_on
+	add_child(_flashlight)
+
+func _make_flashlight_mask() -> Texture2D:
+	var image := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	for y in range(64):
+		for x in range(64):
+			var offset := Vector2(x - 32, y - 32)
+			var in_cone := offset.y >= 0.0 and offset.length() <= 31.0 and absf(offset.x) <= maxf(2.0, offset.y * 0.42)
+			image.set_pixel(x, y, Color.WHITE if in_cone else Color.TRANSPARENT)
+	return ImageTexture.create_from_image(image)
+
+func _update_character_art() -> void:
+	if not is_instance_valid(_art_sprite):
+		return
+	_art_sprite.visible = not is_hidden_in_spot
+	_art_sprite.flip_h = _facing.x < -0.15
+	var next_animation := "walk" if _moving else "flashlight" if _flashlight_on else "idle"
+	if _art_sprite.animation != next_animation:
+		_art_sprite.play(next_animation)
+	if is_instance_valid(_flashlight):
+		_flashlight.rotation = _facing.angle() - PI * 0.5
 
 func _process(delta: float) -> void:
 	_invulnerability_timer = maxf(0.0, _invulnerability_timer - delta)
@@ -74,6 +144,9 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 	var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var isometric_input := Vector2(input_vector.x - input_vector.y, (input_vector.x + input_vector.y) * 0.5)
+	if isometric_input.length_squared() > 1.0:
+		isometric_input = isometric_input.normalized()
 	is_crouching = Input.is_action_pressed("crouch")
 	is_sprinting = Input.is_action_pressed("sprint") and not is_crouching and stamina >= MIN_SPRINT_STAMINA
 	movement_mode = "sprint" if is_sprinting else ("crouch" if is_crouching else "walk")
@@ -83,15 +156,16 @@ func _physics_process(delta: float) -> void:
 	elif movement_mode == "crouch":
 		speed = CROUCH_SPEED
 	_knockback_velocity = _knockback_velocity.move_toward(Vector2.ZERO, 520.0 * delta)
-	velocity = input_vector * speed + _knockback_velocity
+	velocity = isometric_input * speed + _knockback_velocity
 	_moving = input_vector.length_squared() > 0.01
 	if _moving:
-		_facing = input_vector.normalized()
+		_facing = isometric_input.normalized()
 		_animation_clock += delta * (13.0 if movement_mode == "sprint" else 8.0 if movement_mode == "walk" else 4.0)
 	else:
 		_animation_clock = fposmod(_animation_clock, TAU)
 	move_and_slide()
 	_update_footsteps(delta, _moving)
+	_update_character_art()
 	queue_redraw()
 
 func enter_hiding_spot(spot: Node2D) -> void:
@@ -104,6 +178,7 @@ func enter_hiding_spot(spot: Node2D) -> void:
 	if not is_in_group("hidden"):
 		add_to_group("hidden")
 	velocity = Vector2.ZERO
+	_update_character_art()
 	queue_redraw()
 
 func leave_hiding_spot() -> void:
@@ -114,6 +189,7 @@ func leave_hiding_spot() -> void:
 	active_hiding_spot = null
 	if is_in_group("hidden"):
 		remove_from_group("hidden")
+	_update_character_art()
 	queue_redraw()
 
 func spend_stamina(amount: float) -> bool:
@@ -172,46 +248,7 @@ func _update_footsteps(delta: float, moving: bool) -> void:
 func _draw() -> void:
 	if is_hidden_in_spot:
 		return
-	var step := sin(_animation_clock) * (2.0 if _moving else 0.0)
-	var lean := 1.0 if _facing.x > 0.35 else -1.0 if _facing.x < -0.35 else 0.0
-	var crouch_offset := 5.0 if is_crouching else 0.0
-	# Grounded 2.5D contact shadow.
+	# Contact shadow stays hard-edged beneath the imported detective sprite.
 	draw_set_transform(Vector2(0, 8), 0.0, Vector2(1.35, 0.52))
-	draw_circle(Vector2.ZERO, 9.0, Color("#253237", 0.9))
+	draw_circle(Vector2.ZERO, 9.0, PALETTE.deep)
 	draw_set_transform(Vector2.ZERO)
-	# Separate feet and trouser planes create a readable walk cycle.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-5 + step, -5 + crouch_offset), Vector2(-1 + step, -5 + crouch_offset),
-		Vector2(-1, -13 + crouch_offset), Vector2(-5, -13 + crouch_offset)
-	]), PALETTE.deep)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(1 - step, -5 + crouch_offset), Vector2(5 - step, -5 + crouch_offset),
-		Vector2(5, -13 + crouch_offset), Vector2(1, -13 + crouch_offset)
-	]), PALETTE.deep)
-	# Long angular coat with a shaded side plane and cold rim light.
-	var coat_top := -28.0 + crouch_offset
-	var coat_bottom := -8.0 + crouch_offset
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-5 + lean, coat_top + 3), Vector2(-3 + lean, coat_top),
-		Vector2(4 + lean, coat_top), Vector2(7 + lean, coat_top + 5),
-		Vector2(5, coat_bottom), Vector2(-5, coat_bottom),
-		Vector2(-7 + lean, coat_top + 6)
-	]), PALETTE.deep)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-5 + lean, coat_top + 4), Vector2(-2 + lean, coat_top + 2),
-		Vector2(-2, coat_bottom - 1), Vector2(-5, coat_bottom)
-	]), PALETTE.shadow)
-	draw_line(Vector2(3 + lean, coat_top + 5), Vector2(4, coat_bottom - 2), PALETTE.mid, 1.0)
-	# Shirt collar and tie catch the scene light.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-4 + lean, coat_top + 3), Vector2(0 + lean, coat_top + 1),
-		Vector2(4 + lean, coat_top + 4), Vector2(1 + lean, coat_top + 9)
-	]), PALETTE.light)
-	draw_line(Vector2(lean, coat_top + 5), Vector2(lean, coat_top + 14), PALETTE.deep, 2.0)
-	# Three-quarter head silhouette and directional hair.
-	var head_center := Vector2(lean * 0.7, coat_top - 5)
-	draw_rect(Rect2(head_center + Vector2(-3, -3), Vector2(7, 8)), PALETTE.mid)
-	draw_rect(Rect2(head_center + Vector2(-4, -5), Vector2(8, 3)), PALETTE.deep)
-	draw_rect(Rect2(head_center + Vector2(2 if _facing.x > 0.0 else -4, 0), Vector2(2, 3)), PALETTE.shadow)
-	draw_rect(Rect2(head_center + Vector2(-2, 1), Vector2(3, 1)), PALETTE.light)
-	draw_line(Vector2(-4 + lean, coat_top + 5), Vector2(-3 + lean, coat_top + 12), PALETTE.mid, 1.0)

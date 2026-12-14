@@ -2,11 +2,11 @@ extends Node2D
 ## Chapter 01 — apartment morning routine. Canon story beats only.
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237"),
-	"floor": Color("#5C6B73")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E"),
+	"floor": Color("#1C3144")
 }
 
 var player: PlayerController
@@ -24,8 +24,8 @@ var dust_motes: Array[Vector3] = []
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
-	for i in range(22):
-		dust_motes.append(Vector3(float((i * 83 + 29) % 590 + 25), float((i * 47 + 61) % 300 + 30), float(i) * 0.37))
+	for i in range(8):
+		dust_motes.append(Vector3(float((i * 7 + 29) % 52 + 424), float((i * 11 + 61) % 42 + 45), float(i) * 0.37))
 	GameState.set_value("CurrentChapter", 1)
 	QuestManager.start_quest("Q01_APARTMENT_ROUTINE")
 	_build_apartment()
@@ -71,6 +71,17 @@ func _build_apartment() -> void:
 	_add_wall(Rect2(30, 224, 138, 12))
 	_add_wall(Rect2(472, 170, 12, 144))
 	_add_wall(Rect2(472, 170, 110, 12))
+	_add_prop_sprite("ApartmentDesk", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png", Vector2(142, 202), Vector2(0.40, 0.40), Vector2(44, 24))
+	_add_prop_sprite("ApartmentChair", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_armchair.png", Vector2(194, 242), Vector2(0.38, 0.38), Vector2(25, 20))
+	_add_prop_sprite("BedsideCabinet", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_filing_cabinet.png", Vector2(414, 151), Vector2(0.30, 0.30), Vector2(20, 18))
+	var brick_window := Sprite2D.new()
+	brick_window.name = "BrickWindowWallArt"
+	brick_window.texture = load("res://insomnia_hollow_city_assets_godot48/assets/sprites/tilesets/wall_brick_window.png") as Texture2D
+	brick_window.position = Vector2(438, 124)
+	brick_window.scale = Vector2(0.52, 0.52)
+	brick_window.z_index = 1
+	add_child(brick_window)
+	_add_hard_occluder(brick_window, Vector2(31.0, 10.0))
 
 func _add_wall(rect: Rect2) -> void:
 	var body := StaticBody2D.new()
@@ -80,10 +91,39 @@ func _add_wall(rect: Rect2) -> void:
 	shape.size = rect.size
 	collision.shape = shape
 	body.add_child(collision)
+	_add_hard_occluder(body, rect.size * 0.5)
 	add_child(body)
 
+func _add_hard_occluder(parent: Node2D, half_size: Vector2) -> void:
+	var occluder := LightOccluder2D.new()
+	occluder.name = "HardShadowOccluder"
+	var polygon := OccluderPolygon2D.new()
+	polygon.polygon = PackedVector2Array([
+		Vector2(-half_size.x, -half_size.y), Vector2(half_size.x, -half_size.y),
+		Vector2(half_size.x, half_size.y), Vector2(-half_size.x, half_size.y)
+	])
+	occluder.occluder = polygon
+	parent.add_child(occluder)
+
+func _add_prop_sprite(prop_name: String, texture_path: String, at: Vector2, sprite_scale: Vector2, footprint: Vector2) -> void:
+	var prop := StaticBody2D.new()
+	prop.name = prop_name
+	prop.position = at
+	var sprite := Sprite2D.new()
+	sprite.texture = load(texture_path) as Texture2D
+	sprite.scale = sprite_scale
+	sprite.position = Vector2(0.0, -10.0)
+	prop.add_child(sprite)
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = footprint
+	collision.shape = shape
+	prop.add_child(collision)
+	_add_hard_occluder(prop, footprint * 0.5)
+	add_child(prop)
+
 func _build_player() -> void:
-	player = PlayerController.new()
+	player = PlayerIsometric.new()
 	player.position = Vector2(110, 278)
 	var collision := CollisionShape2D.new()
 	var shape := CapsuleShape2D.new()
@@ -101,7 +141,7 @@ func _build_player() -> void:
 	player.add_child(camera)
 
 func _add_interactable(object_id: String, at: Vector2, observation: String, evidence_id: String = "") -> Interactable:
-	var item := Interactable.new()
+	var item := InteractableObject.new()
 	item.interactable_id = object_id
 	item.observation = observation
 	item.evidence_id = evidence_id
@@ -124,7 +164,7 @@ func _add_interactable(object_id: String, at: Vector2, observation: String, evid
 
 func _build_interactables() -> void:
 	_add_interactable("wash_face", Vector2(116, 178), "The tap runs cold. Water beads on the porcelain.")
-	_add_interactable("take_sleeping_pills", Vector2(334, 112), "The pill bottle is almost empty.")
+	_add_interactable("take_sleeping_pills", Vector2(414, 143), "The pill bottle is almost empty.")
 	_add_interactable("dress_for_work", Vector2(548, 266), "The suit hangs neatly, untouched by the dust.")
 	exit_door = _add_interactable("apartment_exit", Vector2(574, 74), "The apartment door waits in the quiet.")
 	exit_door.one_shot = false
@@ -149,7 +189,7 @@ func _on_interactable_activated(object_id: String) -> void:
 
 func _build_mirror_flash() -> void:
 	var trigger := Area2D.new()
-	trigger.position = Vector2(300, 82)
+	trigger.position = Vector2(88, 142)
 	trigger.collision_layer = 0
 	trigger.collision_mask = 1
 	var collision := CollisionShape2D.new()
@@ -225,84 +265,77 @@ func _show_status(message: String) -> void:
 	status_timer = 2.4
 
 func _draw() -> void:
-	# Cold, oblique apartment floor. 64x32 diamonds preserve the project's 2:1 tile convention.
+	# Keep the tiled floor to the foreground so it cannot read as a grid over the room.
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(22, 22, 596, 316), Color("#5C6B73"))
-	for row in range(-2, 13):
-		for col in range(-2, 15):
-			var center := Vector2(float(col * 64 + (row % 2) * 32), float(row * 32 + 30))
-			var diamond := PackedVector2Array([
-				center + Vector2(32, 0), center + Vector2(64, 16),
-				center + Vector2(32, 32), center + Vector2(0, 16)
-			])
-			var tile_color := Color("#253237") if (row + col) % 3 == 0 else Color("#5C6B73")
-			draw_colored_polygon(diamond, tile_color)
-			draw_polyline(diamond + PackedVector2Array([diamond[0]]), Color("#253237", 0.55), 1.0)
+	# A continuous rear wall gives the separate brick-window tile a believable anchor.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(18, 18), Vector2(622, 18), Vector2(622, 194), Vector2(18, 222)
+	]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(18, 18), Vector2(64, 36), Vector2(64, 216), Vector2(18, 222)
+	]), PALETTE.deep)
+	draw_line(Vector2(64, 36), Vector2(64, 216), PALETTE.mid, 2.0, false)
+	for rib in range(5):
+		var wall_x := 226.0 + float(rib) * 76.0
+		draw_line(Vector2(wall_x, 38), Vector2(wall_x, 196), PALETTE.deep, 2.0, false)
+	draw_line(Vector2(18, 222), Vector2(622, 194), PALETTE.deep, 3.0, false)
+	NoirWorldTreatment.draw_iso_floor(self, Rect2(22, 208, 596, 118), PALETTE.shadow, PALETTE.deep, Vector2(128.0, 64.0))
 	# Exterior walls and room partitions use hard stepped silhouettes.
-	draw_rect(Rect2(18, 18, 604, 10), Color("#253237"))
+	draw_rect(Rect2(18, 18, 604, 10), Color("#0B131E"))
 	draw_rect(Rect2(18, 18, 604, 3), PALETTE.shadow)
-	draw_rect(Rect2(18, 332, 604, 10), Color("#253237"))
-	draw_rect(Rect2(18, 18, 10, 324), Color("#253237"))
-	draw_rect(Rect2(612, 18, 10, 324), Color("#253237"))
-	draw_rect(Rect2(212, 34, 12, 112), Color("#253237"))
-	draw_rect(Rect2(212, 34, 180, 12), Color("#253237"))
-	draw_rect(Rect2(392, 34, 12, 112), Color("#253237"))
-	draw_rect(Rect2(30, 224, 138, 12), Color("#253237"))
-	draw_rect(Rect2(472, 170, 12, 144), Color("#253237"))
-	draw_rect(Rect2(472, 170, 110, 12), Color("#253237"))
+	draw_rect(Rect2(18, 332, 604, 10), Color("#0B131E"))
+	draw_rect(Rect2(18, 18, 10, 324), Color("#0B131E"))
+	draw_rect(Rect2(612, 18, 10, 324), Color("#0B131E"))
+	draw_rect(Rect2(212, 34, 12, 112), Color("#0B131E"))
+	draw_rect(Rect2(212, 34, 180, 12), Color("#0B131E"))
+	draw_rect(Rect2(392, 34, 12, 112), Color("#0B131E"))
+	draw_rect(Rect2(30, 224, 138, 12), Color("#0B131E"))
+	draw_rect(Rect2(472, 170, 12, 144), Color("#0B131E"))
+	draw_rect(Rect2(472, 170, 110, 12), Color("#0B131E"))
 	# Bed: raised frame, mattress, folded blanket and pillow.
-	draw_colored_polygon(PackedVector2Array([Vector2(226,54),Vector2(376,54),Vector2(392,66),Vector2(242,66)]), Color("#253237"))
-	draw_colored_polygon(PackedVector2Array([Vector2(242,66),Vector2(392,66),Vector2(392,128),Vector2(242,128)]), Color("#5C6B73"))
-	draw_rect(Rect2(252, 72, 48, 20), Color("#D8E2DC"))
-	draw_rect(Rect2(306, 94, 72, 30), Color("#9DB4C0"))
-	draw_line(Vector2(306, 94), Vector2(378, 94), Color("#253237"), 2.0)
-	# Desk and chair, with a paper stack and monitor.
-	draw_colored_polygon(PackedVector2Array([Vector2(42,150),Vector2(170,150),Vector2(186,162),Vector2(58,162)]), Color("#253237"))
-	draw_rect(Rect2(50, 162, 128, 45), Color("#5C6B73"))
-	draw_rect(Rect2(68, 166, 48, 27), Color("#253237"))
-	draw_rect(Rect2(72, 168, 40, 20), Color("#9DB4C0"))
-	draw_rect(Rect2(132, 166, 28, 4), PALETTE.light)
-	draw_rect(Rect2(132, 173, 22, 3), PALETTE.mid)
-	draw_rect(Rect2(132, 180, 24, 3), PALETTE.mid)
-	# Bathroom sink and mirror.
-	draw_rect(Rect2(78, 166, 64, 30), Color("#9DB4C0"))
-	draw_rect(Rect2(86, 171, 48, 20), Color("#253237"))
-	draw_rect(Rect2(104, 160, 8, 7), PALETTE.light)
+	draw_colored_polygon(PackedVector2Array([Vector2(232,78),Vector2(370,78),Vector2(388,91),Vector2(250,91)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(250,91),Vector2(388,91),Vector2(388,157),Vector2(250,157)]), PALETTE.shadow)
+	draw_rect(Rect2(260, 98, 46, 20), PALETTE.light)
+	draw_rect(Rect2(312, 121, 66, 29), PALETTE.mid)
+	draw_line(Vector2(312, 121), Vector2(378, 121), PALETTE.deep, 2.0, false)
+	# Separate the wash basin from the work desk so their silhouettes remain clear.
+	draw_rect(Rect2(62, 158, 54, 25), PALETTE.mid)
+	draw_rect(Rect2(69, 163, 40, 14), PALETTE.deep)
+	draw_rect(Rect2(85, 151, 8, 7), PALETTE.light)
+	draw_line(Vector2(66, 190), Vector2(111, 190), PALETTE.deep, 2.0, false)
 	# Wardrobe and hanging suit.
-	draw_rect(Rect2(492, 186, 104, 124), Color("#253237"))
-	draw_rect(Rect2(498, 192, 92, 112), Color("#5C6B73"))
-	draw_line(Vector2(544, 196), Vector2(544, 300), Color("#253237"), 2.0)
-	draw_rect(Rect2(524, 210, 16, 62), Color("#253237"))
+	draw_rect(Rect2(492, 186, 104, 124), Color("#0B131E"))
+	draw_rect(Rect2(498, 192, 92, 112), Color("#1C3144"))
+	draw_line(Vector2(544, 196), Vector2(544, 300), Color("#0B131E"), 2.0)
+	draw_rect(Rect2(524, 210, 16, 62), Color("#0B131E"))
 	draw_line(Vector2(532, 208), Vector2(548, 208), PALETTE.light, 2.0)
-	# Medicine bottle on the bedside table.
-	draw_rect(Rect2(326, 96, 16, 26), PALETTE.light)
-	draw_rect(Rect2(328, 92, 12, 5), PALETTE.mid)
-	draw_rect(Rect2(330, 105, 8, 8), Color("#5C6B73"))
+	# Medicine bottle on the bedside cabinet.
+	draw_rect(Rect2(408, 119, 14, 23), PALETTE.light)
+	draw_rect(Rect2(410, 115, 10, 5), PALETTE.mid)
+	draw_rect(Rect2(410, 128, 10, 7), PALETTE.shadow)
 	# Window: cold city light and slow rain streaks.
-	draw_rect(Rect2(270, 42, 62, 50), Color("#253237"))
-	draw_rect(Rect2(274, 46, 54, 42), Color("#5C6B73"))
-	draw_line(Vector2(301, 46), Vector2(301, 88), Color("#253237"), 2.0)
-	draw_line(Vector2(274, 67), Vector2(328, 67), Color("#253237"), 2.0)
+	draw_rect(Rect2(420, 40, 70, 58), PALETTE.deep)
+	draw_rect(Rect2(424, 44, 62, 50), PALETTE.shadow)
+	draw_line(Vector2(455, 44), Vector2(455, 94), PALETTE.deep, 2.0, false)
+	draw_line(Vector2(424, 68), Vector2(486, 68), PALETTE.deep, 2.0, false)
 	for i in range(7):
-		var rx := 278.0 + float(i * 7)
-		var ry := 48.0 + fposmod(ambient_time * (18.0 + float(i)), 35.0)
-		draw_line(Vector2(rx, ry), Vector2(rx - 2.0, ry + 5.0), Color("#9DB4C0", 0.55), 1.0)
+		var rx := 428.0 + float(i * 7)
+		var ry := 46.0 + fposmod(ambient_time * (18.0 + float(i)), 43.0)
+		draw_line(Vector2(rx, ry), Vector2(rx - 2.0, ry + 5.0), PALETTE.mid, 1.0, false)
 	# Mirror apparition is a brief visual discontinuity, never a solution marker.
-	draw_rect(Rect2(270, 98, 62, 7), PALETTE.shadow)
-	draw_rect(Rect2(274, 105, 54, 34), Color("#253237"))
-	draw_rect(Rect2(278, 109, 46, 26), Color("#5C6B73"), false, 1.0)
+	draw_rect(Rect2(56, 108, 62, 7), PALETTE.shadow)
+	draw_rect(Rect2(60, 115, 54, 34), PALETTE.deep)
+	draw_rect(Rect2(64, 119, 46, 26), PALETTE.shadow, false, 1.0)
 	if mirror_flash > 0.0:
-		var flicker := 0.65 + 0.35 * absf(sin(ambient_time * 79.0))
-		draw_rect(Rect2(294, 113, 12, 19), Color("#D8E2DC", flicker))
-		draw_rect(Rect2(291, 108, 18, 7), Color("#9DB4C0", flicker))
+		draw_rect(Rect2(80, 123, 12, 19), PALETTE.light)
+		draw_rect(Rect2(77, 118, 18, 7), PALETTE.mid)
 		for scan in range(4):
-			draw_line(Vector2(278, 112 + scan * 6), Vector2(324, 112 + scan * 6), Color("#253237", 0.7), 1.0)
+			draw_line(Vector2(64, 122 + scan * 6), Vector2(110, 122 + scan * 6), PALETTE.deep, 1.0, false)
 	# Dust motes drift only in the window light, very low contrast.
 	for mote in dust_motes:
 		var mx := mote.x + sin(ambient_time * 0.55 + mote.z) * 3.0
-		var my := 42.0 + fposmod(mote.y - 42.0 + ambient_time * (3.0 + fposmod(mote.z, 2.0)), 92.0)
-		draw_rect(Rect2(mx, my, 1, 1), Color("#D8E2DC", 0.20))
+		var my := 42.0 + fposmod(mote.y - 42.0 + ambient_time * (3.0 + fposmod(mote.z, 2.0)), 56.0)
+		draw_rect(Rect2(mx, my, 1, 1), PALETTE.light)
 	# Header and understated frame.
-	draw_rect(Rect2(22, 22, 596, 316), Color("#9DB4C0", 0.55), false, 1.0)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "C-4  /  07:10", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "ALEX MERCER  ·  APARTMENT", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)

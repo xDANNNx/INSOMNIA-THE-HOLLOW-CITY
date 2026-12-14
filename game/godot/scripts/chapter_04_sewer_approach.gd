@@ -1,7 +1,7 @@
 extends Node2D
 ## Chapter 04 — sewer approach. A compact stealth traversal, separate from the general GuardAI system.
 
-const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 var player: PlayerController
 var patrol_x := 320.0
 var patrol_direction := 1.0
@@ -18,7 +18,7 @@ func _ready() -> void:
 	GameState.set_value("CurrentChapter", 4)
 	QuestManager.start_quest("Q04_RESCUE_CROSS")
 	QuestManager.complete_objective("Q04_RESCUE_CROSS", "infiltrate_abandoned_hospital")
-	player = PlayerController.new()
+	player = PlayerIsometric.new()
 	player.position = Vector2(68, 178)
 	var capsule := CollisionShape2D.new()
 	var cap_shape := CapsuleShape2D.new()
@@ -69,19 +69,20 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,360), C.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#5C6B73"))
-	draw_rect(Rect2(32,66,576,222), Color("#253237"))
+	draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
+	draw_rect(Rect2(32,66,576,222), Color("#0B131E"))
+	NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 66, 576, 222), C.deep, C.shadow)
 	draw_rect(Rect2(32,94,576,4), C.shadow)
 	draw_rect(Rect2(32,248,576,4), C.shadow)
 	for x in range(42,610,32):
-		draw_rect(Rect2(x,112,5,132),Color("#253237"))
+		draw_rect(Rect2(x,112,5,132),Color("#0B131E"))
 	draw_rect(Rect2(72,150,488,8),C.shadow)
 	for x in [116,244,372,500]:
 		draw_rect(Rect2(x,132,28,18),C.mid)
 	draw_rect(Rect2(patrol_x-9,94,18,30),C.shadow)
 	draw_rect(Rect2(patrol_x-7,88,14,8),C.light)
-	draw_arc(Vector2(patrol_x,108),112,-0.48,0.48,18,Color("#9DB4C0",0.22),1.0)
+	draw_line(Vector2(patrol_x,108),Vector2(patrol_x-100,56),C.shadow,1.0,false)
+	draw_line(Vector2(patrol_x,108),Vector2(patrol_x+100,56),C.shadow,1.0,false)
 	draw_rect(Rect2(536,148,54,60),C.shadow)
 	draw_rect(Rect2(544,156,38,44),C.deep)
 	draw_string(ThemeDB.fallback_font,Vector2(46,52),"DRAINAGE LINE  /  KEEP LOW",HORIZONTAL_ALIGNMENT_LEFT,-1,9,C.mid)
-	draw_rect(Rect2(18,18,604,324),Color("#9DB4C0",0.55),false,1.0)

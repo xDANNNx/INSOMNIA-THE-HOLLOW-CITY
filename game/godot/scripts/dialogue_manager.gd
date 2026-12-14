@@ -4,18 +4,18 @@ extends Node
 signal dialogue_completed(dialogue_id: String)
 signal choice_resolved(choice_id: String, option_id: String)
 
-const LIGHT := Color("#D8E2DC")
-const MID := Color("#9DB4C0")
-const DEEP := Color("#253237")
+const LIGHT := Color("#94B0B7")
+const MID := Color("#4A707A")
+const DEEP := Color("#0B131E")
 const SPEAKER_COLORS := {
-	"Alex": Color("#9DB4C0"),
-	"Kai": Color("#D8E2DC"),
-	"Maya": Color("#D8E2DC"),
-	"Vance": Color("#9DB4C0"),
-	"Cross": Color("#D8E2DC"),
-	"Marcus": Color("#9DB4C0"),
-	"Henderson": Color("#9DB4C0"),
-	"Narrator": Color("#9DB4C0")
+	"Alex": Color("#4A707A"),
+	"Kai": Color("#94B0B7"),
+	"Maya": Color("#94B0B7"),
+	"Vance": Color("#4A707A"),
+	"Cross": Color("#94B0B7"),
+	"Marcus": Color("#4A707A"),
+	"Henderson": Color("#4A707A"),
+	"Narrator": Color("#4A707A")
 }
 
 var _active_dialogue: Dictionary = {}
@@ -64,8 +64,8 @@ func _build_ui() -> void:
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_panel.z_index = 100
 	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color("#253237", 0.97)
-	panel_style.border_color = Color("#5C6B73")
+	panel_style.bg_color = Color("#0B131E")
+	panel_style.border_color = Color("#1C3144")
 	panel_style.set_border_width_all(1)
 	panel_style.set_content_margin_all(12)
 	panel_style.corner_radius_top_left = 2
@@ -103,7 +103,7 @@ func _build_ui() -> void:
 	speaker_column.add_child(_speaker)
 	var rule := ColorRect.new()
 	rule.custom_minimum_size.y = 1
-	rule.color = Color("#5C6B73", 0.8)
+	rule.color = Color("#1C3144")
 	speaker_column.add_child(rule)
 	_body = RichTextLabel.new()
 	_body.fit_content = true
@@ -224,7 +224,7 @@ func _render_line() -> void:
 	_portrait_mark.text = speaker_name.substr(0, 1).to_upper() if not speaker_name.is_empty() else "?"
 	_portrait_mark.add_theme_color_override("font_color", speaker_color)
 	var portrait_style := StyleBoxFlat.new()
-	portrait_style.bg_color = Color("#253237")
+	portrait_style.bg_color = Color("#0B131E")
 	portrait_style.border_color = speaker_color
 	portrait_style.set_border_width_all(1)
 	_portrait.add_theme_stylebox_override("panel", portrait_style)

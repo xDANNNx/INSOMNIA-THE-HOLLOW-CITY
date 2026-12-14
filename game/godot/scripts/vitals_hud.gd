@@ -1,10 +1,10 @@
 extends CanvasLayer
 ## Persistent pixel-noir vitals HUD shared by every campaign scene.
 
-const LIGHT := Color("#D8E2DC")
-const MID := Color("#9DB4C0")
-const SHADOW := Color("#5C6B73")
-const LOW_HEALTH := Color("#D8E2DC")
+const LIGHT := Color("#94B0B7")
+const MID := Color("#4A707A")
+const SHADOW := Color("#1C3144")
+const LOW_HEALTH := Color("#94B0B7")
 
 var _player: PlayerController
 var _health_bar: ProgressBar
@@ -19,15 +19,28 @@ var _status_timer := 0.0
 func _ready() -> void:
 	layer = 15
 	get_tree().node_added.connect(_on_node_added)
+	if not get_tree().scene_changed.is_connected(_on_scene_changed):
+		get_tree().scene_changed.connect(_on_scene_changed)
 	call_deferred("_initialize_hud")
 
 func _initialize_hud() -> void:
 	_build_hud()
+	_update_scene_visibility(get_tree().current_scene)
 	if not LocalizationManager.locale_changed.is_connected(_on_locale_changed):
 		LocalizationManager.locale_changed.connect(_on_locale_changed)
 	var existing := get_tree().get_first_node_in_group("player")
 	if existing is PlayerController:
 		_bind_player(existing)
+
+func _on_scene_changed(scene: Node) -> void:
+	_update_scene_visibility(scene)
+
+func _update_scene_visibility(scene: Node) -> void:
+	if scene == null:
+		visible = true
+		return
+	var scene_name := scene.scene_file_path.get_file().get_basename().to_lower()
+	visible = scene_name not in ["title_menu", "intro_cinematic"]
 
 func _on_locale_changed(_locale: String) -> void:
 	# Recreate only the presentation layer; the player binding remains intact.
@@ -53,6 +66,7 @@ func _process(delta: float) -> void:
 func _on_node_added(node: Node) -> void:
 	if node is PlayerController:
 		call_deferred("_bind_player", node)
+		call_deferred("_update_scene_visibility", get_tree().current_scene)
 
 func _bind_player(candidate: PlayerController) -> void:
 	if not is_instance_valid(candidate) or candidate.is_queued_for_deletion():
@@ -100,7 +114,7 @@ func _build_hud() -> void:
 	stack.add_child(health_row)
 	var health_caption := _make_caption(LocalizationManager.get_text("health", "HEALTH"))
 	health_row.add_child(health_caption)
-	_health_bar = _make_bar(Color("#9DB4C0"))
+	_health_bar = _make_bar(Color("#4A707A"))
 	health_row.add_child(_health_bar)
 	_health_value = _make_value()
 	health_row.add_child(_health_value)
@@ -110,7 +124,7 @@ func _build_hud() -> void:
 	stack.add_child(stamina_row)
 	var stamina_caption := _make_caption(LocalizationManager.get_text("stamina", "STAMINA"))
 	stamina_row.add_child(stamina_caption)
-	_stamina_bar = _make_bar(Color("#5C6B73"))
+	_stamina_bar = _make_bar(Color("#1C3144"))
 	stamina_row.add_child(_stamina_bar)
 	_stamina_value = _make_value()
 	stamina_row.add_child(_stamina_value)
@@ -119,7 +133,7 @@ func _build_hud() -> void:
 	insomnia_row.add_theme_constant_override("separation", 7)
 	stack.add_child(insomnia_row)
 	insomnia_row.add_child(_make_caption("INSOMNIA"))
-	_insomnia_bar = _make_bar(Color("#5C6B73"))
+	_insomnia_bar = _make_bar(Color("#1C3144"))
 	insomnia_row.add_child(_insomnia_bar)
 	_insomnia_value = _make_value()
 	insomnia_row.add_child(_insomnia_value)
@@ -159,7 +173,7 @@ func _make_bar(fill_color: Color) -> ProgressBar:
 	bar.max_value = 100.0
 	bar.show_percentage = false
 	var background := StyleBoxFlat.new()
-	background.bg_color = Color("#253237")
+	background.bg_color = Color("#0B131E")
 	background.set_border_width_all(1)
 	background.border_color = SHADOW
 	var fill := StyleBoxFlat.new()
@@ -170,7 +184,7 @@ func _make_bar(fill_color: Color) -> ProgressBar:
 
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.055, 0.075, 0.08, 0.92)
+	style.bg_color = Color("#0B131E")
 	style.border_color = SHADOW
 	style.set_border_width_all(1)
 	style.set_content_margin_all(8)
@@ -184,7 +198,7 @@ func _on_health_changed(current: float, maximum: float) -> void:
 	_health_bar.value = current
 	_health_value.text = "%d" % roundi(current)
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = LOW_HEALTH if current <= maximum * 0.25 else Color("#9DB4C0")
+	fill.bg_color = LOW_HEALTH if current <= maximum * 0.25 else Color("#4A707A")
 	_health_bar.add_theme_stylebox_override("fill", fill)
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
@@ -210,5 +224,5 @@ func _update_insomnia(value: Variant) -> void:
 	_insomnia_bar.value = level
 	_insomnia_value.text = "%d" % roundi(level)
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("#9DB4C0") if level < 50.0 else Color("#5C6B73") if level < 75.0 else Color("#D8E2DC")
+	fill.bg_color = Color("#4A707A") if level < 50.0 else Color("#1C3144") if level < 75.0 else Color("#94B0B7")
 	_insomnia_bar.add_theme_stylebox_override("fill", fill)

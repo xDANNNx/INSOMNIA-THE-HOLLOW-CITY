@@ -1,10 +1,9 @@
 # المواصفات التقنية — Godot 4
 
 ## إعداد المشروع
-- Godot 4 + GDScript.
-- Godot 4.4+.
-- Windows desktop: Forward+ renderer، مع Vulkan أو Direct3D 12 حسب دعم الجهاز.
-- Fallback إلى Compatibility/OpenGL للأجهزة التي لا تدعم RenderingDevice.
+- Godot 4.8-stable + typed GDScript 2.0.
+- Windows desktop: Compatibility renderer (OpenGL) للإصدار الحالي.
+- يمكن تقييم Forward+ بعد اختبار الأجهزة ودعم RenderingDevice؛ إعداد الإصدار الحالي يطابق Compatibility renderer.
 - Mobile profile: Compatibility كبداية، ويُعاد تقييمه بعد اختبار أجهزة فعلية.
 - Direct3D 11 ليس Backend أصلياً في Godot 4؛ يمكن أن يظهر عبر ANGLE فقط إذا تم تضمينه في build خاص.
 - Canvas مرجعي 640×360 مع Stretch Mode مناسب للحفاظ على نسبة العرض.

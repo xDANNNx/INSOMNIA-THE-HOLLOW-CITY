@@ -1,7 +1,7 @@
 extends Node2D
 ## Chapter 07 — Ascending into Hell. Canonical CH07 objectives and D08 dialogue only.
 
-const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 const FLOOR_STOPS: Array[int] = [10, 20, 30, 40]
 var player: PlayerController
 var status: Label
@@ -27,7 +27,7 @@ func _ready() -> void:
 			floor_index = clampi(int(saved_progress.get("floor_index", 0)), 0, FLOOR_STOPS.size())
 			current_floor = clampi(int(saved_progress.get("current_floor", 0)), 0, 40)
 	QuestManager.start_quest("Q07_TOWER_ASCENT")
-	player = PlayerController.new()
+	player = PlayerIsometric.new()
 	player.position = Vector2(76, 278)
 	var collision := CollisionShape2D.new()
 	var shape := CapsuleShape2D.new()
@@ -161,16 +161,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), C.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
-	draw_rect(Rect2(32, 42, 576, 276), Color("#253237"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
+	draw_rect(Rect2(32, 42, 576, 276), Color("#0B131E"))
+	NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 218, 576, 100), C.shadow, C.deep)
 	if stage == 0:
 		_draw_lobby()
 	else:
 		_draw_stairs()
-	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)
 
 func _draw_lobby() -> void:
-	draw_rect(Rect2(70, 70, 500, 220), Color("#253237"))
+	draw_rect(Rect2(70, 70, 500, 220), Color("#0B131E"))
 	for x in [120, 250, 390, 520]:
 		draw_rect(Rect2(x, 82, 10, 190), C.shadow)
 	draw_rect(Rect2(450, 220, 110, 72), C.shadow)
@@ -179,7 +179,7 @@ func _draw_lobby() -> void:
 	draw_circle(player.global_position, 4.0, C.light)
 
 func _draw_stairs() -> void:
-	draw_rect(Rect2(62, 58, 516, 242), Color("#253237"))
+	draw_rect(Rect2(62, 58, 516, 242), Color("#0B131E"))
 	for i in range(5):
 		var y := 82 + i * 42
 		draw_rect(Rect2(100, y, 420, 8), C.shadow)

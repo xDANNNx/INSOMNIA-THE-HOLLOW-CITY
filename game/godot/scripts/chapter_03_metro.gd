@@ -1,7 +1,7 @@
 extends Node2D
 ## Chapter 03 — abandoned freight metro tunnel after the pursuit.
 
-const PALETTE := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const PALETTE := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 var player: PlayerController
 var exit_position := Vector2(560, 180)
 var status_label: Label
@@ -13,7 +13,7 @@ func _ready() -> void:
 	NoirWorldTreatment.install(self)
 	GameState.set_value("CurrentChapter", 3)
 	_build_world()
-	player = PlayerController.new()
+	player = PlayerIsometric.new()
 	player.position = Vector2(76, 278)
 	var collision := CollisionShape2D.new()
 	var shape := CapsuleShape2D.new()
@@ -66,12 +66,13 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
-	draw_rect(Rect2(30, 84, 580, 190), Color("#253237"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
+	NoirWorldTreatment.draw_iso_floor(self, Rect2(30, 274, 580, 68), PALETTE.shadow, PALETTE.deep)
+	draw_rect(Rect2(30, 84, 580, 190), Color("#0B131E"))
 	draw_rect(Rect2(30, 104, 580, 5), PALETTE.shadow)
 	draw_rect(Rect2(30, 248, 580, 5), PALETTE.shadow)
 	for x in range(40, 610, 32):
-		draw_rect(Rect2(x, 112, 5, 128), Color("#253237"))
+		draw_rect(Rect2(x, 112, 5, 128), Color("#0B131E"))
 	draw_rect(Rect2(42, 166, 556, 4), PALETTE.mid)
 	draw_rect(Rect2(42, 222, 556, 4), PALETTE.mid)
 	for x in [96, 256, 416, 576]:

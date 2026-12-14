@@ -416,17 +416,28 @@ func _has_line_of_sight(point: Vector2) -> bool:
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 func _draw() -> void:
-	var cone_color := Color("#9DB4C0", 0.13) if state == State.CHASE else Color("#9DB4C0", 0.07) if state == State.PATROL else Color("#9DB4C0", 0.10)
 	var direction := 1.0 if facing >= 0.0 else -1.0
-	var points := PackedVector2Array([Vector2.ZERO])
-	for step in range(13):
-		var angle := lerpf(-view_half_angle, view_half_angle, float(step) / 12.0)
-		points.append(Vector2(cos(angle) * view_distance * direction, sin(angle) * view_distance))
-	draw_colored_polygon(points, cone_color)
-	draw_rect(Rect2(-6, -4, 12, 9), Color("#253237"))
-	draw_rect(Rect2(-5, -17, 10, 13), Color("#9DB4C0"))
-	draw_rect(Rect2(-3, -23, 6, 6), Color("#D8E2DC"))
-	var indicator := Color("#9DB4C0") if state == State.CHASE or state == State.SEARCH else Color("#9DB4C0") if state == State.INVESTIGATE else Color("#9DB4C0")
+	var edge_color := Color("#94B0B7") if state == State.CHASE else Color("#4A707A")
+	var left_edge := Vector2(cos(-view_half_angle) * view_distance * direction, sin(-view_half_angle) * view_distance)
+	var right_edge := Vector2(cos(view_half_angle) * view_distance * direction, sin(view_half_angle) * view_distance)
+	# Thin sight lines communicate detection range without washing out the floor.
+	draw_line(Vector2(0, -22), left_edge + Vector2(0, -22), edge_color, 1.0, false)
+	draw_line(Vector2(0, -22), right_edge + Vector2(0, -22), edge_color, 1.0, false)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-8, -19), Vector2(-5, -23), Vector2(4, -23), Vector2(8, -18),
+		Vector2(7, -4), Vector2(-7, -4)
+	]), Color("#0B131E"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-5, -19), Vector2(-3, -21), Vector2(1, -20),
+		Vector2(2, -5), Vector2(-5, -5)
+	]), Color("#1C3144"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-3, -18), Vector2(0, -20), Vector2(4, -18),
+		Vector2(2, -13), Vector2(-2, -13)
+	]), Color("#94B0B7"))
+	draw_rect(Rect2(-4, -30, 8, 7), Color("#4A707A"))
+	draw_rect(Rect2(-5, -32, 9, 3), Color("#0B131E"))
+	var indicator := Color("#94B0B7") if state == State.CHASE else Color("#4A707A") if state in [State.SEARCH, State.INVESTIGATE] else Color("#1C3144")
 	draw_circle(Vector2(0, -29), 2.5, indicator)
 
 func _get_player_light_exposure() -> float:

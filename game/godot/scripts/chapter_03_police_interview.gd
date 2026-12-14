@@ -1,7 +1,7 @@
 extends Node2D
 ## Chapter 03 — canonical Vance interrogation and the single-subject camera reveal.
 
-const PALETTE := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const PALETTE := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 var player: PlayerController
 var interview_position := Vector2(260, 204)
 var monitor_position := Vector2(530, 126)
@@ -16,7 +16,7 @@ func _ready() -> void:
 	NoirWorldTreatment.install(self)
 	GameState.set_value("CurrentChapter", 3)
 	QuestManager.start_quest("Q03_VANCE_INTERROGATION")
-	player = PlayerController.new()
+	player = PlayerIsometric.new()
 	player.position = Vector2(90, 286)
 	var collision := CollisionShape2D.new()
 	var shape := CapsuleShape2D.new()
@@ -91,20 +91,20 @@ func _review_footage() -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
-	draw_rect(Rect2(42, 56, 250, 250), Color("#253237"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
+	NoirWorldTreatment.draw_iso_floor(self, Rect2(18, 244, 604, 98), PALETTE.shadow, PALETTE.deep)
+	draw_rect(Rect2(42, 56, 250, 250), Color("#0B131E"))
 	draw_rect(Rect2(52, 66, 230, 230), PALETTE.shadow)
-	draw_rect(Rect2(312, 56, 276, 180), Color("#253237"))
+	draw_rect(Rect2(312, 56, 276, 180), Color("#0B131E"))
 	draw_rect(Rect2(322, 66, 256, 160), PALETTE.deep)
-	draw_rect(Rect2(338, 82, 224, 126), Color("#5C6B73"))
-	draw_rect(Rect2(344, 88, 212, 114), Color("#253237"))
-	draw_rect(Rect2(428, 104, 44, 82), Color("#9DB4C0", 0.22))
+	draw_rect(Rect2(338, 82, 224, 126), Color("#1C3144"))
+	draw_rect(Rect2(344, 88, 212, 114), Color("#0B131E"))
+	draw_rect(Rect2(428, 104, 44, 82), PALETTE.mid)
 	draw_rect(Rect2(444, 116, 12, 58), PALETTE.light)
 	draw_rect(Rect2(446, 108, 8, 8), PALETTE.light)
 	draw_rect(Rect2(338, 244, 224, 18), PALETTE.shadow)
 	draw_string(ThemeDB.fallback_font, Vector2(54, 48), "DETECTIVE VANCE", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(330, 52), "CAMERA  /  LAB CORRIDOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
 	if footage_reviewed:
-		draw_rect(Rect2(340, 84, 220, 122), Color("#9DB4C0", 0.12), false, 2.0)
+		draw_rect(Rect2(340, 84, 220, 122), PALETTE.light, false, 1.0)
 		draw_string(ThemeDB.fallback_font, Vector2(360, 194), "SUBJECT COUNT: 01", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.light)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)

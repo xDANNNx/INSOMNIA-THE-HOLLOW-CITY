@@ -1,11 +1,11 @@
 extends Control
 ## Runtime settings menu. Each control writes through SettingsManager.
 
-const BG := Color("#253237")
-const PANEL := Color("#253237")
-const EDGE := Color("#5C6B73")
-const TEXT := Color("#D8E2DC")
-const MUTED := Color("#9DB4C0")
+const BG := Color("#0B131E")
+const PANEL := Color("#0B131E")
+const EDGE := Color("#1C3144")
+const TEXT := Color("#94B0B7")
+const MUTED := Color("#4A707A")
 const CATEGORIES := ["Options", "Language", "Gameplay", "Display", "Graphics", "Audio", "Mouse & Keyboard", "Controller"]
 const LANGUAGE_IDS := ["en", "zh_CN", "es", "fr", "de", "ru", "ja", "ko", "ar"]
 const VOICE_LANGUAGE_IDS := ["en", "ar"]
@@ -28,7 +28,7 @@ func _build_ui() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
 	var shade := ColorRect.new()
-	shade.color = Color(0.025, 0.04, 0.045, 0.94)
+	shade.color = Color("#0B131E")
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 

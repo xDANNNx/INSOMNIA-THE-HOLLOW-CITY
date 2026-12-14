@@ -1,12 +1,12 @@
 extends Control
 ## Non-canonical front-end shell. Story begins only after New Game.
 
-const BG := Color("#253237")
-const PANEL := Color("#253237")
-const EDGE := Color("#5C6B73")
-const LIGHT := Color("#D8E2DC")
-const MID := Color("#9DB4C0")
-const SHADOW := Color("#5C6B73")
+const BG := Color("#0B131E")
+const PANEL := Color("#0B131E")
+const EDGE := Color("#1C3144")
+const LIGHT := Color("#94B0B7")
+const MID := Color("#4A707A")
+const SHADOW := Color("#1C3144")
 
 var new_game_button: Button
 var continue_button: Button
@@ -121,15 +121,15 @@ func _make_button(caption: String) -> Button:
 	button.add_theme_color_override("font_hover_color", LIGHT)
 	button.add_theme_color_override("font_pressed_color", MID)
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color("#253237")
+	normal.bg_color = Color("#0B131E")
 	normal.border_color = EDGE
 	normal.set_border_width_all(1)
 	button.add_theme_stylebox_override("normal", normal)
 	var hover := normal.duplicate()
-	hover.bg_color = Color("#5C6B73")
+	hover.bg_color = Color("#1C3144")
 	button.add_theme_stylebox_override("hover", hover)
 	var pressed := normal.duplicate()
-	pressed.bg_color = Color("#253237")
+	pressed.bg_color = Color("#0B131E")
 	button.add_theme_stylebox_override("pressed", pressed)
 	return button
 

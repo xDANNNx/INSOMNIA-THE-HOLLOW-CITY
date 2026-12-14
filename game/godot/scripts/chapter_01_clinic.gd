@@ -2,10 +2,10 @@ extends Node2D
 ## Chapter 01 — Cross Clinic exterior. Uses the canonical D01_MAYA_CLINIC dialogue.
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 var player: PlayerController
 var maya_interaction: Interactable
@@ -60,7 +60,7 @@ func _add_wall(rect: Rect2) -> void:
 	add_child(body)
 
 func _build_player() -> void:
-	player = PlayerController.new()
+	player = PlayerIsometric.new()
 	player.position = Vector2(90, 274)
 	var collision := CollisionShape2D.new()
 	var shape := CapsuleShape2D.new()
@@ -78,7 +78,7 @@ func _build_player() -> void:
 	player.add_child(camera)
 
 func _build_maya() -> void:
-	maya_interaction = Interactable.new()
+	maya_interaction = InteractableObject.new()
 	maya_interaction.interactable_id = "talk_to_maya"
 	maya_interaction.observation = "Maya is waiting outside the shuttered clinic."
 	maya_interaction.evidence_id = ""
@@ -111,7 +111,7 @@ func _on_dialogue_completed(dialogue_id: String) -> void:
 func _build_apartment_return() -> void:
 	if clinic_door != null:
 		return
-	clinic_door = Interactable.new()
+	clinic_door = InteractableObject.new()
 	clinic_door.interactable_id = "return_to_apartment"
 	clinic_door.observation = "Return to the apartment building."
 	clinic_door.evidence_id = ""
@@ -144,32 +144,31 @@ func _show_status(message: String) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
 	# Clinic frontage, shuttered windows and old sign.
-	draw_rect(Rect2(24, 24, 164, 112), Color("#253237"))
-	draw_rect(Rect2(34, 34, 144, 92), Color("#5C6B73"))
-	draw_rect(Rect2(44, 46, 124, 64), Color("#253237"))
+	draw_rect(Rect2(24, 24, 164, 112), Color("#0B131E"))
+	draw_rect(Rect2(34, 34, 144, 92), Color("#1C3144"))
+	draw_rect(Rect2(44, 46, 124, 64), Color("#0B131E"))
 	for y in range(50, 110, 8):
-		draw_line(Vector2(46, y), Vector2(166, y), Color("#5C6B73"), 2.0)
+		draw_line(Vector2(46, y), Vector2(166, y), Color("#1C3144"), 2.0)
 	draw_rect(Rect2(58, 30, 94, 7), PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(72, 27), "CROSS CLINIC", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PALETTE.light)
 	# Adjacent closed storefront.
-	draw_rect(Rect2(452, 24, 164, 112), Color("#253237"))
-	draw_rect(Rect2(462, 34, 144, 92), Color("#5C6B73"))
-	draw_rect(Rect2(474, 46, 120, 66), Color("#253237"))
+	draw_rect(Rect2(452, 24, 164, 112), Color("#0B131E"))
+	draw_rect(Rect2(462, 34, 144, 92), Color("#1C3144"))
+	draw_rect(Rect2(474, 46, 120, 66), Color("#0B131E"))
 	for y in range(50, 110, 9):
-		draw_line(Vector2(476, y), Vector2(592, y), Color("#5C6B73"), 2.0)
+		draw_line(Vector2(476, y), Vector2(592, y), Color("#1C3144"), 2.0)
 	# Pavement, curb, scattered rain.
-	draw_rect(Rect2(18, 148, 604, 194), Color("#253237"))
+	draw_rect(Rect2(18, 148, 604, 194), Color("#0B131E"))
 	draw_rect(Rect2(18, 148, 604, 8), PALETTE.shadow)
-	for x in range(24, 620, 64):
-		draw_line(Vector2(x, 158), Vector2(x + 30, 340), Color("#5C6B73"), 1.0)
-	for i in range(30):
+	NoirWorldTreatment.draw_iso_floor(self, Rect2(18, 158, 604, 184), PALETTE.deep, PALETTE.shadow)
+	for i in range(16):
 		var x := float((i * 67 + 11) % 610 + 18)
 		var y := fposmod(float((i * 43) % 350) + ambient_time * (30.0 + float(i % 5) * 5.0), 350.0)
-		draw_line(Vector2(x, y), Vector2(x - 2, y + 5), Color("#9DB4C0", 0.2), 1.0)
+		draw_line(Vector2(x, y), Vector2(x - 2, y + 5), PALETTE.mid, 1.0, false)
 	# Maya's readable silhouette and shoulder bag.
-	draw_rect(Rect2(354, 214, 14, 10), Color("#253237"))
+	draw_rect(Rect2(354, 214, 14, 10), Color("#0B131E"))
 	draw_rect(Rect2(356, 194, 10, 21), PALETTE.deep)
 	draw_rect(Rect2(354, 180, 14, 16), PALETTE.shadow)
 	draw_rect(Rect2(356, 174, 10, 8), PALETTE.deep)
@@ -177,7 +176,6 @@ func _draw() -> void:
 	# Street light and reflected pool.
 	draw_rect(Rect2(252, 58, 4, 116), PALETTE.deep)
 	draw_rect(Rect2(244, 54, 20, 5), PALETTE.light)
-	draw_colored_polygon(PackedVector2Array([Vector2(220,170),Vector2(278,170),Vector2(314,244),Vector2(190,244)]), Color("#9DB4C0", 0.055 + absf(sin(ambient_time * 1.4)) * 0.025))
+	draw_rect(Rect2(246, 54, 20, 5), PALETTE.light)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 176), "CROSS CLINIC  /  CLOSED", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 190), "NEW-VERON  ·  08:16", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)

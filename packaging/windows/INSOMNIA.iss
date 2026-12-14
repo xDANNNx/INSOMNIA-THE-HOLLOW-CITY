@@ -1,5 +1,5 @@
 #define MyAppName "INSOMNIA: THE HOLLOW CITY"
-#define MyAppVersion "0.1.0"
+#define MyAppVersion "0.1.1"
 #define MyAppPublisher "INSOMNIA Project"
 #define MyAppExeName "INSOMNIA.exe"
 

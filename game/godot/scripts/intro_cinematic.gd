@@ -1,11 +1,11 @@
 extends Control
 ## Wordless opening cinematic. All imagery is procedural and uses the game's four-colour palette.
 
-const C_LIGHT := Color("#D8E2DC")
-const C_MID := Color("#9DB4C0")
-const C_SHADOW := Color("#5C6B73")
-const C_DEEP := Color("#253237")
-const C_BLACK := Color("#253237")
+const C_LIGHT := Color("#94B0B7")
+const C_MID := Color("#4A707A")
+const C_SHADOW := Color("#1C3144")
+const C_DEEP := Color("#0B131E")
+const C_BLACK := Color("#0B131E")
 const SHOT_LENGTHS := [8.0, 10.0, 10.0, 12.0, 12.0, 12.0, 12.0, 14.0]
 const TOTAL_LENGTH := 90.0
 
@@ -266,7 +266,7 @@ func _draw_surveillance(p: float) -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(320, 298), "THE CAMERA NEVER SAW KAI", HORIZONTAL_ALIGNMENT_CENTER, 360, 9, C_MID)
 
 func _draw_mirror(p: float) -> void:
-	draw_rect(Rect2(0, 0, 640, 360), Color("#253237"))
+	draw_rect(Rect2(0, 0, 640, 360), Color("#0B131E"))
 	draw_rect(Rect2(202, 30, 236, 300), C_BLACK)
 	draw_rect(Rect2(211, 39, 218, 282), C_SHADOW)
 	draw_rect(Rect2(220, 48, 200, 264), C_DEEP)
