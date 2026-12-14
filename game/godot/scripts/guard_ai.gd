@@ -50,6 +50,9 @@ var _noise_memory_timer := 0.0
 var _investigation_radius := 36.0
 var _search_center := Vector2.ZERO
 var _search_evidence := 0.5
+var _guard_report_cooldown := 0.0
+var _guard_report_priority := 0.0
+var _guard_report_memory := 0.0
 
 func _ready() -> void:
 	add_to_group("guards")
@@ -99,11 +102,16 @@ func hear_noise(source_position: Vector2, radius: float, stimulus_kind: String =
 	search_time = 4.5
 	if state != State.CHASE or not _can_see_player():
 		_set_state(State.INVESTIGATE)
+	_broadcast_guard_report(source_position, priority, "noise")
 
 func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
 	_noise_retarget_cooldown = maxf(0.0, _noise_retarget_cooldown - delta)
+	_guard_report_cooldown = maxf(0.0, _guard_report_cooldown - delta)
+	_guard_report_memory = maxf(0.0, _guard_report_memory - delta)
+	if _guard_report_memory <= 0.0:
+		_guard_report_priority = maxf(0.0, _guard_report_priority - delta * 0.18)
 	_noise_memory_timer = maxf(0.0, _noise_memory_timer - delta)
 	if _noise_memory_timer <= 0.0:
 		_noise_priority = maxf(0.0, _noise_priority - delta * 0.22)
@@ -286,18 +294,50 @@ func _update_vision(delta: float) -> void:
 		_set_state(State.CHASE)
 		suspicion = 72.0
 		alert_triggered.emit(alert_count)
+		_broadcast_guard_report(_last_known_player_position, 1.0, "visual_contact")
 	suspicion_changed.emit(suspicion)
 
 func respond_to_security_alert(source_position: Vector2) -> void:
-	if state == State.CHASE:
+	if state == State.CHASE and _can_see_player():
 		return
-	if state == State.SEARCH and global_position.distance_to(target_position) < 18.0:
+	_receive_guard_report(source_position, 0.92, "security_camera")
+	_broadcast_guard_report(source_position, 0.92, "security_camera")
+
+func _broadcast_guard_report(source_position: Vector2, confidence: float, report_kind: String) -> void:
+	if _guard_report_cooldown > 0.0:
 		return
-	_last_known_player_position = source_position
+	_guard_report_cooldown = 1.8
+	for candidate in get_tree().get_nodes_in_group("guards"):
+		if candidate == self or not is_instance_valid(candidate) or not candidate is GuardAI:
+			continue
+		var distance := global_position.distance_to(candidate.global_position)
+		if distance > 280.0:
+			continue
+		var distance_confidence := clampf(1.0 - distance / 420.0, 0.35, 1.0)
+		candidate._receive_guard_report(source_position, confidence * distance_confidence, report_kind)
+
+func _receive_guard_report(source_position: Vector2, confidence: float, report_kind: String) -> void:
+	var report_confidence := clampf(confidence, 0.0, 1.0)
+	# Never pull a guard away from a currently visible, direct pursuit.
+	if state == State.CHASE and _can_see_player():
+		return
+	# A weaker radio/voice report cannot replace stronger evidence already being checked.
+	if state == State.INVESTIGATE or state == State.SEARCH:
+		if report_confidence < _guard_report_priority * 0.85:
+			return
+	if report_confidence < 0.18:
+		return
+	_guard_report_priority = report_confidence
+	_guard_report_memory = 3.5
+	_investigation_position = source_position
+	_investigation_radius = lerpf(28.0, 150.0, report_confidence)
 	target_position = source_position
+	search_time = lerpf(3.5, 6.5, report_confidence)
 	_lost_sight_timer = 0.0
-	suspicion = maxf(suspicion, 72.0)
-	search_time = 5.5
+	if report_kind == "visual_contact":
+		suspicion = maxf(suspicion, 58.0)
+	else:
+		suspicion = maxf(suspicion, 34.0)
 	_set_state(State.INVESTIGATE)
 
 func _set_state(next_state: State) -> void:
