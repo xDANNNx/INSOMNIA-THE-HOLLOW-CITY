@@ -6,6 +6,7 @@ const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color(
 var player: PlayerController
 var prompt: Label
 var status: Label
+const KIT := Vector2(286,246)
 var map_position := Vector2(500, 178)
 var started := false
 
@@ -54,11 +55,16 @@ func _label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
 	return l
 
 func _process(_delta: float) -> void:
+	player.position = player.position.clamp(Vector2(16,134),Vector2(624,318))
 	var near_map := player.global_position.distance_to(map_position) <= 30.0
 	if near_map and not started:
 		prompt.text = "E / A  —  CHECK MAYA'S HOSPITAL FILE"
 	else:
 		prompt.text = ""
+	if not GameState.puzzle_flags.has("safehouse_kit") and player.position.distance_to(KIT) < 40:
+		if Input.is_action_just_pressed("interact") and player.health < player.MAX_HEALTH and not player.is_defeated:
+			player.restore_health(35)
+			GameState.puzzle_flags["safehouse_kit"] = true
 	if near_map and Input.is_action_just_pressed("interact") and not started:
 		started = true
 		QuestManager.complete_objective("Q04_MAYA_SAFEHOUSE", "reach_maya_safehouse")
@@ -70,6 +76,18 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	Art.room(self,7,121)
+	var used := GameState.puzzle_flags.has("safehouse_kit")
+	draw_set_transform(KIT,0,Vector2.ONE)
+	draw_colored_polygon(PackedVector2Array([Vector2(-17,-14),Vector2(3,-24),Vector2(17,-17),Vector2(-3,-7)]),Art.D if used else Art.M)
+	draw_colored_polygon(PackedVector2Array([Vector2(-17,-14),Vector2(-3,-7),Vector2(-3,6),Vector2(-17,-1)]),Art.S)
+	draw_colored_polygon(PackedVector2Array([Vector2(-3,-7),Vector2(17,-17),Vector2(17,-4),Vector2(-3,6)]),Art.D)
+	if not used:
+		draw_rect(Rect2(-2,-20,4,10),Art.L)
+		draw_rect(Rect2(-7,-17,14,4),Art.L)
+		if player.position.distance_to(KIT)<40:
+			draw_set_transform(Vector2.ZERO)
+			Art.sign_at(self,KIT+Vector2(0,-31),"E   +35 HP" if player.health < player.MAX_HEALTH else "FULL HP")
+	draw_set_transform(Vector2.ZERO)
 	Art.prop(self,"chair",160,230,90)
 	Art.prop(self,"desk",490,188,143)
 	Art.person(self,Vector2(411,195),"Maya")

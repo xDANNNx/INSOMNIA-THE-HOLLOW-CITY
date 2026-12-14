@@ -12,6 +12,8 @@ const PALETTE := {
 
 var player: PlayerController
 var interactables: Array[Interactable] = []
+var medicine: Interactable
+var running_tap := 0.0
 var mirror_flash := 0.0
 var status_text := ""
 var status_timer := 0.0
@@ -39,6 +41,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	ambient_time += delta
+	running_tap = maxf(0,running_tap-delta)
 	mirror_flash = maxf(0.0, mirror_flash - delta)
 	status_timer = maxf(0.0, status_timer - delta)
 	if status_label:
@@ -143,7 +146,7 @@ func _add_interactable(object_id: String, at: Vector2, observation: String, evid
 
 func _build_interactables() -> void:
 	_add_interactable("wash_face", Vector2(89, 184), "The tap runs cold. Water beads on the porcelain.")
-	_add_interactable("take_sleeping_pills", Vector2(411, 173), "The pill bottle is almost empty.")
+	medicine = _add_interactable("take_sleeping_pills", Vector2(411, 173), "The pill bottle is almost empty.")
 	_add_interactable("dress_for_work", Vector2(539, 282), "The suit hangs neatly, untouched by the dust.")
 	exit_door = _add_interactable("apartment_exit", Vector2(565, 155), "The apartment door waits in the quiet.")
 	exit_door.one_shot = false
@@ -155,6 +158,7 @@ func _on_interactable_activated(object_id: String) -> void:
 			break
 	match object_id:
 		"wash_face":
+			running_tap = 3.0
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "wash_face")
 		"take_sleeping_pills":
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "take_sleeping_pills")
@@ -263,9 +267,15 @@ func _draw() -> void:
 	draw_rect(Rect2(48,136,80,11),PALETTE.light)
 	draw_rect(Rect2(57,137,62,6),PALETTE.shadow)
 	draw_rect(Rect2(87,130,4,10),PALETTE.mid)
-	draw_rect(Rect2(405,113,11,17),PALETTE.light)
-	draw_rect(Rect2(406,108,9,5),PALETTE.deep)
-	draw_rect(Rect2(406,119,9,5),PALETTE.shadow)
+	if running_tap>0:
+		draw_rect(Rect2(90,132,2,11),Art.L)
+		for i in 6:
+			var u := fmod(ambient_time*4+i*0.23,1.0)
+			draw_rect(Rect2(91+(i-3)*u*6,142-5*sin(u*PI),2,1),Art.L)
+	if medicine and not medicine.completed:
+		draw_rect(Rect2(405,113,11,17),PALETTE.light)
+		draw_rect(Rect2(406,108,9,5),PALETTE.deep)
+		draw_rect(Rect2(406,119,9,5),PALETTE.shadow)
 	# A double-door armoire. Local x runs down the face at 2:1.
 	draw_colored_polygon(PackedVector2Array([Vector2(485,145),Vector2(521,127),Vector2(589,161),Vector2(553,179)]),Art.M)
 	draw_colored_polygon(PackedVector2Array([Vector2(553,179),Vector2(589,161),Vector2(589,250),Vector2(553,268)]),Art.D)

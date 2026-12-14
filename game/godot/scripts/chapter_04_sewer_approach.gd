@@ -11,6 +11,8 @@ var status: Label
 var prompt: Label
 var exit_position := Vector2(566, 178)
 var route_complete := false
+const VALVE := Vector2(164,181)
+var steam := 0.0
 var elapsed := 0.0
 
 func _ready() -> void:
@@ -51,11 +53,17 @@ func _label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
 
 func _process(delta: float) -> void:
 	elapsed += delta
+	player.position = player.position.clamp(Vector2(18,121),Vector2(619,198))
+	steam = maxf(0,steam-delta)
+	if player.position.distance_to(VALVE)<36 and Input.is_action_just_pressed("interact"):
+		steam = 8.0
 	patrol_x += patrol_direction * 44.0 * delta
 	if patrol_x > 490.0: patrol_direction = -1.0
 	if patrol_x < 230.0: patrol_direction = 1.0
 	var guard_at := Vector2(patrol_x, 112)
-	var visible := absf(player.global_position.y - guard_at.y) < (44.0 if player.is_crouching else 82.0) and absf(player.global_position.x - guard_at.x) < 112.0 and player.global_position.x > patrol_x - 8.0
+	var visible := absf(player.global_position.y - guard_at.y) < (44.0 if player.is_crouching else 82.0) and absf(player.global_position.x - guard_at.x) < 112.0 and (player.global_position.x-patrol_x)*patrol_direction > -8.0
+	if steam > 0 and player.position.x >= 211 and player.position.x <= 502:
+		visible = false
 	if visible:
 		alert = minf(100.0, alert + delta * (9.0 if player.is_crouching else 25.0))
 	else:
@@ -78,6 +86,22 @@ func _draw() -> void:
 		draw_rect(Rect2(0,y,640,3),Art.M)
 	for x in [116,244,372,500]:
 		Art.prop(self,"boxes",x,153,51)
-	Art.person(self,Vector2(patrol_x,112),"Guard")
+	draw_rect(Rect2(0,177,164,5),Art.D)
+	draw_rect(Rect2(0,178,164,1),Art.M)
+	draw_circle(VALVE,10,Art.D)
+	draw_arc(VALVE,9,0,TAU,16,Art.L,2)
+	for i in 4:
+		draw_line(VALVE,VALVE+Vector2.from_angle(i*PI/2+minf(steam,1.0)*PI)*9,Art.M,2)
+	if player.position.distance_to(VALVE)<36:
+		Art.sign_at(self,VALVE-Vector2(0,19),"E   /   STEAM")
+	Art.person(self,Vector2(patrol_x,112),"Guard",patrol_direction<0)
+	if steam > 0:
+		for x in range(211,503,32):
+			for j in 5:
+				var rise := int(elapsed*48+j*13+x)%61
+				var center := Vector2(x+int(sin(elapsed*3+j)*5),154-rise)
+				draw_circle(center,3+rise/6,Art.M)
+				draw_line(center-Vector2(3,2),center+Vector2(2,-4),Art.L)
+		Art.sign_at(self,Vector2(333,88),"STEAM   %ds" % ceili(steam))
 	Art.prop(self,"stairs",566,181,84)
 	Art.sign_at(self,Vector2(566,99),"EXIT")
