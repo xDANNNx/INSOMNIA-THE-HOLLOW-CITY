@@ -97,9 +97,29 @@ func _on_basement_dialogue_completed(dialogue_id: String) -> void:
 	QuestManager.complete_objective("Q02_BASEMENT_INTRO", "listen_to_kai")
 	QuestManager.complete_objective("Q02_BASEMENT_INTRO", "meet_marcus")
 	GameState.set_value("Chapter02Complete", true)
+	_build_chapter03_departure()
 	status_label.text = "CHAPTER 02 COMPLETE  ·  THE SEVEN RULES"
 	status_label.visible = true
 	message_timer = 6.0
+
+
+func _build_chapter03_departure() -> void:
+	if departure_interaction != null:
+		departure_interaction.queue_free()
+	departure_interaction = Interactable.new()
+	departure_interaction.interactable_id = "begin_project_ash"
+	departure_interaction.observation = "The next shift begins at OmniCorp. The city outside is already changing."
+	departure_interaction.one_shot = false
+	departure_interaction.position = Vector2(560, 270)
+	var collision := CollisionShape2D.new()
+	var shape := CircleShape2D.new()
+	shape.radius = 30.0
+	collision.shape = shape
+	departure_interaction.add_child(collision)
+	departure_interaction.activated.connect(func(_id: String):
+		get_tree().change_scene_to_file("res://scenes/chapter_03_office.tscn")
+	)
+	add_child(departure_interaction)
 
 func _build_player() -> void:
 	player = PlayerController.new()
