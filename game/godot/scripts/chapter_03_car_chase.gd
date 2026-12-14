@@ -12,6 +12,7 @@ var touch_left: Button
 var touch_right: Button
 var touch_brake: Button
 var steer_touch := 0.0
+var braking := false
 var braking_touch := false
 var obstacles := [Rect2(238, 226, 58, 28), Rect2(360, 148, 54, 30), Rect2(250, 72, 62, 26)]
 var police_positions := [Vector2(282, 338), Vector2(360, 354)]
@@ -66,7 +67,7 @@ func _process(delta: float) -> void:
 	var input_x := Input.get_axis("move_left", "move_right")
 	if absf(steer_touch) > 0.1:
 		input_x = steer_touch
-	var braking := Input.is_action_pressed("crouch") or braking_touch
+	braking = Input.is_action_pressed("crouch") or braking_touch
 	var speed := 116.0 if braking else car_speed
 	car_position.x = clampf(car_position.x + input_x * 210.0 * delta, 202.0, 438.0)
 	car_position.y = maxf(38.0, car_position.y - speed * delta)
@@ -110,6 +111,12 @@ func _draw_car(at: Vector2, body_color: Color, police: bool) -> void:
 	draw_rect(Rect2(at.x - 10, at.y - 17, 20, 34), body_color)
 	draw_rect(Rect2(at.x - 8, at.y - 11, 16, 10), PALETTE.deep)
 	draw_rect(Rect2(at.x - 8, at.y + 5, 16, 7), PALETTE.shadow)
+	for side in [-1,1]:
+		var lamp := at + Vector2(side*8,-20)
+		draw_rect(Rect2(lamp.x-2,lamp.y,5,2),PALETTE.light)
+		draw_rect(Rect2(lamp.x-2,at.y+17,5,2),PALETTE.light if braking and not police else PALETTE.mid)
 	if police:
+		draw_rect(Rect2(at.x-8,at.y-1,16,3),PALETTE.deep)
+		draw_rect(Rect2(at.x-8+9*(int(elapsed*6)%2),at.y-1,7,3),PALETTE.light)
 		draw_rect(Rect2(at.x - 8, at.y - 19, 7, 3), Color("#4A707A"))
 		draw_rect(Rect2(at.x + 1, at.y - 19, 7, 3), PALETTE.mid)

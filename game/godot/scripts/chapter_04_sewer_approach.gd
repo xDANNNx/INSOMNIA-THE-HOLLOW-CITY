@@ -28,6 +28,7 @@ func _ready() -> void:
 	capsule.shape = cap_shape
 	player.add_child(capsule)
 	add_child(player)
+	add_child(preload("res://scripts/city_echoes.gd").new())
 	var camera := Camera2D.new()
 	camera.limit_left = 0
 	camera.limit_top = 0

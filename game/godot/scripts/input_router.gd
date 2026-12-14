@@ -10,7 +10,7 @@ const ACTIONS := {
 	"pause": [KEY_ESCAPE],
 	"sprint": [KEY_SHIFT],
 	"crouch": [KEY_CTRL],
-	"case_file": [KEY_I],
+	"case_file": [KEY_I], "listen": [KEY_Q],
 	"flashlight": [KEY_F],
 	"attack": [KEY_J],
 	"block": [KEY_K],
@@ -58,6 +58,7 @@ func _add_gamepad_defaults() -> void:
 	interact_event.button_index = JOY_BUTTON_A
 	if not InputMap.action_has_event("interact", interact_event):
 		InputMap.action_add_event("interact", interact_event)
+	_add_joy_button("listen", JOY_BUTTON_RIGHT_SHOULDER)
 	_add_joy_button("attack", JOY_BUTTON_X)
 	_add_joy_button("block", JOY_BUTTON_Y)
 	_add_joy_button("dodge", JOY_BUTTON_B)

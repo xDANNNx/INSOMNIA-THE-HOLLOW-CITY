@@ -47,6 +47,7 @@ func _ready() -> void:
 	collision.shape = shape
 	player.add_child(collision)
 	add_child(player)
+	add_child(preload("res://scripts/city_echoes.gd").new())
 	var camera := Camera2D.new()
 	camera.limit_left = 0
 	camera.limit_top = 0

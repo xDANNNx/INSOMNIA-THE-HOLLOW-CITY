@@ -183,6 +183,13 @@ func refresh() -> void:
 			var description := str(record.get("description", ""))
 			if not description.is_empty():
 				_add_label(evidence_list, description, 9, Color("#4A707A"))
+	var tapes: Dictionary = preload("res://scripts/city_echoes.gd").TAPES
+	var arabic: bool = SettingsManager.get_setting("interface_language") == "ar"
+	var found: Array = tapes.keys().filter(func(id): return GameState.puzzle_flags.has("echo_"+id))
+	if not found.is_empty():
+		_add_label(evidence_list, ("%s  %d / %d" % [("\u0635\u062f\u0649" if arabic else "CITY ECHOES"),found.size(),tapes.size()]),11,Color("#94B0B7"))
+		for id in found:
+			_add_label(evidence_list, str(tapes[id][3 if arabic else 2]),10,Color("#94B0B7"))
 	if inventory_list == null or not is_instance_valid(inventory_list):
 		inventory_list = _find_named_list("InventoryList")
 	if inventory_list == null:

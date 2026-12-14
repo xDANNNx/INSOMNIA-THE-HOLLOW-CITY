@@ -19,6 +19,7 @@ func _ready() -> void:
 	QuestManager.start_quest("Q04_MAYA_SAFEHOUSE")
 	QuestManager.complete_objective("Q04_MAYA_SAFEHOUSE", "escape_omnicorp")
 	player = _make_player(Vector2(92, 282))
+	add_child(preload("res://scripts/city_echoes.gd").new())
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	status = _label(layer, Vector2(20, 12), "MAYA'S SAFEHOUSE  /  NEW-VERON")

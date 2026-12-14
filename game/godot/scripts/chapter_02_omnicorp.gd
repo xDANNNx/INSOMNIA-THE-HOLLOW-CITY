@@ -72,6 +72,7 @@ func _build_player() -> void:
 	player.add_child(collision)
 	player.noise_emitted.connect(_on_player_noise)
 	add_child(player)
+	add_child(preload("res://scripts/city_echoes.gd").new())
 	var camera := Camera2D.new()
 	camera.position_smoothing_enabled = false
 	camera.limit_left = 0

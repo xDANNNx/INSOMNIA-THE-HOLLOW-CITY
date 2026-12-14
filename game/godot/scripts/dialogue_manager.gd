@@ -280,3 +280,6 @@ func _apply_effects(effects: Dictionary, additive: bool = false) -> void:
 func _clear_choices() -> void:
 	for child in _choice_box.get_children():
 		child.queue_free()
+
+func is_presenting() -> bool:
+	return not _active_dialogue.is_empty() or not _active_choice.is_empty()

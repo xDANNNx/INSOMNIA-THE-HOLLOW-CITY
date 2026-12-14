@@ -15,7 +15,7 @@ const DEFAULT_KEYBINDS := {
 	"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
 	"move_up": [KEY_W, KEY_UP], "move_down": [KEY_S, KEY_DOWN],
 	"interact": [KEY_E, KEY_SPACE, KEY_ENTER], "pause": [KEY_ESCAPE],
-	"sprint": [KEY_SHIFT], "crouch": [KEY_CTRL], "case_file": [KEY_I],
+	"sprint": [KEY_SHIFT], "crouch": [KEY_CTRL], "case_file": [KEY_I], "listen": [KEY_Q],
 	"flashlight": [KEY_F],
 	"attack": [KEY_J], "block": [KEY_K], "dodge": [KEY_L]
 }
