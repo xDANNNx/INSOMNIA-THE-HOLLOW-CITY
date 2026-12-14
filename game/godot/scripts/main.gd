@@ -18,6 +18,7 @@ var alert_message_timer := 0.0
 
 func _ready() -> void:
 	_build_room()
+	_build_room_lighting()
 	_build_player()
 	_build_guard()
 	_build_record()
@@ -56,6 +57,26 @@ func _add_wall(rect: Rect2) -> void:
 	shape.shape = rectangle
 	body.add_child(shape)
 	add_child(body)
+
+
+func _build_room_lighting() -> void:
+	# Reusable light fields for the stealth test room; chapter scenes can place the same node type.
+	for lamp_position in [Vector2(145, 105), Vector2(345, 184), Vector2(535, 112)]:
+		var lamp := StealthLight.new()
+		lamp.position = lamp_position
+		lamp.radius = 132.0
+		lamp.intensity = 0.82
+		add_child(lamp)
+
+
+func _build_room_lighting() -> void:
+	# Reusable light fields for the stealth test room; chapter scenes can place the same node type.
+	for lamp_position in [Vector2(145, 105), Vector2(345, 184), Vector2(535, 112)]:
+		var lamp := StealthLight.new()
+		lamp.position = lamp_position
+		lamp.radius = 132.0
+		lamp.intensity = 0.82
+		add_child(lamp)
 
 func _build_player() -> void:
 	player = PlayerController.new()
@@ -211,6 +232,9 @@ func _draw() -> void:
 	for y in range(34, 336, 24):
 		draw_line(Vector2(30, y), Vector2(610, y), Color("#34454A"), 1.0)
 	draw_rect(Rect2(26, 26, 588, 308), Color("#34454A"), false, 2.0)
+	# Subtle pools of cold light; gameplay exposure is evaluated by StealthLight nodes.
+	for lamp_position in [Vector2(145, 105), Vector2(345, 184), Vector2(535, 112)]:
+		draw_circle(lamp_position, 3.0, Color("#D8E2DC", 0.55))
 	draw_rect(Rect2(112, 148, 52, 35), Color("#43565D"))
 	draw_rect(Rect2(478, 270, 62, 35), Color("#43565D"))
 	draw_rect(Rect2(254, 246, 52, 30), Color("#43565D"))
