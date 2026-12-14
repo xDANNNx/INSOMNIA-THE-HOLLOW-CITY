@@ -146,7 +146,7 @@ func _on_security_alarm(camera_id: String, source_position: Vector2) -> void:
 	_show_message("Security camera detected movement. Break line of sight and reach cover.")
 	for candidate in get_tree().get_nodes_in_group("guards"):
 		if is_instance_valid(candidate) and candidate is GuardAI:
-			candidate.receive_security_alert(source_position)
+			candidate.receive_security_alert(source_position, clampf(security_alarm.alarm_level / 100.0, 0.35, 1.0))
 	queue_redraw()
 
 
@@ -383,8 +383,8 @@ func _draw() -> void:
 	draw_rect(Rect2(254, 246, 52, 30), Color("#43565D"))
 	draw_string(ThemeDB.fallback_font, Vector2(42, 48), "OMNICORP  /  RECORDS LEVEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(42, 62), "G1 %s   G2 %s   ALERTS %02d" % [guard.get_state_label() if guard else "—", support_guard.get_state_label() if support_guard else "—", int(GameState.values.get("Alerts", 0))], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
-	var alarm_label := "SECURITY  /  ALARM ACTIVE" if security_alarm and security_alarm.is_active else "SECURITY  /  MONITORING"
-	var alarm_color := Color("#C97863") if security_alarm and security_alarm.is_active else PALETTE.mid
+	var alarm_label := "SECURITY / %s" % security_alarm.get_level_label() if security_alarm else "SECURITY / MONITORING"
+	var alarm_color := Color("#C97863") if security_alarm and security_alarm.security_level == SecurityAlarm.SecurityLevel.LOCKDOWN else Color("#D8B36A") if security_alarm and security_alarm.security_level == SecurityAlarm.SecurityLevel.ELEVATED else PALETTE.mid
 	draw_string(ThemeDB.fallback_font, Vector2(460, 62), alarm_label, HORIZONTAL_ALIGNMENT_LEFT, 170, 8, alarm_color)
 	var suspicion_value := guard.suspicion if guard else 0.0
 	draw_rect(Rect2(460, 42, 142, 8), Color("#182326"))
