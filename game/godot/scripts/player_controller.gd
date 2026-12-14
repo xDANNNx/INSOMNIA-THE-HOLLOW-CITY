@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name PlayerController
 
-signal noise_emitted(world_position: Vector2, radius: float)
+signal noise_emitted(world_position: Vector2, radius: float, stimulus_kind: String)
 signal health_changed(current: float, maximum: float)
 signal stamina_changed(current: float, maximum: float)
 signal damaged(amount: float)
@@ -125,7 +125,8 @@ func _update_footsteps(delta: float, moving: bool) -> void:
 	_footstep_clock += delta
 	if _footstep_clock >= float(FOOTSTEP_INTERVAL[movement_mode]):
 		_footstep_clock = 0.0
-		noise_emitted.emit(global_position, float(NOISE_RADIUS[movement_mode]))
+		var stimulus_kind := "FOOTSTEP_CROUCH" if movement_mode == "crouch" else "FOOTSTEP_SPRINT" if movement_mode == "sprint" else "FOOTSTEP_WALK"
+		noise_emitted.emit(global_position, float(NOISE_RADIUS[movement_mode]), stimulus_kind)
 
 func _draw() -> void:
 	var step := sin(_animation_clock) * (2.0 if _moving else 0.0)
