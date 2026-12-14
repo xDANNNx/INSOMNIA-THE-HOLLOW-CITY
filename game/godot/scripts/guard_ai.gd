@@ -123,6 +123,16 @@ func _update_vision(delta: float) -> void:
 		alert_triggered.emit(alert_count)
 	suspicion_changed.emit(suspicion)
 
+
+func respond_to_security_alert(source_position: Vector2) -> void:
+	if state == State.SEARCH and global_position.distance_to(target_position) < 18.0:
+		return
+	target_position = source_position
+	_last_known_player_position = source_position
+	search_time = 5.5
+	suspicion = maxf(suspicion, 72.0)
+	_set_state(State.INVESTIGATE)
+
 func _set_state(next_state: State) -> void:
 	if state == next_state:
 		return
