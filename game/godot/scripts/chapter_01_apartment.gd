@@ -50,13 +50,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_open_settings()
 			get_viewport().set_input_as_handled()
 			return
-	if event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed:
-		if event.keycode == KEY_F5:
-			if SaveManager.save_game():
-				_show_status("Progress saved.")
-		elif event.keycode == KEY_F9:
-			if SaveManager.load_game():
-				_show_status("Progress restored.")
 
 func _open_settings() -> void:
 	settings_menu = load("res://scenes/settings_menu.tscn").instantiate()
