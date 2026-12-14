@@ -122,11 +122,10 @@ jobs:
           $installer = (Resolve-Path installer-output/INSOMNIA-Setup-x64.exe).Path
           Write-Host "Installer: $installer"
           Write-Host "Target: $installDir"
-          & $installer /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- "/DIR=$installDir" "/LOG=$env:RUNNER_TEMP/insomnia-install.log"
-          $code = $LASTEXITCODE
-          Write-Host "Installer exit code: $code"
+          $process = Start-Process -FilePath $installer -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/DIR=$installDir", "/LOG=$env:RUNNER_TEMP/insomnia-install.log") -Wait -PassThru
+          Write-Host "Installer exit code: $($process.ExitCode)"
           if (Test-Path "$env:RUNNER_TEMP/insomnia-install.log") { Get-Content "$env:RUNNER_TEMP/insomnia-install.log" | Select-Object -Last 35 }
-          if ($code -ne 0) { throw "Silent installer failed with exit code $code." }
+          if ($process.ExitCode -ne 0) { throw "Silent installer failed with exit code $($process.ExitCode)." }
 
       - name: Verify installed files
         shell: pwsh
