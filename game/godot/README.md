@@ -82,3 +82,7 @@ This is the first migration foundation and a small systems test room, not the co
 - لا يُكتب checkpoint إذا لم يكن هناك لاعب صالح في المشهد النشط.
 - ContentDatabase لا يحمّل ملف `chapter_02_seven_rules.json` المؤقت؛ المهام والحوارات النشطة تأتي من `data/dialogue_and_quests.json`.
 - لم يتم بعد اختبار الحفظ/التحميل التفاعلي أو اللعب الكامل داخل Godot 4.4، ولم يتم إنتاج Windows export.
+
+
+## Save data validation — Batch 42
+Save import now validates values, quest/evidence arrays, evidence records, puzzle flags, and active quest/objective structures before applying any restored state. Continue validation rejects incomplete envelopes using the same active-quest structure check. Headless CI is pending for this change; interactive save/restore and Windows export remain unverified.
