@@ -38,6 +38,7 @@ var _invulnerability_timer := 0.0
 var _knockback_velocity := Vector2.ZERO
 
 func _ready() -> void:
+	add_to_group("player")
 	health = clampf(float(GameState.values.get("Health", MAX_HEALTH)), 0.0, MAX_HEALTH)
 	stamina = MAX_STAMINA
 	health_changed.emit(health, MAX_HEALTH)
@@ -46,6 +47,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_invulnerability_timer = maxf(0.0, _invulnerability_timer - delta)
 	stamina = minf(MAX_STAMINA, stamina + STAMINA_RECOVERY * delta)
+	GameState.set_value("Stamina", stamina)
 	stamina_changed.emit(stamina, MAX_STAMINA)
 
 func _physics_process(delta: float) -> void:
@@ -79,6 +81,7 @@ func spend_stamina(amount: float) -> bool:
 	if stamina < amount:
 		return false
 	stamina = maxf(0.0, stamina - amount)
+	GameState.set_value("Stamina", stamina)
 	stamina_changed.emit(stamina, MAX_STAMINA)
 	return true
 
@@ -107,6 +110,7 @@ func restore_health(amount: float) -> void:
 func reset_combat_state() -> void:
 	health = MAX_HEALTH
 	stamina = MAX_STAMINA
+	GameState.set_value("Stamina", stamina)
 	is_defeated = false
 	_invulnerability_timer = 0.0
 	_knockback_velocity = Vector2.ZERO
