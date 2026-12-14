@@ -12,6 +12,7 @@ var player: PlayerController
 var train_door: Interactable
 var ambience_time := 0.0
 const DOOR := Vector2(552, 190)
+var opening := 0.0
 var train_offset := -220.0
 var status_label: Label
 var status_timer := 0.0
@@ -32,7 +33,8 @@ func _process(delta: float) -> void:
 	if status_label:
 		status_label.visible = status_timer > 0.0
 	train_door.position = DOOR + Vector2(train_offset, 0)
-	train_door.completed = train_offset < 0.0
+	opening = minf(1.0,opening+delta*1.6) if train_offset >= 0 else 0.0
+	train_door.completed = opening < 1.0
 	if Input.is_action_just_pressed("interact") and train_door and train_door.can_interact():
 		train_door.interact()
 	queue_redraw()
@@ -127,7 +129,7 @@ func _draw() -> void:
 	var x_door := train_door.position.x
 	draw_rect(Rect2(x_door-28, 98, 56, 92), PALETTE.deep)
 	for side in [-1, 1]:
-		var width := 24 if train_offset < 0 else 5
+		var width := 24-roundi(19*smoothstep(0.0,1.0,opening))
 		var edge := x_door-25 if side < 0 else x_door+25-width
 		draw_rect(Rect2(edge,101,width,85), PALETTE.mid)
 		draw_rect(Rect2(edge+1,108,width-2,32), PALETTE.shadow)
@@ -135,7 +137,7 @@ func _draw() -> void:
 	draw_rect(Rect2(18,190,604,5), PALETTE.mid)
 	for x in range(22,617,10):
 		draw_rect(Rect2(x,191,4,2), PALETTE.deep)
-	if train_offset == 0:
+	if opening >= 1.0:
 		draw_rect(Rect2(x_door-20,191,40,3), PALETTE.light)
 	draw_rect(Rect2(302,38,246,25), PALETTE.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(312,55), "02   /   OMNICORP     " + ("BOARD" if train_offset == 0 else "ARRIVING"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, PALETTE.light)
+	draw_string(ThemeDB.fallback_font, Vector2(312,55), "02   /   OMNICORP     " + ("BOARD" if opening >= 1.0 else "OPENING" if opening > 0 else "ARRIVING"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, PALETTE.light)

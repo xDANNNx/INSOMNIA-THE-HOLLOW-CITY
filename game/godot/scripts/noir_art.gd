@@ -68,10 +68,15 @@ static func person(c:CanvasItem,at:Vector2,role:String,flip:bool=false) -> void:
 	c.draw_rect(Rect2(-6,-28,2,15),S)
 	c.draw_rect(Rect2(1,-27,2,15),D)
 	c.draw_rect(Rect2(5,-29,3,2),L)
+	var phase := Time.get_ticks_msec()*0.001+at.x*0.013
+	var idle: bool = SettingsManager.get_setting("ambient_effects",true)
+	var lift := -1 if idle and sin(phase*2.7)>0.4 else 0
+	c.draw_set_transform(at.round()+Vector2(0,lift),0,Vector2(-1 if flip else 1,1))
 	c.draw_rect(Rect2(-6,-47,12,12),D)
 	c.draw_rect(Rect2(-3,-43,9,7),M)
 	c.draw_rect(Rect2(2,-43,5,5),L)
-	c.draw_rect(Rect2(3,-42,2,1),D)
+	if not idle or fmod(phase,4.8)>0.14:
+		c.draw_rect(Rect2(3,-42,2,1),D)
 	c.draw_rect(Rect2(-4,-47,9,1),M)
 	match role:
 		"Guard","Vance":

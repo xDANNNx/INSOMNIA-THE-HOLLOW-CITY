@@ -27,6 +27,9 @@ func run() -> void:
 	station.train_offset = 0.0
 	station.player.position = Vector2(552, 205)
 	await settle()
+	assert(not station.train_door.can_interact())
+	for i in 45:
+		await physics_frame
 	assert(station.train_door.can_interact())
 	Input.action_press("interact")
 	await settle()

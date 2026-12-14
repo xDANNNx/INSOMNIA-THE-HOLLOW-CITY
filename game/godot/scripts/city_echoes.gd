@@ -33,6 +33,7 @@ var step := 0.0
 var caption: Label
 var marker: Button
 var active := false
+var film: Control
 var radio := AudioStreamPlayer.new()
 
 func _ready() -> void:
@@ -52,13 +53,21 @@ func _ready() -> void:
 	add_child(layer)
 	layer.add_child(marker)
 	layer.add_child(caption)
+	film = Control.new()
+	film.clip_contents = true
+	film.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	film.position = Vector2(39,19)
+	film.size = Vector2(110,56)
+	film.draw.connect(_film_frame)
+	layer.add_child(film)
+	film.hide()
 	marker.add_theme_font_size_override("font_size",11)
 	marker.add_theme_color_override("font_color",Art.L)
 	marker.pressed.connect(_listen)
 	marker.focus_mode = Control.FOCUS_NONE
 	marker.hide()
-	caption.position = Vector2(114,19)
-	caption.size = Vector2(412,40)
+	caption.position = Vector2(149,19)
+	caption.size = Vector2(452,56)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -110,10 +119,42 @@ func _process(delta: float) -> void:
 		marker.size = Vector2(30,21)
 		marker.mouse_filter = Control.MOUSE_FILTER_STOP if active else Control.MOUSE_FILTER_IGNORE
 		caption.visible = playback > 0
+		film.visible = caption.visible
+		if film.visible:
+			film.queue_redraw()
 		caption.visible_ratio = clampf((6-playback)*0.85,0,1)
 	queue_redraw()
 
+# A moving, tightly framed memory beside the transcript, without blocking play.
+func _film_frame() -> void:
+	var index := TAPES.keys().find(key)
+	var plates := [6,1,2,6,7,1,9,6,11,4,8,7,10,3,5,11,6,12]
+	var t := 6-playback if SettingsManager.get_setting("ambient_effects",true) else 2.0
+	film.draw_set_transform(Vector2(-12-floorf(t*5),-18),0,Vector2(0.26,0.26))
+	Art.vista(film,plates[index])
+	film.draw_set_transform(Vector2.ZERO)
+	if index in [1,4,7,16]:
+		Art.prop(film,"car",138-floorf(t*27),54,72)
+	elif index in [0,3,8,9,11,12,17]:
+		Art.prop(film,"desk",87-floorf(t*3),55,64)
+		Art.person(film,Vector2(25,55),"Cross" if index == 12 else "Vance")
+	else:
+		Art.person(film,Vector2(64,56),"Kai",true)
+		for i in 3:
+			film.draw_rect(Rect2(fmod(45*i+55*t,135)-10,0,6,56),Art.D)
+	var shutter := 4+roundi(24*maxf(0,1-minf(t,playback)*3))
+	for y in [0,56-shutter]:
+		film.draw_rect(Rect2(0,y,110,shutter),Art.D)
+
 func _draw() -> void:
+	if key == "02_financial_district":
+		Art.prop(self,"booth",119,253,51)
+	elif key == "05_hunting_ghosts" and get_parent().get("stage") == 0:
+		Art.prop(self,"boxes",132,273,66)
+	elif key == "04_sewer_approach":
+		draw_rect(Rect2(481,200,50,12),Art.D)
+		for x in range(484,531,5):
+			draw_rect(Rect2(x,201,2,10),Art.M)
 	if playback > 0:
 		for i in 22:
 			var amp := 1 + int(absf(sin(clock*8+i*1.7))*6)
