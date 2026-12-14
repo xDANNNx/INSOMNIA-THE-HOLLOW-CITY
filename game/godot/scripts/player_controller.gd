@@ -13,10 +13,10 @@ const CROUCH_SPEED := 54.0
 const FOOTSTEP_INTERVAL := {"walk": 0.58, "sprint": 0.34, "crouch": 0.90}
 const NOISE_RADIUS := {"walk": 88.0, "sprint": 165.0, "crouch": 38.0}
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 
 var movement_mode := "walk"
@@ -182,7 +182,7 @@ func _draw() -> void:
 	var crouch_offset := 5.0 if is_crouching else 0.0
 	# Grounded 2.5D contact shadow.
 	draw_set_transform(Vector2(0, 8), 0.0, Vector2(1.35, 0.52))
-	draw_circle(Vector2.ZERO, 9.0, Color("#253237", 0.9))
+	draw_circle(Vector2.ZERO, 9.0, Color("#0B131E", 0.9))
 	draw_set_transform(Vector2.ZERO)
 	# Separate feet and trouser planes create a readable walk cycle.
 	draw_colored_polygon(PackedVector2Array([
