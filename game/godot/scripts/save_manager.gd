@@ -26,6 +26,19 @@ func _ready() -> void:
 func _initialize_save_ui() -> void:
 	_build_notification_ui()
 	_build_death_ui()
+	if not LocalizationManager.locale_changed.is_connected(_refresh_localized_ui):
+		LocalizationManager.locale_changed.connect(_refresh_localized_ui)
+
+func _refresh_localized_ui(_locale: String = "") -> void:
+	if is_instance_valid(_death_message) and is_instance_valid(_retry_button):
+		var checkpoint_available := has_checkpoint()
+		_death_message.text = LocalizationManager.get_text("death_return_checkpoint", "Return to your last saved checkpoint.") if checkpoint_available else LocalizationManager.get_text("death_no_checkpoint", "No checkpoint exists. Restart this scene from its beginning.")
+		_retry_button.text = LocalizationManager.get_text("retry_checkpoint", "RETRY LAST CHECKPOINT [R]") if checkpoint_available else LocalizationManager.get_text("restart_scene", "RESTART SCENE [R]")
+	if is_instance_valid(_death_panel):
+		var heading := _death_panel.find_child("*", true, false) as Label
+		if heading != null:
+			heading.text = LocalizationManager.get_text("death_heading", "ALEX IS DOWN")
+
 
 func _on_scene_changed(_scene_root: Node) -> void:
 	if _restoring_checkpoint or not bool(SettingsManager.get_setting("auto_save", true)):
@@ -56,11 +69,11 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.keycode == KEY_F5:
 		var saved := save_game()
-		_show_notification("Checkpoint saved." if saved else "Save failed.")
+		_show_notification(LocalizationManager.get_text("checkpoint_saved", "Checkpoint saved.") if saved else LocalizationManager.get_text("save_failed", "Save failed."))
 		get_viewport().set_input_as_handled()
 	elif event.keycode == KEY_F9:
 		var loaded := load_game()
-		_show_notification("Progress restoring..." if loaded else "No compatible save found.")
+		_show_notification(LocalizationManager.get_text("progress_restoring", "Progress restoring...") if loaded else LocalizationManager.get_text("no_compatible_save", "No compatible save found."))
 		get_viewport().set_input_as_handled()
 
 func _build_notification_ui() -> void:
@@ -116,7 +129,7 @@ func _build_death_ui() -> void:
 	_death_panel.add_child(content)
 
 	var heading := Label.new()
-	heading.text = "ALEX IS DOWN"
+	heading.text = LocalizationManager.get_text("death_heading", "ALEX IS DOWN")
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", 18)
 	heading.add_theme_color_override("font_color", Color("#D8E2DC"))
@@ -131,12 +144,12 @@ func _build_death_ui() -> void:
 
 	_retry_button = Button.new()
 	_retry_button.custom_minimum_size = Vector2(0, 38)
-	_retry_button.text = "RETRY LAST CHECKPOINT  [R]"
+	_retry_button.text = LocalizationManager.get_text("retry_checkpoint", "RETRY LAST CHECKPOINT [R]")
 	_retry_button.pressed.connect(retry_after_death)
 	content.add_child(_retry_button)
 
 	var hint := Label.new()
-	hint.text = "Story, evidence and completed objectives are preserved."
+	hint.text = LocalizationManager.get_text("death_story_preserved", "Story, evidence and completed objectives are preserved.")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_font_size_override("font_size", 8)
 	hint.add_theme_color_override("font_color", Color("#9DB4C0"))
@@ -209,8 +222,8 @@ func show_death_screen() -> void:
 	if _death_layer == null:
 		return
 	var checkpoint_available := has_checkpoint()
-	_death_message.text = "Return to your last manual save." if checkpoint_available else "No manual checkpoint exists. Restart this scene from its beginning."
-	_retry_button.text = "RETRY LAST CHECKPOINT  [R]" if checkpoint_available else "RESTART SCENE  [R]"
+	_death_message.text = LocalizationManager.get_text("death_return_checkpoint", "Return to your last saved checkpoint.") if checkpoint_available else LocalizationManager.get_text("death_no_checkpoint", "No checkpoint exists. Restart this scene from its beginning.")
+	_retry_button.text = LocalizationManager.get_text("retry_checkpoint", "RETRY LAST CHECKPOINT [R]") if checkpoint_available else LocalizationManager.get_text("restart_scene", "RESTART SCENE [R]")
 	_death_layer.visible = true
 
 func retry_after_death() -> void:
@@ -219,7 +232,7 @@ func retry_after_death() -> void:
 	if has_checkpoint():
 		if load_game():
 			_death_layer.visible = false
-			_show_notification("Restoring checkpoint...")
+			_show_notification(LocalizationManager.get_text("progress_restoring", "Progress restoring..."))
 		else:
 			_death_message.text = "The saved checkpoint could not be loaded. Your current progress has not been reset."
 		return
