@@ -65,7 +65,7 @@ func _draw() -> void:
 		if not is_nearest:
 			break
 	if can_interact() and is_nearest:
-		var c := Color("#D8E2DC", 0.72)
+		var c := Color("#94B0B7", 0.72)
 		draw_line(Vector2(-12, -10), Vector2(-7, -10), c, 1.0)
 		draw_line(Vector2(-12, -10), Vector2(-12, -5), c, 1.0)
 		draw_line(Vector2(7, -10), Vector2(12, -10), c, 1.0)
