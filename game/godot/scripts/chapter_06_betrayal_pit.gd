@@ -62,7 +62,8 @@ func _make_label(layer: CanvasLayer, at: Vector2, value: String) -> Label:
 
 func _process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown-delta)
-	marcus_windup = maxf(0.0, marcus_windup-delta)
+	if stage == 6:
+		marcus_windup = maxf(0.0, marcus_windup-delta)
 	marcus_recovery = maxf(0.0, marcus_recovery-delta)
 	block_window = maxf(0.0, block_window-delta)
 	dodge_window = maxf(0.0, dodge_window-delta)
