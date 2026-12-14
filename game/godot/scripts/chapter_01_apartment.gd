@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 01 — apartment morning routine. Canon story beats only.
 
 const PALETTE := {
@@ -65,24 +66,13 @@ func _build_apartment() -> void:
 	_add_wall(Rect2(618, 0, 22, 360))
 	_add_wall(Rect2(22, 22, 596, 12))
 	_add_wall(Rect2(22, 326, 596, 12))
-	_add_wall(Rect2(212, 34, 12, 112))
-	_add_wall(Rect2(212, 34, 180, 12))
-	_add_wall(Rect2(392, 34, 12, 112))
-	_add_wall(Rect2(30, 224, 138, 12))
-	_add_wall(Rect2(472, 170, 12, 144))
-	_add_wall(Rect2(472, 170, 110, 12))
-	_add_prop_sprite("ApartmentDesk", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png", Vector2(142, 202), Vector2(0.40, 0.40), Vector2(44, 24))
-	_add_prop_sprite("ApartmentChair", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_armchair.png", Vector2(194, 242), Vector2(0.38, 0.38), Vector2(25, 20))
-	_add_prop_sprite("BedsideCabinet", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_filing_cabinet.png", Vector2(414, 151), Vector2(0.30, 0.30), Vector2(20, 18))
-	var brick_window := Sprite2D.new()
-	brick_window.name = "BrickWindowWallArt"
-	brick_window.texture = load("res://insomnia_hollow_city_assets_godot48/assets/sprites/tilesets/wall_brick_window.png") as Texture2D
-	brick_window.position = Vector2(438, 124)
-	brick_window.scale = Vector2(0.52, 0.52)
-	brick_window.z_index = 1
-	add_child(brick_window)
-	_add_hard_occluder(brick_window, Vector2(31.0, 10.0))
-
+	_add_wall(Rect2(22, 22, 596, 112))
+	_add_wall(Rect2(235, 134, 120, 46))
+	_add_wall(Rect2(50,134,72,32))
+	_add_wall(Rect2(485,204,105,64))
+	_add_prop_sprite("ApartmentDesk", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png", Vector2(158, 227), Vector2(0.40, 0.40), Vector2(44, 24))
+	_add_prop_sprite("ApartmentChair", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_armchair.png", Vector2(211, 262), Vector2(0.38, 0.38), Vector2(25, 20))
+	_add_prop_sprite("BedsideCabinet", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_filing_cabinet.png", Vector2(411, 152), Vector2(0.30, 0.30), Vector2(20, 18))
 func _add_wall(rect: Rect2) -> void:
 	var body := StaticBody2D.new()
 	body.position = rect.position + rect.size / 2.0
@@ -164,9 +154,9 @@ func _add_interactable(object_id: String, at: Vector2, observation: String, evid
 
 func _build_interactables() -> void:
 	_add_interactable("wash_face", Vector2(89, 184), "The tap runs cold. Water beads on the porcelain.")
-	_add_interactable("take_sleeping_pills", Vector2(415, 162), "The pill bottle is almost empty.")
-	_add_interactable("dress_for_work", Vector2(544, 298), "The suit hangs neatly, untouched by the dust.")
-	exit_door = _add_interactable("apartment_exit", Vector2(565, 146), "The apartment door waits in the quiet.")
+	_add_interactable("take_sleeping_pills", Vector2(411, 173), "The pill bottle is almost empty.")
+	_add_interactable("dress_for_work", Vector2(539, 282), "The suit hangs neatly, untouched by the dust.")
+	exit_door = _add_interactable("apartment_exit", Vector2(565, 155), "The apartment door waits in the quiet.")
 	exit_door.one_shot = false
 
 func _on_interactable_activated(object_id: String) -> void:
@@ -265,69 +255,37 @@ func _show_status(message: String) -> void:
 	status_timer = 2.4
 
 func _draw() -> void:
-	# Keep the tiled floor to the foreground so it cannot read as a grid over the room.
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	# A continuous rear wall gives the separate brick-window tile a believable anchor.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(18, 18), Vector2(622, 18), Vector2(622, 194), Vector2(18, 222)
-	]), PALETTE.shadow)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(18, 18), Vector2(64, 36), Vector2(64, 216), Vector2(18, 222)
-	]), PALETTE.deep)
-	draw_line(Vector2(64, 36), Vector2(64, 216), PALETTE.mid, 2.0, false)
-	for rib in range(5):
-		var wall_x := 226.0 + float(rib) * 76.0
-		draw_line(Vector2(wall_x, 38), Vector2(wall_x, 196), PALETTE.deep, 2.0, false)
-	draw_line(Vector2(18, 222), Vector2(622, 194), PALETTE.deep, 3.0, false)
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(22, 208, 596, 118), PALETTE.shadow, PALETTE.deep, Vector2(128.0, 64.0))
-	# Exterior walls and room partitions use hard stepped silhouettes.
-	draw_rect(Rect2(18, 18, 604, 10), Color("#0B131E"))
-	draw_rect(Rect2(18, 18, 604, 3), PALETTE.shadow)
-	draw_rect(Rect2(18, 332, 604, 10), Color("#0B131E"))
-	draw_rect(Rect2(18, 18, 10, 324), Color("#0B131E"))
-	draw_rect(Rect2(612, 18, 10, 324), Color("#0B131E"))
-	draw_rect(Rect2(212, 34, 12, 112), Color("#0B131E"))
-	draw_rect(Rect2(212, 34, 180, 12), Color("#0B131E"))
-	draw_rect(Rect2(392, 34, 12, 112), Color("#0B131E"))
-	draw_rect(Rect2(30, 224, 138, 12), Color("#0B131E"))
-	draw_rect(Rect2(472, 170, 12, 144), Color("#0B131E"))
-	draw_rect(Rect2(472, 170, 110, 12), Color("#0B131E"))
-	# Exit threshold and illuminated latch.
-	draw_rect(Rect2(539,51,52,95), PALETTE.deep)
-	draw_rect(Rect2(543,55,44,87), PALETTE.shadow)
-	draw_rect(Rect2(546,58,38,3), PALETTE.mid)
-	draw_rect(Rect2(577,99,6,3), PALETTE.light)
-	draw_rect(Rect2(539,144,52,2), PALETTE.light)
-	# Bed: raised frame, mattress, folded blanket and pillow.
-	draw_colored_polygon(PackedVector2Array([Vector2(232,78),Vector2(370,78),Vector2(388,91),Vector2(250,91)]), PALETTE.deep)
-	draw_colored_polygon(PackedVector2Array([Vector2(250,91),Vector2(388,91),Vector2(388,157),Vector2(250,157)]), PALETTE.shadow)
-	draw_rect(Rect2(260, 98, 46, 20), PALETTE.light)
-	draw_rect(Rect2(312, 121, 66, 29), PALETTE.mid)
-	draw_line(Vector2(312, 121), Vector2(378, 121), PALETTE.deep, 2.0, false)
-	# Separate the wash basin from the work desk so their silhouettes remain clear.
-	draw_rect(Rect2(62, 158, 54, 25), PALETTE.mid)
-	draw_rect(Rect2(69, 163, 40, 14), PALETTE.deep)
-	draw_rect(Rect2(85, 151, 8, 7), PALETTE.light)
-	draw_line(Vector2(66, 190), Vector2(111, 190), PALETTE.deep, 2.0, false)
-	# Wardrobe and hanging suit.
-	draw_rect(Rect2(492, 186, 104, 124), Color("#0B131E"))
-	draw_rect(Rect2(498, 192, 92, 112), Color("#1C3144"))
-	draw_line(Vector2(544, 196), Vector2(544, 300), Color("#0B131E"), 2.0)
-	draw_rect(Rect2(524, 210, 16, 62), Color("#0B131E"))
-	draw_line(Vector2(532, 208), Vector2(548, 208), PALETTE.light, 2.0)
-	# Medicine bottle on the bedside cabinet.
-	draw_rect(Rect2(408, 119, 14, 23), PALETTE.light)
-	draw_rect(Rect2(410, 115, 10, 5), PALETTE.mid)
-	draw_rect(Rect2(410, 128, 10, 7), PALETTE.shadow)
-	# Window: cold city light and slow rain streaks.
-	draw_rect(Rect2(420, 40, 70, 58), PALETTE.deep)
-	draw_rect(Rect2(424, 44, 62, 50), PALETTE.shadow)
-	draw_line(Vector2(455, 44), Vector2(455, 94), PALETTE.deep, 2.0, false)
-	draw_line(Vector2(424, 68), Vector2(486, 68), PALETTE.deep, 2.0, false)
-	for i in range(7):
-		var rx := 428.0 + float(i * 7)
-		var ry := 46.0 + fposmod(ambient_time * (18.0 + float(i)), 43.0)
-		draw_line(Vector2(rx, ry), Vector2(rx - 2.0, ry + 5.0), PALETTE.mid, 1.0, false)
+	Art.room(self, 6, 129)
+	Art.sign_at(self,Vector2(91,50),"C–4    /    07:10")
+	# Walnut bed frame and folded quilt.
+	draw_rect(Rect2(227,95,132,83),PALETTE.deep)
+	for i in range(8):
+		draw_rect(Rect2(231+i*16,99,14,22),PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(229,125),Vector2(344,125),Vector2(370,163),Vector2(255,163)]),PALETTE.mid)
+	draw_rect(Rect2(255,163,115,13),PALETTE.shadow)
+	draw_rect(Rect2(242,129,38,14),PALETTE.light)
+	for i in range(6):
+		draw_line(Vector2(293+i*9,127),Vector2(316+i*9,162),PALETTE.shadow,3)
+	# Recessed medicine cabinet and porcelain basin.
+	draw_rect(Rect2(54,77,68,89),PALETTE.deep)
+	draw_rect(Rect2(59,81,58,47),PALETTE.mid)
+	for i in [0,5,8]:
+		draw_line(Vector2(72+i,122),Vector2(94+i,86),PALETTE.light,2)
+	draw_rect(Rect2(48,136,80,11),PALETTE.light)
+	draw_rect(Rect2(57,137,62,6),PALETTE.shadow)
+	draw_rect(Rect2(87,130,4,10),PALETTE.mid)
+	draw_rect(Rect2(405,109,11,17),PALETTE.light)
+	draw_rect(Rect2(406,104,9,5),PALETTE.deep)
+	draw_rect(Rect2(406,115,9,5),PALETTE.shadow)
+	for i in range(3):
+		Art.prop(self,"drawer",505+i*33,268-i*4,48)
+	Art.sign_at(self,Vector2(539,200),"WARDROBE")
+	draw_rect(Rect2(538,49,54,87),PALETTE.deep)
+	draw_rect(Rect2(543,53,44,79),PALETTE.shadow)
+	draw_rect(Rect2(575,98,8,3),PALETTE.light)
+	draw_rect(Rect2(539,134,52,2),PALETTE.light)
+	Art.sign_at(self,Vector2(566,77),"EXIT")
+
 	# Mirror apparition is a brief visual discontinuity, never a solution marker.
 	draw_rect(Rect2(56, 108, 62, 7), PALETTE.shadow)
 	draw_rect(Rect2(60, 115, 54, 34), PALETTE.deep)
@@ -342,6 +300,3 @@ func _draw() -> void:
 		var mx := mote.x + sin(ambient_time * 0.55 + mote.z) * 3.0
 		var my := 42.0 + fposmod(mote.y - 42.0 + ambient_time * (3.0 + fposmod(mote.z, 2.0)), 56.0)
 		draw_rect(Rect2(mx, my, 1, 1), PALETTE.light)
-	# Header and understated frame.
-	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "C-4  /  07:10", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "ALEX MERCER  ·  APARTMENT", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)

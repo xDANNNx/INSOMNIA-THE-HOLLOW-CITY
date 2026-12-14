@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 01 — Kai's tutorial brawl. Teaches punch, block and dodge with readable telegraphs.
 
 const PALETTE := {
@@ -200,13 +201,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://scenes/chapter_02_basement.tscn")
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-	# Narrow alley ring, wet paving and brick walls.
-	draw_rect(Rect2(26, 36, 588, 276), Color("#0B131E"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(30, 46, 580, 258), PALETTE.shadow, PALETTE.deep)
-	draw_rect(Rect2(30, 40, 580, 6), PALETTE.shadow)
-	draw_rect(Rect2(30, 304, 580, 6), PALETTE.shadow)
+	Art.vista(self,3)
+	Art.prop(self,"boxes",103,193,106)
+	Art.prop(self,"lamp",436,277,114)
+	Art.person(self,Vector2(434,253),"Kai",true)
 	# Alex action effects: sharp, short-lived pixel strokes, never screen-filling.
 	if punch_fx > 0.0:
 		draw_line(Vector2(204, 238), Vector2(248, 226), PALETTE.light, 2.0, false)
@@ -218,12 +216,6 @@ func _draw() -> void:
 		draw_rect(Rect2(176, 236, 12, 24), PALETTE.shadow)
 		draw_line(Vector2(190, 246), Vector2(168, 260), PALETTE.light, 1.0, false)
 	# Kai's silhouette.
-	draw_rect(Rect2(424, 246, 20, 8), Color("#0B131E"))
-	draw_rect(Rect2(428, 220, 12, 28), PALETTE.deep)
-	draw_rect(Rect2(426, 202, 16, 18), PALETTE.shadow)
-	draw_rect(Rect2(428, 198, 12, 6), PALETTE.deep)
-	draw_rect(Rect2(424, 222, 4, 20), PALETTE.deep)
-	draw_rect(Rect2(440, 222, 4, 20), PALETTE.deep)
 	# Telegraph pulse is a short, controlled arc before each strike.
 	if kai_windup < 0.8:
 		draw_arc(Vector2(434, 230), 32.0, -1.0, 1.0, 12, PALETTE.light, 1.0, false)

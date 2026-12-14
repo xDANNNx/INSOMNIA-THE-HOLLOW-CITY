@@ -342,8 +342,6 @@ func _write_payload_atomically(payload: Dictionary, destination_path: String = S
 		DirAccess.remove_absolute(temporary)
 		return false
 
-	if FileAccess.file_exists(backup_path):
-		DirAccess.remove_absolute(backup)
 	return true
 
 func load_game() -> bool:

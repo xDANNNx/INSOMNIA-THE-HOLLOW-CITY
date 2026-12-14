@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 02 opening environment. Story dialogue is intentionally not fabricated.
 
 const PALETTE := {
@@ -211,56 +212,11 @@ func _inspect_focused_point() -> void:
 	message_timer = 3.0
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#0B131E"))
-	# Stone back wall and a separate tiled floor keep room planes readable.
-	draw_rect(Rect2(24, 70, 592, 118), PALETTE.shadow)
-	for row in range(5):
-		var brick_y := 82 + row * 22
-		draw_line(Vector2(24, brick_y), Vector2(616, brick_y), PALETTE.deep, 1.0, false)
-		var offset := 28 if row % 2 == 0 else 0
-		for brick_x in range(24 + offset, 620, 56):
-			draw_line(Vector2(brick_x, brick_y - 22), Vector2(brick_x, brick_y), PALETTE.deep, 1.0, false)
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(24, 190, 592, 140), PALETTE.shadow, PALETTE.deep)
-	# Structural beams stay on the back wall and do not run through the floor.
-	for y in range(34, 180, 36):
-		draw_line(Vector2(24, y), Vector2(616, y), Color("#1C3144"), 1.0)
-	for x in [72, 216, 360, 504]:
-		draw_rect(Rect2(x, 28, 8, 160), Color("#0B131E"))
-		draw_rect(Rect2(x + 2, 28, 2, 160), PALETTE.shadow)
-	# Central gathering table and scattered chairs.
-	draw_rect(Rect2(236, 154, 168, 62), Color("#0B131E"))
-	draw_rect(Rect2(242, 150, 156, 54), Color("#1C3144"))
-	draw_rect(Rect2(260, 164, 34, 20), Color("#0B131E"))
-	draw_rect(Rect2(302, 164, 82, 4), PALETTE.mid)
-	for pos in [Vector2(220,160),Vector2(412,160),Vector2(260,226),Vector2(368,226)]:
-		draw_rect(Rect2(pos.x, pos.y, 18, 22), Color("#0B131E"))
-		draw_rect(Rect2(pos.x + 3, pos.y + 3, 12, 14), PALETTE.shadow)
-	# Pipework, breaker cabinet and a single overhead lamp.
-	draw_rect(Rect2(24, 52, 592, 5), PALETTE.shadow)
-	draw_rect(Rect2(24, 64, 592, 3), Color("#1C3144"))
-	draw_rect(Rect2(520, 84, 62, 88), Color("#0B131E"))
-	draw_rect(Rect2(526, 90, 50, 76), Color("#1C3144"))
-	for i in range(5):
-		draw_rect(Rect2(532, 98 + i * 12, 38, 3), PALETTE.mid)
-	draw_rect(Rect2(294, 28, 52, 5), PALETTE.light)
-	# One hard pixel lamp keeps the basement legible without a screen-wide glow.
-	# Two waiting silhouettes; their story interactions are reserved for sourced dialogue.
-	draw_rect(Rect2(174, 220, 18, 8), Color("#0B131E"))
-	draw_rect(Rect2(178, 196, 10, 25), PALETTE.deep)
-	draw_rect(Rect2(176, 180, 14, 17), PALETTE.shadow)
-	draw_rect(Rect2(178, 176, 10, 6), PALETTE.deep)
-	draw_rect(Rect2(440, 222, 20, 8), Color("#0B131E"))
-	draw_rect(Rect2(444, 196, 12, 27), PALETTE.deep)
-	draw_rect(Rect2(442, 180, 16, 18), PALETTE.shadow)
-	draw_rect(Rect2(444, 176, 12, 6), PALETTE.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "THE BASEMENT  /  NEW-VERON", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "CHAPTER 02  ·  THE SEVEN RULES", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
-	# Proximity-only corner FX: shown only when the player is close enough.
-	if focused_point >= 0:
-		var focus_position: Vector2 = INSPECTION_POINTS[focused_point]["position"]
-		var pulse := 0.75 + absf(sin(ambient_time * 4.0)) * 0.25
-		var glow := Color(PALETTE.light, pulse)
-		draw_arc(focus_position, 13.0, 0.0, TAU, 24, glow, 1.2)
-		draw_line(focus_position + Vector2(-17, 0), focus_position + Vector2(-12, 0), glow, 1.0)
-		draw_line(focus_position + Vector2(12, 0), focus_position + Vector2(17, 0), glow, 1.0)
+	Art.room(self,9,144)
+	Art.prop(self,"desk",320,207,126)
+	Art.prop(self,"chair",236,223,52)
+	Art.prop(self,"chair",397,221,52)
+	Art.person(self,Vector2(184,210),"Marcus")
+	Art.person(self,Vector2(450,227),"Vance",true)
+	Art.prop(self,"stairs",561,269,116)
+	Art.sign_at(self,Vector2(560,162),"EXIT")

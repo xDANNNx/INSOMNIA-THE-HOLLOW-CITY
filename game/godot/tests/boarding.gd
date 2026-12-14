@@ -8,6 +8,7 @@ func settle() -> void:
 		await physics_frame
 
 func run() -> void:
+	root.get_node("SaveManager").set("_restoring_checkpoint", true)
 	change_scene_to_file("res://scenes/Level_01_TheAlley.tscn")
 	await settle()
 	var alley: Node = current_scene

@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 02 — night sabotage at the financial district and central bank.
 
 const PALETTE := {
@@ -157,29 +158,16 @@ func _show_status(message: String) -> void:
 	status_timer = 3.4
 
 func _draw() -> void:
-	draw_rect(Rect2(0,0,640,360), PALETTE.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#0B131E"))
-	# Night street, broken paving and financial district towers.
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(20, 146, 600, 192), PALETTE.deep, PALETTE.shadow)
-	for rect in [Rect2(42,52,110,76),Rect2(178,44,104,90),Rect2(300,42,94,92)]:
-		draw_rect(rect,Color("#0B131E"))
-		draw_rect(Rect2(rect.position+Vector2(7,8),rect.size-Vector2(14,16)),Color("#1C3144"))
-		for wx in range(int(rect.position.x+16),int(rect.end.x-8),22):
-			draw_rect(Rect2(wx,rect.position.y+18,8,16),PALETTE.deep)
-	# Bank facade.
-	draw_rect(Rect2(440,48,176,104),Color("#0B131E"))
-	draw_rect(Rect2(450,58,156,84),Color("#1C3144"))
-	draw_rect(Rect2(464,72,128,56),Color("#0B131E"))
-	for x in [478,508,538,568]:
-		draw_rect(Rect2(x,76,10,48),PALETTE.mid)
-	draw_string(ThemeDB.fallback_font,Vector2(34,48),"NEW-VERON  /  FINANCIAL DISTRICT",HORIZONTAL_ALIGNMENT_LEFT,-1,10,PALETTE.mid)
-	draw_string(ThemeDB.fallback_font,Vector2(34,62),"00:14  ·  PROJECT ASH",HORIZONTAL_ALIGNMENT_LEFT,-1,9,PALETTE.light)
-	# Transformer cabinets visibly power down one by one.
-	for item in [{"p":Vector2(226,194),"off":bool(transformer_states["north"])},{"p":Vector2(354,194),"off":bool(transformer_states["south"])}]:
-		var p: Vector2 = item["p"]
-		draw_rect(Rect2(p.x-18,p.y-22,36,44),Color("#0B131E"))
-		draw_rect(Rect2(p.x-14,p.y-18,28,36),Color("#1C3144"))
-		draw_circle(p,4.0,PALETTE.deep if item["off"] else Color("#4A707A"))
+	Art.vista(self,6)
+	Art.sign_at(self,Vector2(528,143),"CENTRAL BANK")
+	for x in [226,354]:
+		Art.prop(self,"drawer",x,194,45)
+		draw_rect(Rect2(x-10,155,20,12),PALETTE.deep)
+		for i in range(4):
+			draw_rect(Rect2(x-8+i*4,157,2,8),PALETTE.mid)
+		var off := bool(transformer_states["north" if x == 226 else "south"])
+		Art.sign_at(self,Vector2(x,130),"OFF" if off else "POWER")
+
 	# The Ash mark appears only after the player completes the interaction.
 	if painted:
 		draw_line(Vector2(474,94),Vector2(522,126),Color("#94B0B7"),4.0)

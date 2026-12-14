@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 01 — apartment ruins. Kai's canonical invitation leads into the alley brawl.
 
 const PALETTE := {
@@ -110,43 +111,13 @@ func _build_hud() -> void:
 	layer.add_child(status_label)
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-	# Apartment shell in silhouette.
-	draw_rect(Rect2(22, 22, 196, 106), Color("#0B131E"))
-	draw_rect(Rect2(30, 30, 180, 90), Color("#0B131E"))
-	draw_rect(Rect2(42, 42, 46, 36), Color("#1C3144"))
-	draw_rect(Rect2(98, 42, 92, 36), Color("#1C3144"))
-	# Broken windows and flame tongues, animated with stepped polygons.
-	for i in range(7):
-		var fx := 44.0 + float(i * 23)
-		var flicker := 4.0 + absf(sin(ambient_time * (5.0 + float(i)) + float(i))) * 12.0
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(fx, 108), Vector2(fx + 5, 108 - flicker),
-			Vector2(fx + 11, 108), Vector2(fx + 16, 108 - flicker * 0.7),
-			Vector2(fx + 19, 118), Vector2(fx - 2, 118)
-		]), PALETTE.light if flicker > 10.0 else PALETTE.mid)
-	# Dense smoke blocks drift upward.
-	for i in range(14):
-		var sx := 38.0 + float((i * 37) % 170)
-		var sy := 22.0 + fposmod(float(i * 29) - ambient_time * (9.0 + float(i % 4) * 3.0), 112.0)
-		draw_rect(Rect2(sx, sy, 12 + (i % 3) * 5, 5), PALETTE.shadow)
-	# Ruined street, debris and emergency-light pulses.
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(18, 140, 604, 202), PALETTE.deep, PALETTE.shadow)
-	for i in range(18):
-		var dx := float((i * 71 + 29) % 590 + 24)
-		var dy := float((i * 43 + 188) % 140 + 184)
-		draw_rect(Rect2(dx, dy, 5 + i % 4, 3), Color("#1C3144"))
-	var pulse_on := sin(ambient_time * 2.2) > 0.0
-	if pulse_on:
-		draw_rect(Rect2(28, 150, 28, 5), PALETTE.mid)
-		draw_rect(Rect2(584, 150, 28, 5), PALETTE.mid)
-	# Kai: still silhouette, no idle fidget; his calm contrasts the fire.
-	draw_rect(Rect2(406, 238, 16, 8), Color("#0B131E"))
-	draw_rect(Rect2(408, 216, 12, 24), PALETTE.deep)
-	draw_rect(Rect2(406, 200, 16, 17), PALETTE.shadow)
-	draw_rect(Rect2(408, 196, 12, 6), PALETTE.deep)
-	draw_rect(Rect2(405, 218, 4, 18), PALETTE.deep)
-	draw_rect(Rect2(420, 218, 4, 18), PALETTE.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 174), "C-4  /  RESIDENTIAL BLOCK", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 188), "08:41  ·  FIRE IN PROGRESS", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	Art.vista(self,1)
+	Art.prop(self,"clinic",163,194,242)
+	for i in range(19):
+		var x := 73 + i*9
+		var tip := 110 - int(absf(sin(Time.get_ticks_msec()*0.005+i))*45)
+		draw_colored_polygon(PackedVector2Array([Vector2(x,143),Vector2(x+5,tip),Vector2(x+14,143)]),PALETTE.mid)
+		draw_rect(Rect2(x+4,124+i%8,5,15-i%8),PALETTE.light)
+	Art.prop(self,"bins",555,233,89)
+	Art.person(self,kai_interaction.position,"Kai",true)
+	Art.sign_at(self,Vector2(414,186),"KAI")
