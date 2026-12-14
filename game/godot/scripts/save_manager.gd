@@ -12,10 +12,15 @@ var _checkpoint: Dictionary = {}
 var _notification_layer: CanvasLayer
 var _notification_label: Label
 var _notification_timer := 0.0
+var _death_layer: CanvasLayer
+var _death_panel: PanelContainer
+var _death_message: Label
+var _retry_button: Button
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_notification_ui()
+	_build_death_ui()
 
 func _process(delta: float) -> void:
 	_notification_timer = maxf(0.0, _notification_timer - delta)
@@ -23,7 +28,13 @@ func _process(delta: float) -> void:
 		_notification_label.visible = _notification_timer > 0.0
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventKey or not event.pressed or event.echo or not event.ctrl_pressed:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if _death_layer != null and _death_layer.visible and event.keycode == KEY_R:
+		retry_after_death()
+		get_viewport().set_input_as_handled()
+		return
+	if not event.ctrl_pressed:
 		return
 	if event.keycode == KEY_F5:
 		var saved := save_game()
@@ -31,7 +42,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.keycode == KEY_F9:
 		var loaded := load_game()
-		_show_notification("Progress restored." if loaded else "No compatible save found.")
+		_show_notification("Progress restoring..." if loaded else "No compatible save found.")
 		get_viewport().set_input_as_handled()
 
 func _build_notification_ui() -> void:
@@ -54,6 +65,102 @@ func _show_notification(message: String) -> void:
 		_notification_label.visible = true
 		_notification_timer = 2.8
 	notification_requested.emit(message)
+
+func _build_death_ui() -> void:
+	_death_layer = CanvasLayer.new()
+	_death_layer.layer = 100
+	_death_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	_death_layer.visible = false
+	add_child(_death_layer)
+
+	var dimmer := ColorRect.new()
+	dimmer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dimmer.color = Color(0.035, 0.055, 0.065, 0.94)
+	dimmer.mouse_filter = Control.MOUSE_FILTER_STOP
+	_death_layer.add_child(dimmer)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dimmer.add_child(center)
+
+	_death_panel = PanelContainer.new()
+	_death_panel.custom_minimum_size = Vector2(310, 174)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("#253237")
+	panel_style.border_color = Color("#5C6B73")
+	panel_style.set_border_width_all(2)
+	panel_style.set_content_margin_all(18)
+	_death_panel.add_theme_stylebox_override("panel", panel_style)
+	center.add_child(_death_panel)
+
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 12)
+	_death_panel.add_child(content)
+
+	var heading := Label.new()
+	heading.text = "ALEX IS DOWN"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 18)
+	heading.add_theme_color_override("font_color", Color("#D8E2DC"))
+	content.add_child(heading)
+
+	_death_message = Label.new()
+	_death_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_death_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_death_message.add_theme_font_size_override("font_size", 10)
+	_death_message.add_theme_color_override("font_color", Color("#9DB4C0"))
+	content.add_child(_death_message)
+
+	_retry_button = Button.new()
+	_retry_button.custom_minimum_size = Vector2(0, 38)
+	_retry_button.text = "RETRY LAST CHECKPOINT  [R]"
+	_retry_button.pressed.connect(retry_after_death)
+	content.add_child(_retry_button)
+
+	var hint := Label.new()
+	hint.text = "Story, evidence and completed objectives are preserved."
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_font_size_override("font_size", 8)
+	hint.add_theme_color_override("font_color", Color("#9DB4C0"))
+	content.add_child(hint)
+
+func has_checkpoint() -> bool:
+	if _checkpoint.is_empty():
+		return false
+	var scene_path := str(_checkpoint.get("scene_path", ""))
+	return not scene_path.is_empty() and ResourceLoader.exists(scene_path)
+
+func show_death_screen() -> void:
+	if _death_layer == null:
+		return
+	var checkpoint_available := has_checkpoint()
+	_death_message.text = "Return to your last manual save." if checkpoint_available else "No manual checkpoint exists. Restart this scene from its beginning."
+	_retry_button.text = "RETRY LAST CHECKPOINT  [R]" if checkpoint_available else "RESTART SCENE  [R]"
+	_death_layer.visible = true
+
+func retry_after_death() -> void:
+	if _death_layer == null or not _death_layer.visible:
+		return
+	if has_checkpoint():
+		if load_game():
+			_death_layer.visible = false
+			_show_notification("Restoring checkpoint...")
+		else:
+			_death_message.text = "The saved checkpoint could not be loaded. Your current progress has not been reset."
+		return
+
+	var scene := get_tree().current_scene
+	if scene == null or scene.scene_file_path.is_empty():
+		_death_message.text = "This scene cannot be restarted automatically."
+		return
+	# Restore only combat resources; narrative variables, evidence and quests remain untouched.
+	GameState.set_value("Health", PlayerController.MAX_HEALTH)
+	GameState.set_value("Stamina", PlayerController.MAX_STAMINA)
+	var error := get_tree().change_scene_to_file(scene.scene_file_path)
+	if error == OK:
+		_death_layer.visible = false
+	else:
+		_death_message.text = "Scene restart failed. Please return to the title screen."
 
 func _capture_checkpoint() -> void:
 	var scene := get_tree().current_scene
@@ -140,7 +247,9 @@ func _restore_checkpoint_after_scene_change() -> void:
 		player.global_position = Vector2(float(saved_position[0]), float(saved_position[1]))
 	player.health = clampf(float(_checkpoint.get("health", GameState.values.get("Health", 100.0))), 0.0, PlayerController.MAX_HEALTH)
 	player.stamina = clampf(float(_checkpoint.get("stamina", 100.0)), 0.0, PlayerController.MAX_STAMINA)
-	player.is_defeated = player.health <= 0.0
+	player.is_defeated = false
+	player._invulnerability_timer = 0.0
+	player._knockback_velocity = Vector2.ZERO
 	player.health_changed.emit(player.health, PlayerController.MAX_HEALTH)
 	player.stamina_changed.emit(player.stamina, PlayerController.MAX_STAMINA)
 	GameState.set_value("Health", player.health)
