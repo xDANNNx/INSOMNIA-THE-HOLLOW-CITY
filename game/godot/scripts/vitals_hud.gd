@@ -12,6 +12,8 @@ var _stamina_bar: ProgressBar
 var _health_value: Label
 var _stamina_value: Label
 var _status_label: Label
+var _insomnia_bar: ProgressBar
+var _insomnia_value: Label
 var _status_timer := 0.0
 
 func _ready() -> void:
@@ -59,7 +61,7 @@ func _build_hud() -> void:
 
 	var panel := PanelContainer.new()
 	panel.position = Vector2(14, 14)
-	panel.custom_minimum_size = Vector2(190, 72)
+	panel.custom_minimum_size = Vector2(190, 88)
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	root.add_child(panel)
 
@@ -92,6 +94,18 @@ func _build_hud() -> void:
 	stamina_row.add_child(_stamina_bar)
 	_stamina_value = _make_value()
 	stamina_row.add_child(_stamina_value)
+
+	var insomnia_row := HBoxContainer.new()
+	insomnia_row.add_theme_constant_override("separation", 7)
+	stack.add_child(insomnia_row)
+	insomnia_row.add_child(_make_caption("INSOMNIA"))
+	_insomnia_bar = _make_bar(Color("#5C6B73"))
+	insomnia_row.add_child(_insomnia_bar)
+	_insomnia_value = _make_value()
+	insomnia_row.add_child(_insomnia_value)
+	_update_insomnia(GameState.values.get("Insomnia", 0.0))
+	if not GameState.state_changed.is_connected(_on_game_state_changed):
+		GameState.state_changed.connect(_on_game_state_changed)
 
 	_status_label = Label.new()
 	_status_label.position = Vector2(17, 92)
@@ -165,3 +179,16 @@ func _on_damaged(_amount: float) -> void:
 		return
 	_status_label.visible = true
 	_status_timer = 1.5
+
+func _on_game_state_changed() -> void:
+	_update_insomnia(GameState.values.get("Insomnia", 0.0))
+
+func _update_insomnia(value: Variant) -> void:
+	if not is_instance_valid(_insomnia_bar) or not is_instance_valid(_insomnia_value):
+		return
+	var level := clampf(float(value), 0.0, 100.0)
+	_insomnia_bar.value = level
+	_insomnia_value.text = "%d" % roundi(level)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("#9DB4C0") if level < 50.0 else Color("#5C6B73") if level < 75.0 else Color("#B77B78")
+	_insomnia_bar.add_theme_stylebox_override("fill", fill)
