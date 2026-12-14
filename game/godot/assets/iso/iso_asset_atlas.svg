@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256" shape-rendering="crispEdges">
+<defs>
+<style>
+.deep{fill:#0B131E}.shade{fill:#1C3144}.mid{fill:#4A707A}.light{fill:#94B0B7}
+.out{stroke:#0B131E;stroke-width:2;stroke-linejoin:miter;stroke-linecap:square}
+</style>
+</defs>
+<!-- 0,0: 64x32 isometric concrete floor tile -->
+<g transform="translate(0 0)">
+<path class="shade out" d="M32 1 63 16 32 31 1 16Z"/>
+<path class="mid" d="M32 4 56 16 32 28 8 16Z"/>
+<path class="shade" d="m32 4 0 24 24-12Z"/>
+<path class="light" d="m8 16 24-12v3L14 16Z"/>
+<path class="deep" d="m22 19 5-2 4 2-5 2Z"/>
+</g>
+<!-- 64,0: 64x32 road tile -->
+<g transform="translate(64 0)">
+<path class="deep out" d="M32 1 63 16 32 31 1 16Z"/>
+<path class="shade" d="M32 4 57 16 32 28 7 16Z"/>
+<path class="mid" d="m32 4 25 12-25 12Z"/>
+<path class="light" d="M17 16h8v2h-8zm22 0h8v2h-8z"/>
+</g>
+<!-- 128,0: sidewalk tile -->
+<g transform="translate(128 0)">
+<path class="deep out" d="M32 1 63 16 32 31 1 16Z"/>
+<path class="light" d="M32 4 57 16 32 28 7 16Z"/>
+<path class="mid" d="m32 4 25 12-25 12Z"/>
+<path class="shade" d="m7 16 25-12v4L14 18Z"/>
+</g>
+<!-- 192,0: brutalist isometric building module 96x112 -->
+<g transform="translate(192 0)">
+<path class="deep out" d="M4 46 51 20 91 42 44 69Z"/>
+<path class="shade out" d="M4 46 44 69v66L4 112Z"/>
+<path class="mid out" d="M44 69 91 42v66l-47 27Z"/>
+<path class="light" d="m50 74 34-19v5L50 80Z"/>
+<path class="deep" d="m12 55 23 13v11L12 66Zm0 24 23 13v11L12 90Z"/>
+<path class="shade" d="m53 81 26-15v15L53 96Zm0 25 26-15v15l-26 15Z"/>
+<path class="light" d="m57 84 18-10v8L57 92Zm0 25 18-10v8l-18 10Z"/>
+</g>
+<!-- 320,0: street lamp 48x112 -->
+<g transform="translate(320 0)">
+<ellipse class="deep" cx="24" cy="104" rx="17" ry="5"/>
+<path class="shade out" d="M20 30h8v72h-8z"/>
+<path class="mid" d="M22 34h3v65h-3z"/>
+<path class="deep out" d="M12 18h24v12H12z"/>
+<path class="light" d="M16 21h16v5H16z"/>
+<path class="shade out" d="M24 18V9h17v5H29v4Z"/>
+<path class="light" d="M38 10h8v6h-8z"/>
+</g>
+<!-- 368,0: waste bin 48x64 -->
+<g transform="translate(368 0)">
+<path class="deep out" d="m8 20 31 0-4 38H12Z"/>
+<path class="mid" d="m12 24 23 0-3 29H15Z"/>
+<path class="shade" d="m24 24 11 0-3 29H24Z"/>
+<path class="light" d="M9 16h30v5H9zM17 10h14v5H17z"/>
+<path class="deep" d="M17 29h2v19h-2zm9 0h2v19h-2z"/>
+</g>
+<!-- 416,0: compact sedan 96x64 -->
+<g transform="translate(416 0)">
+<path class="deep out" d="m6 35 31-18 47 23-32 19Z"/>
+<path class="shade out" d="m6 35 46 24v9L6 44Z"/>
+<path class="mid out" d="m52 59 32-19v9L52 68Z"/>
+<path class="shade" d="m27 31 17-10 25 13-17 10Z"/>
+<path class="light" d="m31 31 14-8 17 9-14 8Z"/>
+<path class="deep" d="m13 43 8 4v8l-8-4zm56 15 8-5v8l-8 5Z"/>
+<path class="light" d="m9 34 6-4 7 4-6 4Z"/>
+</g>
+<!-- 0,128: modular door -->
+<g transform="translate(0 128)">
+<path class="deep out" d="M8 8h48v94H8z"/>
+<path class="shade" d="M13 13h38v84H13z"/>
+<path class="mid" d="M18 18h28v79H18z"/>
+<path class="deep" d="M22 22h20v75H22z"/>
+<path class="light" d="M37 57h4v5h-4z"/>
+<path class="light" d="M12 12h3v87h-3z"/>
+</g>
+<!-- 64,128: window module -->
+<g transform="translate(64 128)">
+<path class="deep out" d="M4 16h56v48H4z"/>
+<path class="mid" d="M9 21h46v38H9z"/>
+<path class="shade" d="M9 21h22v38H9z"/>
+<path class="light" d="M31 21h3v38h-3zM9 38h46v3H9z"/>
+<path class="deep" d="M13 25h14v10H13zM37 25h14v10H37z"/>
+</g>
+<!-- 128,128: low poly desk/bed footprint -->
+<g transform="translate(128 128)">
+<path class="deep out" d="m4 28 54 0 20 12-54 0Z"/>
+<path class="shade out" d="M4 28v27l20 12V40Z"/>
+<path class="mid out" d="M24 40 78 40v27H24Z"/>
+<path class="light" d="M28 44h45v5H28z"/>
+<path class="deep" d="M9 57h7v22H9zm59 10h7v12h-7z"/>
+</g>
+</svg>
