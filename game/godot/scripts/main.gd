@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		_try_interact()
 	if Input.is_action_just_pressed("pause"):
-		_show_message("PAUSED  ·  F5 Save  ·  F9 Load")
+		_show_message("PAUSED  ·  Ctrl+F5 Save  ·  Ctrl+F9 Load")
 	queue_redraw()
 
 func _build_room() -> void:
