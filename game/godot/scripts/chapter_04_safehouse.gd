@@ -11,6 +11,7 @@ var started := false
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "safehouse")
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 4
 	GameState.set_value("CurrentChapter", 4)
 	if entering_chapter:
