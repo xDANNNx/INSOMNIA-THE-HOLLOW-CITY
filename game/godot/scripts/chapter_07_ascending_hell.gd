@@ -13,8 +13,10 @@ var current_floor := 0
 var marker_positions := [Vector2(548, 278), Vector2(548, 220), Vector2(548, 162), Vector2(548, 104)]
 
 func _ready() -> void:
+	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 7
 	GameState.set_value("CurrentChapter", 7)
-	GameState.set_value("Insomnia", 95.0)
+	if entering_chapter:
+		GameState.set_value("Insomnia", 95.0)
 	QuestManager.start_quest("Q07_TOWER_ASCENT")
 	player = PlayerController.new()
 	player.position = Vector2(76, 278)
