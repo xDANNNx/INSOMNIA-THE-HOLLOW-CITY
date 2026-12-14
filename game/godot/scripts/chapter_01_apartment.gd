@@ -31,6 +31,7 @@ func _ready() -> void:
 	QuestManager.start_quest("Q01_APARTMENT_ROUTINE")
 	_build_apartment()
 	_build_player()
+	_build_iso_wall_sprites()
 	_build_interactables()
 	_build_mirror_flash()
 	_build_touch_controls()
@@ -243,7 +244,6 @@ func _draw() -> void:
 	draw_line(Vector2(320, 96), Vector2(616, 78), PALETTE.mid, 2.0)
 
 	# Window and mirror are mounted to the rear wall.
-	draw_texture_rect_region(ISO_ATLAS, Rect2(262, 22, 72, 58), Rect2(64, 128, 64, 64))
 	draw_colored_polygon(PackedVector2Array([Vector2(275, 92), Vector2(324, 67), Vector2(348, 79), Vector2(299, 104)]), PALETTE.deep)
 	draw_colored_polygon(PackedVector2Array([Vector2(299, 104), Vector2(348, 79), Vector2(348, 121), Vector2(299, 146)]), PALETTE.shadow)
 	draw_colored_polygon(PackedVector2Array([Vector2(282, 94), Vector2(324, 73), Vector2(340, 81), Vector2(298, 102)]), PALETTE.mid)
@@ -281,7 +281,6 @@ func _draw() -> void:
 	draw_line(Vector2(507, 205), Vector2(507, 246), PALETTE.light, 2.0)
 	draw_colored_polygon(PackedVector2Array([Vector2(536, 207), Vector2(575, 188), Vector2(575, 254), Vector2(536, 273)]), PALETTE.shadow)
 	# Apartment exit door is a separate vertical module on the back-right wall.
-	draw_texture_rect_region(ISO_ATLAS, Rect2(548, 34, 54, 94), Rect2(0, 128, 64, 112))
 
 	# Sparse rain at the window and floating dust in the cold beam.
 	for i in range(7):
@@ -292,3 +291,18 @@ func _draw() -> void:
 		var mx := mote.x + sin(ambient_time * 0.55 + mote.z) * 3.0
 		var my := 42.0 + fposmod(mote.y - 42.0 + ambient_time * (3.0 + fposmod(mote.z, 2.0)), 92.0)
 		draw_rect(Rect2(mx, my, 1, 1), PALETTE.light)
+
+func _build_iso_wall_sprites() -> void:
+	_add_iso_sprite(Rect2(64, 128, 64, 64), Vector2(298, 80))
+	_add_iso_sprite(Rect2(0, 128, 64, 112), Vector2(575, 128))
+
+func _add_iso_sprite(region: Rect2, foot_anchor: Vector2) -> void:
+	var sprite := Sprite2D.new()
+	sprite.texture = ISO_ATLAS
+	sprite.region_enabled = true
+	sprite.region_rect = region
+	sprite.centered = false
+	sprite.offset = Vector2(-region.size.x * 0.5, -region.size.y)
+	sprite.position = foot_anchor
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(sprite)
