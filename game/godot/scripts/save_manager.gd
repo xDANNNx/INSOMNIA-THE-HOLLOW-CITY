@@ -147,13 +147,41 @@ func has_compatible_save() -> bool:
 		return false
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
+	return _is_compatible_payload(parsed)
+
+
+func _is_compatible_payload(parsed: Variant) -> bool:
 	if not parsed is Dictionary or int(parsed.get("format_version", -1)) != FORMAT_VERSION:
 		return false
-	var checkpoint: Variant = parsed.get("checkpoint", {})
-	if not checkpoint is Dictionary:
+	var game_data: Variant = parsed.get("game_state", null)
+	var checkpoint: Variant = parsed.get("checkpoint", null)
+	if not game_data is Dictionary or not checkpoint is Dictionary:
+		return false
+	if int(game_data.get("save_version", -1)) != 1 or not game_data.get("values", null) is Dictionary:
+		return false
+	if not game_data.get("completed_quests", []) is Array:
+		return false
+	if not game_data.get("collected_evidence", []) is Array:
+		return false
+	if not game_data.get("puzzle_flags", {}) is Dictionary:
+		return false
+	if not game_data.get("active_quests", {}) is Dictionary:
 		return false
 	var scene_path := str(checkpoint.get("scene_path", ""))
-	return not scene_path.is_empty() and ResourceLoader.exists(scene_path)
+	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+		return false
+	var position: Variant = checkpoint.get("player_position", null)
+	if not position is Array or position.size() != 2:
+		return false
+	if not (position[0] is int or position[0] is float) or not (position[1] is int or position[1] is float):
+		return false
+	if not is_finite(float(position[0])) or not is_finite(float(position[1])):
+		return false
+	var health: Variant = checkpoint.get("health", null)
+	var stamina: Variant = checkpoint.get("stamina", null)
+	if not (health is int or health is float) or not (stamina is int or stamina is float):
+		return false
+	return is_finite(float(health)) and is_finite(float(stamina))
 
 func has_checkpoint() -> bool:
 	if _checkpoint.is_empty():
@@ -193,20 +221,23 @@ func retry_after_death() -> void:
 	else:
 		_death_message.text = "Scene restart failed. Please return to the title screen."
 
-func _capture_checkpoint() -> void:
+func _capture_checkpoint() -> bool:
 	var scene := get_tree().current_scene
 	var player := get_tree().get_first_node_in_group("player") as PlayerController
 	if scene == null or scene.scene_file_path.is_empty() or player == null:
-		return
+		return false
 	_checkpoint = {
 		"scene_path": scene.scene_file_path,
 		"player_position": [player.global_position.x, player.global_position.y],
 		"health": player.health,
 		"stamina": player.stamina
 	}
+	return true
 
 func save_game() -> bool:
-	_capture_checkpoint()
+	if not _capture_checkpoint():
+		push_warning("Save skipped because the active scene has no player checkpoint.")
+		return false
 	var payload := {
 		"format_version": FORMAT_VERSION,
 		"saved_at": Time.get_datetime_string_from_system(true),
@@ -237,12 +268,11 @@ func load_game() -> bool:
 		_checkpoint = {}
 		return GameState.import_save(parsed)
 
-	if int(parsed.get("format_version", -1)) != FORMAT_VERSION:
+	if not _is_compatible_payload(parsed):
 		return false
-	var game_data: Variant = parsed.get("game_state", {})
-	var checkpoint_data: Variant = parsed.get("checkpoint", {})
-	if not game_data is Dictionary or not checkpoint_data is Dictionary:
-		return false
+	var game_data: Dictionary = parsed["game_state"]
+	var checkpoint_data: Dictionary = parsed["checkpoint"]
+	# Validate the entire envelope before mutating the live narrative state.
 	if not GameState.import_save(game_data):
 		return false
 	_checkpoint = checkpoint_data.duplicate(true)
