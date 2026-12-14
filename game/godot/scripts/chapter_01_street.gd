@@ -149,7 +149,7 @@ func _draw() -> void:
 	draw_colored_polygon(PackedVector2Array([Vector2(100, 34), Vector2(184, 76), Vector2(100, 118), Vector2(16, 76)]), PALETTE.mid)
 	draw_colored_polygon(PackedVector2Array([Vector2(16, 76), Vector2(100, 118), Vector2(100, 178), Vector2(16, 136)]), PALETTE.shadow)
 	draw_colored_polygon(PackedVector2Array([Vector2(100, 118), Vector2(184, 76), Vector2(184, 136), Vector2(100, 178)]), PALETTE.deep)
-	draw_colored_polygon(PackedVector2Array([Vector2(100, 34), Vector2(184, 76), Vector2(100, 118), Vector2(16, 76)]), PALETTE.mid, false, 2.0)
+	draw_polyline(PackedVector2Array([Vector2(100, 34), Vector2(184, 76), Vector2(100, 118), Vector2(16, 76), Vector2(100, 34)]), PALETTE.deep, 2.0)
 	# Facade windows follow the two isometric planes.
 	draw_colored_polygon(PackedVector2Array([Vector2(28, 82), Vector2(55, 96), Vector2(55, 119), Vector2(28, 105)]), PALETTE.deep)
 	draw_colored_polygon(PackedVector2Array([Vector2(66, 101), Vector2(91, 114), Vector2(91, 138), Vector2(66, 125)]), PALETTE.deep)
