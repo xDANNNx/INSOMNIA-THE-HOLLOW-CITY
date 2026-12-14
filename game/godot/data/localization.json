@@ -131,7 +131,9 @@
       "checkpoint_saved": "Checkpoint saved.",
       "save_failed": "Save failed.",
       "progress_restoring": "Progress restoring...",
-      "no_compatible_save": "No compatible save found."
+      "no_compatible_save": "No compatible save found.",
+      "intro_tagline": "Some things don't let you sleep.",
+      "skip_intro": "PRESS ANY KEY TO SKIP"
     },
     "zh_CN": {
       "settings": "设置",
@@ -226,7 +228,9 @@
       "checkpoint_saved": "检查点已保存。",
       "save_failed": "保存失败。",
       "progress_restoring": "正在恢复进度……",
-      "no_compatible_save": "未找到兼容的存档。"
+      "no_compatible_save": "未找到兼容的存档。",
+      "intro_tagline": "有些事，让你无法入眠。",
+      "skip_intro": "按任意键跳过"
     },
     "es": {
       "settings": "AJUSTES",
@@ -321,7 +325,9 @@
       "checkpoint_saved": "Punto de control guardado.",
       "save_failed": "Error al guardar.",
       "progress_restoring": "Restaurando progreso...",
-      "no_compatible_save": "No se encontró una partida compatible."
+      "no_compatible_save": "No se encontró una partida compatible.",
+      "intro_tagline": "Hay cosas que no te dejan dormir.",
+      "skip_intro": "PULSA CUALQUIER TECLA PARA OMITIR"
     },
     "fr": {
       "settings": "PARAMÈTRES",
@@ -416,7 +422,9 @@
       "checkpoint_saved": "Point de contrôle sauvegardé.",
       "save_failed": "Échec de la sauvegarde.",
       "progress_restoring": "Restauration de la progression...",
-      "no_compatible_save": "Aucune sauvegarde compatible trouvée."
+      "no_compatible_save": "Aucune sauvegarde compatible trouvée.",
+      "intro_tagline": "Certaines choses vous empêchent de dormir.",
+      "skip_intro": "APPUYEZ SUR UNE TOUCHE POUR PASSER"
     },
     "de": {
       "settings": "EINSTELLUNGEN",
@@ -511,7 +519,9 @@
       "checkpoint_saved": "Checkpoint gespeichert.",
       "save_failed": "Speichern fehlgeschlagen.",
       "progress_restoring": "Spielstand wird wiederhergestellt...",
-      "no_compatible_save": "Kein kompatibler Spielstand gefunden."
+      "no_compatible_save": "Kein kompatibler Spielstand gefunden.",
+      "intro_tagline": "Manche Dinge lassen dich nicht schlafen.",
+      "skip_intro": "BELIEBIGE TASTE ZUM ÜBERSPRINGEN"
     },
     "ru": {
       "settings": "НАСТРОЙКИ",
@@ -606,7 +616,9 @@
       "checkpoint_saved": "Контрольная точка сохранена.",
       "save_failed": "Не удалось сохранить игру.",
       "progress_restoring": "Восстановление прогресса...",
-      "no_compatible_save": "Совместимое сохранение не найдено."
+      "no_compatible_save": "Совместимое сохранение не найдено.",
+      "intro_tagline": "Некоторые вещи не дают тебе уснуть.",
+      "skip_intro": "НАЖМИТЕ ЛЮБУЮ КЛАВИШУ, ЧТОБЫ ПРОПУСТИТЬ"
     },
     "ja": {
       "settings": "設定",
@@ -701,7 +713,9 @@
       "checkpoint_saved": "チェックポイントを保存しました。",
       "save_failed": "保存に失敗しました。",
       "progress_restoring": "進行状況を復元しています...",
-      "no_compatible_save": "互換性のあるセーブデータが見つかりません。"
+      "no_compatible_save": "互換性のあるセーブデータが見つかりません。",
+      "intro_tagline": "眠らせてくれないものがある。",
+      "skip_intro": "キーを押してスキップ"
     },
     "ko": {
       "settings": "설정",
@@ -796,7 +810,9 @@
       "checkpoint_saved": "체크포인트를 저장했습니다.",
       "save_failed": "저장에 실패했습니다.",
       "progress_restoring": "진행 상황을 복원하는 중...",
-      "no_compatible_save": "호환되는 저장 파일을 찾을 수 없습니다."
+      "no_compatible_save": "호환되는 저장 파일을 찾을 수 없습니다.",
+      "intro_tagline": "잠들지 못하게 하는 것들이 있다.",
+      "skip_intro": "아무 키나 눌러 건너뛰기"
     },
     "ar": {
       "settings": "الإعدادات",
@@ -891,7 +907,9 @@
       "checkpoint_saved": "تم حفظ نقطة التقدم.",
       "save_failed": "فشل الحفظ.",
       "progress_restoring": "جارٍ استعادة التقدم...",
-      "no_compatible_save": "لم يتم العثور على ملف حفظ متوافق."
+      "no_compatible_save": "لم يتم العثور على ملف حفظ متوافق.",
+      "intro_tagline": "هناك أشياء لا تسمح لك بالنوم.",
+      "skip_intro": "اضغط أي زر للتخطي"
     }
   },
   "dialogue": {
