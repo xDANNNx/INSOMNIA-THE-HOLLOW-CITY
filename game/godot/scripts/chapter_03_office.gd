@@ -10,9 +10,11 @@ var status_label: Label
 var prompt_label: Label
 
 func _ready() -> void:
+	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 3
 	GameState.set_value("CurrentChapter", 3)
-	GameState.set_value("CurrentDayPhase", "day")
-	GameState.set_value("Insomnia", maxf(70.0, float(GameState.values.get("Insomnia", 70.0))))
+	if entering_chapter:
+		GameState.set_value("CurrentDayPhase", "day")
+		GameState.set_value("Insomnia", maxf(70.0, float(GameState.values.get("Insomnia", 70.0))))
 	QuestManager.start_quest("Q03_BLACKOUT_ESCAPE")
 	player = PlayerController.new()
 	player.position = Vector2(78, 278)
