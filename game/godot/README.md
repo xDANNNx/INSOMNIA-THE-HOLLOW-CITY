@@ -3,7 +3,7 @@
 This is the new native game project. Open **this folder** in Godot 4.4 or newer. Desktop defaults to Forward+; mobile uses Compatibility as a fallback-oriented profile.
 
 ## First playable foundation
-- Boot scene: `scenes/chapter_01_apartment.tscn` (Chapter 01 apartment routine)
+- Boot scene: `scenes/title_menu.tscn` (New Game / Continue / Settings / Quit); New Game starts `scenes/chapter_01_apartment.tscn`.
 - Previous systems test room: `scenes/main.tscn`
 - Chapter 01 implementation note: `../../docs/GODOT_MODULE_01_CHAPTER_01_APARTMENT.md`
 - Unified keyboard/gamepad action map: `scripts/input_router.gd`
@@ -75,3 +75,10 @@ This is the first migration foundation and a small systems test room, not the co
 
 ## نتيجة التحقق في Godot 4.4
 نجح فحص GitHub Actions: تحليل واستيراد المشروع، اختبار تشغيل شاشة العنوان، ثم فتح جميع ملفات المشاهد الـ24 الموجودة في `scenes/` منفردة بوضع Headless. اختبار المشاهد لا يغطي بعد تفاعلات اللاعب أو الانتقالات الكاملة أو دورة الحفظ والتحميل أو Windows export.
+
+
+## تدقيق الحفظ ومصادر البيانات — الدفعة 41
+- يفحص SaveManager بنية ملف الحفظ وبيانات GameState وcheckpoint وموضع اللاعب وموارده قبل قبول Continue أو استيراد التقدم.
+- لا يُكتب checkpoint إذا لم يكن هناك لاعب صالح في المشهد النشط.
+- ContentDatabase لا يحمّل ملف `chapter_02_seven_rules.json` المؤقت؛ المهام والحوارات النشطة تأتي من `data/dialogue_and_quests.json`.
+- لم يتم بعد اختبار الحفظ/التحميل التفاعلي أو اللعب الكامل داخل Godot 4.4، ولم يتم إنتاج Windows export.
