@@ -98,8 +98,8 @@ func _on_basement_dialogue_completed(dialogue_id: String) -> void:
 	QuestManager.complete_objective("Q02_BASEMENT_INTRO", "meet_marcus")
 	GameState.set_value("Chapter02Complete", true)
 	_build_chapter03_departure()
-	status_label.text = "CHAPTER 02 COMPLETE  ·  THE SEVEN RULES"
-	status_label.visible = true
+	message_label.text = "CHAPTER 02 COMPLETE  ·  THE SEVEN RULES"
+	message_label.visible = true
 	message_timer = 6.0
 
 

@@ -30,7 +30,7 @@ func _ready() -> void:
 	angular_damp = 12.0
 	lock_rotation = true
 	can_sleep = true
-	continuous_cd = true
+	continuous_cd_mode = RigidBody2D.CCD_MODE_CAST_RAY
 	freeze = starts_locked
 	_last_noise_position = global_position
 	var sensor := Area2D.new()

@@ -33,11 +33,25 @@ jobs:
       - name: Validate chapter references against canonical story data
         run: python3 tools/validate_content_refs.py
 
-      - name: Import resources and parse project
-        run: godot --headless --editor --path game/godot --quit
+      - name: Import resources and parse project (fail on script errors)
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --editor --path game/godot --quit 2>&1 | tee /tmp/godot-import.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" /tmp/godot-import.log; then
+            echo "Godot reported script parse/load errors during import."
+            exit 1
+          fi
 
-      - name: Smoke-test the configured starting scene
-        run: godot --headless --path game/godot --quit-after 180
+      - name: Smoke-test the configured starting scene (fail on runtime errors)
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path game/godot --quit-after 180 2>&1 | tee /tmp/godot-start.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" /tmp/godot-start.log; then
+            echo "The configured starting scene emitted script errors."
+            exit 1
+          fi
 
       - name: Test save-state validation and atomic restore
         run: godot --headless --path game/godot --script res://tests/save_state_validation.gd

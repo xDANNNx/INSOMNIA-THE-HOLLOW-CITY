@@ -287,7 +287,7 @@ func _action_key_name(action: String) -> String:
 	return "Unassigned"
 
 func _input(event: InputEvent) -> void:
-	var is_escape := event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE
+	var is_escape: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE
 	if not is_escape and not event.is_action_pressed("pause"):
 		return
 	if not _rebind_action.is_empty():

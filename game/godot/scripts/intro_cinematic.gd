@@ -189,7 +189,7 @@ func _draw_apartment(p: float) -> void:
 	# A narrow window slowly reveals the dead city outside.
 	draw_rect(Rect2(344 - shift * 0.4, 92, 70, 118), C_BLACK)
 	for i in range(5):
-		var x := 350.0 - shift * 0.4 + float(i) * 14.0
+		var x: float = 350.0 - shift * 0.4 + float(i) * 14.0
 		draw_rect(Rect2(x, 142.0 + float((i * 17) % 34), 7, 58), C_MID)
 	_draw_caption("ALEX MERCER", 0.0, 0.0, C_MID)
 

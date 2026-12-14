@@ -68,7 +68,7 @@ func _process(delta: float) -> void:
 	car_position.x = clampf(car_position.x + input_x * 210.0 * delta, 202.0, 438.0)
 	car_position.y = maxf(38.0, car_position.y - speed * delta)
 	for obstacle in obstacles:
-		var expanded := obstacle.grow(17.0)
+		var expanded: Rect2 = obstacle.grow(17.0)
 		if expanded.has_point(car_position):
 			car_position.y = minf(320.0, car_position.y + 26.0)
 			car_position.x = clampf(car_position.x + (-1.0 if car_position.x > obstacle.get_center().x else 1.0) * 38.0, 202.0, 438.0)

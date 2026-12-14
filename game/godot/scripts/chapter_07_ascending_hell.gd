@@ -2,7 +2,7 @@ extends Node2D
 ## Chapter 07 — Ascending into Hell. Canonical CH07 objectives and D08 dialogue only.
 
 const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
-const FLOOR_STOPS := [10, 20, 30, 40]
+const FLOOR_STOPS: Array[int] = [10, 20, 30, 40]
 var player: PlayerController
 var status: Label
 var prompt: Label
@@ -100,7 +100,7 @@ func _process_lobby() -> void:
 func _process_floor_ascent() -> void:
 	var target: Vector2 = marker_positions[floor_index]
 	var near := player.global_position.distance_to(target) <= 38.0
-	var next_floor := FLOOR_STOPS[floor_index]
+	var next_floor: int = FLOOR_STOPS[floor_index]
 	prompt.text = "E / A  —  CLIMB TO FLOOR %02d" % next_floor if near else "SERVICE STAIRS  /  CURRENT FLOOR %02d" % current_floor
 	if near and Input.is_action_just_pressed("interact"):
 		current_floor = next_floor
@@ -186,8 +186,8 @@ func _draw_stairs() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(510, 58), "SERVICE STAIRS", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.mid)
 	for i in range(FLOOR_STOPS.size()):
 		var p: Vector2 = marker_positions[i]
-		var floor_no := FLOOR_STOPS[i]
-		var active := floor_no <= current_floor or (stage == 1 and i == floor_index)
+		var floor_no: int = FLOOR_STOPS[i]
+		var active: bool = floor_no <= current_floor or (stage == 1 and i == floor_index)
 		draw_rect(Rect2(p.x - 18, p.y - 14, 36, 28), C.mid if active else C.shadow)
 		draw_string(ThemeDB.fallback_font, p + Vector2(-12, 4), str(floor_no), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.deep)
 	if current_floor == 20:

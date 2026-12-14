@@ -22,7 +22,7 @@ var _retry_button: Button
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	get_tree().scene_changed.connect(_on_scene_changed)
+	get_tree().root.child_entered_tree.connect(_on_root_child_entered)
 	call_deferred("_initialize_save_ui")
 
 func _initialize_save_ui() -> void:
@@ -42,7 +42,14 @@ func _refresh_localized_ui(_locale: String = "") -> void:
 		_death_hint.text = LocalizationManager.get_text("death_story_preserved", "Story, evidence and completed objectives are preserved.")
 
 
-func _on_scene_changed(_scene_root: Node) -> void:
+func _on_root_child_entered(added_node: Node) -> void:
+	# SceneTree has no scene_changed signal in Godot 4.4. Observe root children,
+	# then defer until change_scene_to_file has assigned current_scene.
+	call_deferred("_save_scene_checkpoint_for_node", added_node)
+
+func _save_scene_checkpoint_for_node(added_node: Node) -> void:
+	if added_node != get_tree().current_scene:
+		return
 	if _restoring_checkpoint or not bool(SettingsManager.get_setting("auto_save", true)):
 		return
 	call_deferred("_save_scene_checkpoint")

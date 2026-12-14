@@ -104,7 +104,7 @@ func _add_interactable(object_id: String, at: Vector2, observation: String, evid
 	item.observation = observation
 	item.evidence_id = evidence_id
 	item.one_shot = true
-	var objective_id := {"wash_face": "wash_face", "take_sleeping_pills": "take_sleeping_pills", "dress_for_work": "dress_for_work"}.get(object_id, "")
+	var objective_id: String = str({"wash_face": "wash_face", "take_sleeping_pills": "take_sleeping_pills", "dress_for_work": "dress_for_work"}.get(object_id, ""))
 	if not objective_id.is_empty():
 		var progress: Dictionary = GameState.active_quests.get("Q01_APARTMENT_ROUTINE", {})
 		var objectives: Dictionary = progress.get("objectives", {})

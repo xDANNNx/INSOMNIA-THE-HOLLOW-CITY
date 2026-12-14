@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://scripts/chapter_06_betrayal_pit.gd" id="1"]
-
-[node name="Chapter06BetrayalPit" type="Node2D"]
-script = ExtResource("1")
