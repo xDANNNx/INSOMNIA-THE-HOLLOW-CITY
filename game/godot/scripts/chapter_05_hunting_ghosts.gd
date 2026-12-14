@@ -128,7 +128,7 @@ func _process_bomb_site() -> void:
 				status.text = "ZERO DAY  /  THREE PRIMARY DEVICES DISARMED"
 
 func _on_dialogue_completed(dialogue_id: String) -> void:
-	if dialogue_id != "D05_KAI_METRO_HALLUCINATION" or stage != 1:
+	if dialogue_id != "D06_KAI_METRO_HALLUCINATION" or stage != 1:
 		return
 	dialogue_active = false
 	stage = 2
@@ -140,7 +140,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if stage == 1 and not dialogue_active and event.is_action_pressed("interact"):
 		var near_trigger := player != null and player.global_position.distance_to(Vector2(500, 178)) <= 40.0
 		if near_trigger:
-			dialogue_active = DialogueManager.start_dialogue("D05_KAI_METRO_HALLUCINATION")
+			dialogue_active = DialogueManager.start_dialogue("D06_KAI_METRO_HALLUCINATION")
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,360), C.deep)
