@@ -14,6 +14,7 @@ var ending_timer := 0.0
 var finishing := false
 var title_label: Label
 var hint_label: Label
+var tagline_label: Label
 var overlay: ColorRect
 var _scene_changed := false
 
@@ -22,6 +23,9 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_overlay_ui()
+	_refresh_localized_text()
+	if not LocalizationManager.locale_changed.is_connected(_refresh_localized_text):
+		LocalizationManager.locale_changed.connect(_refresh_localized_text)
 	queue_redraw()
 
 func _build_overlay_ui() -> void:
@@ -54,7 +58,7 @@ func _build_overlay_ui() -> void:
 	subtitle.modulate.a = 0.0
 	root.add_child(subtitle)
 	hint_label = Label.new()
-	hint_label.text = "PRESS ANY KEY TO SKIP"
+	hint_label.text = LocalizationManager.get_text("skip_intro", "PRESS ANY KEY TO SKIP")
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	hint_label.offset_top = -28
@@ -62,9 +66,25 @@ func _build_overlay_ui() -> void:
 	hint_label.add_theme_font_size_override("font_size", 8)
 	hint_label.add_theme_color_override("font_color", C_SHADOW)
 	root.add_child(hint_label)
+	tagline_label = Label.new()
+	tagline_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tagline_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	tagline_label.position = Vector2(-260, 42)
+	tagline_label.size = Vector2(520, 24)
+	tagline_label.add_theme_font_size_override("font_size", 10)
+	tagline_label.add_theme_color_override("font_color", C_MID)
+	tagline_label.modulate.a = 0.0
+	root.add_child(tagline_label)
 	var tween := create_tween()
 	tween.tween_interval(24.0)
 	tween.tween_property(hint_label, "modulate:a", 0.0, 0.5)
+
+
+func _refresh_localized_text(_locale: String = "") -> void:
+	if is_instance_valid(hint_label):
+		hint_label.text = LocalizationManager.get_text("skip_intro", "PRESS ANY KEY TO SKIP")
+	if is_instance_valid(tagline_label):
+		tagline_label.text = LocalizationManager.get_text("intro_tagline", "Some things don't let you sleep.")
 
 func _process(delta: float) -> void:
 	if finishing:
@@ -73,6 +93,10 @@ func _process(delta: float) -> void:
 			_go_to_first_chapter()
 		return
 	elapsed += delta
+	if is_instance_valid(tagline_label):
+		var tagline_in := clampf((elapsed - 78.0) / 1.5, 0.0, 1.0)
+		var tagline_out := clampf((TOTAL_LENGTH - elapsed) / 1.0, 0.0, 1.0)
+		tagline_label.modulate.a = tagline_in * tagline_out
 	if elapsed >= TOTAL_LENGTH:
 		finishing = true
 		ending_timer = 0.0
