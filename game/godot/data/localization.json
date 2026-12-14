@@ -106,7 +106,11 @@
       "language_restart": "Language changes apply immediately. Voice audio requires the selected voice pack.",
       "voice_volume": "Voice volume",
       "language_category": "Language",
-      "language_menu_description": "Configure interface, subtitles and spoken dialogue languages in one place."
+      "language_menu_description": "Configure interface, subtitles and spoken dialogue languages in one place.",
+      "new_game": "NEW GAME",
+      "quit": "QUIT",
+      "title_controls_hint": "WASD / ARROWS · E INTERACT · SHIFT SPRINT · ESC SETTINGS",
+      "no_compatible_checkpoint": "No compatible checkpoint was found."
     },
     "zh_CN": {
       "settings": "设置",
@@ -176,7 +180,11 @@
       "language_restart": "语言更改立即生效。语音需要对应语言包。",
       "voice_volume": "语音音量",
       "language_category": "语言",
-      "language_menu_description": "在此统一设置界面、字幕和语音语言。"
+      "language_menu_description": "在此统一设置界面、字幕和语音语言。",
+      "new_game": "新游戏",
+      "quit": "退出",
+      "title_controls_hint": "WASD / 方向键移动 · E 互动 · SHIFT 冲刺 · ESC 设置",
+      "no_compatible_checkpoint": "未找到兼容的存档点。"
     },
     "es": {
       "settings": "AJUSTES",
@@ -246,7 +254,11 @@
       "language_restart": "El idioma cambia al instante. Las voces requieren el paquete de idioma correspondiente.",
       "voice_volume": "Volumen de voces",
       "language_category": "Idioma",
-      "language_menu_description": "Configura aquí el idioma de la interfaz, los subtítulos y las voces."
+      "language_menu_description": "Configura aquí el idioma de la interfaz, los subtítulos y las voces.",
+      "new_game": "NUEVA PARTIDA",
+      "quit": "SALIR",
+      "title_controls_hint": "WASD / FLECHAS MOVER · E INTERACTUAR · SHIFT CORRER · ESC AJUSTES",
+      "no_compatible_checkpoint": "No se encontró un punto de control compatible."
     },
     "fr": {
       "settings": "PARAMÈTRES",
@@ -316,7 +328,11 @@
       "language_restart": "La langue change immédiatement. Les voix nécessitent le pack vocal correspondant.",
       "voice_volume": "Volume des voix",
       "language_category": "Langue",
-      "language_menu_description": "Configurez ici la langue de l’interface, des sous-titres et des voix."
+      "language_menu_description": "Configurez ici la langue de l’interface, des sous-titres et des voix.",
+      "new_game": "NOUVELLE PARTIE",
+      "quit": "QUITTER",
+      "title_controls_hint": "WASD / FLÈCHES BOUGER · E INTERAGIR · SHIFT COURIR · ESC PARAMÈTRES",
+      "no_compatible_checkpoint": "Aucun point de contrôle compatible n'a été trouvé."
     },
     "de": {
       "settings": "EINSTELLUNGEN",
@@ -386,7 +402,11 @@
       "language_restart": "Die Sprache wird sofort geändert. Sprachausgabe benötigt das passende Sprachpaket.",
       "voice_volume": "Sprachlautstärke",
       "language_category": "Sprache",
-      "language_menu_description": "Lege hier die Sprache für Oberfläche, Untertitel und Sprachausgabe fest."
+      "language_menu_description": "Lege hier die Sprache für Oberfläche, Untertitel und Sprachausgabe fest.",
+      "new_game": "NEUES SPIEL",
+      "quit": "BEENDEN",
+      "title_controls_hint": "WASD / PFEILE BEWEGEN · E INTERAGIEREN · SHIFT RENNEN · ESC EINSTELLUNGEN",
+      "no_compatible_checkpoint": "Kein kompatibler Kontrollpunkt gefunden."
     },
     "ru": {
       "settings": "НАСТРОЙКИ",
@@ -456,7 +476,11 @@
       "language_restart": "Язык меняется сразу. Для озвучки нужен соответствующий языковой пакет.",
       "voice_volume": "Громкость озвучки",
       "language_category": "Язык",
-      "language_menu_description": "Настройте здесь язык интерфейса, субтитров и озвучки."
+      "language_menu_description": "Настройте здесь язык интерфейса, субтитров и озвучки.",
+      "new_game": "НОВАЯ ИГРА",
+      "quit": "ВЫХОД",
+      "title_controls_hint": "WASD / СТРЕЛКИ ДВИЖЕНИЕ · E ДЕЙСТВИЕ · SHIFT БЕГ · ESC НАСТРОЙКИ",
+      "no_compatible_checkpoint": "Совместимая контрольная точка не найдена."
     },
     "ja": {
       "settings": "設定",
@@ -526,7 +550,11 @@
       "language_restart": "言語はすぐに変更されます。音声には対応する音声パックが必要です。",
       "voice_volume": "音声音量",
       "language_category": "言語",
-      "language_menu_description": "インターフェース、字幕、音声の言語をここで設定します。"
+      "language_menu_description": "インターフェース、字幕、音声の言語をここで設定します。",
+      "new_game": "新しいゲーム",
+      "quit": "終了",
+      "title_controls_hint": "WASD / 矢印キー 移動 · E 調べる · SHIFT ダッシュ · ESC 設定",
+      "no_compatible_checkpoint": "互換性のあるチェックポイントが見つかりません。"
     },
     "ko": {
       "settings": "설정",
@@ -596,7 +624,11 @@
       "language_restart": "언어가 즉시 변경됩니다. 음성은 해당 언어 팩이 필요합니다.",
       "voice_volume": "음성 음량",
       "language_category": "언어",
-      "language_menu_description": "인터페이스, 자막 및 음성 언어를 여기에서 설정하세요."
+      "language_menu_description": "인터페이스, 자막 및 음성 언어를 여기에서 설정하세요.",
+      "new_game": "새 게임",
+      "quit": "종료",
+      "title_controls_hint": "WASD / 방향키 이동 · E 상호작용 · SHIFT 달리기 · ESC 설정",
+      "no_compatible_checkpoint": "호환되는 체크포인트를 찾을 수 없습니다."
     },
     "ar": {
       "settings": "الإعدادات",
@@ -666,7 +698,11 @@
       "language_restart": "تتغير اللغة فوراً. الأصوات تتطلب حزمة التسجيلات الخاصة باللغة المختارة.",
       "voice_volume": "مستوى صوت الحوارات",
       "language_category": "اللغة",
-      "language_menu_description": "اضبط لغة الواجهة والترجمة النصية والأصوات جميعها من هذه القائمة."
+      "language_menu_description": "اضبط لغة الواجهة والترجمة النصية والأصوات جميعها من هذه القائمة.",
+      "new_game": "لعبة جديدة",
+      "quit": "خروج",
+      "title_controls_hint": "WASD / الأسهم للحركة · E للتفاعل · SHIFT للركض · ESC للإعدادات",
+      "no_compatible_checkpoint": "لم يتم العثور على نقطة حفظ متوافقة."
     }
   },
   "dialogue": {
