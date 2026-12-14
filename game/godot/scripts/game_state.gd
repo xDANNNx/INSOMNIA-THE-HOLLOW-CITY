@@ -56,12 +56,30 @@ func reset_new_game() -> void:
 	state_changed.emit()
 
 func set_value(key: String, value: Variant) -> void:
-	if not values.has(key):
+	if not DEFAULTS.has(key):
 		push_warning("Unknown game-state key: %s" % key)
 		return
-	var default_value: Variant = DEFAULTS[key]
-	if default_value is float or default_value is int:
-		value = clampf(float(value), 0.0, 100.0) if key != "Clues_Collected" and key != "CurrentChapter" and key != "Alerts" else value
+	var expected: Variant = DEFAULTS[key]
+	if expected is bool and not value is bool:
+		push_warning("Rejected non-boolean game-state value: %s" % key)
+		return
+	if expected is String and not value is String:
+		push_warning("Rejected non-string game-state value: %s" % key)
+		return
+	if expected is int or expected is float:
+		if not (value is int or value is float) or not is_finite(float(value)):
+			push_warning("Rejected non-finite or non-numeric game-state value: %s" % key)
+			return
+		var numeric := float(value)
+		match key:
+			"Clues_Collected":
+				value = clampi(roundi(numeric), 0, 25)
+			"CurrentChapter":
+				value = clampi(roundi(numeric), 1, 8)
+			"Alerts":
+				value = maxi(0, roundi(numeric))
+			_:
+				value = clampf(numeric, 0.0, 100.0)
 	values[key] = value
 	state_changed.emit()
 
@@ -128,8 +146,23 @@ func import_save(data: Dictionary) -> bool:
 			return false
 		if (expected is int or expected is float) and not (actual is int or actual is float):
 			return false
-		if (actual is int or actual is float) and not is_finite(float(actual)):
-			return false
+		if actual is int or actual is float:
+			if not is_finite(float(actual)):
+				return false
+			var numeric := float(actual)
+			match key:
+				"Clues_Collected":
+					if numeric < 0.0 or numeric > 25.0 or not is_equal_approx(numeric, roundf(numeric)):
+						return false
+				"CurrentChapter":
+					if numeric < 1.0 or numeric > 8.0 or not is_equal_approx(numeric, roundf(numeric)):
+						return false
+				"Alerts":
+					if numeric < 0.0 or not is_equal_approx(numeric, roundf(numeric)):
+						return false
+				_:
+					if numeric < 0.0 or numeric > 100.0:
+						return false
 	if not _is_valid_active_quests(incoming_active):
 		return false
 
