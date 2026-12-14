@@ -18,6 +18,7 @@ var dialogue_active := false
 var file_positions := [Vector2(500, 178), Vector2(320, 104), Vector2(142, 210)]
 var site_device_position := Vector2(510, 178)
 var site_exit_position := Vector2(88, 286)
+var chapter_exit_position := Vector2(548, 286)
 var _flash := 0.0
 
 func _ready() -> void:
@@ -66,7 +67,10 @@ func _process(delta: float) -> void:
 	elif stage >= 2 and stage <= 4:
 		_process_bomb_site()
 	elif stage == 5:
-		prompt.text = "ZERO DAY PRIMARY DEVICES DISARMED  /  CHAPTER 05 COMPLETE"
+		var near_exit := player.global_position.distance_to(chapter_exit_position) <= 36.0
+		prompt.text = "E / A  —  RETURN TO THE BASEMENT" if near_exit else "ZERO DAY PRIMARY DEVICES DISARMED  /  FIND THE EXIT"
+		if near_exit and Input.is_action_just_pressed("interact"):
+			get_tree().change_scene_to_file("res://scenes/chapter_06_betrayal_pit.tscn")
 	queue_redraw()
 
 func _process_files() -> void:
@@ -134,7 +138,7 @@ func _on_dialogue_completed(dialogue_id: String) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if stage == 1 and not dialogue_active and event.is_action_pressed("interact"):
-		var near_trigger := player != null and player.global_position.distance_to(interact_position) <= 40.0
+		var near_trigger := player != null and player.global_position.distance_to(Vector2(500, 178)) <= 40.0
 		if near_trigger:
 			dialogue_active = DialogueManager.start_dialogue("D05_KAI_METRO_HALLUCINATION")
 
@@ -201,3 +205,5 @@ func _draw_complete() -> void:
 	draw_rect(Rect2(124,100,392,148), C.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(170,152), "ZERO DAY / PRIMARY DEVICES SAFE", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, C.light)
 	draw_string(ThemeDB.fallback_font, Vector2(206,184), "CHAPTER 05 COMPLETE", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.mid)
+	draw_rect(Rect2(chapter_exit_position.x-18,chapter_exit_position.y-26,36,42), C.mid)
+	draw_rect(Rect2(chapter_exit_position.x-12,chapter_exit_position.y-20,24,30), C.deep)
