@@ -56,3 +56,10 @@ This is the first migration foundation and a small systems test room, not the co
 
 ## آخر تحديث — اكتمال مسار الفصل الثامن
 أُضيف الفصل الأخير **The Mirror Fracture**: مواجهة Kai، لغز إعادة بناء الحقيقة من الكاميرات والصوت والمرآة والأدلة، الحوار الأصلي D09_KAI_FINAL_TRUTH، وتقييم النهايات الثلاث وفق شروط القصة. تم ربط الفصل السابع بالثامن وتسجيل نتيجة النهاية في GameState. لم يتم اختبار المشروع داخل Godot 4.4 أو إنشاء Windows build.
+
+
+## تحديث الأنظمة المشتركة
+- `PauseManager` يعمل كـ Autoload لفتح قائمة الإعدادات من جميع الفصول باستخدام زر Pause/Escape أو زر Start في وحدة التحكم.
+- `PlayerController` يستعيد Stamina من `GameState` بدلاً من إعادة ملئها عند كل انتقال مشهد، ويحفظ تغيراتها أثناء الاستعادة.
+- قائمة الإعدادات تسجل نفسها لتجنب فتح نسخ مكررة.
+- لم يتم تنفيذ اختبار Godot 4.4 Parser/Runtime بعد.
