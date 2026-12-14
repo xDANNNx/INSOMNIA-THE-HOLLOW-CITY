@@ -88,6 +88,8 @@ func _process(delta: float) -> void:
 		6:
 			_process_marcus(delta)
 		7:
+			_process_case_recovery()
+		8:
 			_process_escape()
 	queue_redraw()
 
@@ -100,16 +102,13 @@ func _process_basement_entry() -> void:
 		status.text = "PROJECT ASH  /  STORAGE ROOM"
 
 func _process_storage() -> void:
-	var near := player.global_position.distance_to(map_case_position) <= 36.0
-	prompt.text = "E / A  —  TAKE THE BOMB MAP AND CODE CASE" if near else "SEARCH THE STORAGE ROOM"
+	var near := player.global_position.distance_to(storage_position) <= 38.0
+	prompt.text = "E / A  —  SEARCH THE STORAGE ROOM" if near else "THE STORAGE ROOM  /  CHECK THE SHELVES"
 	if near and Input.is_action_just_pressed("interact"):
-		QuestManager.complete_objective("Q06_GET_BOMB_MAP", "take_bomb_map_and_code_case")
-		case_taken = true
-		GameState.set_value("BombMapSecured", true)
-		GameState.add_evidence("zero_day_detonator_code_case", "Detonator code case", "The code case recovered from the Project Ash basement.")
+		QuestManager.complete_objective("Q06_GET_BOMB_MAP", "reach_storage_room")
 		stage = 2
 		player.position = Vector2(320, 286)
-		status.text = "MAP AND CODE CASE SECURED  /  THE ARENA IS AHEAD"
+		status.text = "STORAGE ROOM REACHED  /  THE ARENA IS AHEAD"
 
 func _process_case_pickup() -> void:
 	var near := player.global_position.distance_to(arena_center) <= 52.0
@@ -196,7 +195,7 @@ func _process_marcus(_delta: float) -> void:
 		if marcus_hp <= 0:
 			QuestManager.complete_objective("Q06_SURVIVAL_ARENA", "defeat_marcus")
 			stage = 7
-			status.text = "MARCUS DEFEATED  /  ESCAPE WITH THE CODE CASE"
+			status.text = "MARCUS DEFEATED  /  RECOVER THE DETONATOR CODE CASE"
 	if Input.is_action_just_pressed("block") and player.spend_stamina(7.0):
 		block_window = 0.82
 	if Input.is_action_just_pressed("dodge") and player.spend_stamina(18.0):
@@ -213,6 +212,16 @@ func _process_marcus(_delta: float) -> void:
 				player.apply_damage(11.0, marcus_position, 82.0)
 				status.text = "MARCUS STRIKES  /  BLOCK OR DODGE"
 
+func _process_case_recovery() -> void:
+	var near := player.global_position.distance_to(map_case_position) <= 38.0
+	prompt.text = "E / A  —  TAKE THE BOMB MAP AND DETONATOR CODE CASE" if near else "THE CODE CASE IS IN THE PIT  /  RECOVER IT"
+	if near and Input.is_action_just_pressed("interact"):
+		QuestManager.complete_objective("Q06_GET_BOMB_MAP", "take_bomb_map_and_code_case")
+		case_taken = true
+		GameState.set_value("BombMapSecured", true)
+		stage = 8
+		status.text = "BOMB MAP AND CODE CASE RECOVERED  /  FIND THE EXIT"
+
 func _process_escape() -> void:
 	var near := player.global_position.distance_to(exit_position) <= 38.0
 	prompt.text = "E / A  —  ESCAPE THE BASEMENT" if near else "THE CODE CASE IS SECURED  /  REACH THE EXIT"
@@ -220,7 +229,7 @@ func _process_escape() -> void:
 		QuestManager.complete_objective("Q06_SURVIVAL_ARENA", "escape_with_code_case")
 		GameState.set_value("Chapter06Complete", true)
 		status.text = "CHAPTER 06 COMPLETE  /  THE BASEMENT ESCAPED"
-		stage = 8
+		stage = 9
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player != null and player.is_defeated and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
@@ -290,6 +299,11 @@ func _draw_marcus() -> void:
 
 func _draw_escape() -> void:
 	_draw_arena()
-	draw_rect(Rect2(exit_position.x-20,exit_position.y-30,40,48), C.mid)
-	draw_rect(Rect2(exit_position.x-14,exit_position.y-24,28,36), C.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(420,248), "EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
+	if stage == 7:
+		draw_rect(Rect2(map_case_position.x-20,map_case_position.y-16,40,32), C.mid)
+		draw_rect(Rect2(map_case_position.x-14,map_case_position.y-10,28,20), C.deep)
+		draw_string(ThemeDB.fallback_font, Vector2(454,146), "CODE CASE", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.light)
+	else:
+		draw_rect(Rect2(exit_position.x-20,exit_position.y-30,40,48), C.mid)
+		draw_rect(Rect2(exit_position.x-14,exit_position.y-24,28,36), C.deep)
+		draw_string(ThemeDB.fallback_font, Vector2(420,248), "EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
