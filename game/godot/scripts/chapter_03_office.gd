@@ -11,6 +11,7 @@ var prompt_label: Label
 
 func _ready() -> void:
 	y_sort_enabled = true
+	NoirWorldTreatment.install(self)
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 3
 	GameState.set_value("CurrentChapter", 3)
 	if entering_chapter:
