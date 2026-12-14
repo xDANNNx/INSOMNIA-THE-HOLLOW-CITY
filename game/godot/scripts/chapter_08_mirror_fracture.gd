@@ -31,6 +31,20 @@ func _ready() -> void:
 	GameState.set_value("CurrentChapter", 8)
 	if entering_chapter:
 		GameState.set_value("Insomnia", 99.0)
+		GameState.puzzle_flags.erase("CH08_PROGRESS")
+	else:
+		var saved_progress: Variant = GameState.puzzle_flags.get("CH08_PROGRESS", {})
+		if saved_progress is Dictionary:
+			stage = clampi(int(saved_progress.get("stage", 0)), 0, 6)
+			countdown_seconds = clampf(float(saved_progress.get("countdown_seconds", 299.0)), 0.0, 299.0)
+			countdown_running = bool(saved_progress.get("countdown_running", false))
+			kai_position = Vector2(float(saved_progress.get("kai_x", 486.0)), float(saved_progress.get("kai_y", 178.0)))
+			kai_health = clampi(int(saved_progress.get("kai_health", 5)), 0, 5)
+			kai_windup = maxf(0.0, float(saved_progress.get("kai_windup", 0.8)))
+			kai_attack_cooldown = maxf(0.0, float(saved_progress.get("kai_attack_cooldown", 0.0)))
+			player_attack_cooldown = maxf(0.0, float(saved_progress.get("player_attack_cooldown", 0.0)))
+			cutscene_timer = maxf(0.0, float(saved_progress.get("cutscene_timer", 0.0)))
+			ending_id = str(saved_progress.get("ending_id", "undecided"))
 	for key in PUZZLE_KEYS:
 		if bool(GameState.puzzle_flags.get(key, false)):
 			puzzle_progress += 1
@@ -75,6 +89,7 @@ func _process(delta: float) -> void:
 			_on_deadline()
 	if player.is_defeated and stage == 1:
 		prompt.text = "ALEX DOWN  /  PRESS R TO RETRY THE FINAL FIGHT"
+		_save_chapter_progress()
 		queue_redraw()
 		return
 	match stage:
@@ -88,7 +103,23 @@ func _process(delta: float) -> void:
 			_process_self_wound_cutscene(delta)
 		4:
 			_process_ending_decision()
+	_save_chapter_progress()
 	queue_redraw()
+
+func _save_chapter_progress() -> void:
+	GameState.puzzle_flags["CH08_PROGRESS"] = {
+		"stage": stage,
+		"countdown_seconds": countdown_seconds,
+		"countdown_running": countdown_running,
+		"kai_x": kai_position.x,
+		"kai_y": kai_position.y,
+		"kai_health": kai_health,
+		"kai_windup": kai_windup,
+		"kai_attack_cooldown": kai_attack_cooldown,
+		"player_attack_cooldown": player_attack_cooldown,
+		"cutscene_timer": cutscene_timer,
+		"ending_id": ending_id
+	}
 
 func _process_control_room_entry() -> void:
 	var near := player.global_position.distance_to(Vector2(548, 278)) <= 42.0
@@ -182,6 +213,7 @@ func _on_dialogue_completed(dialogue_id: String) -> void:
 	flash_alpha = 0.0
 	status.text = "THE MIRROR FRACTURES  /  KAI HAS NO SECOND SHADOW"
 	prompt.text = "ALEX RECLAIMS CONTROL"
+	_save_chapter_progress()
 
 func _process_self_wound_cutscene(delta: float) -> void:
 	cutscene_timer = maxf(0.0, cutscene_timer - delta)
@@ -271,6 +303,7 @@ func _finish_ending(result: String) -> void:
 		status.text = "ZERO DAY DISARMED"
 	stage = 5
 	prompt.text = "ENDING  /  " + result.to_upper()
+	_save_chapter_progress()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player != null and player.is_defeated and stage == 1 and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
