@@ -48,3 +48,19 @@
 - Dialogue runtime regression test and workflow: `fc023e6b370ec5f551441e4f2a106bc2164a4ab9`
 - Renderer compatibility: `8bc014614ea1051a2ec7f57a1cb8878386814f7e`
 - Renderer/export validation gates: `ac95f6b6a7252b082f9936431b9bf7a12a48d81d`
+
+## Visual, subtitle and audio integration pass — 14 December 2026
+
+### Changes committed
+- Dialogue presentation now renders on CanvasLayer 100, above the vitals HUD (layer 15) and other ordinary HUD layers.
+- Dialogue panel moved into a dedicated lower safe-area region with wider side margins and additional subtitle line height.
+- Subtitle text follows the selected script direction (RTL for Arabic, LTR otherwise) and uses matching horizontal alignment.
+- The Language category now exposes one global interface-language selector; it applies the same language to subtitles and maps Arabic to Arabic voice preference, all other supported locales to English voice preference until their voice packs exist.
+- Voice playback now applies the saved voice-volume preference and logs an explicit warning when a referenced file cannot be loaded.
+- Alex's procedural placeholder drawing was replaced with a layered three-quarter pixel-noir silhouette, separate feet/coat/head planes and a grounded contact shadow.
+
+### Not yet completed — do not mark as fixed
+- The 2.5D visual direction is not yet implemented across all eight chapters. Existing chapter environments still rely heavily on flat procedural primitives and require a complete isometric environment/art pass, depth sorting, character animation sets, foreground occlusion and cinematic camera work.
+- No full Arabic/English dialogue audio pack is present in the repository. VoiceManager can play correctly named OGG files, but it cannot play files that have not been generated and added to `audio/voice/`. The previous external MP3 pilot is not packaged as an offline game asset.
+- Ambient soundtrack, environment loops, combat and interaction sound effects are still incomplete.
+- Latest source edits have been committed, but a fresh Godot 4.8 CI result and human in-engine visual/audio verification are still required.
