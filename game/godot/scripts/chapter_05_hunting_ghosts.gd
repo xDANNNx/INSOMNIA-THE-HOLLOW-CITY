@@ -22,6 +22,7 @@ var chapter_exit_position := Vector2(548, 286)
 var _flash := 0.0
 
 func _ready() -> void:
+	y_sort_enabled = true
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 5
 	GameState.set_value("CurrentChapter", 5)
 	if entering_chapter:
