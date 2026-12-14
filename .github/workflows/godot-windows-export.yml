@@ -76,8 +76,13 @@ jobs:
       - name: Smoke-test exported Windows executable
         shell: pwsh
         run: |
-          & "$PWD/build/INSOMNIA.exe" --headless --quit-after 180
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $stdout = Join-Path $env:RUNNER_TEMP "portable-game.stdout.log"
+          $stderr = Join-Path $env:RUNNER_TEMP "portable-game.stderr.log"
+          $process = Start-Process -FilePath "$PWD/build/INSOMNIA.exe" -ArgumentList @("--headless", "--quit-after", "180") -Wait -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          $output = (Get-Content $stdout -Raw -ErrorAction SilentlyContinue) + (Get-Content $stderr -Raw -ErrorAction SilentlyContinue)
+          Write-Host $output
+          if ($output -match "SCRIPT ERROR:|ERROR:") { throw "Godot reported a runtime error." }
+          if ($process.ExitCode -ne 0) { throw "Godot exited with code $($process.ExitCode)." }
 
   build-and-test-installer:
     name: Build, install, launch and uninstall Windows setup
@@ -140,8 +145,13 @@ jobs:
         shell: pwsh
         run: |
           $installDir = Join-Path $env:RUNNER_TEMP "INSOMNIA-Test-Install"
-          & (Join-Path $installDir "INSOMNIA.exe") --headless --quit-after 180
-          if ($LASTEXITCODE -ne 0) { throw "Installed game failed to launch: $LASTEXITCODE" }
+          $stdout = Join-Path $env:RUNNER_TEMP "installed-game.stdout.log"
+          $stderr = Join-Path $env:RUNNER_TEMP "installed-game.stderr.log"
+          $process = Start-Process -FilePath (Join-Path $installDir "INSOMNIA.exe") -ArgumentList @("--headless", "--quit-after", "180") -Wait -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          $output = (Get-Content $stdout -Raw -ErrorAction SilentlyContinue) + (Get-Content $stderr -Raw -ErrorAction SilentlyContinue)
+          Write-Host $output
+          if ($output -match "SCRIPT ERROR:|ERROR:") { throw "Installed game reported a runtime error." }
+          if ($process.ExitCode -ne 0) { throw "Installed game exited with code $($process.ExitCode)." }
 
       - name: Uninstall and verify cleanup
         shell: pwsh
