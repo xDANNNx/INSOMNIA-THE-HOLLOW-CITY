@@ -24,6 +24,7 @@ func _ready() -> void:
 	GameState.set_value("CurrentChapter", 1)
 	_build_world()
 	_build_player()
+	_build_iso_props()
 	_build_metro()
 	_build_hud()
 	_build_kai_event()
@@ -166,10 +167,6 @@ func _draw() -> void:
 		draw_line(Vector2(508, wy + 2), Vector2(550, wy - 19), PALETTE.light, 1.0)
 
 	# Generated atlas props: lamp, modular doorway, bin and parked compact sedan.
-	draw_texture_rect_region(ISO_ATLAS, Rect2(205, 55, 48, 112), Rect2(320, 0, 48, 112))
-	draw_texture_rect_region(ISO_ATLAS, Rect2(28, 72, 52, 92), Rect2(0, 128, 64, 112))
-	draw_texture_rect_region(ISO_ATLAS, Rect2(282, 218, 48, 64), Rect2(368, 0, 48, 64))
-	draw_texture_rect_region(ISO_ATLAS, Rect2(364, 222, 96, 80), Rect2(416, 0, 96, 80))
 
 	# Metro stairwell: a recessed isometric well with descending hard-edged steps.
 	draw_colored_polygon(PackedVector2Array([Vector2(500, 124), Vector2(590, 169), Vector2(500, 214), Vector2(410, 169)]), PALETTE.deep)
@@ -209,3 +206,21 @@ func _draw() -> void:
 	draw_polyline(PackedVector2Array([Vector2(18, 18), Vector2(320, 8), Vector2(622, 18), Vector2(622, 340), Vector2(320, 350), Vector2(18, 340), Vector2(18, 18)]), Color(PALETTE.light, 0.22), 1.0)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "NEW-VERON / C-4 DISTRICT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.light)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "07:24  /  RAIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
+
+func _build_iso_props() -> void:
+	# Sprite origins are their ground-contact points; the parent Y-sort orders them against Alex.
+	_add_iso_sprite(Rect2(320, 0, 48, 112), Vector2(229, 167))
+	_add_iso_sprite(Rect2(0, 128, 64, 112), Vector2(54, 164))
+	_add_iso_sprite(Rect2(368, 0, 48, 64), Vector2(306, 282))
+	_add_iso_sprite(Rect2(416, 0, 96, 80), Vector2(412, 302))
+
+func _add_iso_sprite(region: Rect2, foot_anchor: Vector2) -> void:
+	var sprite := Sprite2D.new()
+	sprite.texture = ISO_ATLAS
+	sprite.region_enabled = true
+	sprite.region_rect = region
+	sprite.centered = false
+	sprite.offset = Vector2(-region.size.x * 0.5, -region.size.y)
+	sprite.position = foot_anchor
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(sprite)
