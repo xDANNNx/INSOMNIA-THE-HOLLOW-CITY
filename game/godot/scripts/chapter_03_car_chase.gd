@@ -18,6 +18,7 @@ var finished := false
 var elapsed := 0.0
 
 func _ready() -> void:
+	y_sort_enabled = true
 	GameState.set_value("CurrentChapter", 3)
 	_build_hud()
 	queue_redraw()
