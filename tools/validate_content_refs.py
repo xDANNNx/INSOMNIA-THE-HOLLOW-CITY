@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GODOT = ROOT / "game" / "godot"
 CONTENT_FILE = GODOT / "data" / "dialogue_and_quests.json"
+LOCALIZATION_FILE = GODOT / "data" / "localization.json"
 SCRIPTS_DIR = GODOT / "scripts"
 SCENES_DIR = GODOT / "scenes"
 
@@ -36,8 +37,15 @@ def main() -> int:
         print(f"ERROR: cannot load canonical story data: {exc}", file=sys.stderr)
         return 2
 
+    try:
+        localization = json.loads(LOCALIZATION_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"ERROR: cannot load localization data: {exc}", file=sys.stderr)
+        return 2
+
     quests: dict[str, set[str]] = {}
     dialogues: set[str] = set()
+    dialogue_line_counts: dict[str, int] = {}
     for chapter in data.get("chapters", []):
         for quest in chapter.get("quests", []):
             quest_id = quest.get("id")
@@ -57,8 +65,83 @@ def main() -> int:
                 print(f"ERROR: invalid or duplicate dialogue ID: {dialogue_id!r}")
                 return 1
             dialogues.add(dialogue_id)
+            lines = dialogue.get("lines", [])
+            if not isinstance(lines, list) or not all(
+                isinstance(line, dict)
+                and isinstance(line.get("speaker"), str)
+                and isinstance(line.get("text"), str)
+                for line in lines
+            ):
+                print(f"ERROR: invalid canonical dialogue lines for {dialogue_id}")
+                return 1
+            dialogue_line_counts[dialogue_id] = len(lines)
 
     errors: list[str] = []
+    language_entries = localization.get("languages", [])
+    language_ids = [
+        entry.get("id") for entry in language_entries
+        if isinstance(entry, dict) and isinstance(entry.get("id"), str)
+    ]
+    if len(language_ids) != len(language_entries) or len(set(language_ids)) != len(language_ids):
+        errors.append("localization: language IDs are missing, invalid, or duplicated")
+    ui_catalog = localization.get("ui", {})
+    english_ui = ui_catalog.get("en", {})
+    if not isinstance(english_ui, dict) or not english_ui:
+        errors.append("localization: English UI catalogue is missing")
+    else:
+        english_keys = set(english_ui)
+        for language_id in language_ids:
+            translated_ui = ui_catalog.get(language_id)
+            if not isinstance(translated_ui, dict):
+                errors.append(f"localization: missing UI catalogue for {language_id}")
+                continue
+            missing_keys = english_keys - set(translated_ui)
+            extra_keys = set(translated_ui) - english_keys
+            if missing_keys:
+                errors.append(
+                    f"localization: {language_id} is missing UI keys: "
+                    + ", ".join(sorted(missing_keys))
+                )
+            if extra_keys:
+                errors.append(
+                    f"localization: {language_id} has unknown UI keys: "
+                    + ", ".join(sorted(extra_keys))
+                )
+
+    dialogue_catalog = localization.get("dialogue", {})
+    for language_id in language_ids:
+        # Arabic dialogue text is canonical in dialogue_and_quests.json.
+        if language_id == "ar":
+            continue
+        localized = dialogue_catalog.get(language_id)
+        if not isinstance(localized, dict):
+            errors.append(f"localization: missing dialogue catalogue for {language_id}")
+            continue
+        unknown_ids = set(localized) - set(dialogue_line_counts)
+        if unknown_ids:
+            errors.append(
+                f"localization: {language_id} contains unknown dialogue IDs: "
+                + ", ".join(sorted(unknown_ids))
+            )
+        for dialogue_id, line_count in dialogue_line_counts.items():
+            translated_lines = localized.get(dialogue_id)
+            if not isinstance(translated_lines, dict):
+                errors.append(
+                    f"localization: {language_id} is missing dialogue {dialogue_id}"
+                )
+                continue
+            expected_indices = {str(index) for index in range(line_count)}
+            actual_indices = set(translated_lines)
+            if actual_indices != expected_indices:
+                errors.append(
+                    f"localization: {language_id}/{dialogue_id} line indices do not "
+                    f"match canonical content"
+                )
+            for index in expected_indices & actual_indices:
+                if not isinstance(translated_lines[index], str) or not translated_lines[index].strip():
+                    errors.append(
+                        f"localization: empty or invalid line {language_id}/{dialogue_id}/{index}"
+                    )
     checked_quest_refs = 0
     checked_dialogue_refs = 0
     checked_scene_refs = 0
@@ -191,7 +274,8 @@ def main() -> int:
         f"{checked_dialogue_refs} dialogue references, "
         f"{checked_scene_refs} scene transitions; "
         f"{reachable_chapters}/{len(chapter_scenes)} chapter scenes reachable "
-        f"from {start_scene}, including Chapter 08."
+        f"from {start_scene}, including Chapter 08; "
+        f"{len(language_ids)} UI locales and {len(dialogue_line_counts)} canonical dialogue groups checked."
     )
     return 0
 
