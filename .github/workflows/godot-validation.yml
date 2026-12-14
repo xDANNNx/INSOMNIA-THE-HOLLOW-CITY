@@ -67,7 +67,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          godot --headless --path game/godot --script res://tests/save_state_validation.gd 2>&1 | tee /tmp/godot-save-test.log
+          timeout 60s godot --headless --path game/godot --quit-after 600 --script res://tests/save_state_validation.gd 2>&1 | tee /tmp/godot-save-test.log
           if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" /tmp/godot-save-test.log; then
             echo "Save-state validation emitted script errors."
             exit 1
