@@ -17,6 +17,7 @@ var status_timer := 0.0
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "metro")
 	_build_platform()
 	_build_player()
 	_build_train_interaction()
