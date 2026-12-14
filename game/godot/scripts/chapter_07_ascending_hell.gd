@@ -14,6 +14,7 @@ var marker_positions := [Vector2(548, 278), Vector2(548, 220), Vector2(548, 162)
 
 func _ready() -> void:
 	y_sort_enabled = true
+	NoirWorldTreatment.install(self)
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 7
 	GameState.set_value("CurrentChapter", 7)
 	if entering_chapter:
