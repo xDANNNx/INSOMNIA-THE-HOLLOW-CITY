@@ -23,6 +23,7 @@ var dust_motes: Array[Vector3] = []
 
 func _ready() -> void:
 	y_sort_enabled = true
+	NoirWorldTreatment.install(self)
 	for i in range(22):
 		dust_motes.append(Vector3(float((i * 83 + 29) % 590 + 25), float((i * 47 + 61) % 300 + 30), float(i) * 0.37))
 	GameState.set_value("CurrentChapter", 1)
