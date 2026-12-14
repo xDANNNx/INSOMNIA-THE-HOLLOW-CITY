@@ -47,20 +47,22 @@ func _process(delta: float) -> void:
 
 func _build_ui() -> void:
 	_layer = CanvasLayer.new()
-	_layer.layer = 20
+	_layer.layer = 100
 	get_tree().root.add_child(_layer)
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(root)
 	_panel = PanelContainer.new()
-	_panel.anchor_left = 0.035
-	_panel.anchor_right = 0.965
-	_panel.anchor_top = 0.665
+	_panel.anchor_left = 0.075
+	_panel.anchor_right = 0.925
+	_panel.anchor_top = 0.735
 	_panel.anchor_bottom = 0.975
+	_panel.offset_bottom = -8.0
 	_panel.visible = false
 	_panel.modulate.a = 0.0
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	_panel.z_index = 100
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color("#10191D", 0.97)
 	panel_style.border_color = Color("#5C6B73")
@@ -105,9 +107,11 @@ func _build_ui() -> void:
 	speaker_column.add_child(rule)
 	_body = RichTextLabel.new()
 	_body.fit_content = true
+	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.scroll_active = false
 	_body.bbcode_enabled = false
-	_body.custom_minimum_size.y = 44
+	_body.custom_minimum_size.y = 58
+	_body.add_theme_constant_override("line_separation", 3)
 	_body.add_theme_color_override("default_color", LIGHT)
 	_body.add_theme_font_size_override("normal_font_size", 15)
 	layout.add_child(_body)
@@ -123,6 +127,9 @@ func _build_ui() -> void:
 		LocalizationManager.locale_changed.connect(_on_locale_changed)
 
 func _on_locale_changed(_locale: String) -> void:
+	if is_instance_valid(_body):
+		_body.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
+		_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if LocalizationManager.is_rtl() else HORIZONTAL_ALIGNMENT_LEFT
 	if is_instance_valid(_advance_button):
 		_advance_button.text = LocalizationManager.get_text("continue", "Continue")
 
@@ -222,6 +229,8 @@ func _render_line() -> void:
 	portrait_style.set_border_width_all(1)
 	_portrait.add_theme_stylebox_override("panel", portrait_style)
 	_body.visible = bool(SettingsManager.get_setting("subtitles", true))
+	_body.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
+	_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if LocalizationManager.is_rtl() else HORIZONTAL_ALIGNMENT_LEFT
 	_body.add_theme_font_size_override("normal_font_size", roundi(15.0 * float(SettingsManager.get_setting("subtitle_size", 100)) / 100.0))
 	_body.text = LocalizationManager.get_dialogue_text(str(_active_dialogue.get("id", "")), _line_index, str(line.get("text", "")))
 	_body.visible_characters = 0
