@@ -34,7 +34,7 @@ var _type_accumulator := 0.0
 var _panel_tween: Tween
 
 func _ready() -> void:
-	call_deferred("_build_ui")
+	_build_ui()
 
 func _process(delta: float) -> void:
 	if not _typing or not is_instance_valid(_body):
