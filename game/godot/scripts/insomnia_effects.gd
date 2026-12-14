@@ -13,6 +13,9 @@ var _pulse_clock := 0.0
 
 func _ready() -> void:
 	layer = 10
+	call_deferred("_initialize_effects")
+
+func _initialize_effects() -> void:
 	_build_overlay()
 	if not GameState.state_changed.is_connected(_refresh_from_state):
 		GameState.state_changed.connect(_refresh_from_state)
