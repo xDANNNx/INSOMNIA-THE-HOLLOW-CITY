@@ -60,6 +60,8 @@ func _process(_delta: float) -> void:
 			_process_floor_ascent()
 		3:
 			_process_control_access()
+		4:
+			_process_final_access()
 
 func _process_lobby() -> void:
 	var near := player.global_position.distance_to(Vector2(548, 278)) <= 38.0
@@ -103,6 +105,9 @@ func _on_dialogue_completed(dialogue_id: String) -> void:
 	QuestManager.complete_objective("Q07_VANCE_CONFRONTATION", "confront_vance_floor_20")
 	QuestManager.complete_objective("Q07_VANCE_CONFRONTATION", "convince_vance_or_continue")
 	QuestManager.complete_objective("Q07_VANCE_CONFRONTATION", "obtain_control_room_access")
+	# The canonical tragic ending requires Vance not to be persuaded when Kai's influence dominates.
+	if float(GameState.values.get("Influence_Kai", 0.0)) > 80.0:
+		GameState.set_value("VancePersuaded", false)
 	stage = 1
 	status.text = "VANCE STANDS DOWN  /  TEN MINUTES"
 	prompt.text = "CONTINUE UP THE SERVICE STAIRS  /  FLOOR 30"
@@ -116,6 +121,12 @@ func _process_control_access() -> void:
 		status.text = "CHAPTER 07 COMPLETE  /  CONTROL ROOM ACCESS"
 		prompt.text = "THE FINAL CONFRONTATION AWAITS"
 		stage = 4
+
+func _process_final_access() -> void:
+	var near := player.global_position.distance_to(Vector2(548, 104)) <= 46.0
+	prompt.text = "E  —  ENTER THE FINAL CONTROL ROOM" if near else "THE FINAL CONTROL ROOM IS OPEN  /  APPROACH THE DOOR"
+	if near and Input.is_action_just_pressed("interact"):
+		get_tree().change_scene_to_file("res://scenes/chapter_08_mirror_fracture.tscn")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player != null and player.is_defeated and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
