@@ -4,7 +4,6 @@ extends CanvasLayer
 const LIGHT := Color("#D8E2DC")
 const MID := Color("#9DB4C0")
 const SHADOW := Color("#5C6B73")
-const DEEP := Color("#253237")
 const LOW_HEALTH := Color("#B77B78")
 
 var _player: PlayerController
@@ -43,8 +42,8 @@ func _bind_player(candidate: PlayerController) -> void:
 			_player.health_changed.disconnect(_on_health_changed)
 		if _player.stamina_changed.is_connected(_on_stamina_changed):
 			_player.stamina_changed.disconnect(_on_stamina_changed)
-			if _player.damaged.is_connected(_on_damaged):
-				_player.damaged.disconnect(_on_damaged)
+		if _player.damaged.is_connected(_on_damaged):
+			_player.damaged.disconnect(_on_damaged)
 	_player = candidate
 	_player.health_changed.connect(_on_health_changed)
 	_player.stamina_changed.connect(_on_stamina_changed)
