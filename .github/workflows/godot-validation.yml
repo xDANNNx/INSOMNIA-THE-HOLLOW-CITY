@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "game/godot/**"
+      - "tools/validate_content_refs.py"
       - ".github/workflows/godot-validation.yml"
   pull_request:
     branches: [main]
@@ -27,6 +28,9 @@ jobs:
           version: 4.4.0
           use-dotnet: false
           include-templates: false
+
+      - name: Validate chapter references against canonical story data
+        run: python3 tools/validate_content_refs.py
 
       - name: Import resources and parse project
         run: godot --headless --editor --path game/godot --quit
