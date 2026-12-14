@@ -262,12 +262,25 @@ func _draw() -> void:
 	draw_rect(Rect2(48,136,80,11),PALETTE.light)
 	draw_rect(Rect2(57,137,62,6),PALETTE.shadow)
 	draw_rect(Rect2(87,130,4,10),PALETTE.mid)
-	draw_rect(Rect2(405,109,11,17),PALETTE.light)
-	draw_rect(Rect2(406,104,9,5),PALETTE.deep)
-	draw_rect(Rect2(406,115,9,5),PALETTE.shadow)
-	for i in range(3):
-		Art.prop(self,"drawer",505+i*33,268-i*4,48)
-	Art.sign_at(self,Vector2(539,200),"WARDROBE")
+	draw_rect(Rect2(405,113,11,17),PALETTE.light)
+	draw_rect(Rect2(406,108,9,5),PALETTE.deep)
+	draw_rect(Rect2(406,119,9,5),PALETTE.shadow)
+	# A double-door armoire. Local x runs down the face at 2:1.
+	draw_colored_polygon(PackedVector2Array([Vector2(485,145),Vector2(521,127),Vector2(589,161),Vector2(553,179)]),Art.M)
+	draw_colored_polygon(PackedVector2Array([Vector2(553,179),Vector2(589,161),Vector2(589,250),Vector2(553,268)]),Art.D)
+	draw_set_transform_matrix(Transform2D(Vector2(1,0.5), Vector2.DOWN, Vector2(485,145)))
+	draw_rect(Rect2(0,0,68,89),Art.D)
+	for x in [3,35]:
+		draw_rect(Rect2(x,4,30,79),Art.S)
+		draw_rect(Rect2(x+3,9,24,49),Art.D,false)
+		draw_rect(Rect2(x+3,63,24,16),Art.D,false)
+		for y in range(14,36,4):
+			draw_rect(Rect2(x+7,y,16,1),Art.M)
+		draw_rect(Rect2(x+1,5,1,76),Art.M)
+	for x in [28,38]:
+		draw_rect(Rect2(x,43,2,8),Art.L)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+	Art.sign_at(self,Vector2(491,124),"WARDROBE")
 	draw_rect(Rect2(538,49,54,87),PALETTE.deep)
 	draw_rect(Rect2(543,53,44,79),PALETTE.shadow)
 	draw_rect(Rect2(575,98,8,3),PALETTE.light)
@@ -276,13 +289,11 @@ func _draw() -> void:
 
 	# Mirror apparition is a brief visual discontinuity, never a solution marker.
 	draw_rect(Rect2(56, 108, 62, 7), PALETTE.shadow)
-	draw_rect(Rect2(60, 115, 54, 34), PALETTE.deep)
-	draw_rect(Rect2(64, 119, 46, 26), PALETTE.shadow, false, 1.0)
 	if mirror_flash > 0.0:
-		draw_rect(Rect2(80, 123, 12, 19), PALETTE.light)
-		draw_rect(Rect2(77, 118, 18, 7), PALETTE.mid)
+		draw_rect(Rect2(80, 99, 12, 19), PALETTE.light)
+		draw_rect(Rect2(77, 94, 18, 7), PALETTE.mid)
 		for scan in range(4):
-			draw_line(Vector2(64, 122 + scan * 6), Vector2(110, 122 + scan * 6), PALETTE.deep, 1.0, false)
+			draw_line(Vector2(64, 98 + scan * 6), Vector2(110, 98 + scan * 6), PALETTE.deep, 1.0, false)
 	# Dust motes drift only in the window light, very low contrast.
 	for mote in dust_motes:
 		var mx := mote.x + sin(ambient_time * 0.55 + mote.z) * 3.0
