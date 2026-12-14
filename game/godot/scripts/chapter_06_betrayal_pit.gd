@@ -24,6 +24,7 @@ var marcus_position := Vector2(500, 170)
 var hit_flash := 0.0
 
 func _ready() -> void:
+	y_sort_enabled = true
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 6
 	GameState.set_value("CurrentChapter", 6)
 	if entering_chapter:
