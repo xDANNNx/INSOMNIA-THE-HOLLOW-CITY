@@ -43,6 +43,7 @@ var _knockback_velocity := Vector2.ZERO
 var _last_saved_stamina := -1
 
 func _ready() -> void:
+	y_sort_enabled = true
 	add_to_group("player")
 	defeated.connect(SaveManager.show_death_screen)
 	health = clampf(float(GameState.values.get("Health", MAX_HEALTH)), 0.0, MAX_HEALTH)
@@ -83,7 +84,11 @@ func _physics_process(delta: float) -> void:
 	elif movement_mode == "crouch":
 		speed = CROUCH_SPEED
 	_knockback_velocity = _knockback_velocity.move_toward(Vector2.ZERO, 520.0 * delta)
-	velocity = input_vector * speed + _knockback_velocity
+	# Convert cardinal input into a 2:1 isometric screen-space vector.
+	var iso_input := Vector2(input_vector.x - input_vector.y, (input_vector.x + input_vector.y) * 0.5)
+	if iso_input.length_squared() > 0.001:
+		iso_input = iso_input.normalized()
+	velocity = iso_input * speed + _knockback_velocity
 	_moving = input_vector.length_squared() > 0.01
 	if _moving:
 		_facing = input_vector.normalized()
