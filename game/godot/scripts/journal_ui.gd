@@ -72,13 +72,13 @@ func _build_ui() -> void:
 	var header := Label.new()
 	header.text = LocalizationManager.get_text("case_file_title", "CASE FILE / FIELD JOURNAL")
 	header.add_theme_font_size_override("font_size", 17)
-	header.add_theme_color_override("font_color", Color("#D8E2DC"))
+	header.add_theme_color_override("font_color", Color("#94B0B7"))
 	left.add_child(header)
 
 	var hint := Label.new()
 	hint.text = LocalizationManager.get_text("active_objectives", "ACTIVE OBJECTIVES")
 	hint.add_theme_font_size_override("font_size", 10)
-	hint.add_theme_color_override("font_color", Color("#9DB4C0"))
+	hint.add_theme_color_override("font_color", Color("#4A707A"))
 	left.add_child(hint)
 
 	content_box = VBoxContainer.new()
@@ -88,14 +88,14 @@ func _build_ui() -> void:
 	var evidence_header := Label.new()
 	evidence_header.text = LocalizationManager.get_text("collected_evidence", "COLLECTED EVIDENCE")
 	evidence_header.add_theme_font_size_override("font_size", 11)
-	evidence_header.add_theme_color_override("font_color", Color("#9DB4C0"))
+	evidence_header.add_theme_color_override("font_color", Color("#4A707A"))
 	right.add_child(evidence_header)
 
 	var close_hint := Label.new()
 	close_hint.text = LocalizationManager.get_text("close_hint", "I / ESC · CLOSE")
 	close_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	close_hint.add_theme_font_size_override("font_size", 9)
-	close_hint.add_theme_color_override("font_color", Color("#5C6B73"))
+	close_hint.add_theme_color_override("font_color", Color("#1C3144"))
 	right.add_child(close_hint)
 
 	var evidence_scroll := ScrollContainer.new()
@@ -108,8 +108,8 @@ func _build_ui() -> void:
 
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#253237")
-	style.border_color = Color("#5C6B73")
+	style.bg_color = Color("#0B131E")
+	style.border_color = Color("#1C3144")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(2)
 	return style
@@ -138,17 +138,17 @@ func refresh() -> void:
 		child.queue_free()
 	var active_ids := QuestManager.get_active_quest_ids()
 	if active_ids.is_empty():
-		_add_label(content_box, LocalizationManager.get_text("no_active_objectives", "No active objectives."), 12, Color("#9DB4C0"))
+		_add_label(content_box, LocalizationManager.get_text("no_active_objectives", "No active objectives."), 12, Color("#4A707A"))
 	else:
 		for quest_id in active_ids:
 			var definition := QuestManager.find_quest(quest_id)
 			var title := str(definition.get("title", quest_id))
-			_add_label(content_box, title, 12, Color("#D8E2DC"))
+			_add_label(content_box, title, 12, Color("#94B0B7"))
 			var progress := QuestManager.get_quest_progress(quest_id)
 			var objectives: Dictionary = progress.get("objectives", {})
 			for objective_id in objectives:
 				var mark := "[x]" if bool(objectives[objective_id]) else "[ ]"
-				_add_label(content_box, "%s %s" % [mark, str(objective_id).replace("_", " ")], 10, Color("#9DB4C0"))
+				_add_label(content_box, "%s %s" % [mark, str(objective_id).replace("_", " ")], 10, Color("#4A707A"))
 	var evidence_list := get_node_or_null("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/EvidenceList")
 	if evidence_list == null:
 		evidence_list = _find_evidence_list()
@@ -157,13 +157,13 @@ func refresh() -> void:
 	for child in evidence_list.get_children():
 		child.queue_free()
 	if GameState.evidence_records.is_empty():
-		_add_label(evidence_list, LocalizationManager.get_text("no_evidence", "No evidence collected."), 10, Color("#5C6B73"))
+		_add_label(evidence_list, LocalizationManager.get_text("no_evidence", "No evidence collected."), 10, Color("#1C3144"))
 	else:
 		for record in GameState.evidence_records:
-			_add_label(evidence_list, str(record.get("title", record.get("id", "Evidence"))), 10, Color("#D8E2DC"))
+			_add_label(evidence_list, str(record.get("title", record.get("id", "Evidence"))), 10, Color("#94B0B7"))
 			var description := str(record.get("description", ""))
 			if not description.is_empty():
-				_add_label(evidence_list, description, 9, Color("#9DB4C0"))
+				_add_label(evidence_list, description, 9, Color("#4A707A"))
 
 func _find_evidence_list() -> VBoxContainer:
 	if panel == null:
