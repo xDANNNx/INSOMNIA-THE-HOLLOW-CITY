@@ -143,9 +143,7 @@ func _show_category(category: String) -> void:
 		"Language":
 			_add_note(_t("language_menu_description"))
 			_add_option(_t("language"), "interface_language", LANGUAGE_IDS)
-			_add_option(_t("subtitle_language"), "subtitle_language", LANGUAGE_IDS)
-			_add_option(_t("voice_language"), "voice_language", VOICE_LANGUAGE_IDS)
-			_add_note("Voice acting is available in English and Arabic only. Each character has a dedicated voice identity; missing Arabic recordings temporarily use the English performance. Subtitles remain independently selectable in all supported languages.")
+			_add_note("The selected language controls interface and subtitles together. Character voice packs are currently planned for Arabic and English; unsupported voice packs fall back to English until recorded assets are installed.")
 			_add_check(_t("subtitles"), "subtitles", "Show dialogue subtitles.")
 			_add_slider(_t("subtitle_size"), "subtitle_size", 75, 150, 5, "%")
 		"Gameplay":
@@ -240,8 +238,10 @@ func _add_option(caption: String, key: String, options: Array) -> void:
 		SettingsManager.set_setting(key, value)
 		if key == "interface_language":
 			LocalizationManager.set_interface_language(str(value))
-		elif key == "subtitle_language":
 			LocalizationManager.set_subtitle_language(str(value))
+			SettingsManager.set_setting("subtitle_language", str(value))
+			var selected_voice := "ar" if str(value) == "ar" else "en"
+			SettingsManager.set_setting("voice_language", selected_voice)
 	)
 	_add_row(caption, control)
 
