@@ -144,8 +144,9 @@ func _on_security_alarm(camera_id: String, source_position: Vector2) -> void:
 	alert_message = "CAMERA ALERT  ·  %s" % camera_id
 	alert_message_timer = 4.0
 	_show_message("Security camera detected movement. Break line of sight and reach cover.")
-	if guard != null:
-		guard.respond_to_security_alert(source_position)
+	for candidate in get_tree().get_nodes_in_group("guards"):
+		if is_instance_valid(candidate) and candidate is GuardAI:
+			candidate.receive_security_alert(source_position)
 	queue_redraw()
 
 
@@ -164,8 +165,7 @@ func _add_noise_distraction(device_id: String, at: Vector2, kind: String, radius
 	add_child(device)
 
 func _on_distraction_noise(source: Vector2, radius: float, kind: String) -> void:
-	if guard != null:
-		guard.hear_noise(source, radius, kind, 1.0, 0.92)
+	_dispatch_noise_to_guards(source, radius, kind, 1.0, 0.92)
 	alert_message = "SOUND DECOY  ·  %s" % kind
 	alert_message_timer = 2.0
 	_show_message("Noise created. The guard may investigate its source.")
@@ -225,8 +225,7 @@ func _build_pushable_props() -> void:
 	add_child(crate)
 
 func _on_pushable_noise(source: Vector2, radius: float, stimulus_kind: String) -> void:
-	if guard != null:
-		guard.hear_noise(source, radius, stimulus_kind, 1.0, 0.86)
+	_dispatch_noise_to_guards(source, radius, stimulus_kind, 1.0, 0.86)
 	alert_message = "ENVIRONMENTAL NOISE"
 	alert_message_timer = 1.8
 	queue_redraw()
@@ -338,6 +337,14 @@ func _on_guard_alert(alert_total: int) -> void:
 	alert_message_timer = 3.0
 	_show_message("The guard has your position. Break line of sight and hide.")
 
+func _dispatch_noise_to_guards(source: Vector2, radius: float, stimulus_kind: String, strength: float, reliability: float) -> void:
+	# Every guard evaluates the same stimulus against its own distance and line of sight.
+	# The shared event is not rebroadcast; guards still share independently observed reports.
+	for candidate in get_tree().get_nodes_in_group("guards"):
+		if is_instance_valid(candidate) and candidate is GuardAI:
+			candidate.hear_noise(source, radius, stimulus_kind, strength, reliability, false)
+
+
 func _on_player_noise(source: Vector2, radius: float, stimulus_kind: String) -> void:
 	guard.hear_noise(source, radius, stimulus_kind, 1.0, 0.72)
 
@@ -375,7 +382,7 @@ func _draw() -> void:
 	draw_rect(Rect2(478, 270, 62, 35), Color("#43565D"))
 	draw_rect(Rect2(254, 246, 52, 30), Color("#43565D"))
 	draw_string(ThemeDB.fallback_font, Vector2(42, 48), "OMNICORP  /  RECORDS LEVEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(42, 62), "GUARD  %s     ALERTS  %02d" % [guard.get_state_label() if guard else "—", int(GameState.values.get("Alerts", 0))], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	draw_string(ThemeDB.fallback_font, Vector2(42, 62), "G1 %s   G2 %s   ALERTS %02d" % [guard.get_state_label() if guard else "—", support_guard.get_state_label() if support_guard else "—", int(GameState.values.get("Alerts", 0))], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
 	var alarm_label := "SECURITY  /  ALARM ACTIVE" if security_alarm and security_alarm.is_active else "SECURITY  /  MONITORING"
 	var alarm_color := Color("#C97863") if security_alarm and security_alarm.is_active else PALETTE.mid
 	draw_string(ThemeDB.fallback_font, Vector2(460, 62), alarm_label, HORIZONTAL_ALIGNMENT_LEFT, 170, 8, alarm_color)
