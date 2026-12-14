@@ -98,6 +98,7 @@ func _process(delta: float) -> void:
 		if near_cross and Input.is_action_just_pressed("interact"):
 			cross_freed = true
 			QuestManager.complete_objective("Q04_RESCUE_CROSS","free_cross")
+			GameState.set_value("Insomnia", 0.0)
 			QuestManager.start_quest("Q04_TRUTH_EVIDENCE")
 			status.text = "DR. CROSS RESCUED  /  HE HAS SOMETHING TO TELL YOU"
 			DialogueManager.start_dialogue("D05_CROSS_REVELATION")
@@ -132,7 +133,10 @@ func _update_boss_combat() -> void:
 	if boss_windup <= 0.0:
 		boss_windup = 2.55
 		boss_flash = 0.24
-		if dodge_window > 0.0:
+		if player.global_position.distance_to(marcus_position) > 112.0:
+			status.text = "MARCUS ADVANCES  /  CLOSE THE DISTANCE"
+			status_timer = 1.0
+		elif dodge_window > 0.0:
 			status.text = "DODGE  /  MARCUS MISSES"
 			status_timer = 1.0
 		elif block_window > 0.0:
