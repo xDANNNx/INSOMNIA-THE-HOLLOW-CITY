@@ -139,7 +139,7 @@ func _show_category(category: String) -> void:
 	_clear_content()
 	match category:
 		"Options":
-			_add_check(_t("auto_save"), "auto_save", "Enable automatic checkpoint saving when checkpoints are implemented.")
+			_add_check(_t("auto_save"), "auto_save", "Save a checkpoint automatically after a scene transition.")
 		"Language":
 			_add_note(_t("language_menu_description"))
 			_add_option(_t("language"), "interface_language", LANGUAGE_IDS)
