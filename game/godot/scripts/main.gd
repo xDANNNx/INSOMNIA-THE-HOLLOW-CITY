@@ -15,7 +15,6 @@ var _message_timer := 0.0
 var touch_layer: CanvasLayer
 var alert_message := ""
 var alert_message_timer := 0.0
-var journal_ui: CanvasLayer
 
 func _ready() -> void:
 	_build_room()
@@ -24,8 +23,6 @@ func _ready() -> void:
 	_build_record()
 	_build_cover_zones()
 	_build_touch_controls()
-	journal_ui = load("res://scripts/journal_ui.gd").new()
-	add_child(journal_ui)
 	queue_redraw()
 
 func _process(delta: float) -> void:
