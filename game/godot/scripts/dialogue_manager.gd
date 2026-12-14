@@ -15,7 +15,7 @@ var _advance_button: Button
 var _choice_box: VBoxContainer
 
 func _ready() -> void:
-	_build_ui()
+	call_deferred("_build_ui")
 
 func _build_ui() -> void:
 	_layer = CanvasLayer.new()
