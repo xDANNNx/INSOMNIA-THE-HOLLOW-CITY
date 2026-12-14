@@ -19,8 +19,7 @@ var _status_timer := 0.0
 func _ready() -> void:
 	layer = 15
 	get_tree().node_added.connect(_on_node_added)
-	if not get_tree().scene_changed.is_connected(_on_scene_changed):
-		get_tree().scene_changed.connect(_on_scene_changed)
+	get_tree().root.child_entered_tree.connect(_on_scene_changed, CONNECT_DEFERRED)
 	call_deferred("_initialize_hud")
 
 func _initialize_hud() -> void:
@@ -32,7 +31,7 @@ func _initialize_hud() -> void:
 	if existing is PlayerController:
 		_bind_player(existing)
 
-func _on_scene_changed(scene: Node = null) -> void:
+func _on_scene_changed(_child: Node) -> void:
 	_update_scene_visibility(get_tree().current_scene)
 
 func _update_scene_visibility(scene: Node) -> void:
@@ -40,7 +39,7 @@ func _update_scene_visibility(scene: Node) -> void:
 		visible = true
 		return
 	var scene_name := scene.scene_file_path.get_file().get_basename().to_lower()
-	visible = scene_name not in ["title_menu", "intro_cinematic"]
+	visible = scene_name not in ["title_menu", "mainmenu", "intro_cinematic"]
 
 func _on_locale_changed(_locale: String) -> void:
 	# Recreate only the presentation layer; the player binding remains intact.

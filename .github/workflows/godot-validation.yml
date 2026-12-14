@@ -41,7 +41,7 @@ jobs:
             echo "Obsolete SceneTree.scene_changed access found. Use SaveManager's root child observer."
             exit 1
           fi
-          grep -q 'config/features=PackedStringArray("4.8")' game/godot/project.godot
+          grep -q 'config/features=PackedStringArray("4.8", "GL Compatibility")' game/godot/project.godot
           grep -q 'renderer/rendering_method="gl_compatibility"' game/godot/project.godot
           if grep -n 'PoolStringArray' game/godot/export_presets.cfg; then
             echo "Godot 3 export preset array syntax is not allowed in this Godot 4.8 project."
@@ -109,3 +109,10 @@ jobs:
           done < <(find game/godot/scenes -maxdepth 1 -type f -name '*.tscn' | sort)
           echo "Successfully launched ${count} scene files."
           test "${count}" -gt 0
+
+      - name: Check alley and platform interaction points
+        run: |
+          set -eo pipefail
+          godot --headless --path game/godot --script res://tests/boarding.gd --fixed-fps 60 --quit-after 120 2>&1 | tee /tmp/boarding.log
+          grep -q "Boarding route passed" /tmp/boarding.log
+          ! grep -q 'ERROR:' /tmp/boarding.log
