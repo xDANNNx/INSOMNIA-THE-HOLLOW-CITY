@@ -29,8 +29,11 @@ func play_dialogue_line(dialogue_id: String, line_index: int, speaker: String) -
 		return false
 	var stream: Resource = load(path)
 	if not stream is AudioStream:
+		push_warning("Voice asset could not be loaded: %s" % path)
 		return false
 	_player.stream = stream
+	var voice_volume := clampf(float(SettingsManager.get_setting("voice_volume", 1.0)), 0.0, 1.0)
+	_player.volume_db = linear_to_db(maxf(voice_volume, 0.0001))
 	_player.play()
 	return true
 
