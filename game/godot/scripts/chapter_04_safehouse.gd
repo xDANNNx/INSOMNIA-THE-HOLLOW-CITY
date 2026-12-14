@@ -86,5 +86,6 @@ func _draw() -> void:
 	if not used and player.position.distance_to(KIT)<40:
 		Art.sign_at(self,KIT+Vector2(0,-31),"E   +35 HP" if player.health < player.MAX_HEALTH else "FULL HP")
 	Art.person(self,Vector2(411,195),"Maya")
+	Art.asset_prop(self,"Dossier",map_position+Vector2(6,-32),26)
 	if player.position.distance_to(map_position)<=30:
 		Art.sign_at(self,map_position+Vector2(0,-103),"E   /   MAP")

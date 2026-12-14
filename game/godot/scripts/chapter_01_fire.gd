@@ -23,6 +23,17 @@ func _ready() -> void:
 	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
 	_build_world()
 	_build_player()
+	for kind in ["Smoke","Sparks"]:
+		var effect: Node2D = (load("res://insomnia_vfx/"+kind+".tscn") as PackedScene).instantiate()
+		effect.position = Vector2(119,144)
+		effect.scale = Vector2.ONE*0.65
+		add_child(effect)
+		if kind == "Sparks":
+			var timer := Timer.new()
+			timer.wait_time = 1.7
+			timer.timeout.connect(func(): effect.call("play"))
+			add_child(timer)
+			timer.start()
 	_build_kai()
 	_build_hud()
 	QuestManager.complete_objective("Q01_APARTMENT_FIRE", "escape_apartment_building")
@@ -113,12 +124,14 @@ func _build_hud() -> void:
 
 func _draw() -> void:
 	Art.street(self,1,161)
-	Art.prop(self,"clinic",163,194,242)
-	for i in range(19):
-		var x := 73 + i*9
-		var tip := 110 - int(absf(sin(Time.get_ticks_msec()*0.005+i))*45)
-		draw_colored_polygon(PackedVector2Array([Vector2(x,143),Vector2(x+5,tip),Vector2(x+14,143)]),PALETTE.mid)
-		draw_rect(Rect2(x+4,124+i%8,5,15-i%8),PALETTE.light)
+	var facade := NeoVironWorld.texture("res://neo_viron/tiles/iso32_reverse.png")
+	for bay in 4:
+		var base := 196-bay*32
+		for y in range(-60,base-63,32):
+			draw_texture_rect_region(facade,Rect2(32+bay*64,y,64,64),Rect2(0,128,64,64))
+	draw_texture_rect(NeoVironWorld.texture("res://neo_viron/props/Apartment1.png"),Rect2(54,46,126,126),false)
+	Art.prop(self,"bins",52,210,76)
+	Art.sign_at(self,Vector2(112,62),"C–4")
 	Art.prop(self,"bins",555,233,89)
 	Art.person(self,kai_interaction.position,"Kai",true)
 	Art.sign_at(self,Vector2(414,186),"KAI")

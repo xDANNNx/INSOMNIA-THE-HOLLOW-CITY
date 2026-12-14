@@ -53,12 +53,21 @@ static func room(c:CanvasItem,view:int,h:int) -> void:
 	var surface := NeoVironWorld.material_for(c)
 	c.draw_rect(Rect2(0,0,640,h+7 if NeoVironWorld.has_ground(c, floor_bounds, surface) else 360),S)
 	vista(c,view,h)
-	# Backlit mullions and a recessed sill.
+	# Recessed window bank between two returns built from the supplied 2:1 wall atlas.
+	var masonry := int([0,0,5,1,3,6,2,0,5,4,7,1,6][view])
+	var bays := 1 if view in [6,12,2] else 2
 	for x in range(0,641,128):
-		c.draw_rect(Rect2(x-4,0,8,h),D)
-		c.draw_rect(Rect2(x+4,0,1,h),M)
+		c.draw_rect(Rect2(x-3,0,6,h),D)
+		c.draw_rect(Rect2(x+3,0,1,h),M)
 	c.draw_rect(Rect2(0,h-5,640,12),D)
 	c.draw_rect(Rect2(0,h-5,640,1),M)
+	for side in 2:
+		var tex := _texture("res://neo_viron/tiles/iso32_reverse.png" if side==0 else "res://neo_viron/tiles/iso32.png")
+		for bay in bays:
+			var x := bay*64 if side==0 else 576-bay*64
+			var bottom := h+7-bay*32
+			for y in range(-64+posmod(bottom,32),bottom-63,32):
+				c.draw_texture_rect_region(tex,Rect2(x,y,64,64),Rect2((masonry%4)*64,128+64*floori(masonry/4.0),64,64))
 	NeoVironWorld.floor_region(c, Rect2(0, h+7, 640, 360-h-7), NeoVironWorld.material_for(c))
 
 # Draw the supplied character atlas instead of the legacy geometric silhouette.
