@@ -31,5 +31,8 @@ func run() -> void:
 	await settle()
 	Input.action_release("interact")
 	assert(current_scene.scene_file_path.ends_with("chapter_01_omnicorp.tscn"))
+	current_scene.player.position = Vector2(531, 304)
+	await settle()
+	assert(current_scene.report_terminal.can_interact())
 	print("Boarding route passed")
 	quit()

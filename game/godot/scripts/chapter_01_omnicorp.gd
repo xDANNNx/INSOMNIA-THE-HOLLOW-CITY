@@ -8,6 +8,8 @@ const PALETTE := {
 	"deep": Color("#0B131E")
 }
 var player: PlayerController
+const TERMINAL := Vector2(531, 261)
+const DESK := preload("res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png")
 var report_terminal: Interactable
 var guard: GuardAI
 var status_label: Label
@@ -46,8 +48,22 @@ func _build_office() -> void:
 	_add_wall(Rect2(172, 58, 18, 110))
 	_add_wall(Rect2(172, 58, 296, 18))
 	_add_wall(Rect2(450, 58, 18, 110))
-	_add_wall(Rect2(80, 218, 172, 16))
-	_add_wall(Rect2(390, 218, 170, 16))
+	for anchor in [Vector2(117,219), Vector2(253,219), Vector2(389,219), TERMINAL]:
+		var desk := StaticBody2D.new()
+		desk.position = anchor
+		var sprite := Sprite2D.new()
+		sprite.texture = DESK
+		sprite.scale = Vector2.ONE * (104.0 / DESK.get_width())
+		sprite.position.y = 16.0 - DESK.get_height() * sprite.scale.y * 0.5
+		desk.add_child(sprite)
+		var footprint := CollisionPolygon2D.new()
+		footprint.polygon = PackedVector2Array([Vector2(-50,0), Vector2(0,-25), Vector2(50,0), Vector2(0,25)])
+		desk.add_child(footprint)
+		var shade := LightOccluder2D.new()
+		shade.occluder = OccluderPolygon2D.new()
+		shade.occluder.polygon = footprint.polygon
+		desk.add_child(shade)
+		add_child(desk)
 
 func _add_wall(rect: Rect2) -> void:
 	var body := StaticBody2D.new()
@@ -93,7 +109,9 @@ func _build_report_terminal() -> void:
 	report_terminal.interactable_id = "inspect_factory_report"
 	report_terminal.observation = "Henderson's amended factory report is waiting on the terminal."
 	report_terminal.one_shot = false
-	report_terminal.position = Vector2(536, 278)
+	report_terminal.position = TERMINAL + Vector2(0, 30)
+	report_terminal.evidence_id = "henderson_factory_report"
+	report_terminal.evidence_title = "Henderson — amended factory report"
 	var collision := CollisionShape2D.new()
 	var shape := CircleShape2D.new()
 	shape.radius = 38.0
@@ -138,20 +156,12 @@ func _draw() -> void:
 	draw_rect(Rect2(182, 68, 276, 92), PALETTE.deep)
 	for x in [230, 322, 414]:
 		draw_line(Vector2(x, 68), Vector2(x, 158), PALETTE.mid, 2.0, false)
-	# Workstations.
-	for pos in [Vector2(86, 224), Vector2(260, 224), Vector2(430, 224)]:
-		draw_rect(Rect2(pos.x, pos.y, 92, 40), Color("#0B131E"))
-		draw_rect(Rect2(pos.x + 8, pos.y - 18, 34, 16), Color("#4A707A"))
-		draw_rect(Rect2(pos.x + 12, pos.y - 14, 26, 8), Color("#0B131E"))
-	# Report terminal / desk.
-	draw_rect(Rect2(494, 246, 98, 66), Color("#0B131E"))
-	draw_rect(Rect2(504, 250, 76, 6), PALETTE.light)
-	draw_rect(Rect2(512, 260, 60, 32), Color("#1C3144"))
-	draw_rect(Rect2(520, 266, 44, 20), Color("#4A707A"))
+	draw_rect(Rect2(487,286,88,14), PALETTE.deep)
+	draw_string(ThemeDB.fallback_font, TERMINAL + Vector2(-38,36), "REPORT   /   01", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
 	# Cool overhead lights and camera silhouette.
 	for x in [96, 248, 400, 552]:
 		draw_rect(Rect2(x, 26, 42, 3), PALETTE.light)
 	draw_rect(Rect2(462, 82, 12, 5), PALETTE.deep)
 	draw_rect(Rect2(470, 84, 5, 8), PALETTE.shadow)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "OMICORP  /  RISK & INCIDENTS", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "07:52  ·  EXECUTIVE FLOOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	draw_string(ThemeDB.fallback_font, Vector2(410, 48), "OMNICORP  /  RISK & INCIDENTS", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
+	draw_string(ThemeDB.fallback_font, Vector2(410, 62), "07:52  ·  EXECUTIVE FLOOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
