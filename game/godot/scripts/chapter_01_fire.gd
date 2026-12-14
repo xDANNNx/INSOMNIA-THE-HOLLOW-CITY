@@ -15,6 +15,7 @@ var status_timer := 0.0
 var dialogue_started := false
 
 func _ready() -> void:
+	y_sort_enabled = true
 	GameState.set_value("CurrentChapter", 1)
 	QuestManager.start_quest("Q01_APARTMENT_FIRE")
 	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
