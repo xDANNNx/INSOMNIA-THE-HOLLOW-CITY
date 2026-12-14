@@ -102,20 +102,83 @@ func export_save() -> Dictionary:
 func import_save(data: Dictionary) -> bool:
 	if int(data.get("save_version", -1)) != 1:
 		return false
-	var incoming: Variant = data.get("values", {})
+	var incoming: Variant = data.get("values", null)
+	var incoming_completed: Variant = data.get("completed_quests", null)
+	var incoming_evidence: Variant = data.get("collected_evidence", null)
+	var incoming_records: Variant = data.get("evidence_records", null)
+	var incoming_puzzles: Variant = data.get("puzzle_flags", null)
+	var incoming_active: Variant = data.get("active_quests", null)
 	if not incoming is Dictionary:
 		return false
-	values = DEFAULTS.duplicate(true)
+	if not _is_string_array(incoming_completed) or not _is_string_array(incoming_evidence):
+		return false
+	if not incoming_records is Array or not incoming_puzzles is Dictionary or not incoming_active is Dictionary:
+		return false
+	for record in incoming_records:
+		if not record is Dictionary:
+			return false
+	for key in incoming:
+		if not DEFAULTS.has(key):
+			return false
+		var expected: Variant = DEFAULTS[key]
+		var actual: Variant = incoming[key]
+		if expected is bool and not actual is bool:
+			return false
+		if expected is String and not actual is String:
+			return false
+		if (expected is int or expected is float) and not (actual is int or actual is float):
+			return false
+		if (actual is int or actual is float) and not is_finite(float(actual)):
+			return false
+	if not _is_valid_active_quests(incoming_active):
+		return false
+
+	# Apply only after the complete payload has passed validation.
+	var restored_values := DEFAULTS.duplicate(true)
 	for key in DEFAULTS:
 		if incoming.has(key):
-			values[key] = incoming[key]
-	completed_quests.assign(data.get("completed_quests", []))
-	collected_evidence.assign(data.get("collected_evidence", []))
-	evidence_records.clear()
-	for record in data.get("evidence_records", []):
-		if record is Dictionary:
-			evidence_records.append(record.duplicate(true))
-	puzzle_flags = data.get("puzzle_flags", {}).duplicate(true)
-	active_quests = data.get("active_quests", {}).duplicate(true)
+			restored_values[key] = incoming[key]
+	var restored_completed: Array[String] = []
+	for quest_id in incoming_completed:
+		restored_completed.append(quest_id)
+	var restored_evidence: Array[String] = []
+	for evidence_id in incoming_evidence:
+		restored_evidence.append(evidence_id)
+	var restored_records: Array[Dictionary] = []
+	for record in incoming_records:
+		restored_records.append(record.duplicate(true))
+	values = restored_values
+	completed_quests = restored_completed
+	collected_evidence = restored_evidence
+	evidence_records = restored_records
+	puzzle_flags = incoming_puzzles.duplicate(true)
+	active_quests = incoming_active.duplicate(true)
 	state_changed.emit()
+	return true
+
+
+func _is_string_array(candidate: Variant) -> bool:
+	if not candidate is Array:
+		return false
+	for item in candidate:
+		if not item is String or item.is_empty():
+			return false
+	return true
+
+
+func _is_valid_active_quests(candidate: Dictionary) -> bool:
+	for quest_id in candidate:
+		if not quest_id is String or quest_id.is_empty():
+			return false
+		var progress: Variant = candidate[quest_id]
+		if not progress is Dictionary:
+			return false
+		if not ["active", "failed", "completed"].has(str(progress.get("status", ""))):
+			return false
+		var objectives: Variant = progress.get("objectives", null)
+		if not objectives is Dictionary:
+			return false
+		for objective_id in objectives:
+			if not objective_id is String or not objectives[objective_id] is bool:
+				return false
 	return true
