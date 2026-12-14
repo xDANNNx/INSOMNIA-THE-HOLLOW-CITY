@@ -44,6 +44,9 @@ var _noise_retarget_cooldown := 0.0
 var _blocked_time := 0.0
 var _avoidance_timer := 0.0
 var _avoidance_direction := Vector2.ZERO
+var _investigation_position := Vector2.ZERO
+var _noise_priority := 0.0
+var _noise_memory_timer := 0.0
 
 func _ready() -> void:
 	add_to_group("guards")
@@ -51,33 +54,55 @@ func _ready() -> void:
 func set_player(target: PlayerController) -> void:
 	player = target
 
-func hear_noise(source_position: Vector2, radius: float) -> void:
-	if player == null or not is_instance_valid(player) or _noise_retarget_cooldown > 0.0:
+func hear_noise(source_position: Vector2, radius: float, stimulus_kind: String = "FOOTSTEP_WALK", strength: float = 1.0, reliability: float = 0.7) -> void:
+	if player == null or not is_instance_valid(player) or radius <= 0.0:
 		return
-	# A visible player is a stronger stimulus than footsteps.
+	# Visual pursuit always outranks ambient sound.
 	if state == State.CHASE and _can_see_player():
 		return
+	var kind := stimulus_kind.to_upper()
+	var weights := {
+		"FOOTSTEP_CROUCH": 0.32,
+		"FOOTSTEP_WALK": 0.62,
+		"FOOTSTEP_SPRINT": 1.0,
+		"OBJECT_IMPACT": 1.12,
+		"METAL_TRAY": 1.25,
+		"ELECTRICAL_RELAY": 0.82
+	}
+	var kind_weight := float(weights.get(kind, 0.75))
 	var effective_radius := radius
-	if player.is_crouching:
+	if kind.begins_with("FOOTSTEP") and player.is_crouching:
 		effective_radius *= 0.65
-	# Walls dampen sound; unlike vision, they do not make sound propagation impossible.
+	# Sound crosses walls with attenuation; it never grants visual knowledge of the player.
 	var query := PhysicsRayQueryParameters2D.create(global_position, source_position)
 	query.exclude = [get_rid(), player.get_rid()]
 	if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
 		effective_radius *= 0.58
-	if global_position.distance_to(source_position) > effective_radius:
+	var distance := global_position.distance_to(source_position)
+	if distance > effective_radius:
 		return
-	_noise_retarget_cooldown = 0.65
-	_last_known_player_position = source_position
+	var distance_factor := 1.0 - distance / maxf(1.0, effective_radius)
+	var priority := clampf(strength, 0.0, 2.0) * kind_weight * clampf(reliability, 0.0, 1.0) * distance_factor
+	if priority < 0.10 or priority < _noise_priority * 0.72:
+		return
+	if _noise_retarget_cooldown > 0.0 and priority <= _noise_priority:
+		return
+	_noise_priority = priority
+	_noise_memory_timer = 2.8
+	_noise_retarget_cooldown = 0.42
+	_investigation_position = source_position
 	target_position = source_position
 	search_time = 4.5
-	if state != State.CHASE:
+	if state != State.CHASE or not _can_see_player():
 		_set_state(State.INVESTIGATE)
 
 func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
 	_noise_retarget_cooldown = maxf(0.0, _noise_retarget_cooldown - delta)
+	_noise_memory_timer = maxf(0.0, _noise_memory_timer - delta)
+	if _noise_memory_timer <= 0.0:
+		_noise_priority = maxf(0.0, _noise_priority - delta * 0.22)
 	_avoidance_timer = maxf(0.0, _avoidance_timer - delta)
 	_update_state(delta)
 	_update_vision(delta)
@@ -97,7 +122,7 @@ func _update_state(delta: float) -> void:
 		State.INVESTIGATE:
 			_move_toward(target_position, investigate_speed, delta)
 			if global_position.distance_to(target_position) < 6.0:
-				_begin_search(4.5)
+				_begin_search(4.5, _investigation_position)
 		State.CHASE:
 			if _can_see_player():
 				_lost_sight_timer = 0.0
@@ -108,7 +133,7 @@ func _update_state(delta: float) -> void:
 				_lost_sight_timer += delta
 				_move_toward(_last_known_player_position, investigate_speed, delta)
 				if _lost_sight_timer >= lost_sight_grace:
-					_begin_search(search_duration)
+					_begin_search(search_duration, _last_known_player_position)
 		State.SEARCH:
 			search_time -= delta
 			if _search_points.is_empty():
@@ -131,14 +156,14 @@ func _update_state(delta: float) -> void:
 				_set_state(State.PATROL)
 				facing = 1.0
 
-func _begin_search(duration: float) -> void:
+func _begin_search(duration: float, center: Vector2) -> void:
 	_set_state(State.SEARCH)
 	search_time = duration
 	_search_point_index = 0
 	_search_points.clear()
 	for offset in SEARCH_OFFSETS:
-		_search_points.append(_last_known_player_position + offset)
-	target_position = _last_known_player_position
+		_search_points.append(center + offset)
+	target_position = center
 	velocity = Vector2.ZERO
 
 func _move_toward(point: Vector2, speed: float, delta: float) -> void:
