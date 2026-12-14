@@ -5,11 +5,18 @@ extends Node
 var _player: AudioStreamPlayer
 
 func _ready() -> void:
+	call_deferred("_initialize_player")
+
+func _initialize_player() -> void:
+	if is_instance_valid(_player):
+		return
 	_player = AudioStreamPlayer.new()
 	_player.bus = "Dialogue"
 	add_child(_player)
 
 func play_dialogue_line(dialogue_id: String, line_index: int, speaker: String) -> bool:
+	if not is_instance_valid(_player):
+		return false
 	if _player.playing:
 		_player.stop()
 	var language := LocalizationManager.get_voice_language()
@@ -28,7 +35,7 @@ func play_dialogue_line(dialogue_id: String, line_index: int, speaker: String) -
 	return true
 
 func stop_voice() -> void:
-	if _player != null and _player.playing:
+	if is_instance_valid(_player) and _player.playing:
 		_player.stop()
 
 func _safe_speaker(speaker: String) -> String:
