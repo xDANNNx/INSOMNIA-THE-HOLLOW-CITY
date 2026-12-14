@@ -48,3 +48,7 @@ This is the first migration foundation and a small systems test room, not the co
 
 
 - Chapter 06: `scenes/chapter_06_betrayal_pit.tscn` — basement return, storage-room access, canonical Marcus betrayal dialogue, two Hollow waves, Marcus fight, detonator code-case recovery and exit.
+
+
+## آخر تحديث للتطوير — Chapter 07
+أُضيف الفصل السابع **Ascending into Hell**: دخول برج OmniCorp بعد تشتيت Maya للشرطة، الصعود عبر سلالم الخدمة، مواجهة Vance الحوارية الأصلية في الطابق 20، ثم الوصول إلى مدخل غرفة التحكم في الطابق 40. تم ربط نهاية الفصل السادس ببداية السابع وتسجيل حالة اكتمال الفصل. لم يتم اختبار المشروع داخل Godot 4.4 أو إنتاج نسخة Windows بعد.
