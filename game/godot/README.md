@@ -67,3 +67,7 @@ This is the first migration foundation and a small systems test room, not the co
 
 ## التحقق الآلي
 أُضيف `.github/workflows/godot-validation.yml` لتشغيل Godot 4.4 Headless: استيراد وتحليل المشروع، ثم smoke test للمشهد الابتدائي. راجع تبويب Actions لمعرفة نتيجة التنفيذ؛ لم تكن هناك نتيجة تشغيل متاحة وقت هذا التحديث.
+
+
+## شاشة العنوان
+نقطة بدء المشروع هي `res://scenes/title_menu.tscn`. تتضمن New Game وContinue وSettings وQuit. لا يتاح Continue إلا عند وجود ملف حفظ بصيغة متوافقة يحتوي على مشهد checkpoint صالح. يتم استرجاع المشهد وموضع اللاعب وHealth/Stamina من خلال SaveManager.
