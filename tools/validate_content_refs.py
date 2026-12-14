@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate literal chapter-script references against the canonical story JSON."""
+"""Validate literal chapter-script references against canonical story data and scenes."""
 from __future__ import annotations
 
 import json
@@ -17,6 +17,7 @@ QUEST_CALL = re.compile(
 DIALOGUE_CALL = re.compile(
     r'(?:start_dialogue|play_dialogue)\(\s*"([^"]+)"'
 )
+SCENE_CALL = re.compile(r'change_scene_to_file\(\s*"res://([^"]+)"')
 
 
 def main() -> int:
@@ -45,6 +46,7 @@ def main() -> int:
     errors: list[str] = []
     checked_quest_refs = 0
     checked_dialogue_refs = 0
+    checked_scene_refs = 0
     for script in sorted(SCRIPTS_DIR.glob("chapter_*.gd")):
         source = script.read_text(encoding="utf-8")
         for quest_id, objective_id in QUEST_CALL.findall(source):
@@ -59,18 +61,23 @@ def main() -> int:
             checked_dialogue_refs += 1
             if dialogue_id not in dialogues:
                 errors.append(f"{script.name}: unknown dialogue {dialogue_id}")
+        for scene_path in SCENE_CALL.findall(source):
+            checked_scene_refs += 1
+            if not (ROOT / "game" / "godot" / scene_path).is_file():
+                errors.append(f"{script.name}: missing scene res://{scene_path}")
 
     if errors:
-        print("Canonical content reference validation FAILED:")
+        print("Canonical content/scene reference validation FAILED:")
         for error in errors:
             print(f" - {error}")
         return 1
 
     print(
-        "Canonical content references OK: "
+        "Canonical references OK: "
         f"{len(quests)} quests, {len(dialogues)} dialogues, "
         f"{checked_quest_refs} literal quest/objective calls, "
-        f"{checked_dialogue_refs} literal dialogue calls across chapter scripts."
+        f"{checked_dialogue_refs} literal dialogue calls, and "
+        f"{checked_scene_refs} scene transitions across chapter scripts."
     )
     return 0
 
