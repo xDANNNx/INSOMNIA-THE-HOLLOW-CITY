@@ -2,10 +2,10 @@ extends Node2D
 ## Chapter 01 — OmniCorp office. The report decision uses the canonical data-driven choice.
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 var player: PlayerController
 var report_terminal: Interactable
@@ -17,6 +17,7 @@ var ambient_time := 0.0
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "office")
 	GameState.set_value("CurrentChapter", 1)
 	QuestManager.start_quest("Q01_OMNICORP_REPORT")
 	DialogueManager.choice_resolved.connect(_on_choice_resolved)
@@ -131,32 +132,32 @@ func _show_status(message: String) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
 	# Large polished floor tiles.
 	for y in range(34, 330, 32):
 		for x in range(24, 620, 48):
-			var shade := Color("#253237") if int(x / 48 + y / 32) % 2 == 0 else Color("#5C6B73")
+			var shade := Color("#0B131E") if int(x / 48 + y / 32) % 2 == 0 else Color("#1C3144")
 			draw_rect(Rect2(x, y, 46, 30), shade)
 	# Glass partitions and executive office.
-	draw_rect(Rect2(172, 58, 296, 10), Color("#253237"))
-	draw_rect(Rect2(182, 68, 276, 92), Color("#5C6B73", 0.28))
+	draw_rect(Rect2(172, 58, 296, 10), Color("#0B131E"))
+	draw_rect(Rect2(182, 68, 276, 92), Color("#1C3144", 0.28))
 	for x in [230, 322, 414]:
-		draw_line(Vector2(x, 68), Vector2(x, 158), Color("#9DB4C0", 0.65), 2.0)
+		draw_line(Vector2(x, 68), Vector2(x, 158), Color("#4A707A", 0.65), 2.0)
 	# Workstations.
 	for pos in [Vector2(86, 224), Vector2(260, 224), Vector2(430, 224)]:
-		draw_rect(Rect2(pos.x, pos.y, 92, 40), Color("#253237"))
-		draw_rect(Rect2(pos.x + 8, pos.y - 18, 34, 16), Color("#9DB4C0"))
-		draw_rect(Rect2(pos.x + 12, pos.y - 14, 26, 8), Color("#253237"))
+		draw_rect(Rect2(pos.x, pos.y, 92, 40), Color("#0B131E"))
+		draw_rect(Rect2(pos.x + 8, pos.y - 18, 34, 16), Color("#4A707A"))
+		draw_rect(Rect2(pos.x + 12, pos.y - 14, 26, 8), Color("#0B131E"))
 	# Report terminal / desk.
-	draw_rect(Rect2(494, 246, 98, 66), Color("#253237"))
+	draw_rect(Rect2(494, 246, 98, 66), Color("#0B131E"))
 	draw_rect(Rect2(504, 250, 76, 6), PALETTE.light)
-	draw_rect(Rect2(512, 260, 60, 32), Color("#5C6B73"))
-	draw_rect(Rect2(520, 266, 44, 20), Color("#9DB4C0"))
+	draw_rect(Rect2(512, 260, 60, 32), Color("#1C3144"))
+	draw_rect(Rect2(520, 266, 44, 20), Color("#4A707A"))
 	# Cool overhead lights and camera silhouette.
 	for x in [96, 248, 400, 552]:
-		draw_rect(Rect2(x, 26, 42, 3), Color("#D8E2DC", 0.55))
+		draw_rect(Rect2(x, 26, 42, 3), Color("#94B0B7", 0.55))
 	draw_rect(Rect2(462, 82, 12, 5), PALETTE.deep)
 	draw_rect(Rect2(470, 84, 5, 8), PALETTE.shadow)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "OMICORP  /  RISK & INCIDENTS", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "07:52  ·  EXECUTIVE FLOOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)
+	draw_rect(Rect2(18, 18, 604, 324), Color("#4A707A", 0.55), false, 1.0)

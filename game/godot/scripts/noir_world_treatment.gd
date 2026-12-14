@@ -1,12 +1,11 @@
 extends Node2D
 class_name NoirWorldTreatment
-## Shared visual treatment for every chapter: restrained 2:1 isometric floor
-## seams, hard pixel clusters, and drifting dust in the canonical four-colour palette.
+## Shared 2:1 isometric floor treatment and final four-colour screen quantizer.
 
-const LIGHT := Color("#D8E2DC")
-const MID := Color("#9DB4C0")
-const SHADOW := Color("#5C6B73")
-const DEEP := Color("#253237")
+const LIGHT := Color("#94B0B7")
+const MID := Color("#4A707A")
+const SHADOW := Color("#1C3144")
+const DEEP := Color("#0B131E")
 
 var _clock := 0.0
 var _dust: Array[Vector2] = []
@@ -14,10 +13,25 @@ var _dust: Array[Vector2] = []
 static func install(target: Node) -> NoirWorldTreatment:
 	var treatment := NoirWorldTreatment.new()
 	treatment.name = "NoirWorldTreatment"
-	# Draw after the chapter's painted floor, before actors and interactables.
 	treatment.z_index = 0
 	target.add_child(treatment)
+	treatment._install_palette_pass(target)
 	return treatment
+
+func _install_palette_pass(target: Node) -> void:
+	var palette_layer := CanvasLayer.new()
+	palette_layer.name = "PixelNoirPalette"
+	palette_layer.layer = 100
+	target.add_child(palette_layer)
+
+	var palette_rect := ColorRect.new()
+	palette_rect.name = "FourColorQuantizer"
+	palette_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	palette_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var palette_material := ShaderMaterial.new()
+	palette_material.shader = load("res://shaders/pixel_noir_4color.gdshader") as Shader
+	palette_rect.material = palette_material
+	palette_layer.add_child(palette_rect)
 
 func _ready() -> void:
 	for i in range(6):
@@ -37,8 +51,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	# Fine 64x32 diamond seams reinforce the game's oblique ground plane
-	# without replacing each chapter's authored room geometry.
+	# A strict 2:1 diamond grid. The chapter's authored geometry remains visible below.
 	for row in range(-1, 13):
 		for col in range(-1, 12):
 			var center := Vector2(float(col * 64 + (row % 2) * 32), float(row * 32 + 16))
@@ -51,11 +64,15 @@ func _draw() -> void:
 			])
 			var seam := SHADOW if (row + col) % 3 == 0 else DEEP
 			draw_polyline(diamond, seam, 1.0)
-	# Sparse, low-contrast dust catches the cold ambient light.
+			# Tiny hard-edged floor chips make the plane read as pixel-art masonry.
+			if (row * 7 + col * 3) % 11 == 0:
+				draw_rect(Rect2(center + Vector2(-2, 1), Vector2(3, 1)), SHADOW)
+
 	for i in range(_dust.size()):
 		var p := _dust[i]
 		var c := MID if i % 3 == 0 else LIGHT
 		draw_rect(Rect2(p.floor(), Vector2(1, 1)), c)
-	# Architectural edge ticks provide a restrained graphic frame.
+
+	# Repeated stepped edge marks imply modular brutalist architecture.
 	for x in range(24, 620, 64):
 		draw_rect(Rect2(float(x), 20.0, 5.0, 1.0), SHADOW)

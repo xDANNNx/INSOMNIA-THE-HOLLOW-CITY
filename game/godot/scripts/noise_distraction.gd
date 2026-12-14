@@ -43,16 +43,16 @@ func _physics_process(_delta: float) -> void:
 
 func _draw() -> void:
 	var active := _cooldown <= 0.0
-	var tint := Color("#D8E2DC") if active else Color("#5C6B73")
+	var tint := Color("#94B0B7") if active else Color("#1C3144")
 	if noise_kind == "METAL":
-		draw_rect(Rect2(-8, -3, 16, 6), Color("#253237"))
+		draw_rect(Rect2(-8, -3, 16, 6), Color("#0B131E"))
 		draw_rect(Rect2(-7, -2, 14, 3), tint)
-		draw_line(Vector2(-5, -5), Vector2(5, -5), Color("#9DB4C0"), 1.0)
+		draw_line(Vector2(-5, -5), Vector2(5, -5), Color("#4A707A"), 1.0)
 	else:
-		draw_rect(Rect2(-6, -8, 12, 16), Color("#253237"))
+		draw_rect(Rect2(-6, -8, 12, 16), Color("#0B131E"))
 		draw_rect(Rect2(-4, -6, 8, 12), tint)
-		draw_circle(Vector2.ZERO, 2.0, Color("#9DB4C0") if not active else Color("#9DB4C0"))
+		draw_circle(Vector2.ZERO, 2.0, Color("#4A707A") if not active else Color("#4A707A"))
 	if _player != null and can_interact():
-		draw_arc(Vector2.ZERO, 12.0, 0.0, TAU, 16, Color("#D8E2DC", 0.75), 1.0)
+		draw_arc(Vector2.ZERO, 12.0, 0.0, TAU, 16, Color("#94B0B7", 0.75), 1.0)
 	if not active:
-		draw_arc(Vector2.ZERO, 10.0, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - _cooldown / cooldown_duration), 16, Color("#5C6B73"), 1.0)
+		draw_arc(Vector2.ZERO, 10.0, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - _cooldown / cooldown_duration), 16, Color("#1C3144"), 1.0)

@@ -5,10 +5,10 @@ class_name PushableProp
 signal noise_emitted(world_position: Vector2, radius: float, stimulus_kind: String)
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 const NOISE_SPEED := 34.0
 const NOISE_INTERVAL := 0.85
@@ -119,7 +119,7 @@ func _draw() -> void:
 				if not nearest:
 					break
 		if nearest:
-			var cue := Color("#D8E2DC", 0.85)
+			var cue := Color("#94B0B7", 0.85)
 			draw_line(Vector2(-16, -15), Vector2(-9, -15), cue, 1.0)
 			draw_line(Vector2(-16, -15), Vector2(-16, -8), cue, 1.0)
 			draw_line(Vector2(9, -15), Vector2(16, -15), cue, 1.0)

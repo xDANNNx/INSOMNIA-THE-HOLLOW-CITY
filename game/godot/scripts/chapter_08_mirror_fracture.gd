@@ -2,7 +2,7 @@ extends Node2D
 ## Chapter 08 — The Mirror Fracture.
 ## Canonical D09 dialogue, CH08_PZ01 perception puzzle, and three Story Bible endings.
 
-const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 const PUZZLE_KEYS := ["CH08_CAMERA_REVEAL", "CH08_AUDIO_REVEAL", "CH08_MIRROR_REVEAL", "CH08_EVIDENCE_REVIEW"]
 const PUZZLE_LABELS := ["CAMERA FEEDS  /  ALEX IS ALONE", "AUDIO CHANNELS  /  NO SECOND POSITION", "MIRROR WALL  /  ONE FIGURE", "MEMORY RECORDS  /  REVIEW EVIDENCE"]
 const PUZZLE_POSITIONS := [Vector2(130, 112), Vector2(320, 112), Vector2(510, 112), Vector2(320, 248)]
@@ -29,6 +29,7 @@ var flash_alpha := 0.0
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "mirror")
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 8
 	GameState.set_value("CurrentChapter", 8)
 	if entering_chapter:
@@ -321,8 +322,8 @@ func _format_countdown() -> String:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), C.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
-	draw_rect(Rect2(32, 42, 576, 276), Color("#253237"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
+	draw_rect(Rect2(32, 42, 576, 276), Color("#0B131E"))
 	match stage:
 		0:
 			_draw_control_room()
@@ -344,7 +345,7 @@ func _draw() -> void:
 		draw_rect(Rect2(18, 18, 604, 324), Color(0.85, 0.9, 0.88, flash_alpha * 0.8))
 
 func _draw_control_room() -> void:
-	draw_rect(Rect2(66, 62, 508, 236), Color("#253237"))
+	draw_rect(Rect2(66, 62, 508, 236), Color("#0B131E"))
 	for x in [110, 220, 420, 530]:
 		draw_rect(Rect2(x, 78, 8, 200), C.shadow)
 	draw_rect(Rect2(438, 220, 110, 66), C.mid)
@@ -356,7 +357,7 @@ func _draw_control_room() -> void:
 	draw_circle(player.global_position, 4.0, C.light)
 
 func _draw_boss_room() -> void:
-	draw_rect(Rect2(60, 58, 520, 244), Color("#253237"))
+	draw_rect(Rect2(60, 58, 520, 244), Color("#0B131E"))
 	for x in range(90, 570, 80):
 		draw_rect(Rect2(x, 76, 8, 204), C.shadow)
 	draw_rect(Rect2(238, 70, 164, 30), C.deep)
@@ -372,7 +373,7 @@ func _draw_boss_room() -> void:
 	draw_circle(player.global_position, 4.0, C.light)
 
 func _draw_memory_wall() -> void:
-	draw_rect(Rect2(58, 58, 524, 244), Color("#253237"))
+	draw_rect(Rect2(58, 58, 524, 244), Color("#0B131E"))
 	for i in range(PUZZLE_POSITIONS.size()):
 		var p: Vector2 = PUZZLE_POSITIONS[i]
 		var done := bool(GameState.puzzle_flags.get(PUZZLE_KEYS[i], false))
@@ -392,7 +393,7 @@ func _draw_mirror_cutscene() -> void:
 	draw_circle(Vector2(320, 214), 8, C.mid)
 
 func _draw_final_console() -> void:
-	draw_rect(Rect2(68, 62, 504, 236), Color("#253237"))
+	draw_rect(Rect2(68, 62, 504, 236), Color("#0B131E"))
 	draw_rect(Rect2(192, 92, 256, 142), C.shadow)
 	draw_rect(Rect2(204, 104, 232, 118), C.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(226, 146), "ZERO DAY  /  CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C.light)
@@ -400,7 +401,7 @@ func _draw_final_console() -> void:
 	draw_circle(player.global_position, 4.0, C.light)
 
 func _draw_ending_card() -> void:
-	draw_rect(Rect2(52, 54, 536, 252), Color("#253237"))
+	draw_rect(Rect2(52, 54, 536, 252), Color("#0B131E"))
 	draw_rect(Rect2(52, 54, 536, 252), C.mid, false, 2.0)
 	match ending_id:
 		"awakening":

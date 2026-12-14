@@ -3,10 +3,10 @@
 
 **Status:** Production specification  
 **Visual authority:** Master Isometric Art Prompt supplied by the creator  
-**Target engine:** Construct 3  
+**Target engine:** Godot 4.8 (the earlier Construct 3 notes below are historical pipeline guidance)  
 **Reference viewport:** 640x360  
 **Projection:** 2.5D oblique / 3/4 isometric  
-**Palette:** #D8E2DC, #9DB4C0, #5C6B73, #253237
+**Palette:** #94B0B7, #4A707A, #1C3144, #0B131E
 
 ---
 
@@ -141,3 +141,8 @@ For sprite sheets, request:
 ## 9. Current production boundary
 
 This document defines the production standard and first chapter asset scope. It does not claim that art assets or a playable Construct 3 project have already been produced. The next deliverable is the first actual asset batch, followed by an in-engine test scene.
+
+
+## Godot 4.8 implementation update
+
+The current engine project is `game/godot/`. Its Chapter 01 apartment and street are being rebuilt around 64×32 ground diamonds and 2:1 isometric props. Use `game/godot/assets/iso/iso_asset_atlas.svg` as the authored source atlas and `game/godot/shaders/pixel_noir_4color.gdshader` as the final four-colour palette pass. The Construct 3 import notes in this document are retained only as historical reference and do not define the active runtime.

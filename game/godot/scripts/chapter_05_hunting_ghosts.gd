@@ -1,7 +1,7 @@
 extends Node2D
 ## Chapter 05 — canonical Zero Day sequence. IDs and objectives are sourced from dialogue_and_quests.json.
 
-const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 const SITE_DATA := [
 	{"quest":"Q05_POWER_STATION","name":"POWER STATION","enter":"enter_power_station","device":"PRIMARY DEVICE","entry":"ENTER POWER STATION"},
 	{"quest":"Q05_COMMUNICATIONS_TOWER","name":"COMMUNICATIONS TOWER","enter":"climb_communications_tower","device":"PRIMARY DEVICE","entry":"CLIMB COMMUNICATIONS TOWER"},
@@ -24,6 +24,7 @@ var _flash := 0.0
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "ghosts")
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 5
 	GameState.set_value("CurrentChapter", 5)
 	if entering_chapter:
@@ -165,8 +166,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,360), C.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#5C6B73"))
-	draw_rect(Rect2(32,42,576,276), Color("#253237"))
+	draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
+	draw_rect(Rect2(32,42,576,276), Color("#0B131E"))
 	if stage == 0:
 		_draw_curfew()
 	elif stage == 1:
@@ -175,7 +176,7 @@ func _draw() -> void:
 		_draw_site(stage - 2)
 	else:
 		_draw_complete()
-	draw_rect(Rect2(18,18,604,324), Color("#9DB4C0",0.55), false, 1.0)
+	draw_rect(Rect2(18,18,604,324), Color("#4A707A",0.55), false, 1.0)
 
 func _draw_curfew() -> void:
 	for x in range(48, 600, 72):
@@ -200,14 +201,14 @@ func _draw_metro() -> void:
 		draw_line(Vector2(x,52),Vector2(x,306),C.shadow,2.0)
 	draw_rect(Rect2(58,78,524,8), C.shadow)
 	draw_rect(Rect2(58,264,524,8), C.shadow)
-	draw_rect(Rect2(72,128,496,92), Color("#253237"))
+	draw_rect(Rect2(72,128,496,92), Color("#0B131E"))
 	draw_rect(Rect2(86,142,468,64), C.shadow)
 	draw_string(ThemeDB.fallback_font, Vector2(270,174), "KAI / ECHO", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
 	draw_arc(Vector2(500,178), 28, 0, TAU, 24, C.mid, 1.5)
 
 func _draw_site(index: int) -> void:
 	var names := ["POWER GRID", "SIGNAL ARRAY", "STORAGE BAY"]
-	draw_rect(Rect2(54,62,532,230), Color("#253237"))
+	draw_rect(Rect2(54,62,532,230), Color("#0B131E"))
 	for x in range(84,570,80):
 		draw_rect(Rect2(x,78,10,194), C.shadow)
 		draw_rect(Rect2(x+15,88,34,12), C.deep)

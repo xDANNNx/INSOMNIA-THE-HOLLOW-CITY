@@ -39,5 +39,5 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 rendering/rendering_device/fallback_to_opengl3=true
 textures/default_filters/use_nearest_mipmap_filter=false
-textures/canvas_textures/default_texture_filter=1
-environment/defaults/default_clear_color=Color(0.145098, 0.196078, 0.215686, 1.0)
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.043137, 0.074510, 0.117647, 1.0)

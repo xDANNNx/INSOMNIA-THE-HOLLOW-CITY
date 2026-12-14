@@ -25,7 +25,7 @@ This register records the first generated visual direction studies. They are **c
 
 ## Production conversion rules
 
-- Master palette: `#D8E2DC`, `#9DB4C0`, `#5C6B73`, `#253237`.
+- Master palette: `#94B0B7`, `#4A707A`, `#1C3144`, `#0B131E`.
 - Native logical canvas: 640×360; integer scaling and nearest-neighbor sampling.
 - Character target frame: 32×48 px, feet anchored at bottom-center.
 - Ground tile target: 64×32 px diamond.
@@ -41,3 +41,8 @@ This is a first in-engine style pass, not a substitute for final authored produc
 ## Current integration status
 
 The Chapter 01 apartment and street currently use procedural Godot pixel geometry and code-drawn atmosphere. These concept images are visual references only; they have not been imported as final textures. No Godot runtime validation or Windows export has been completed yet.
+
+
+## Godot 4.8 visual overhaul
+
+The generated atlas at `game/godot/assets/iso/iso_asset_atlas.svg` now provides transparent isometric floor, road, sidewalk, building, lamp, bin, car, door, window and furniture source art. Chapter 01 apartment and street draw their ground planes and primary props using 2:1 diamond geometry. The shared palette shader is applied on CanvasLayer 100 in chapter scenes.

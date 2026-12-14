@@ -2,10 +2,10 @@ extends Node2D
 ## Chapter 01 — Kai's tutorial brawl. Teaches punch, block and dodge with readable telegraphs.
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 var player: PlayerController
 var status_label: Label
@@ -29,6 +29,7 @@ var dodge_fx := 0.0
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "brawl")
 	QuestManager.start_quest("Q01_TUTORIAL_BRAWL")
 	QuestManager.complete_objective("Q01_APARTMENT_FIRE", "follow_kai_to_alley")
 	_build_player()
@@ -201,27 +202,27 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
 	# Narrow alley ring, wet paving and brick walls.
-	draw_rect(Rect2(26, 36, 588, 276), Color("#253237"))
+	draw_rect(Rect2(26, 36, 588, 276), Color("#0B131E"))
 	for y in range(42, 310, 24):
-		draw_line(Vector2(28, y), Vector2(612, y), Color("#5C6B73"), 1.0)
+		draw_line(Vector2(28, y), Vector2(612, y), Color("#1C3144"), 1.0)
 	for x in range(36, 610, 48):
-		draw_line(Vector2(x, 38), Vector2(x - 22, 310), Color("#5C6B73", 0.8), 1.0)
+		draw_line(Vector2(x, 38), Vector2(x - 22, 310), Color("#1C3144", 0.8), 1.0)
 	draw_rect(Rect2(30, 40, 580, 6), PALETTE.shadow)
 	draw_rect(Rect2(30, 304, 580, 6), PALETTE.shadow)
 	# Alex action effects: sharp, short-lived pixel strokes, never screen-filling.
 	if punch_fx > 0.0:
-		draw_line(Vector2(204, 238), Vector2(248, 226), Color("#D8E2DC", minf(1.0, punch_fx * 5.0)), 3.0)
+		draw_line(Vector2(204, 238), Vector2(248, 226), Color("#94B0B7", minf(1.0, punch_fx * 5.0)), 3.0)
 		draw_line(Vector2(244, 220), Vector2(252, 232), PALETTE.mid, 2.0)
 	if block_fx > 0.0:
-		draw_arc(Vector2(196, 236), 27.0, -1.1, 1.1, 12, Color("#9DB4C0", minf(0.9, block_fx)), 2.0)
+		draw_arc(Vector2(196, 236), 27.0, -1.1, 1.1, 12, Color("#4A707A", minf(0.9, block_fx)), 2.0)
 		draw_line(Vector2(210, 218), Vector2(225, 230), PALETTE.light, 2.0)
 	if dodge_fx > 0.0:
-		draw_rect(Rect2(176, 236, 12, 24), Color("#9DB4C0", dodge_fx * 0.28))
-		draw_line(Vector2(190, 246), Vector2(168, 260), Color("#D8E2DC", dodge_fx), 2.0)
+		draw_rect(Rect2(176, 236, 12, 24), Color("#4A707A", dodge_fx * 0.28))
+		draw_line(Vector2(190, 246), Vector2(168, 260), Color("#94B0B7", dodge_fx), 2.0)
 	# Kai's silhouette.
-	draw_rect(Rect2(424, 246, 20, 8), Color("#253237"))
+	draw_rect(Rect2(424, 246, 20, 8), Color("#0B131E"))
 	draw_rect(Rect2(428, 220, 12, 28), PALETTE.deep)
 	draw_rect(Rect2(426, 202, 16, 18), PALETTE.shadow)
 	draw_rect(Rect2(428, 198, 12, 6), PALETTE.deep)
@@ -230,11 +231,11 @@ func _draw() -> void:
 	# Telegraph pulse is a short, controlled arc before each strike.
 	if kai_windup < 0.8:
 		var intensity := 0.25 + (0.8 - kai_windup) * 0.55
-		draw_arc(Vector2(434, 230), 32.0, -1.0, 1.0, 12, Color("#D8E2DC", intensity), 2.0)
+		draw_arc(Vector2(434, 230), 32.0, -1.0, 1.0, 12, Color("#94B0B7", intensity), 2.0)
 	if kai_strike_flash > 0.0:
-		draw_line(Vector2(420, 222), Vector2(394, 246), Color("#D8E2DC", 0.85), 3.0)
+		draw_line(Vector2(420, 222), Vector2(394, 246), Color("#94B0B7", 0.85), 3.0)
 	# Subtle floor spotlight.
-	draw_colored_polygon(PackedVector2Array([Vector2(170,170),Vector2(470,170),Vector2(570,306),Vector2(70,306)]), Color("#9DB4C0", 0.045))
+	draw_colored_polygon(PackedVector2Array([Vector2(170,170),Vector2(470,170),Vector2(570,306),Vector2(70,306)]), Color("#4A707A", 0.045))
 	draw_string(ThemeDB.fallback_font, Vector2(34, 60), "THE ALLEY  /  KAI'S FIRST RULE", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 76), "08:52  ·  NO WITNESSES", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)
+	draw_rect(Rect2(18, 18, 604, 324), Color("#4A707A", 0.55), false, 1.0)

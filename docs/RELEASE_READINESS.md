@@ -42,3 +42,13 @@ Headless scene startup does not prove that every mission, choice, combat encount
 ## Required release gate
 
 Do not label the game complete or publish a final release until the interactive campaign QA, required voice assets, production art pass, Windows installer test and final regression suite all pass. Keep the current successful headless and export checks as baseline CI gates.
+
+
+## Shared isometric environment pass — 14 December 2026
+
+- Added `scripts/iso_world_kit.gd`, a reusable 2.5D environment dressing layer with theme variants.
+- Integrated the kit into all 21 chapter environment scripts: street, metro, office, apartment, clinic, underground, ruins, rooftop and surreal locations.
+- Added `assets/iso/environment_prop_atlas.svg` and its source documentation.
+- The new art layer is procedural and palette-locked. It improves environmental consistency, but does not replace final character sprite sheets, bespoke animated NPCs, portraits, voice recordings, or authored cinematic animation.
+
+**Verification:** GitHub Actions run 49354078413 is validating the new class and every packaged scene. Until that run completes successfully, do not treat this visual pass as engine-verified. Even after CI passes, the game still requires an interactive Windows playthrough and the release gates above.

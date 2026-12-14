@@ -2,10 +2,10 @@ extends Node2D
 ## Chapter 02 opening environment. Story dialogue is intentionally not fabricated.
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 const INTERACTION_RADIUS := 28.0
 const INSPECTION_POINTS := [
@@ -29,6 +29,7 @@ var basement_dialogue_started := false
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "basement")
 	GameState.set_value("CurrentChapter", 2)
 	QuestManager.start_quest("Q02_BASEMENT_INTRO")
 	QuestManager.complete_objective("Q02_BASEMENT_INTRO", "wake_in_basement")
@@ -212,37 +213,37 @@ func _inspect_focused_point() -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#253237"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#0B131E"))
 	# Low ceiling beams and damp concrete floor.
 	for y in range(34, 330, 36):
-		draw_line(Vector2(24, y), Vector2(616, y), Color("#5C6B73"), 1.0)
+		draw_line(Vector2(24, y), Vector2(616, y), Color("#1C3144"), 1.0)
 	for x in [72, 216, 360, 504]:
-		draw_rect(Rect2(x, 28, 8, 300), Color("#253237"))
+		draw_rect(Rect2(x, 28, 8, 300), Color("#0B131E"))
 		draw_rect(Rect2(x + 2, 28, 2, 300), PALETTE.shadow)
 	# Central gathering table and scattered chairs.
-	draw_rect(Rect2(236, 154, 168, 62), Color("#253237"))
-	draw_rect(Rect2(242, 150, 156, 54), Color("#5C6B73"))
-	draw_rect(Rect2(260, 164, 34, 20), Color("#253237"))
+	draw_rect(Rect2(236, 154, 168, 62), Color("#0B131E"))
+	draw_rect(Rect2(242, 150, 156, 54), Color("#1C3144"))
+	draw_rect(Rect2(260, 164, 34, 20), Color("#0B131E"))
 	draw_rect(Rect2(302, 164, 82, 4), PALETTE.mid)
 	for pos in [Vector2(220,160),Vector2(412,160),Vector2(260,226),Vector2(368,226)]:
-		draw_rect(Rect2(pos.x, pos.y, 18, 22), Color("#253237"))
+		draw_rect(Rect2(pos.x, pos.y, 18, 22), Color("#0B131E"))
 		draw_rect(Rect2(pos.x + 3, pos.y + 3, 12, 14), PALETTE.shadow)
 	# Pipework, breaker cabinet and a single overhead lamp.
 	draw_rect(Rect2(24, 52, 592, 5), PALETTE.shadow)
-	draw_rect(Rect2(24, 64, 592, 3), Color("#5C6B73"))
-	draw_rect(Rect2(520, 84, 62, 88), Color("#253237"))
-	draw_rect(Rect2(526, 90, 50, 76), Color("#5C6B73"))
+	draw_rect(Rect2(24, 64, 592, 3), Color("#1C3144"))
+	draw_rect(Rect2(520, 84, 62, 88), Color("#0B131E"))
+	draw_rect(Rect2(526, 90, 50, 76), Color("#1C3144"))
 	for i in range(5):
 		draw_rect(Rect2(532, 98 + i * 12, 38, 3), PALETTE.mid)
 	draw_rect(Rect2(294, 28, 52, 5), PALETTE.light)
 	var flicker := 0.12 + absf(sin(ambient_time * 2.1)) * 0.08
-	draw_colored_polygon(PackedVector2Array([Vector2(268,34),Vector2(372,34),Vector2(448,300),Vector2(192,300)]), Color("#9DB4C0", flicker))
+	draw_colored_polygon(PackedVector2Array([Vector2(268,34),Vector2(372,34),Vector2(448,300),Vector2(192,300)]), Color("#4A707A", flicker))
 	# Two waiting silhouettes; their story interactions are reserved for sourced dialogue.
-	draw_rect(Rect2(174, 220, 18, 8), Color("#253237"))
+	draw_rect(Rect2(174, 220, 18, 8), Color("#0B131E"))
 	draw_rect(Rect2(178, 196, 10, 25), PALETTE.deep)
 	draw_rect(Rect2(176, 180, 14, 17), PALETTE.shadow)
 	draw_rect(Rect2(178, 176, 10, 6), PALETTE.deep)
-	draw_rect(Rect2(440, 222, 20, 8), Color("#253237"))
+	draw_rect(Rect2(440, 222, 20, 8), Color("#0B131E"))
 	draw_rect(Rect2(444, 196, 12, 27), PALETTE.deep)
 	draw_rect(Rect2(442, 180, 16, 18), PALETTE.shadow)
 	draw_rect(Rect2(444, 176, 12, 6), PALETTE.deep)
@@ -256,4 +257,4 @@ func _draw() -> void:
 		draw_arc(focus_position, 13.0, 0.0, TAU, 24, glow, 1.2)
 		draw_line(focus_position + Vector2(-17, 0), focus_position + Vector2(-12, 0), glow, 1.0)
 		draw_line(focus_position + Vector2(12, 0), focus_position + Vector2(17, 0), glow, 1.0)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#9DB4C0", 0.55), false, 1.0)
+	draw_rect(Rect2(18, 18, 604, 324), Color("#4A707A", 0.55), false, 1.0)

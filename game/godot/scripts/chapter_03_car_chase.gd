@@ -1,7 +1,7 @@
 extends Node2D
 ## Chapter 03 — dedicated top-down driving escape. No GuardAI dependency.
 
-const PALETTE := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const PALETTE := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 var car_position := Vector2(320, 304)
 var car_speed := 188.0
 var distance_left := 275.0
@@ -20,6 +20,7 @@ var elapsed := 0.0
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "car_chase")
 	GameState.set_value("CurrentChapter", 3)
 	_build_hud()
 	queue_redraw()
@@ -90,25 +91,25 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(190, 0, 260, 360), Color("#5C6B73"))
-	draw_rect(Rect2(202, 0, 236, 360), Color("#253237"))
+	draw_rect(Rect2(190, 0, 260, 360), Color("#1C3144"))
+	draw_rect(Rect2(202, 0, 236, 360), Color("#0B131E"))
 	for y in range(-20, 380, 54):
-		draw_rect(Rect2(315, y + fposmod(elapsed * 130.0, 54.0), 10, 28), Color("#9DB4C0", 0.65))
+		draw_rect(Rect2(315, y + fposmod(elapsed * 130.0, 54.0), 10, 28), Color("#4A707A", 0.65))
 	for obstacle in obstacles:
 		draw_rect(obstacle, PALETTE.shadow)
 		draw_rect(Rect2(obstacle.position + Vector2(5, 5), obstacle.size - Vector2(10, 10)), PALETTE.deep)
 	# Police units close behind, but the chase remains recoverable rather than a fail-state.
 	for police in police_positions:
-		_draw_car(police, Color("#5C6B73"), true)
+		_draw_car(police, Color("#1C3144"), true)
 	_draw_car(car_position, PALETTE.light, false)
-	draw_rect(Rect2(190, 0, 260, 360), Color("#9DB4C0", 0.55), false, 2.0)
+	draw_rect(Rect2(190, 0, 260, 360), Color("#4A707A", 0.55), false, 2.0)
 	draw_string(ThemeDB.fallback_font, Vector2(214, 58), "FREIGHT LINE  /  EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
 
 func _draw_car(at: Vector2, body_color: Color, police: bool) -> void:
-	draw_rect(Rect2(at.x - 13, at.y - 20, 26, 40), Color("#253237"))
+	draw_rect(Rect2(at.x - 13, at.y - 20, 26, 40), Color("#0B131E"))
 	draw_rect(Rect2(at.x - 10, at.y - 17, 20, 34), body_color)
 	draw_rect(Rect2(at.x - 8, at.y - 11, 16, 10), PALETTE.deep)
 	draw_rect(Rect2(at.x - 8, at.y + 5, 16, 7), PALETTE.shadow)
 	if police:
-		draw_rect(Rect2(at.x - 8, at.y - 19, 7, 3), Color("#9DB4C0"))
+		draw_rect(Rect2(at.x - 8, at.y - 19, 7, 3), Color("#4A707A"))
 		draw_rect(Rect2(at.x + 1, at.y - 19, 7, 3), PALETTE.mid)

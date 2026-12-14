@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Subtle, non-interactive perception treatment driven only by the narrative Insomnia value.
 
-const CALM_COLOR := Color("#253237")
+const CALM_COLOR := Color("#0B131E")
 const MAX_LEVEL := 100.0
 
 var _overlay: ColorRect
