@@ -71,3 +71,7 @@ This is the first migration foundation and a small systems test room, not the co
 
 ## شاشة العنوان
 نقطة بدء المشروع هي `res://scenes/title_menu.tscn`. تتضمن New Game وContinue وSettings وQuit. لا يتاح Continue إلا عند وجود ملف حفظ بصيغة متوافقة يحتوي على مشهد checkpoint صالح. يتم استرجاع المشهد وموضع اللاعب وHealth/Stamina من خلال SaveManager.
+
+
+## نتيجة التحقق في Godot 4.4
+نجح فحص GitHub Actions: تحليل واستيراد المشروع، اختبار تشغيل شاشة العنوان، ثم فتح جميع ملفات المشاهد الـ24 الموجودة في `scenes/` منفردة بوضع Headless. اختبار المشاهد لا يغطي بعد تفاعلات اللاعب أو الانتقالات الكاملة أو دورة الحفظ والتحميل أو Windows export.
