@@ -23,6 +23,7 @@ var interact_button: Button
 var message_timer := 0.0
 var focused_point := -1
 var marcus_interaction: Interactable
+var departure_interaction: Interactable
 var basement_dialogue_started := false
 
 func _ready() -> void:
@@ -32,8 +33,11 @@ func _ready() -> void:
 	_build_player()
 	_build_world()
 	_build_hud()
-	_build_marcus_interaction()
-	DialogueManager.dialogue_completed.connect(_on_basement_dialogue_completed)
+	if bool(GameState.values.get("Chapter02SabotageComplete", false)):
+		_build_marcus_interaction()
+		DialogueManager.dialogue_completed.connect(_on_basement_dialogue_completed)
+	else:
+		_build_omnicorp_departure()
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -45,14 +49,32 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if marcus_interaction != null and marcus_interaction.can_interact():
 			marcus_interaction.interact()
+		elif departure_interaction != null and departure_interaction.can_interact():
+			departure_interaction.interact()
 		elif focused_point >= 0:
 			_inspect_focused_point()
 	queue_redraw()
 
 
+func _build_omnicorp_departure() -> void:
+	departure_interaction = Interactable.new()
+	departure_interaction.interactable_id = "leave_for_omnicorp_archive"
+	departure_interaction.observation = "The daytime records shift is waiting at OmniCorp."
+	departure_interaction.one_shot = false
+	departure_interaction.position = Vector2(560, 270)
+	var collision := CollisionShape2D.new()
+	var shape := CircleShape2D.new()
+	shape.radius = 30.0
+	collision.shape = shape
+	departure_interaction.add_child(collision)
+	departure_interaction.activated.connect(func(_id: String):
+		get_tree().change_scene_to_file("res://scenes/chapter_02_omnicorp.tscn")
+	)
+	add_child(departure_interaction)
+
 func _build_marcus_interaction() -> void:
 	marcus_interaction = Interactable.new()
-	marcus_interaction.interactable_id = "meet_marcus_after_briefing"
+	marcus_interaction.interactable_id = "meet_marcus_after_blackout"
 	marcus_interaction.observation = "Marcus waits beside the gathering table."
 	marcus_interaction.one_shot = false
 	marcus_interaction.position = Vector2(184, 210)
@@ -74,7 +96,10 @@ func _on_basement_dialogue_completed(dialogue_id: String) -> void:
 		return
 	QuestManager.complete_objective("Q02_BASEMENT_INTRO", "listen_to_kai")
 	QuestManager.complete_objective("Q02_BASEMENT_INTRO", "meet_marcus")
-	get_tree().change_scene_to_file("res://scenes/chapter_02_omnicorp.tscn")
+	GameState.set_value("Chapter02Complete", true)
+	status_label.text = "CHAPTER 02 COMPLETE  ·  THE SEVEN RULES"
+	status_label.visible = true
+	message_timer = 6.0
 
 func _build_player() -> void:
 	player = PlayerController.new()
