@@ -19,6 +19,7 @@ DialogueManager="*res://scripts/dialogue_manager.gd"
 QuestManager="*res://scripts/quest_manager.gd"
 JournalUI="*res://scripts/journal_ui.gd"
 VitalsHUD="*res://scripts/vitals_hud.gd"
+InsomniaEffects="*res://scripts/insomnia_effects.gd"
 
 [display]
 window/size/viewport_width=640
