@@ -30,7 +30,8 @@ func interact() -> void:
 	if not can_interact():
 		return
 	_cooldown = cooldown_duration
-	noise_emitted.emit(global_position, noise_radius, noise_kind)
+	var stimulus := "METAL_TRAY" if noise_kind == "METAL" else "ELECTRICAL_RELAY"
+	noise_emitted.emit(global_position, noise_radius, stimulus)
 	queue_redraw()
 
 func _physics_process(_delta: float) -> void:
