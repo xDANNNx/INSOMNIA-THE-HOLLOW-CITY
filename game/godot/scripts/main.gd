@@ -11,6 +11,7 @@ var player: PlayerController
 var guard: GuardAI
 var support_guard: GuardAI
 var security_alarm: SecurityAlarm
+var guard_behavior_memory: GuardBehaviorMemory
 var security_cameras: Array[SecurityCamera] = []
 var record: Interactable
 var status_text := "WASD / Arrows · E Interact · Shift Sprint · Ctrl Crouch"
@@ -23,6 +24,7 @@ func _ready() -> void:
 	_build_room()
 	_build_room_lighting()
 	_build_player()
+	_build_guard_behavior_memory()
 	_build_guard()
 	_build_security_system()
 	_build_distractions()
@@ -98,6 +100,11 @@ func _build_player() -> void:
 	camera.limit_bottom = 360
 	player.add_child(camera)
 
+func _build_guard_behavior_memory() -> void:
+	guard_behavior_memory = GuardBehaviorMemory.new()
+	guard_behavior_memory.name = "GuardBehaviorMemory"
+	add_child(guard_behavior_memory)
+
 func _build_guard() -> void:
 	guard = _create_guard(Vector2(325, 126), 285.0, 490.0, Vector2(325, 126))
 	# A second patrol covers the lower-right side of the test room.
@@ -116,6 +123,7 @@ func _create_guard(at: Vector2, patrol_min: float, patrol_max: float, home: Vect
 	new_guard.add_child(collision)
 	add_child(new_guard)
 	new_guard.set_player(player)
+	new_guard.set_behavior_memory(guard_behavior_memory)
 	new_guard.alert_triggered.connect(_on_guard_alert)
 	new_guard.state_changed.connect(_on_guard_state_changed)
 	return new_guard
@@ -204,8 +212,10 @@ func _add_hiding_spot(spot_id: String, at: Vector2, label: String) -> void:
 	shape.radius = 28.0
 	collision.shape = shape
 	spot.add_child(collision)
-	spot.hiding_state_changed.connect(func(_id: String, occupied: bool):
+	spot.hiding_state_changed.connect(func(id: String, occupied: bool):
 		_show_message("Hidden. Stay quiet." if occupied else "You left the hiding place.")
+		if occupied and guard_behavior_memory != null:
+			guard_behavior_memory.record_event(spot.global_position, "hiding_use", 0.85, id)
 	)
 	add_child(spot)
 
@@ -364,6 +374,8 @@ func _on_guard_alert(alert_total: int) -> void:
 func _dispatch_noise_to_guards(source: Vector2, radius: float, stimulus_kind: String, strength: float, reliability: float) -> void:
 	# Every guard evaluates the same stimulus against its own distance and line of sight.
 	# The shared event is not rebroadcast; guards still share independently observed reports.
+	if guard_behavior_memory != null:
+		guard_behavior_memory.record_event(source, "noise_" + stimulus_kind.to_lower(), strength * reliability)
 	for candidate in get_tree().get_nodes_in_group("guards"):
 		if is_instance_valid(candidate) and candidate is GuardAI:
 			candidate.hear_noise(source, radius, stimulus_kind, strength, reliability, false)
