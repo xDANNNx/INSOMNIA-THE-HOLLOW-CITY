@@ -42,6 +42,13 @@ jobs:
             exit 1
           fi
           grep -q 'config/features=PackedStringArray("4.8")' game/godot/project.godot
+          grep -q 'renderer/rendering_method="gl_compatibility"' game/godot/project.godot
+          if grep -n 'PoolStringArray' game/godot/export_presets.cfg; then
+            echo "Godot 3 export preset array syntax is not allowed in this Godot 4.8 project."
+            exit 1
+          fi
+          grep -q 'patch_list=PackedStringArray()' game/godot/export_presets.cfg
+          grep -q 'codesign/custom_options=PackedStringArray()' game/godot/export_presets.cfg
 
       - name: Import resources and parse project (fail on script errors)
         shell: bash
