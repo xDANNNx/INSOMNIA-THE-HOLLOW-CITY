@@ -291,3 +291,10 @@
 - مواجهة Marcus كقتال زعيم مع الضرب والصد والمراوغة، وإنقاذ Dr. Cross.
 - تشغيل الحوار الأصلي `D05_CROSS_REVELATION`، ثم جمع فاتورة شراء المتفجرات باسم Alex من مكتب الطبيب.
 - لم يتم اختبار المشاهد داخل Godot 4.4 بعد.
+
+
+### Chapter 05 — Hunting Ghosts
+- Chapter 04 exits into the curfew sequence after the explosives receipt is secured.
+- Chapter 05 reviews the three Cross-file objectives, plays the canonical metro hallucination dialogue, then runs the three CH05 primary-device missions: Power Station, Communications Tower and Explosives Warehouse.
+- Completing all three disarm objectives sets ZeroDayDisarmed and Chapter05Complete.
+- Godot 4.4 runtime/parser and Windows export are still unverified.
