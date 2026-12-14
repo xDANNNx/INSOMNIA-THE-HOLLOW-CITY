@@ -29,6 +29,26 @@ func _ready() -> void:
 	if entering_chapter:
 		GameState.set_value("Insomnia", 92.0)
 		GameState.set_value("Chapter06Complete", false)
+		GameState.puzzle_flags.erase("CH06_PROGRESS")
+	else:
+		var saved_progress: Variant = GameState.puzzle_flags.get("CH06_PROGRESS", {})
+		if saved_progress is Dictionary:
+			stage = clampi(int(saved_progress.get("stage", 0)), 0, 9)
+			wave_number = clampi(int(saved_progress.get("wave_number", 0)), 0, 2)
+			marcus_hp = clampi(int(saved_progress.get("marcus_hp", 3)), 0, 3)
+			marcus_windup = maxf(0.0, float(saved_progress.get("marcus_windup", 2.0)))
+			marcus_recovery = maxf(0.0, float(saved_progress.get("marcus_recovery", 0.0)))
+			case_taken = bool(saved_progress.get("case_taken", false))
+			marcus_position = Vector2(float(saved_progress.get("marcus_x", 500.0)), float(saved_progress.get("marcus_y", 170.0)))
+			var saved_enemies: Variant = saved_progress.get("enemies", [])
+			if saved_enemies is Array:
+				for saved_enemy in saved_enemies:
+					if saved_enemy is Dictionary:
+						enemies.append({
+							"position": Vector2(float(saved_enemy.get("x", 0.0)), float(saved_enemy.get("y", 0.0))),
+							"hp": clampi(int(saved_enemy.get("hp", 1)), 0, 2),
+							"cooldown": maxf(0.0, float(saved_enemy.get("cooldown", 0.0)))
+						})
 	QuestManager.start_quest("Q06_GET_BOMB_MAP")
 	QuestManager.complete_objective("Q06_GET_BOMB_MAP", "return_to_basement")
 	player = PlayerController.new()
@@ -96,7 +116,30 @@ func _process(delta: float) -> void:
 			_process_escape()
 		9:
 			_process_chapter_transition()
+	_save_chapter_progress()
 	queue_redraw()
+
+func _save_chapter_progress() -> void:
+	var saved_enemies: Array[Dictionary] = []
+	for enemy in enemies:
+		var enemy_position: Vector2 = enemy.get("position", Vector2.ZERO)
+		saved_enemies.append({
+			"x": enemy_position.x,
+			"y": enemy_position.y,
+			"hp": int(enemy.get("hp", 1)),
+			"cooldown": float(enemy.get("cooldown", 0.0))
+		})
+	GameState.puzzle_flags["CH06_PROGRESS"] = {
+		"stage": stage,
+		"wave_number": wave_number,
+		"enemies": saved_enemies,
+		"marcus_hp": marcus_hp,
+		"marcus_windup": marcus_windup,
+		"marcus_recovery": marcus_recovery,
+		"marcus_x": marcus_position.x,
+		"marcus_y": marcus_position.y,
+		"case_taken": case_taken
+	}
 
 func _process_basement_entry() -> void:
 	var near := player.global_position.distance_to(storage_position) <= 38.0
@@ -131,6 +174,7 @@ func _on_dialogue_completed(dialogue_id: String) -> void:
 	QuestManager.complete_objective("Q06_SURVIVAL_ARENA", "announce_operation_cancelled")
 	stage = 4
 	_start_wave(1)
+	_save_chapter_progress()
 
 func _start_wave(number: int) -> void:
 	wave_number = number
