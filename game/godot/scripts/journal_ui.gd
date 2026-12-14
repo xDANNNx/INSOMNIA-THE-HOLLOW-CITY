@@ -12,6 +12,8 @@ func _ready() -> void:
 func _initialize_ui() -> void:
 	_build_ui()
 	visible = false
+	if not LocalizationManager.locale_changed.is_connected(_on_locale_changed):
+		LocalizationManager.locale_changed.connect(_on_locale_changed)
 	if not GameState.state_changed.is_connected(refresh):
 		GameState.state_changed.connect(refresh)
 	if not QuestManager.quest_updated.is_connected(_on_quest_updated):
@@ -36,6 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _build_ui() -> void:
 	var backdrop := ColorRect.new()
+	backdrop.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
 	backdrop.color = Color(0.025, 0.04, 0.045, 0.88)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -67,13 +70,13 @@ func _build_ui() -> void:
 	columns.add_child(right)
 
 	var header := Label.new()
-	header.text = "CASE FILE  /  FIELD JOURNAL"
+	header.text = LocalizationManager.get_text("case_file_title", "CASE FILE / FIELD JOURNAL")
 	header.add_theme_font_size_override("font_size", 17)
 	header.add_theme_color_override("font_color", Color("#D8E2DC"))
 	left.add_child(header)
 
 	var hint := Label.new()
-	hint.text = "ACTIVE OBJECTIVES"
+	hint.text = LocalizationManager.get_text("active_objectives", "ACTIVE OBJECTIVES")
 	hint.add_theme_font_size_override("font_size", 10)
 	hint.add_theme_color_override("font_color", Color("#9DB4C0"))
 	left.add_child(hint)
@@ -83,13 +86,13 @@ func _build_ui() -> void:
 	left.add_child(content_box)
 
 	var evidence_header := Label.new()
-	evidence_header.text = "COLLECTED EVIDENCE"
+	evidence_header.text = LocalizationManager.get_text("collected_evidence", "COLLECTED EVIDENCE")
 	evidence_header.add_theme_font_size_override("font_size", 11)
 	evidence_header.add_theme_color_override("font_color", Color("#9DB4C0"))
 	right.add_child(evidence_header)
 
 	var close_hint := Label.new()
-	close_hint.text = "I / ESC  ·  CLOSE"
+	close_hint.text = LocalizationManager.get_text("close_hint", "I / ESC · CLOSE")
 	close_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	close_hint.add_theme_font_size_override("font_size", 9)
 	close_hint.add_theme_color_override("font_color", Color("#5C6B73"))
@@ -114,6 +117,20 @@ func _panel_style() -> StyleBoxFlat:
 func _on_quest_updated(_quest_id: String = "") -> void:
 	refresh()
 
+
+func _on_locale_changed(_locale: String) -> void:
+	# Rebuild static labels so the journal follows the global language selector.
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	call_deferred("_rebuild_localized_ui")
+
+
+func _rebuild_localized_ui() -> void:
+	_build_ui()
+	visible = visible_state
+	refresh()
+
 func refresh() -> void:
 	if content_box == null:
 		return
@@ -121,7 +138,7 @@ func refresh() -> void:
 		child.queue_free()
 	var active_ids := QuestManager.get_active_quest_ids()
 	if active_ids.is_empty():
-		_add_label(content_box, "No active objectives.", 12, Color("#9DB4C0"))
+		_add_label(content_box, LocalizationManager.get_text("no_active_objectives", "No active objectives."), 12, Color("#9DB4C0"))
 	else:
 		for quest_id in active_ids:
 			var definition := QuestManager.find_quest(quest_id)
@@ -140,7 +157,7 @@ func refresh() -> void:
 	for child in evidence_list.get_children():
 		child.queue_free()
 	if GameState.evidence_records.is_empty():
-		_add_label(evidence_list, "No evidence collected.", 10, Color("#5C6B73"))
+		_add_label(evidence_list, LocalizationManager.get_text("no_evidence", "No evidence collected."), 10, Color("#5C6B73"))
 	else:
 		for record in GameState.evidence_records:
 			_add_label(evidence_list, str(record.get("title", record.get("id", "Evidence"))), 10, Color("#D8E2DC"))
