@@ -3,7 +3,7 @@ extends Node2D
 
 const PALETTE := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
 var player: PlayerController
-var exit_position := Vector2(560, 278)
+var exit_position := Vector2(560, 180)
 var status_label: Label
 var prompt_label: Label
 var completed := false
@@ -75,7 +75,7 @@ func _draw() -> void:
 	for x in [96, 256, 416, 576]:
 		draw_rect(Rect2(x, 30, 8, 48), PALETTE.shadow)
 		draw_rect(Rect2(x - 8, 28, 24, 4), PALETTE.light)
-	draw_rect(Rect2(520, 278, 74, 44), PALETTE.shadow)
-	draw_rect(Rect2(530, 286, 54, 28), PALETTE.deep)
+	draw_rect(Rect2(520, 158, 74, 44), PALETTE.shadow)
+	draw_rect(Rect2(530, 166, 54, 28), PALETTE.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(42, 54), "ABANDONED FREIGHT TUNNEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(532, 304), "SERVICE", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PALETTE.light)
+	draw_string(ThemeDB.fallback_font, Vector2(532, 184), "SERVICE", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PALETTE.light)
