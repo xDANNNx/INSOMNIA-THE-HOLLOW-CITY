@@ -93,20 +93,14 @@ func _build_hud() -> void:
 	add_child(root)
 
 	var panel := PanelContainer.new()
-	panel.position = Vector2(14, 14)
-	panel.custom_minimum_size = Vector2(190, 88)
+	panel.position = Vector2(8, 332)
+	panel.custom_minimum_size = Vector2(0, 20)
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	root.add_child(panel)
 
-	var stack := VBoxContainer.new()
+	var stack := HBoxContainer.new()
 	stack.add_theme_constant_override("separation", 4)
 	panel.add_child(stack)
-
-	var heading := Label.new()
-	heading.text = LocalizationManager.get_text("vitals_heading", "ALEX MERCER / VITALS")
-	heading.add_theme_font_size_override("font_size", 9)
-	heading.add_theme_color_override("font_color", MID)
-	stack.add_child(heading)
 
 	var health_row := HBoxContainer.new()
 	health_row.add_theme_constant_override("separation", 7)
@@ -123,7 +117,7 @@ func _build_hud() -> void:
 	stack.add_child(stamina_row)
 	var stamina_caption := _make_caption(LocalizationManager.get_text("stamina", "STAMINA"))
 	stamina_row.add_child(stamina_caption)
-	_stamina_bar = _make_bar(Color("#1C3144"))
+	_stamina_bar = _make_bar(MID)
 	stamina_row.add_child(_stamina_bar)
 	_stamina_value = _make_value()
 	stamina_row.add_child(_stamina_value)
@@ -132,7 +126,7 @@ func _build_hud() -> void:
 	insomnia_row.add_theme_constant_override("separation", 7)
 	stack.add_child(insomnia_row)
 	insomnia_row.add_child(_make_caption("INSOMNIA"))
-	_insomnia_bar = _make_bar(Color("#1C3144"))
+	_insomnia_bar = _make_bar(MID)
 	insomnia_row.add_child(_insomnia_bar)
 	_insomnia_value = _make_value()
 	insomnia_row.add_child(_insomnia_value)
@@ -141,7 +135,7 @@ func _build_hud() -> void:
 		GameState.state_changed.connect(_on_game_state_changed)
 
 	_status_label = Label.new()
-	_status_label.position = Vector2(17, 92)
+	_status_label.position = Vector2(490, 334)
 	_status_label.add_theme_font_size_override("font_size", 9)
 	_status_label.add_theme_color_override("font_color", LOW_HEALTH)
 	_status_label.text = LocalizationManager.get_text("injury_reported", "INJURY REPORTED")
@@ -151,14 +145,14 @@ func _build_hud() -> void:
 func _make_caption(value: String) -> Label:
 	var label := Label.new()
 	label.text = value
-	label.custom_minimum_size.x = 48
+	label.custom_minimum_size.x = 42
 	label.add_theme_font_size_override("font_size", 8)
-	label.add_theme_color_override("font_color", MID)
+	label.add_theme_color_override("font_color", LIGHT)
 	return label
 
 func _make_value() -> Label:
 	var label := Label.new()
-	label.custom_minimum_size.x = 29
+	label.custom_minimum_size.x = 21
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	label.add_theme_font_size_override("font_size", 8)
 	label.add_theme_color_override("font_color", LIGHT)
@@ -166,7 +160,7 @@ func _make_value() -> Label:
 
 func _make_bar(fill_color: Color) -> ProgressBar:
 	var bar := ProgressBar.new()
-	bar.custom_minimum_size = Vector2(76, 8)
+	bar.custom_minimum_size = Vector2(49, 7)
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.min_value = 0.0
 	bar.max_value = 100.0
@@ -186,7 +180,7 @@ func _panel_style() -> StyleBoxFlat:
 	style.bg_color = Color("#0B131E")
 	style.border_color = SHADOW
 	style.set_border_width_all(1)
-	style.set_content_margin_all(8)
+	style.set_content_margin_all(4)
 	style.set_corner_radius_all(1)
 	return style
 
@@ -223,5 +217,5 @@ func _update_insomnia(value: Variant) -> void:
 	_insomnia_bar.value = level
 	_insomnia_value.text = "%d" % roundi(level)
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("#4A707A") if level < 50.0 else Color("#1C3144") if level < 75.0 else Color("#94B0B7")
+	fill.bg_color = Color("#4A707A") if level < 50.0 else MID if level < 75.0 else Color("#94B0B7")
 	_insomnia_bar.add_theme_stylebox_override("fill", fill)

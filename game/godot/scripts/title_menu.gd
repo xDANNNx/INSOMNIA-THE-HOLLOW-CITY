@@ -155,4 +155,9 @@ func _open_settings() -> void:
 		status_label.text = "SETTINGS MENU IS UNAVAILABLE"
 		return
 	var menu := packed.instantiate()
-	get_tree().root.add_child(menu)
+	var overlay := CanvasLayer.new()
+	overlay.layer = 90
+	overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().root.add_child(overlay)
+	menu.tree_exited.connect(overlay.queue_free)
+	overlay.add_child(menu)
