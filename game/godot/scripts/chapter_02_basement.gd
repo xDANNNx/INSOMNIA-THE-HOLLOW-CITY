@@ -28,6 +28,7 @@ var basement_dialogue_started := false
 
 func _ready() -> void:
 	y_sort_enabled = true
+	NoirWorldTreatment.install(self)
 	GameState.set_value("CurrentChapter", 2)
 	QuestManager.start_quest("Q02_BASEMENT_INTRO")
 	QuestManager.complete_objective("Q02_BASEMENT_INTRO", "wake_in_basement")
