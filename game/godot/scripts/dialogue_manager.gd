@@ -148,7 +148,7 @@ func _apply_completion(effects: Variant) -> void:
 			elif effect.has("start_quest"):
 				QuestManager.start_quest(str(effect["start_quest"]))
 	elif effects is Dictionary:
-		_apply_effects(effects, false)
+		_apply_effects(effects, true)
 
 func _apply_effects(effects: Dictionary, additive: bool = false) -> void:
 	for key in effects:
