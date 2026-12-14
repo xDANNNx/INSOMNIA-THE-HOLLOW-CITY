@@ -159,6 +159,18 @@ func _run_validation() -> void:
 		push_error("A checkpoint containing a non-finite player coordinate was accepted.")
 		quit(1)
 		return
+	var invalid_game_state: Dictionary = test_payload.duplicate(true)
+	invalid_game_state["game_state"]["values"]["Clues_Collected"] = 26
+	if save_manager._is_compatible_payload(invalid_game_state):
+		push_error("Continue accepted a save whose narrative values violate GameState rules.")
+		quit(1)
+		return
+	invalid_game_state = test_payload.duplicate(true)
+	invalid_game_state["game_state"]["collected_evidence"] = ["valid-evidence", 42]
+	if save_manager._is_compatible_payload(invalid_game_state):
+		push_error("Continue accepted a save containing malformed evidence IDs.")
+		quit(1)
+		return
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path))
 
 	print("Save-state validation passed: nested chapter restore, strict value types and ranges, runtime clamping, malformed quest/evidence rejection, and atomic state preservation.")
