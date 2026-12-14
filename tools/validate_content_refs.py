@@ -171,7 +171,7 @@ def main() -> int:
     chapter_scenes = [
         f"res://{scene.relative_to(GODOT).as_posix()}"
         for scene in scene_files
-        if re.match(r"chapter_0[1-8].*\\.tscn$", scene.name)
+        if re.match(r"chapter_0[1-8].*\.tscn$", scene.name)
     ]
     unreachable_chapters = [scene for scene in chapter_scenes if scene not in reachable]
     for scene in unreachable_chapters:
