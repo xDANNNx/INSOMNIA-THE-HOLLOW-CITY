@@ -13,7 +13,7 @@ var _dust: Array[Vector2] = []
 static func install(target: Node) -> NoirWorldTreatment:
 	var treatment := NoirWorldTreatment.new()
 	treatment.name = "NoirWorldTreatment"
-	treatment.z_index = 1
+	treatment.z_index = 0
 	target.add_child(treatment)
 	treatment._install_palette_pass(target)
 	return treatment
