@@ -157,7 +157,8 @@ func _apply_graphics_to_node(node: Node) -> void:
 	if node is Light2D:
 		if not node.has_meta("insomnia_base_energy"):
 			node.set_meta("insomnia_base_energy", node.energy)
-		var light_level := [0.0, 0.55, 0.82, 1.0][clampi(int(values.get("lighting", 1)), 0, 3)]
+		var light_levels := PackedFloat32Array([0.0, 0.55, 0.82, 1.0])
+		var light_level: float = light_levels[clampi(int(values.get("lighting", 1)), 0, 3)]
 		node.enabled = light_level > 0.0
 		node.energy = float(node.get_meta("insomnia_base_energy")) * light_level
 		node.shadow_enabled = int(values.get("shadow_quality", 1)) > 0
