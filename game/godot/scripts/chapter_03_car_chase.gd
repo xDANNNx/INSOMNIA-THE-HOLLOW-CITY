@@ -41,9 +41,9 @@ func _build_hud() -> void:
 		touch_right = _touch_button(layer, "▶", Vector2(112, 274))
 		touch_brake = _touch_button(layer, "BRAKE", Vector2(520, 274))
 		touch_left.button_down.connect(func(): steer_touch = -1.0)
-		touch_left.button_up.connect(func(): if steer_touch < 0.0: steer_touch = 0.0)
+		touch_left.button_up.connect(func(): steer_touch = 0.0)
 		touch_right.button_down.connect(func(): steer_touch = 1.0)
-		touch_right.button_up.connect(func(): if steer_touch > 0.0: steer_touch = 0.0)
+		touch_right.button_up.connect(func(): steer_touch = 0.0)
 		touch_brake.button_down.connect(func(): braking_touch = true)
 		touch_brake.button_up.connect(func(): braking_touch = false)
 
