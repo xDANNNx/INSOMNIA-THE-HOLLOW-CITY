@@ -92,6 +92,8 @@ func _process(delta: float) -> void:
 			_process_case_recovery()
 		8:
 			_process_escape()
+		9:
+			_process_chapter_transition()
 	queue_redraw()
 
 func _process_basement_entry() -> void:
@@ -231,6 +233,7 @@ func _process_escape() -> void:
 		GameState.set_value("Chapter06Complete", true)
 		status.text = "CHAPTER 06 COMPLETE  /  THE BASEMENT ESCAPED"
 		stage = 9
+		prompt.text = "E / A  —  CONTINUE TO OMNICORP TOWER"
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player != null and player.is_defeated and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
@@ -308,3 +311,9 @@ func _draw_escape() -> void:
 		draw_rect(Rect2(exit_position.x-20,exit_position.y-30,40,48), C.mid)
 		draw_rect(Rect2(exit_position.x-14,exit_position.y-24,28,36), C.deep)
 		draw_string(ThemeDB.fallback_font, Vector2(420,248), "EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
+
+func _process_chapter_transition() -> void:
+	var near := player.global_position.distance_to(exit_position) <= 42.0
+	prompt.text = "E / A  —  CONTINUE TO OMNICORP TOWER" if near else "THE TOWER IS WAITING  /  RETURN TO THE EXIT"
+	if near and Input.is_action_just_pressed("interact"):
+		get_tree().change_scene_to_file("res://scenes/chapter_07_ascending_hell.tscn")
