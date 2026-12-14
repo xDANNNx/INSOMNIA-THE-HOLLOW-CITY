@@ -27,6 +27,7 @@ func _ready() -> void:
 	_build_distractions()
 	_build_record()
 	_build_environmental_props()
+	_build_pushable_props()
 	_build_cover_zones()
 	_build_touch_controls()
 	queue_redraw()
@@ -196,6 +197,30 @@ func _build_environmental_props() -> void:
 	add_child(drawer)
 
 
+
+func _build_pushable_props() -> void:
+	var crate := PushableProp.new()
+	crate.prop_id = "omnicorp_storage_crate"
+	crate.display_name = "Storage crate"
+	crate.position = Vector2(360, 292)
+	crate.noise_radius = 112.0
+	crate.starts_locked = true
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(26, 20)
+	collision.shape = shape
+	crate.add_child(collision)
+	crate.noise_emitted.connect(_on_pushable_noise)
+	add_child(crate)
+
+func _on_pushable_noise(source: Vector2, radius: float) -> void:
+	if guard != null:
+		guard.hear_noise(source, radius)
+	alert_message = "ENVIRONMENTAL NOISE"
+	alert_message_timer = 1.8
+	queue_redraw()
+
+
 func _build_cover_zones() -> void:
 	_add_cover_zone(Rect2(112, 148, 52, 35))
 	_add_cover_zone(Rect2(478, 270, 62, 35))
@@ -302,7 +327,7 @@ func _on_player_noise(source: Vector2, radius: float) -> void:
 func _try_interact() -> void:
 	var nearest: Node = null
 	var nearest_distance := INF
-	for candidate in get_tree().get_nodes_in_group("interactables") + get_tree().get_nodes_in_group("noise_distractions") + get_tree().get_nodes_in_group("environmental_props"):
+	for candidate in get_tree().get_nodes_in_group("interactables") + get_tree().get_nodes_in_group("noise_distractions") + get_tree().get_nodes_in_group("environmental_props") + get_tree().get_nodes_in_group("pushable_props"):
 		if candidate.has_method("can_interact") and candidate.can_interact():
 			var distance: float = player.global_position.distance_to(candidate.global_position)
 			if distance < nearest_distance:
@@ -310,6 +335,8 @@ func _try_interact() -> void:
 				nearest_distance = distance
 	if nearest != null:
 		nearest.interact()
+		if nearest.has_method("get_interaction_message"):
+			_show_message(nearest.get_interaction_message())
 	else:
 		_show_message("")
 
