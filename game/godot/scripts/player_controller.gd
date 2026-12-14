@@ -90,6 +90,9 @@ func enter_hiding_spot(spot: Node2D) -> void:
 	queue_redraw()
 
 func leave_hiding_spot() -> void:
+	if active_hiding_spot is HidingSpot:
+		active_hiding_spot.occupied = false
+		active_hiding_spot.queue_redraw()
 	is_hidden_in_spot = false
 	active_hiding_spot = null
 	if is_in_group("hidden"):
@@ -150,6 +153,8 @@ func _update_footsteps(delta: float, moving: bool) -> void:
 		noise_emitted.emit(global_position, float(NOISE_RADIUS[movement_mode]), stimulus_kind)
 
 func _draw() -> void:
+	if is_hidden_in_spot:
+		return
 	var step := sin(_animation_clock) * (2.0 if _moving else 0.0)
 	var lean := 1.0 if _facing.x > 0.35 else -1.0 if _facing.x < -0.35 else 0.0
 	# Contact shadow and feet.
