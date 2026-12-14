@@ -1,6 +1,19 @@
 name: Godot 4.8 Windows Export
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "game/godot/project.godot"
+      - "game/godot/export_presets.cfg"
+      - "game/godot/scenes/**"
+      - "game/godot/scripts/**"
+      - "game/godot/data/**"
+      - "game/godot/audio/**"
+      - "game/godot/fonts/**"
+      - "game/godot/assets/**"
+      - "packaging/windows/**"
+      - ".github/workflows/godot-windows-export.yml"
   push:
     branches: [main]
     paths:
@@ -11,6 +24,7 @@ on:
       - "game/godot/data/**"
       - "game/godot/audio/**"
       - "game/godot/fonts/**"
+      - "game/godot/assets/**"
       - "packaging/windows/**"
       - ".github/workflows/godot-windows-export.yml"
   workflow_dispatch:
