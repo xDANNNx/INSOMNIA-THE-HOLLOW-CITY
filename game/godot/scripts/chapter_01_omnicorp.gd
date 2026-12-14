@@ -58,6 +58,12 @@ func _build_office() -> void:
 		sprite.scale = Vector2.ONE * (104.0 / desk_texture.get_width())
 		sprite.position.y = 16.0 - desk_texture.get_height() * sprite.scale.y * 0.5
 		desk.add_child(sprite)
+		if anchor == TERMINAL:
+			var pc := (load("res://neo_viron/props/Computer.tscn") as PackedScene).instantiate() as Sprite2D
+			pc.position = Vector2(11,-38)
+			pc.scale = Vector2.ONE*0.19
+			desk.add_child(pc)
+			pc.call("interact")
 		var footprint := CollisionPolygon2D.new()
 		footprint.polygon = PackedVector2Array([Vector2(-50,0), Vector2(0,-25), Vector2(50,0), Vector2(0,25)])
 		desk.add_child(footprint)
@@ -88,6 +94,7 @@ func _build_player() -> void:
 	player.add_child(collision)
 	add_child(player)
 	add_child(preload("res://scripts/city_echoes.gd").new())
+	preload("res://scripts/field_prop.gd").place(self,"Coffee",Vector2(252,238),48,0.105)
 	var camera := Camera2D.new()
 	camera.position_smoothing_enabled = false
 	camera.limit_left = 0
@@ -154,5 +161,6 @@ func _draw() -> void:
 	Art.room(self,6,116)
 	Art.prop(self,"drawer",191,144,48)
 	Art.prop(self,"drawer",453,144,48)
-	Art.sign_at(self,TERMINAL+Vector2(0,36),"REPORT   /   01")
+	if report_terminal.can_interact():
+		Art.sign_at(self,TERMINAL+Vector2(0,-80),"REPORT   /   01")
 	Art.sign_at(self,Vector2(320,57),"OMNICORP    /    RISK + INCIDENTS")

@@ -232,9 +232,9 @@ func _draw() -> void:
 		Art.prop(self,"drawer",x,104,42)
 	for x in [220,428]:
 		Art.prop(self,"boxes",x,238,91)
-	Art.prop(self,"desk",400,295,95)
-	Art.prop(self,"drawer",548,110,48)
-	Art.prop(self,"booth",530,287,56)
+	Art.asset_prop(self,"Computer",Vector2(400,292),54,documents_taken)
+	Art.asset_prop(self,"Files",Vector2(548,110),38,documents_taken)
+	Art.asset_prop(self,"Security",Vector2(530,287),50,management_reached)
 	Art.prop(self,"stairs",82,285,82)
 	Art.sign_at(self,Vector2(82,207),"ARCHIVE")
 	Art.sign_at(self,Vector2(530,196),"LIFT")

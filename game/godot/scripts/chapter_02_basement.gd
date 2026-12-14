@@ -9,10 +9,11 @@ const PALETTE := {
 	"deep": Color("#0B131E")
 }
 const INTERACTION_RADIUS := 28.0
+const BREAKER := Vector2(508,166)
+const RECORDS := Vector2(102,182)
 const INSPECTION_POINTS := [
-	{"id": "table", "position": Vector2(320, 204), "description": "سطح الطاولة خالٍ من أي مستند يمكن تسجيله كدليل حالياً."},
-	{"id": "breaker", "position": Vector2(550, 176), "description": "لوحة القواطع قديمة؛ لا يوجد إجراء مطلوب منها في هذا المشهد."},
-	{"id": "pipes", "position": Vector2(112, 64), "description": "أنابيب السقف تمتد عبر القبو، ولا يظهر عليها تفاعل متاح."}
+	{"id":"breaker","position":BREAKER,"description":"The fuse box feeds the stairwell. The wiring is still live."},
+	{"id":"records","position":RECORDS,"description":"Every shift sheet has the same seven names. Different dates, identical ink."}
 ]
 
 var player: PlayerController
@@ -45,6 +46,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	ambient_time += delta
+	player.position = player.position.clamp(Vector2(22,155),Vector2(618,317))
 	message_timer = maxf(0.0, message_timer - delta)
 	if message_label:
 		message_label.visible = message_timer > 0.0
@@ -62,6 +64,7 @@ func _process(delta: float) -> void:
 func _build_omnicorp_departure() -> void:
 	departure_interaction = InteractableObject.new()
 	departure_interaction.interactable_id = "leave_for_omnicorp_archive"
+	departure_interaction.evidence_id = ""
 	departure_interaction.observation = "The daytime records shift is waiting at OmniCorp."
 	departure_interaction.one_shot = false
 	departure_interaction.position = Vector2(560, 270)
@@ -78,6 +81,7 @@ func _build_omnicorp_departure() -> void:
 func _build_marcus_interaction() -> void:
 	marcus_interaction = InteractableObject.new()
 	marcus_interaction.interactable_id = "meet_marcus_after_blackout"
+	marcus_interaction.evidence_id = ""
 	marcus_interaction.observation = "Marcus waits beside the gathering table."
 	marcus_interaction.one_shot = false
 	marcus_interaction.position = Vector2(184, 210)
@@ -111,6 +115,7 @@ func _build_chapter03_departure() -> void:
 		departure_interaction.queue_free()
 	departure_interaction = InteractableObject.new()
 	departure_interaction.interactable_id = "begin_project_ash"
+	departure_interaction.evidence_id = ""
 	departure_interaction.observation = "The next shift begins at OmniCorp. The city outside is already changing."
 	departure_interaction.one_shot = false
 	departure_interaction.position = Vector2(560, 270)
@@ -135,6 +140,7 @@ func _build_player() -> void:
 	player.add_child(collision)
 	add_child(player)
 	add_child(preload("res://scripts/city_echoes.gd").new())
+	preload("res://scripts/field_prop.gd").place(self,"Phone",Vector2(320,224),52,0.125)
 	var camera := Camera2D.new()
 	camera.limit_left = 0
 	camera.limit_top = 0
@@ -143,6 +149,12 @@ func _build_player() -> void:
 	player.add_child(camera)
 
 func _build_world() -> void:
+	var desk := StaticBody2D.new()
+	desk.position = Vector2(320,196)
+	var base := CollisionPolygon2D.new()
+	base.polygon = PackedVector2Array([Vector2(-40,0),Vector2(0,-16),Vector2(40,0),Vector2(0,16)])
+	desk.add_child(base)
+	add_child(desk)
 	for rect in [Rect2(0,0,640,18),Rect2(0,342,640,18),Rect2(0,0,18,360),Rect2(622,0,18,360)]:
 		var body := StaticBody2D.new()
 		body.position = rect.position + rect.size / 2.0
@@ -205,19 +217,27 @@ func _update_interaction_focus() -> void:
 func _on_interact_button_pressed() -> void:
 	_inspect_focused_point()
 
+func _show_status(message: String) -> void:
+	message_label.text = message
+	message_timer = 3.5
+	message_label.show()
+
 func _inspect_focused_point() -> void:
 	if focused_point < 0 or focused_point >= INSPECTION_POINTS.size():
 		return
 	var point: Dictionary = INSPECTION_POINTS[focused_point]
-	message_label.text = str(point["description"])
+	GameState.puzzle_flags["basement_"+str(point.id)] = true
+	InsomniaAudio.play_spatial("door_locker_open",point.position)
+	_show_status(str(point["description"]))
 	message_timer = 3.0
 
 func _draw() -> void:
 	Art.room(self,9,144)
-	Art.prop(self,"desk",320,207,126)
+	Art.prop(self,"desk",320,207,97)
 	Art.prop(self,"chair",236,223,52)
 	Art.prop(self,"chair",397,221,52)
 	Art.person(self,Vector2(184,210),"Marcus")
 	Art.person(self,Vector2(450,227),"Vance",true)
 	Art.prop(self,"stairs",561,269,116)
-	Art.sign_at(self,Vector2(560,162),"EXIT")
+	Art.asset_prop(self,"Panel",BREAKER,33,GameState.puzzle_flags.has("basement_breaker"))
+	Art.asset_prop(self,"Files",RECORDS,40,GameState.puzzle_flags.has("basement_records"))

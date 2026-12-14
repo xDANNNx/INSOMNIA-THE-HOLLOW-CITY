@@ -212,7 +212,7 @@ func _add_evidence_row(parent: Node, title: String, icon_file: String = "item_cl
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 5)
 	var icon := TextureRect.new()
-	icon.texture = load("res://insomnia_hollow_city_assets_godot48/assets/sprites/items/" + icon_file)
+	icon.texture = load("res://insomnia_ui/icons/key.png" if "key" in icon_file else "res://insomnia_ui/icons/folder.png")
 	icon.custom_minimum_size = Vector2(15, 15)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
