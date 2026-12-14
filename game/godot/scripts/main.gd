@@ -155,7 +155,7 @@ func _add_noise_distraction(device_id: String, at: Vector2, kind: String, radius
 
 func _on_distraction_noise(source: Vector2, radius: float, kind: String) -> void:
 	if guard != null:
-		guard.hear_noise(source, radius)
+		guard.hear_noise(source, radius, kind, 1.0, 0.92)
 	alert_message = "SOUND DECOY  ·  %s" % kind
 	alert_message_timer = 2.0
 	_show_message("Noise created. The guard may investigate its source.")
@@ -214,9 +214,9 @@ func _build_pushable_props() -> void:
 	crate.noise_emitted.connect(_on_pushable_noise)
 	add_child(crate)
 
-func _on_pushable_noise(source: Vector2, radius: float) -> void:
+func _on_pushable_noise(source: Vector2, radius: float, stimulus_kind: String) -> void:
 	if guard != null:
-		guard.hear_noise(source, radius)
+		guard.hear_noise(source, radius, stimulus_kind, 1.0, 0.86)
 	alert_message = "ENVIRONMENTAL NOISE"
 	alert_message_timer = 1.8
 	queue_redraw()
@@ -328,8 +328,8 @@ func _on_guard_alert(alert_total: int) -> void:
 	alert_message_timer = 3.0
 	_show_message("The guard has your position. Break line of sight and hide.")
 
-func _on_player_noise(source: Vector2, radius: float) -> void:
-	guard.hear_noise(source, radius)
+func _on_player_noise(source: Vector2, radius: float, stimulus_kind: String) -> void:
+	guard.hear_noise(source, radius, stimulus_kind, 1.0, 0.72)
 
 func _try_interact() -> void:
 	var nearest: Node = null
