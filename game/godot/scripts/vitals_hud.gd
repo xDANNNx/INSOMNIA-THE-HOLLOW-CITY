@@ -23,9 +23,26 @@ func _ready() -> void:
 
 func _initialize_hud() -> void:
 	_build_hud()
+	if not LocalizationManager.locale_changed.is_connected(_on_locale_changed):
+		LocalizationManager.locale_changed.connect(_on_locale_changed)
 	var existing := get_tree().get_first_node_in_group("player")
 	if existing is PlayerController:
 		_bind_player(existing)
+
+func _on_locale_changed(_locale: String) -> void:
+	# Recreate only the presentation layer; the player binding remains intact.
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	call_deferred("_rebuild_localized_hud")
+
+
+func _rebuild_localized_hud() -> void:
+	_build_hud()
+	if is_instance_valid(_player):
+		_on_health_changed(_player.health, PlayerController.MAX_HEALTH)
+		_on_stamina_changed(_player.stamina, PlayerController.MAX_STAMINA)
+
 
 func _process(delta: float) -> void:
 	if _status_timer > 0.0:
@@ -73,7 +90,7 @@ func _build_hud() -> void:
 	panel.add_child(stack)
 
 	var heading := Label.new()
-	heading.text = "ALEX MERCER  /  VITALS"
+	heading.text = LocalizationManager.get_text("vitals_heading", "ALEX MERCER / VITALS")
 	heading.add_theme_font_size_override("font_size", 9)
 	heading.add_theme_color_override("font_color", MID)
 	stack.add_child(heading)
@@ -81,7 +98,7 @@ func _build_hud() -> void:
 	var health_row := HBoxContainer.new()
 	health_row.add_theme_constant_override("separation", 7)
 	stack.add_child(health_row)
-	var health_caption := _make_caption("HEALTH")
+	var health_caption := _make_caption(LocalizationManager.get_text("health", "HEALTH"))
 	health_row.add_child(health_caption)
 	_health_bar = _make_bar(Color("#9DB4C0"))
 	health_row.add_child(_health_bar)
@@ -91,7 +108,7 @@ func _build_hud() -> void:
 	var stamina_row := HBoxContainer.new()
 	stamina_row.add_theme_constant_override("separation", 7)
 	stack.add_child(stamina_row)
-	var stamina_caption := _make_caption("STAMINA")
+	var stamina_caption := _make_caption(LocalizationManager.get_text("stamina", "STAMINA"))
 	stamina_row.add_child(stamina_caption)
 	_stamina_bar = _make_bar(Color("#5C6B73"))
 	stamina_row.add_child(_stamina_bar)
@@ -114,7 +131,7 @@ func _build_hud() -> void:
 	_status_label.position = Vector2(17, 92)
 	_status_label.add_theme_font_size_override("font_size", 9)
 	_status_label.add_theme_color_override("font_color", LOW_HEALTH)
-	_status_label.text = "INJURY REPORTED"
+	_status_label.text = LocalizationManager.get_text("injury_reported", "INJURY REPORTED")
 	_status_label.visible = false
 	root.add_child(_status_label)
 
