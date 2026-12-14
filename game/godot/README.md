@@ -88,3 +88,6 @@ This is the first migration foundation and a small systems test room, not the co
 Save import now validates values, quest/evidence arrays, evidence records, puzzle flags, and active quest/objective structures before applying any restored state. Continue validation rejects incomplete envelopes using the same active-quest structure check. Headless CI is pending for this change; interactive save/restore and Windows export remain unverified.
 
 - Headless save-state test: `tests/save_state_validation.gd` covers valid import, malformed active quest rejection, atomic state preservation, and invalid evidence-record rejection. It is now part of the Godot CI workflow; check the latest Actions run for its result.
+
+## Canonical story reference validation — Batch 43
+The Chapter 05 Kai metro dialogue call now uses the canonical `D06_KAI_METRO_HALLUCINATION` ID from `data/dialogue_and_quests.json`. `../../tools/validate_content_refs.py` checks literal quest, objective, and dialogue references in chapter scripts; GitHub Actions runs it before Godot import/smoke tests. Dynamically assembled IDs are outside this static check. Interactive gameplay and Windows export remain unverified.
