@@ -38,18 +38,24 @@ var is_hidden_in_spot := false
 var active_hiding_spot: Node2D = null
 var _invulnerability_timer := 0.0
 var _knockback_velocity := Vector2.ZERO
+var _last_saved_stamina := -1
 
 func _ready() -> void:
 	add_to_group("player")
 	defeated.connect(SaveManager.show_death_screen)
 	health = clampf(float(GameState.values.get("Health", MAX_HEALTH)), 0.0, MAX_HEALTH)
-	stamina = MAX_STAMINA
+	stamina = clampf(float(GameState.values.get("Stamina", MAX_STAMINA)), 0.0, MAX_STAMINA)
+	_last_saved_stamina = roundi(stamina)
 	health_changed.emit(health, MAX_HEALTH)
 	stamina_changed.emit(stamina, MAX_STAMINA)
 
 func _process(delta: float) -> void:
 	_invulnerability_timer = maxf(0.0, _invulnerability_timer - delta)
 	stamina = minf(MAX_STAMINA, stamina + STAMINA_RECOVERY * delta)
+	var rounded_stamina := roundi(stamina)
+	if rounded_stamina != _last_saved_stamina:
+		_last_saved_stamina = rounded_stamina
+		GameState.set_value("Stamina", stamina)
 	stamina_changed.emit(stamina, MAX_STAMINA)
 
 func _physics_process(delta: float) -> void:
