@@ -6,6 +6,9 @@ signal activated(interactable_id: String)
 @export var interactable_id := "omnicorp_record"
 @export_multiline var observation := "The incident records contain conflicting dates and amendments."
 @export var evidence_id := "omnicorp_water_record"
+@export var evidence_title := "OmniCorp Water-Quality Record"
+@export var quest_id := ""
+@export var objective_id := ""
 @export var one_shot := true
 
 var completed := false
@@ -27,7 +30,9 @@ func interact() -> void:
 		return
 	activated.emit(interactable_id)
 	if not evidence_id.is_empty():
-		GameState.add_evidence(evidence_id)
+		GameState.add_evidence(evidence_id, evidence_title, observation)
+	if not quest_id.is_empty() and not objective_id.is_empty():
+		QuestManager.complete_objective(quest_id, objective_id)
 	if one_shot:
 		completed = true
 		queue_redraw()
