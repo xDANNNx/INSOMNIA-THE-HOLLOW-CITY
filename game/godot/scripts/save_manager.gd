@@ -20,9 +20,12 @@ var _retry_button: Button
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().scene_changed.connect(_on_scene_changed)
+	call_deferred("_initialize_save_ui")
+
+func _initialize_save_ui() -> void:
 	_build_notification_ui()
 	_build_death_ui()
-	get_tree().scene_changed.connect(_on_scene_changed)
 
 func _on_scene_changed(_scene_root: Node) -> void:
 	if _restoring_checkpoint or not bool(SettingsManager.get_setting("auto_save", true)):
