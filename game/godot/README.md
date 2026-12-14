@@ -94,3 +94,6 @@ The Chapter 05 Kai metro dialogue call now uses the canonical `D06_KAI_METRO_HAL
 
 ## Checkpoint restoration — Batch 44
 Chapter initialization no longer overwrites restored story values when loading a checkpoint in Chapters 03–08. Local progress snapshots are stored in `GameState.puzzle_flags` for Chapters 05–08: Zero Day sites, Chapter 06 waves/boss/case, Chapter 07 floor progression and Vance dialogue gate, and Chapter 08 boss/countdown/cutscene/ending state. The save format remains unchanged. Headless CI validates parsing and scene startup; interactive Continue/reload behavior still needs in-game verification, and no Windows export is claimed.
+
+## Story graph and nested checkpoint tests — Batch 45
+The static validator now requires every `chapter_01`–`chapter_08` scene file to be reachable from the configured New Game scene. The save-state test also round-trips nested progress snapshots for Chapters 05–08, including serialized enemy-wave entries. Workflow run 44 passed all checks and scene smoke tests; run 45 passed validation, parsing, startup and nested save-state tests while its full scene loop was still running at documentation time. Interactive Continue and Windows export remain unverified.
