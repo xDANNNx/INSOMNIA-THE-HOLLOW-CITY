@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "chapter_id": "chapter_02",
+  "title": "The Seven Rules",
+  "content_status": "PROVISIONAL_TEXT_PENDING_CANON_APPROVAL",
+  "interaction_radius": 28,
+  "fragments": [
+    {
+      "id": "rule_01",
+      "title": "Fragment I",
+      "rule": "No one stands above the circle.",
+      "left_edge": "cut_a",
+      "right_edge": "cut_b",
+      "placement": 1,
+      "location": "noticeboard"
+    },
+    {
+      "id": "rule_02",
+      "title": "Fragment II",
+      "rule": "A debt shared is a debt endured.",
+      "left_edge": "cut_b",
+      "right_edge": "cut_c",
+      "placement": 2,
+      "location": "table"
+    },
+    {
+      "id": "rule_03",
+      "title": "Fragment III",
+      "rule": "Keep the names of the forgotten.",
+      "left_edge": "cut_c",
+      "right_edge": "cut_d",
+      "placement": 3,
+      "location": "locker"
+    },
+    {
+      "id": "rule_04",
+      "title": "Fragment IV",
+      "rule": "Never trade a brother's silence.",
+      "left_edge": "cut_d",
+      "right_edge": "cut_e",
+      "placement": 4,
+      "location": "ledger"
+    },
+    {
+      "id": "rule_05",
+      "title": "Fragment V",
+      "rule": "The city hears what the walls conceal.",
+      "left_edge": "cut_e",
+      "right_edge": "cut_f",
+      "placement": 5,
+      "location": "noticeboard"
+    },
+    {
+      "id": "rule_06",
+      "title": "Fragment VI",
+      "rule": "No promise survives an empty hand.",
+      "left_edge": "cut_f",
+      "right_edge": "cut_g",
+      "placement": 6,
+      "location": "table"
+    },
+    {
+      "id": "rule_07",
+      "title": "Fragment VII",
+      "rule": "When one doubts the path, silence them before the next step.",
+      "left_edge": "cut_g",
+      "right_edge": "cut_h",
+      "placement": 7,
+      "location": "locker",
+      "rewritten": true,
+      "older_wording": "When one doubts the path, hear them before the next step."
+    }
+  ],
+  "sources": {
+    "noticeboard": {
+      "id": "noticeboard",
+      "title": "Noticeboard",
+      "observation": "Six fragments share the same paper stock and pin spacing. The torn edges carry shallow impressions."
+    },
+    "locker": {
+      "id": "locker",
+      "title": "Locker",
+      "observation": "Graphite dust is fresh around the seventh fragment. A pressure mark beneath it preserves a different sentence."
+    },
+    "ledger": {
+      "id": "ledger",
+      "title": "Old ledger",
+      "observation": "An older entry records the seventh rule with a different final verb. The handwriting predates the current noticeboard."
+    },
+    "marcus": {
+      "id": "marcus",
+      "title": "Marcus",
+      "observation": "He avoids reading the final line aloud. If asked after comparing the old ledger and the rewritten fragment, he admits the wording changed after a meeting."
+    }
+  },
+  "dialogue": {
+    "opening": [
+      {
+        "speaker": "KAI",
+        "text": "In this basement, there are no managers, no debts, and no names. Here we reclaim our humanity through real pain."
+      },
+      {
+        "speaker": "ALEX",
+        "text": "You call this a beginning. It feels like another place with rules."
+      },
+      {
+        "speaker": "KAI",
+        "text": "Every place has rules. The difference is who gets to write them."
+      }
+    ],
+    "marcus_guarded": [
+      {
+        "speaker": "MARCUS",
+        "text": "The rules keep people together. Out there, nobody remembers your name unless they need something."
+      },
+      {
+        "speaker": "ALEX",
+        "text": "You always say that like you're trying to convince yourself."
+      },
+      {
+        "speaker": "MARCUS",
+        "text": "Maybe I am."
+      }
+    ],
+    "marcus_evidence": [
+      {
+        "speaker": "ALEX",
+        "text": "The ledger has one wording. The sheet has another. Which one did you agree to?"
+      },
+      {
+        "speaker": "MARCUS",
+        "text": "The wording changed after the meeting. I wasn't the one who changed it."
+      },
+      {
+        "speaker": "ALEX",
+        "text": "Why didn't you say anything?"
+      },
+      {
+        "speaker": "MARCUS",
+        "text": "Because everyone else had already decided what silence meant."
+      }
+    ]
+  }
+}

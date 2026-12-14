@@ -1,0 +1,172 @@
+name: Godot 4.4 Windows Export
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game/godot/project.godot"
+      - "game/godot/export_presets.cfg"
+      - "game/godot/scenes/**"
+      - "game/godot/scripts/**"
+      - "game/godot/data/**"
+      - "game/godot/audio/**"
+      - "game/godot/fonts/**"
+      - "packaging/windows/**"
+      - ".github/workflows/godot-windows-export.yml"
+  workflow_dispatch:
+
+jobs:
+  export-windows:
+    name: Export Windows x86_64 build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.4 and export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.0
+          use-dotnet: false
+          include-templates: true
+
+      - name: Import project resources
+        run: godot --headless --editor --path game/godot --quit
+
+      - name: Export Windows release
+        run: |
+          mkdir -p game/godot/build
+          godot --headless --path game/godot --export-release "Windows Desktop" build/INSOMNIA.exe
+          test -s game/godot/build/INSOMNIA.exe
+          test -s game/godot/build/INSOMNIA.pck
+
+      - name: Package Windows build
+        run: |
+          cd game/godot/build
+          zip -9 -r ../../../INSOMNIA-Windows-x86_64.zip INSOMNIA.exe INSOMNIA.pck
+          test -s ../../../INSOMNIA-Windows-x86_64.zip
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: INSOMNIA-Windows-x86_64
+          path: INSOMNIA-Windows-x86_64.zip
+          if-no-files-found: error
+          retention-days: 90
+
+  smoke-test-windows:
+    name: Launch exported build on Windows
+    needs: export-windows
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download Windows build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: INSOMNIA-Windows-x86_64
+          path: downloaded
+
+      - name: Extract portable build
+        shell: pwsh
+        run: |
+          Expand-Archive -Path downloaded/INSOMNIA-Windows-x86_64.zip -DestinationPath build -Force
+          if (!(Test-Path build/INSOMNIA.exe)) { throw "Windows executable is missing." }
+          if (!(Test-Path build/INSOMNIA.pck)) { throw "Windows PCK is missing." }
+
+      - name: Smoke-test exported Windows executable
+        shell: pwsh
+        run: |
+          $stdout = Join-Path $env:RUNNER_TEMP "portable-game.stdout.log"
+          $stderr = Join-Path $env:RUNNER_TEMP "portable-game.stderr.log"
+          $process = Start-Process -FilePath "$PWD/build/INSOMNIA.exe" -ArgumentList @("--headless", "--quit-after", "180") -Wait -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          $output = (Get-Content $stdout -Raw -ErrorAction SilentlyContinue) + (Get-Content $stderr -Raw -ErrorAction SilentlyContinue)
+          Write-Host $output
+          if ($output -match "SCRIPT ERROR:|ERROR:") { throw "Godot reported a runtime error." }
+          if ($process.ExitCode -ne 0) { throw "Godot exited with code $($process.ExitCode)." }
+
+  build-and-test-installer:
+    name: Build, install, launch and uninstall Windows setup
+    needs: smoke-test-windows
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download portable Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: INSOMNIA-Windows-x86_64
+          path: downloaded
+
+      - name: Prepare installer input
+        shell: pwsh
+        run: |
+          Expand-Archive -Path downloaded/INSOMNIA-Windows-x86_64.zip -DestinationPath game/godot/build -Force
+          if (!(Test-Path game/godot/build/INSOMNIA.exe)) { throw "Missing executable." }
+          if (!(Test-Path game/godot/build/INSOMNIA.pck)) { throw "Missing game data." }
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { throw "Inno Setup compiler not found." }
+
+      - name: Compile Windows installer
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging/windows/INSOMNIA.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path installer-output/INSOMNIA-Setup-x64.exe)) { throw "Installer output is missing." }
+
+      - name: Install packaged game silently
+        shell: pwsh
+        run: |
+          $installDir = Join-Path $env:RUNNER_TEMP "INSOMNIA-Test-Install"
+          $installer = (Resolve-Path installer-output/INSOMNIA-Setup-x64.exe).Path
+          Write-Host "Installer: $installer"
+          Write-Host "Target: $installDir"
+          $process = Start-Process -FilePath $installer -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/DIR=$installDir", "/LOG=$env:RUNNER_TEMP/insomnia-install.log") -Wait -PassThru
+          Write-Host "Installer exit code: $($process.ExitCode)"
+          if (Test-Path "$env:RUNNER_TEMP/insomnia-install.log") { Get-Content "$env:RUNNER_TEMP/insomnia-install.log" | Select-Object -Last 35 }
+          if ($process.ExitCode -ne 0) { throw "Silent installer failed with exit code $($process.ExitCode)." }
+
+      - name: Verify installed files
+        shell: pwsh
+        run: |
+          $installDir = Join-Path $env:RUNNER_TEMP "INSOMNIA-Test-Install"
+          Write-Host "Checking install directory: $installDir"
+          Get-ChildItem -Force $installDir | Format-Table Name,Length
+          if (!(Test-Path (Join-Path $installDir "INSOMNIA.exe"))) { throw "Installed executable is missing." }
+          if (!(Test-Path (Join-Path $installDir "INSOMNIA.pck"))) { throw "Installed PCK is missing." }
+
+      - name: Launch installed game
+        shell: pwsh
+        run: |
+          $installDir = Join-Path $env:RUNNER_TEMP "INSOMNIA-Test-Install"
+          $stdout = Join-Path $env:RUNNER_TEMP "installed-game.stdout.log"
+          $stderr = Join-Path $env:RUNNER_TEMP "installed-game.stderr.log"
+          $process = Start-Process -FilePath (Join-Path $installDir "INSOMNIA.exe") -ArgumentList @("--headless", "--quit-after", "180") -Wait -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          $output = (Get-Content $stdout -Raw -ErrorAction SilentlyContinue) + (Get-Content $stderr -Raw -ErrorAction SilentlyContinue)
+          Write-Host $output
+          if ($output -match "SCRIPT ERROR:|ERROR:") { throw "Installed game reported a runtime error." }
+          if ($process.ExitCode -ne 0) { throw "Installed game exited with code $($process.ExitCode)." }
+
+      - name: Uninstall and verify cleanup
+        shell: pwsh
+        run: |
+          $installDir = Join-Path $env:RUNNER_TEMP "INSOMNIA-Test-Install"
+          $uninstaller = Join-Path $installDir "unins000.exe"
+          if (!(Test-Path $uninstaller)) { throw "Uninstaller was not created." }
+          $process = Start-Process -FilePath $uninstaller -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART") -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Uninstaller failed with exit code $($process.ExitCode)." }
+          if (Test-Path $installDir) { throw "Install directory remains after uninstall." }
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: INSOMNIA-Windows-Installer-x64
+          path: installer-output/INSOMNIA-Setup-x64.exe
+          if-no-files-found: error
+          retention-days: 90

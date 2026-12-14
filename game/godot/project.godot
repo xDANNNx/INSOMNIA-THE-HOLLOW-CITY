@@ -1,0 +1,42 @@
+; INSOMNIA: THE HOLLOW CITY — Godot 4
+config_version=5
+
+[application]
+config/name="INSOMNIA: THE HOLLOW CITY"
+run/main_scene="res://scenes/title_menu.tscn"
+config/features=PackedStringArray("4.4")
+
+[autoload]
+SettingsManager="*res://scripts/settings_manager.gd"
+LocalizationManager="*res://scripts/localization_manager.gd"
+TypographyManager="*res://scripts/typography_manager.gd"
+VoiceManager="*res://scripts/voice_manager.gd"
+GameState="*res://scripts/game_state.gd"
+InputRouter="*res://scripts/input_router.gd"
+PauseManager="*res://scripts/pause_manager.gd"
+SaveManager="*res://scripts/save_manager.gd"
+ContentDatabase="*res://scripts/content_database.gd"
+DialogueManager="*res://scripts/dialogue_manager.gd"
+QuestManager="*res://scripts/quest_manager.gd"
+JournalUI="*res://scripts/journal_ui.gd"
+VitalsHUD="*res://scripts/vitals_hud.gd"
+InsomniaEffects="*res://scripts/insomnia_effects.gd"
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[audio]
+buses/default_bus_layout="res://audio/default_bus_layout.tres"
+
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="gl_compatibility"
+rendering/rendering_device/fallback_to_opengl3=true
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=1
+environment/defaults/default_clear_color=Color(0.145, 0.184, 0.2, 1)

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_03_car_chase.gd" id="1"]
+
+[node name="Chapter03CarChase" type="Node2D"]
+script = ExtResource("1")
