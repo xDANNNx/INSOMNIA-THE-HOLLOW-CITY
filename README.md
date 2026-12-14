@@ -298,3 +298,10 @@
 - Chapter 05 reviews the three Cross-file objectives, plays the canonical metro hallucination dialogue, then runs the three CH05 primary-device missions: Power Station, Communications Tower and Explosives Warehouse.
 - Completing all three disarm objectives sets ZeroDayDisarmed and Chapter05Complete.
 - Godot 4.4 runtime/parser and Windows export are still unverified.
+
+
+### Chapter 06 — Betrayal in the Pit
+- Connected from Chapter 05 after Zero Day's three device sites.
+- Includes the Project Ash basement return, storage-room access, canonical Arabic dialogue `D07_MARCUS_BETRAYAL`, two Hollow survival waves, Marcus encounter, detonator code-case recovery and basement escape.
+- The original CH06 quest completion effects apply through QuestManager; `Chapter06Complete` and `BombMapSecured` are tracked in GameState.
+- Godot 4.4 runtime/parser and Windows export remain unverified.
