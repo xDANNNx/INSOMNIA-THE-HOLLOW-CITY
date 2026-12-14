@@ -1,7 +1,7 @@
 extends Node2D
 ## Chapter 03 — the office blackout that leads directly into the police pursuit.
 
-const PALETTE := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const PALETTE := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 var player: PlayerController
 var desk_position := Vector2(520, 190)
 var blackout_started := false
@@ -66,20 +66,20 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
 	for x in [72, 214, 356, 498]:
-		draw_rect(Rect2(x, 34, 8, 284), Color("#253237"))
-	draw_rect(Rect2(420, 132, 150, 76), Color("#253237"))
+		draw_rect(Rect2(x, 34, 8, 284), Color("#0B131E"))
+	draw_rect(Rect2(420, 132, 150, 76), Color("#0B131E"))
 	draw_rect(Rect2(428, 138, 134, 62), PALETTE.shadow)
 	draw_rect(Rect2(444, 148, 102, 8), PALETTE.mid)
 	draw_rect(Rect2(466, 172, 52, 16), PALETTE.deep)
 	draw_rect(Rect2(474, 176, 36, 3), PALETTE.light)
-	draw_rect(Rect2(54, 74, 210, 86), Color("#253237"))
+	draw_rect(Rect2(54, 74, 210, 86), Color("#0B131E"))
 	draw_rect(Rect2(62, 82, 194, 70), PALETTE.shadow)
 	for i in range(5):
-		draw_line(Vector2(70 + i * 36, 84), Vector2(70 + i * 36, 150), Color("#5C6B73"), 2.0)
+		draw_line(Vector2(70 + i * 36, 84), Vector2(70 + i * 36, 150), Color("#1C3144"), 2.0)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "RISK & INCIDENTS  /  FLOOR 09", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(430, 124), "ALEX'S DESK", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PALETTE.light)
 	if blackout_started:
-		draw_rect(Rect2(0, 0, 640, 360), Color("#253237", clampf(1.0 - blackout_timer / 1.35, 0.0, 1.0)))
+		draw_rect(Rect2(0, 0, 640, 360), Color("#0B131E", clampf(1.0 - blackout_timer / 1.35, 0.0, 1.0)))
 		draw_string(ThemeDB.fallback_font, Vector2(240, 184), "NO MEMORY  /  NO CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, PALETTE.light)
