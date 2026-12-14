@@ -15,9 +15,13 @@ var quit_button: Button
 var status_label: Label
 
 func _ready() -> void:
+	call_deferred("_initialize_screen")
+
+func _initialize_screen() -> void:
 	_build_screen()
 	_refresh_localized_text()
-	LocalizationManager.locale_changed.connect(_refresh_localized_text)
+	if not LocalizationManager.locale_changed.is_connected(_refresh_localized_text):
+		LocalizationManager.locale_changed.connect(_refresh_localized_text)
 	continue_button.disabled = not SaveManager.has_compatible_save()
 	if continue_button.disabled:
 		continue_button.tooltip_text = LocalizationManager.get_text("no_compatible_checkpoint", "No compatible checkpoint was found.")
