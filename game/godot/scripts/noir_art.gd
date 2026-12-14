@@ -5,8 +5,16 @@ const S := Color("#1C3144")
 const M := Color("#4A707A")
 const L := Color("#94B0B7")
 const ROOT := "res://insomnia_hollow_city_assets_godot48/assets/"
-const PLATES := [preload(ROOT+"world_concepts/concept_levels_5_to_8.png"), preload(ROOT+"world_concepts/concept_levels_1_to_4.png"), preload(ROOT+"world_concepts/concept_levels_9_to_12.png")]
-const SHEET := preload(ROOT+"master_sheets/sheet_core_assets_transparent.png")
+const PLATES := [ROOT+"world_concepts/concept_levels_5_to_8.png", ROOT+"world_concepts/concept_levels_1_to_4.png", ROOT+"world_concepts/concept_levels_9_to_12.png"]
+const SHEET := ROOT+"master_sheets/sheet_core_assets_transparent.png"
+# Resolve imported textures only after the editor has completed its first import.
+static var _texture_cache: Dictionary = {}
+
+static func _texture(path: String) -> Texture2D:
+	if not _texture_cache.has(path):
+		_texture_cache[path] = load(path) as Texture2D
+	return _texture_cache[path] as Texture2D
+
 const PROPS := {
  "desk":Rect2(507,520,152,104),"chair":Rect2(779,541,98,85),"drawer":Rect2(681,519,81,103),
  "lamp":Rect2(499,303,128,151),"booth":Rect2(640,334,90,119),"car":Rect2(264,335,233,119),
@@ -14,12 +22,13 @@ const PROPS := {
  "clinic":Rect2(15,238,259,215),"wall":Rect2(521,76,131,144)
 }
 static func prop(c:CanvasItem, kind:String, x:float,y:float,w:float) -> void:
+	var sheet: Texture2D = _texture(SHEET)
 	var r:Rect2 = PROPS[kind]
 	var h := roundf(w*r.size.y/r.size.x)
-	c.draw_texture_rect_region(SHEET,Rect2(roundf(x-w/2),y-h,w,h),Rect2(r.position*SHEET.get_size()/Vector2(1024,700),r.size*SHEET.get_size()/Vector2(1024,700)))
+	c.draw_texture_rect_region(sheet,Rect2(roundf(x-w/2),y-h,w,h),Rect2(r.position*sheet.get_size()/Vector2(1024,700),r.size*sheet.get_size()/Vector2(1024,700)))
 
 static func vista(c:CanvasItem,id:int, height:float=360) -> void:
-	var t:Texture2D = PLATES[floori((id-1)/4.0)]
+	var t:Texture2D = _texture(PLATES[floori((id-1)/4.0)])
 	var i := (id-1)%4
 	var sz := t.get_size()
 	var r := Rect2(Vector2(0.016+0.5*(i%2),0.06+0.5*floorf(i/2.0))*sz,sz*Vector2(0.468,0.416))
