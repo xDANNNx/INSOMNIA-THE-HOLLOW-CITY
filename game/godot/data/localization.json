@@ -133,7 +133,7 @@
       "progress_restoring": "Progress restoring...",
       "no_compatible_save": "No compatible save found.",
       "intro_tagline": "Some things don't let you sleep.",
-      "skip_intro": "PRESS ANY KEY TO SKIP"
+      "skip_intro": "PRESS ANY BUTTON TO SKIP"
     },
     "zh_CN": {
       "settings": "设置",
@@ -230,7 +230,7 @@
       "progress_restoring": "正在恢复进度……",
       "no_compatible_save": "未找到兼容的存档。",
       "intro_tagline": "有些事，让你无法入眠。",
-      "skip_intro": "按任意键跳过"
+      "skip_intro": "按任意按钮跳过"
     },
     "es": {
       "settings": "AJUSTES",
@@ -327,7 +327,7 @@
       "progress_restoring": "Restaurando progreso...",
       "no_compatible_save": "No se encontró una partida compatible.",
       "intro_tagline": "Hay cosas que no te dejan dormir.",
-      "skip_intro": "PULSA CUALQUIER TECLA PARA OMITIR"
+      "skip_intro": "PULSA CUALQUIER BOTÓN PARA OMITIR"
     },
     "fr": {
       "settings": "PARAMÈTRES",
@@ -424,7 +424,7 @@
       "progress_restoring": "Restauration de la progression...",
       "no_compatible_save": "Aucune sauvegarde compatible trouvée.",
       "intro_tagline": "Certaines choses vous empêchent de dormir.",
-      "skip_intro": "APPUYEZ SUR UNE TOUCHE POUR PASSER"
+      "skip_intro": "APPUYEZ SUR UN BOUTON POUR PASSER"
     },
     "de": {
       "settings": "EINSTELLUNGEN",
@@ -618,7 +618,7 @@
       "progress_restoring": "Восстановление прогресса...",
       "no_compatible_save": "Совместимое сохранение не найдено.",
       "intro_tagline": "Некоторые вещи не дают тебе уснуть.",
-      "skip_intro": "НАЖМИТЕ ЛЮБУЮ КЛАВИШУ, ЧТОБЫ ПРОПУСТИТЬ"
+      "skip_intro": "НАЖМИТЕ ЛЮБУЮ КНОПКУ, ЧТОБЫ ПРОПУСТИТЬ"
     },
     "ja": {
       "settings": "設定",
@@ -715,7 +715,7 @@
       "progress_restoring": "進行状況を復元しています...",
       "no_compatible_save": "互換性のあるセーブデータが見つかりません。",
       "intro_tagline": "眠らせてくれないものがある。",
-      "skip_intro": "キーを押してスキップ"
+      "skip_intro": "ボタンを押してスキップ"
     },
     "ko": {
       "settings": "설정",
@@ -812,7 +812,7 @@
       "progress_restoring": "진행 상황을 복원하는 중...",
       "no_compatible_save": "호환되는 저장 파일을 찾을 수 없습니다.",
       "intro_tagline": "잠들지 못하게 하는 것들이 있다.",
-      "skip_intro": "아무 키나 눌러 건너뛰기"
+      "skip_intro": "아무 버튼이나 눌러 건너뛰기"
     },
     "ar": {
       "settings": "الإعدادات",
