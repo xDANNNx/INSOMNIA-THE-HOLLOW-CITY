@@ -22,9 +22,11 @@ var chapter_exit_position := Vector2(548, 286)
 var _flash := 0.0
 
 func _ready() -> void:
+	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 5
 	GameState.set_value("CurrentChapter", 5)
-	GameState.set_value("Insomnia", 90.0)
-	GameState.set_value("Chapter05Complete", false)
+	if entering_chapter:
+		GameState.set_value("Insomnia", 90.0)
+		GameState.set_value("Chapter05Complete", false)
 	QuestManager.start_quest("Q05_ZERO_DAY_FILES")
 	player = PlayerController.new()
 	player.position = Vector2(84, 286)
