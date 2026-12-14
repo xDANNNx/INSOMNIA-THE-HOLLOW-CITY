@@ -75,7 +75,7 @@ func _build_character_art() -> void:
 	frames.add_frame("walk", frames.get_frame_texture("idle",0))
 	frames.set_animation_speed("walk", 5.5)
 	frames.add_animation("away")
-	frames.add_frame("away",preload("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_back_phone.png"))
+	frames.add_frame("away",load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_back_phone.png"))
 	frames.set_animation_loop("walk", true)
 	frames.add_animation("flashlight")
 	frames.add_frame("flashlight", load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_flashlight.png"))
