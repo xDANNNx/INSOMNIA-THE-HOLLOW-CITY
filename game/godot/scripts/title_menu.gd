@@ -8,14 +8,19 @@ const LIGHT := Color("#D8E2DC")
 const MID := Color("#9DB4C0")
 const SHADOW := Color("#5C6B73")
 
+var new_game_button: Button
 var continue_button: Button
+var settings_button: Button
+var quit_button: Button
 var status_label: Label
 
 func _ready() -> void:
 	_build_screen()
+	_refresh_localized_text()
+	LocalizationManager.locale_changed.connect(_refresh_localized_text)
 	continue_button.disabled = not SaveManager.has_compatible_save()
 	if continue_button.disabled:
-		continue_button.tooltip_text = "No compatible checkpoint was found."
+		continue_button.tooltip_text = LocalizationManager.get_text("no_compatible_checkpoint", "No compatible checkpoint was found.")
 
 func _build_screen() -> void:
 	var background := ColorRect.new()
@@ -67,21 +72,21 @@ func _build_screen() -> void:
 	divider.color = EDGE
 	layout.add_child(divider)
 
-	var new_game := _make_button("NEW GAME")
-	new_game.pressed.connect(_start_new_game)
-	layout.add_child(new_game)
+	new_game_button = _make_button("")
+	new_game_button.pressed.connect(_start_new_game)
+	layout.add_child(new_game_button)
 
-	continue_button = _make_button("CONTINUE")
+	continue_button = _make_button("")
 	continue_button.pressed.connect(_continue_game)
 	layout.add_child(continue_button)
 
-	var settings := _make_button("SETTINGS")
-	settings.pressed.connect(_open_settings)
-	layout.add_child(settings)
+	settings_button = _make_button("")
+	settings_button.pressed.connect(_open_settings)
+	layout.add_child(settings_button)
 
-	var quit := _make_button("QUIT")
-	quit.pressed.connect(func(): get_tree().quit())
-	layout.add_child(quit)
+	quit_button = _make_button("")
+	quit_button.pressed.connect(func(): get_tree().quit())
+	layout.add_child(quit_button)
 
 	status_label = Label.new()
 	status_label.text = "WASD / ARROWS  ·  E INTERACT  ·  ESC SETTINGS"
@@ -89,6 +94,18 @@ func _build_screen() -> void:
 	status_label.add_theme_font_size_override("font_size", 8)
 	status_label.add_theme_color_override("font_color", SHADOW)
 	layout.add_child(status_label)
+	new_game_button.grab_focus()
+
+func _refresh_localized_text() -> void:
+	if not is_instance_valid(new_game_button):
+		return
+	new_game_button.text = LocalizationManager.get_text("new_game", "NEW GAME")
+	continue_button.text = LocalizationManager.get_text("continue", "CONTINUE")
+	settings_button.text = LocalizationManager.get_text("settings", "SETTINGS")
+	quit_button.text = LocalizationManager.get_text("quit", "QUIT")
+	if continue_button.disabled:
+		continue_button.tooltip_text = LocalizationManager.get_text("no_compatible_checkpoint", "No compatible checkpoint was found.")
+	status_label.text = LocalizationManager.get_text("title_controls_hint", "WASD / ARROWS · E INTERACT · SHIFT SPRINT · ESC SETTINGS")
 
 func _make_button(caption: String) -> Button:
 	var button := Button.new()
