@@ -104,6 +104,11 @@ func _build_record() -> void:
 	record = Interactable.new()
 	record.position = Vector2(548, 294)
 	record.observation = "OmniCorp water-quality incident records. The sample reference and supervisor amendment do not agree."
+	record.interactable_id = "omnicorp_factory_report"
+	record.evidence_id = "omnicorp_water_record"
+	record.evidence_title = "Water-quality incident record"
+	record.quest_id = "Q01_OMNICORP_REPORT"
+	record.objective_id = "inspect_factory_report"
 	var collision := CollisionShape2D.new()
 	var shape := CircleShape2D.new()
 	shape.radius = 28.0
