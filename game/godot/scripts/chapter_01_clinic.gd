@@ -18,6 +18,7 @@ var status_timer := 0.0
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "clinic")
 	GameState.set_value("CurrentChapter", 1)
 	QuestManager.start_quest("Q01_FIND_MAYA")
 	DialogueManager.dialogue_completed.connect(_on_dialogue_completed)
