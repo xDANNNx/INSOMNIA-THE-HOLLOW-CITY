@@ -21,6 +21,20 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_notification_ui()
 	_build_death_ui()
+	get_tree().scene_changed.connect(_on_scene_changed)
+
+func _on_scene_changed(_scene_root: Node) -> void:
+	if not bool(SettingsManager.get_setting("auto_save", true)):
+		return
+	call_deferred("_save_scene_checkpoint")
+
+func _save_scene_checkpoint() -> void:
+	# Wait one frame so the destination chapter has finished creating its player.
+	await get_tree().process_frame
+	if get_tree().current_scene == null:
+		return
+	if not save_game():
+		push_warning("Automatic checkpoint could not be saved after scene transition.")
 
 func _process(delta: float) -> void:
 	_notification_timer = maxf(0.0, _notification_timer - delta)
