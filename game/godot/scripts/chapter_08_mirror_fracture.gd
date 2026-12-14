@@ -29,6 +29,11 @@ var flash_alpha := 0.0
 func _ready() -> void:
 	GameState.set_value("CurrentChapter", 8)
 	GameState.set_value("Insomnia", 99.0)
+	for key in PUZZLE_KEYS:
+		if bool(GameState.puzzle_flags.get(key, false)):
+			puzzle_progress += 1
+		else:
+			break
 	QuestManager.start_quest("Q08_FINAL_CONFRONTATION")
 	player = PlayerController.new()
 	player.position = Vector2(82, 278)
