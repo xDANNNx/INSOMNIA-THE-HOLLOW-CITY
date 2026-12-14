@@ -2,6 +2,7 @@ extends SceneTree
 
 const GameStateScript = preload("res://scripts/game_state.gd")
 const SaveManagerScript = preload("res://scripts/save_manager.gd")
+const PlayerControllerScript = preload("res://scripts/player_controller.gd")
 
 
 func _initialize() -> void:
@@ -173,5 +174,37 @@ func _run_validation() -> void:
 		return
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path))
 
-	print("Save-state validation passed: nested chapter restore, strict value types and ranges, runtime clamping, malformed quest/evidence rejection, and atomic state preservation.")
+	# Sprint consumes stamina; exhaustion stops sprinting and recovery restores the resource.
+	var player: PlayerController = PlayerControllerScript.new()
+	root.add_child(player)
+	await process_frame
+	player.stamina = 80.0
+	player.is_sprinting = true
+	player._moving = true
+	player.movement_mode = "sprint"
+	player._update_stamina(1.0)
+	if not is_equal_approx(player.stamina, 56.0):
+		push_error("Sprinting did not consume stamina at the configured rate.")
+		quit(1)
+		return
+	player.stamina = 10.0
+	player.is_sprinting = true
+	player._moving = true
+	player.movement_mode = "sprint"
+	player._update_stamina(1.0)
+	if player.stamina != 0.0 or player.is_sprinting or player.movement_mode != "walk":
+		push_error("Stamina exhaustion did not cancel sprinting safely.")
+		quit(1)
+		return
+	player.stamina = 50.0
+	player.is_sprinting = false
+	player._moving = false
+	player._update_stamina(1.0)
+	if not is_equal_approx(player.stamina, 68.0):
+		push_error("Stamina did not recover at the configured rate.")
+		quit(1)
+		return
+	player.queue_free()
+
+	print("Validation passed: chapter save restoration, atomic persistence, malformed save rejection, and sprint stamina drain/exhaustion/recovery.")
 	quit(0)
