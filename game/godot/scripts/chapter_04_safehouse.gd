@@ -9,8 +9,10 @@ var map_position := Vector2(500, 178)
 var started := false
 
 func _ready() -> void:
+	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 4
 	GameState.set_value("CurrentChapter", 4)
-	GameState.set_value("Insomnia", 85.0)
+	if entering_chapter:
+		GameState.set_value("Insomnia", 85.0)
 	QuestManager.start_quest("Q04_MAYA_SAFEHOUSE")
 	QuestManager.complete_objective("Q04_MAYA_SAFEHOUSE", "escape_omnicorp")
 	player = _make_player(Vector2(92, 282))
