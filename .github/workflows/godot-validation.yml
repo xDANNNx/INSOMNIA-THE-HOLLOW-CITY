@@ -73,6 +73,17 @@ jobs:
             exit 1
           fi
 
+      - name: Test dialogue UI and voice service initialization
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 60s godot --headless --path game/godot res://tests/dialogue_runtime_validation.tscn --quit-after 120 2>&1 | tee /tmp/godot-dialogue-test.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:" /tmp/godot-dialogue-test.log; then
+            echo "Dialogue runtime validation emitted errors."
+            exit 1
+          fi
+          grep -q "Dialogue runtime validation passed" /tmp/godot-dialogue-test.log
+
       - name: Smoke-test every packaged scene
         shell: bash
         run: |
