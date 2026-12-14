@@ -24,9 +24,11 @@ var marcus_position := Vector2(500, 170)
 var hit_flash := 0.0
 
 func _ready() -> void:
+	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 6
 	GameState.set_value("CurrentChapter", 6)
-	GameState.set_value("Insomnia", 92.0)
-	GameState.set_value("Chapter06Complete", false)
+	if entering_chapter:
+		GameState.set_value("Insomnia", 92.0)
+		GameState.set_value("Chapter06Complete", false)
 	QuestManager.start_quest("Q06_GET_BOMB_MAP")
 	QuestManager.complete_objective("Q06_GET_BOMB_MAP", "return_to_basement")
 	player = PlayerController.new()
