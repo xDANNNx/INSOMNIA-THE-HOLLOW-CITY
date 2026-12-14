@@ -356,3 +356,6 @@
 
 ## تدقيق مسار القصة والحفظ — الدفعة 45
 أصبح CI يتحقق من أن جميع مشاهد الفصول قابلة للوصول من New Game، وليس فقط وجود ملفاتها. كما أضيف اختبار لاستعادة بيانات التقدم المتداخلة للفصول 5–8 داخل ملف الحفظ. التشغيلان 44 و45 نجحا بالكامل، بما في ذلك اختبار استعادة بيانات الحفظ وتشغيل جميع المشاهد. لا يزال اختبار Continue التفاعلي وإصدار Windows غير منجزين.
+
+## Windows Build
+أُضيف Windows Desktop export preset بنظام 64-bit، مع GitHub Actions يبني نسخة Windows ويجمع `INSOMNIA.exe` و`INSOMNIA.pck` في ZIP. أول تصدير نجح ورفع artifact باسم `INSOMNIA-Windows-x86_64` في [GitHub Actions](https://github.com/xDANNNx/INSOMNIA-THE-HOLLOW-CITY/actions/runs/49266761621). هذا إصدار portable وليس Installer؛ لم يتم اختباره بعد على جهاز Windows فعلي أو توقيعه رقمياً.
