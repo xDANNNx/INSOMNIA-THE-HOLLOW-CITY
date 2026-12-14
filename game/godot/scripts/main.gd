@@ -103,6 +103,7 @@ func _build_guard() -> void:
 	add_child(guard)
 	guard.set_player(player)
 	guard.alert_triggered.connect(_on_guard_alert)
+	guard.state_changed.connect(_on_guard_state_changed)
 
 
 func _build_security_system() -> void:
@@ -229,6 +230,21 @@ func _add_touch_action(root: Control, caption: String, action_name: String, at: 
 	button.button_down.connect(func(): Input.action_press(action_name))
 	button.button_up.connect(func(): Input.action_release(action_name))
 	root.add_child(button)
+
+
+func _on_guard_state_changed(next_state: int) -> void:
+	if guard == null:
+		return
+	if next_state == GuardAI.State.CHASE:
+		alert_message = "CHASE  ·  GUARD HAS VISUAL"
+		alert_message_timer = 2.8
+	elif next_state == GuardAI.State.SEARCH:
+		alert_message = "SEARCH  ·  LAST KNOWN POSITION"
+		alert_message_timer = 2.2
+	elif next_state == GuardAI.State.RETURN:
+		alert_message = "SEARCH ENDED  ·  GUARD RETURNING"
+		alert_message_timer = 2.0
+	queue_redraw()
 
 func _on_guard_alert(alert_total: int) -> void:
 	alert_message = "DETECTED  ·  ALERT %02d" % alert_total
