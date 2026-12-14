@@ -20,16 +20,29 @@ func _ready() -> void:
 	for action_name in ACTIONS:
 		if not InputMap.has_action(action_name):
 			InputMap.add_action(action_name)
+	apply_keyboard_bindings()
+	_add_gamepad_defaults()
+	SettingsManager.apply_input_settings()
+
+
+func apply_keyboard_bindings() -> void:
+	for action_name in ACTIONS:
+		if not InputMap.has_action(action_name):
+			InputMap.add_action(action_name)
+		# Remove project defaults before applying saved bindings; otherwise old keys
+		# remain active after a user remaps an action.
+		for old_event in InputMap.action_get_events(action_name):
+			if old_event is InputEventKey:
+				InputMap.action_erase_event(action_name, old_event)
 		var configured_keys: Array = SettingsManager.get_keybinds(action_name)
 		if configured_keys.is_empty():
 			configured_keys = ACTIONS[action_name]
 		for keycode in configured_keys:
+			if int(keycode) <= KEY_NONE:
+				continue
 			var event := InputEventKey.new()
-			event.physical_keycode = keycode
-			if not InputMap.action_has_event(action_name, event):
-				InputMap.action_add_event(action_name, event)
-	_add_gamepad_defaults()
-	SettingsManager.apply_input_settings()
+			event.physical_keycode = int(keycode)
+			InputMap.action_add_event(action_name, event)
 
 func _add_gamepad_defaults() -> void:
 	_add_joy_axis("move_left", JOY_AXIS_LEFT_X, -1.0)
