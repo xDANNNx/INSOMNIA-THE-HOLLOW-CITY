@@ -22,6 +22,7 @@ var block_window := 0.0
 var dodge_window := 0.0
 var cutscene_timer := 0.0
 var dialogue_active := false
+var puzzle_progress := 0
 var ending_id := "undecided"
 var flash_alpha := 0.0
 
@@ -101,7 +102,7 @@ func _process_kai_boss(delta: float) -> void:
 	kai_attack_cooldown = maxf(0.0, kai_attack_cooldown - delta)
 	block_window = maxf(0.0, block_window - delta)
 	dodge_window = maxf(0.0, dodge_window - delta)
-	kai_position = kai_position.move_toward(player.global_position, 78.0 * delta)
+	kai_position = kai_position.move_toward(player.global_position, 118.0 * delta)
 	kai_position.x = clampf(kai_position.x, 54.0, 586.0)
 	kai_position.y = clampf(kai_position.y, 62.0, 296.0)
 	if Input.is_action_just_pressed("attack") and player_attack_cooldown <= 0.0:
@@ -145,8 +146,12 @@ func _process_memory_wall() -> void:
 		var complete := bool(GameState.puzzle_flags.get(PUZZLE_KEYS[nearest], false))
 		prompt.text = "REVIEWED  /  " + PUZZLE_LABELS[nearest] if complete else "E  —  " + PUZZLE_LABELS[nearest]
 		if not complete and Input.is_action_just_pressed("interact"):
-			GameState.puzzle_flags[PUZZLE_KEYS[nearest]] = true
-			status.text = "MEMORY SOURCE %d / 4 RECONSTRUCTED" % (nearest + 1)
+			if nearest == puzzle_progress:
+				GameState.puzzle_flags[PUZZLE_KEYS[nearest]] = true
+				puzzle_progress += 1
+				status.text = "MEMORY SOURCE %d / 4 RECONSTRUCTED" % puzzle_progress
+			else:
+				status.text = "MEMORY CHAIN  /  FOLLOW THE EVIDENCE SEQUENCE"
 	else:
 		prompt.text = "REVIEW CAMERA, AUDIO, MIRROR AND MEMORY RECORDS"
 	var all_reviewed := true
@@ -317,6 +322,8 @@ func _draw_boss_room() -> void:
 	draw_rect(Rect2(kai_position.x - 8, kai_position.y - 22, 16, 42), C.deep)
 	draw_rect(Rect2(kai_position.x - 7, kai_position.y - 31, 14, 12), C.shadow)
 	draw_rect(Rect2(kai_position.x - 5, kai_position.y - 27, 10, 3), C.light)
+	if kai_windup < 0.35:
+		draw_arc(kai_position, 34.0, 0.0, TAU, 18, C.light, 2.0)
 	draw_rect(Rect2(42, 48, 112, 7), C.deep)
 	draw_rect(Rect2(42, 48, 112.0 * float(kai_health) / 5.0, 7), C.mid)
 	draw_rect(Rect2(42, 48, 112, 7), C.light, false, 1.0)
@@ -330,6 +337,8 @@ func _draw_memory_wall() -> void:
 		draw_rect(Rect2(p.x - 54, p.y - 34, 108, 68), C.mid if done else C.shadow)
 		draw_rect(Rect2(p.x - 48, p.y - 28, 96, 56), C.deep)
 		draw_string(ThemeDB.fallback_font, p + Vector2(-42, 3), "REVIEWED" if done else "SOURCE %d" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, 90, 9, C.light)
+	draw_rect(Rect2(80, 286, 480, 18), C.deep)
+	draw_string(ThemeDB.fallback_font, Vector2(92, 299), "CCTV  /  ALEX PUNCHES AIR  ·  CHOKES HIMSELF  ·  HITS GLASS", HORIZONTAL_ALIGNMENT_LEFT, 460, 8, C.mid)
 	draw_circle(player.global_position, 4.0, C.light)
 
 func _draw_mirror_cutscene() -> void:
@@ -337,6 +346,7 @@ func _draw_mirror_cutscene() -> void:
 	draw_rect(Rect2(110, 74, 420, 210), C.deep)
 	draw_rect(Rect2(308, 82, 4, 190), C.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(188, 168), "ONE BODY  /  ONE SHADOW", HORIZONTAL_ALIGNMENT_LEFT, 270, 12, C.light)
+	draw_string(ThemeDB.fallback_font, Vector2(172, 194), "ALEX SURVIVES  /  KAI FADES", HORIZONTAL_ALIGNMENT_LEFT, 300, 9, C.mid)
 	draw_circle(Vector2(320, 214), 8, C.mid)
 
 func _draw_final_console() -> void:
@@ -357,9 +367,10 @@ func _draw_ending_card() -> void:
 			draw_string(ThemeDB.fallback_font, Vector2(92, 156), "HOSPITAL  /  SUNRISE  /  A REAL NIGHT OF SLEEP", HORIZONTAL_ALIGNMENT_LEFT, 450, 10, C.light)
 		"city_of_ash":
 			draw_string(ThemeDB.fallback_font, Vector2(92, 92), "CITY OF ASH", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, C.light)
-			draw_string(ThemeDB.fallback_font, Vector2(92, 132), "FIVE TOWERS FALL  /  THE CITY GOES DARK", HORIZONTAL_ALIGNMENT_LEFT, 450, 10, C.mid)
+			draw_string(ThemeDB.fallback_font, Vector2(92, 132), "VANCE ENTERS  /  KAI'S SMILE  /  FIVE TOWERS FALL", HORIZONTAL_ALIGNMENT_LEFT, 450, 10, C.mid)
 			draw_string(ThemeDB.fallback_font, Vector2(92, 164), "القاعدة الأولى: لا تتحدث عن القبو", HORIZONTAL_ALIGNMENT_LEFT, 450, 12, C.light)
 		"new_phantom":
 			draw_string(ThemeDB.fallback_font, Vector2(92, 92), "THE NEW PHANTOM", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, C.light)
-			draw_string(ThemeDB.fallback_font, Vector2(92, 132), "SIX MONTHS LATER  /  ANOTHER CITY  /  TRAIN STATION", HORIZONTAL_ALIGNMENT_LEFT, 450, 10, C.mid)
-			draw_string(ThemeDB.fallback_font, Vector2(92, 168), "هل تعلم لماذا لا تستطيع النوم؟", HORIZONTAL_ALIGNMENT_LEFT, 450, 12, C.light)
+			draw_string(ThemeDB.fallback_font, Vector2(92, 132), "BOMBS DISARMED  /  EMERGENCY EXIT  /  SIX MONTHS LATER", HORIZONTAL_ALIGNMENT_LEFT, 450, 10, C.mid)
+			draw_string(ThemeDB.fallback_font, Vector2(92, 150), "ANOTHER CITY  /  TRAIN STATION", HORIZONTAL_ALIGNMENT_LEFT, 450, 9, C.mid)
+			draw_string(ThemeDB.fallback_font, Vector2(92, 180), "هل تعلم لماذا لا تستطيع النوم؟", HORIZONTAL_ALIGNMENT_LEFT, 450, 12, C.light)
