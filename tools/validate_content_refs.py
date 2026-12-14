@@ -116,10 +116,10 @@ def main() -> int:
         errors.append(f"intro cinematic: cannot read script: {exc}")
         intro_source = ""
     shot_match = re.search(
-        r"const\\s+SHOT_LENGTHS\\s*:=\\s*\\[([^]]+)\\]", intro_source
+        r"const\s+SHOT_LENGTHS\s*:=\\s*\[([^]]+)\]", intro_source
     )
     total_match = re.search(
-        r"const\\s+TOTAL_LENGTH\\s*:=\\s*([0-9]+(?:\\.[0-9]+)?)",
+        r"const\s+TOTAL_LENGTH\s*:=\\s*([0-9]+(?:\.[0-9]+)?)",
         intro_source,
     )
     if not shot_match or not total_match:
