@@ -24,6 +24,7 @@ var mission_finished := false
 
 func _ready() -> void:
 	y_sort_enabled = true
+	NoirWorldTreatment.install(self)
 	GameState.set_value("CurrentChapter", 2)
 	QuestManager.start_quest("Q02_OMNICORP_DOCUMENTS")
 	_build_geometry()
