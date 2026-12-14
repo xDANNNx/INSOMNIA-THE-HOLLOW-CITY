@@ -9,6 +9,7 @@ const PALETTE := {
 
 var player: PlayerController
 var guard: GuardAI
+var support_guard: GuardAI
 var security_alarm: SecurityAlarm
 var security_cameras: Array[SecurityCamera] = []
 var record: Interactable
@@ -97,17 +98,26 @@ func _build_player() -> void:
 	player.add_child(camera)
 
 func _build_guard() -> void:
-	guard = GuardAI.new()
-	guard.position = Vector2(325, 126)
+	guard = _create_guard(Vector2(325, 126), 285.0, 490.0, Vector2(325, 126))
+	# A second patrol covers the lower-right side of the test room.
+	support_guard = _create_guard(Vector2(548, 286), 470.0, 582.0, Vector2(548, 286))
+
+func _create_guard(at: Vector2, patrol_min: float, patrol_max: float, home: Vector2) -> GuardAI:
+	var new_guard := GuardAI.new()
+	new_guard.position = at
+	new_guard.patrol_left = patrol_min
+	new_guard.patrol_right = patrol_max
+	new_guard.home_position = home
 	var collision := CollisionShape2D.new()
 	var shape := CircleShape2D.new()
 	shape.radius = 6.0
 	collision.shape = shape
-	guard.add_child(collision)
-	add_child(guard)
-	guard.set_player(player)
-	guard.alert_triggered.connect(_on_guard_alert)
-	guard.state_changed.connect(_on_guard_state_changed)
+	new_guard.add_child(collision)
+	add_child(new_guard)
+	new_guard.set_player(player)
+	new_guard.alert_triggered.connect(_on_guard_alert)
+	new_guard.state_changed.connect(_on_guard_state_changed)
+	return new_guard
 
 
 func _build_security_system() -> void:
