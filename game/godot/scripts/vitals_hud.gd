@@ -1,0 +1,168 @@
+extends CanvasLayer
+## Persistent pixel-noir vitals HUD shared by every campaign scene.
+
+const LIGHT := Color("#D8E2DC")
+const MID := Color("#9DB4C0")
+const SHADOW := Color("#5C6B73")
+const DEEP := Color("#253237")
+const LOW_HEALTH := Color("#B77B78")
+
+var _player: PlayerController
+var _health_bar: ProgressBar
+var _stamina_bar: ProgressBar
+var _health_value: Label
+var _stamina_value: Label
+var _status_label: Label
+var _status_timer := 0.0
+
+func _ready() -> void:
+	layer = 15
+	_build_hud()
+	get_tree().node_added.connect(_on_node_added)
+	var existing := get_tree().get_first_node_in_group("player")
+	if existing is PlayerController:
+		call_deferred("_bind_player", existing)
+
+func _process(delta: float) -> void:
+	if _status_timer > 0.0:
+		_status_timer = maxf(0.0, _status_timer - delta)
+		if _status_timer <= 0.0 and is_instance_valid(_status_label):
+			_status_label.visible = false
+
+func _on_node_added(node: Node) -> void:
+	if node is PlayerController:
+		call_deferred("_bind_player", node)
+
+func _bind_player(candidate: PlayerController) -> void:
+	if not is_instance_valid(candidate) or candidate.is_queued_for_deletion():
+		return
+	if _player == candidate:
+		return
+	if is_instance_valid(_player):
+		if _player.health_changed.is_connected(_on_health_changed):
+			_player.health_changed.disconnect(_on_health_changed)
+		if _player.stamina_changed.is_connected(_on_stamina_changed):
+			_player.stamina_changed.disconnect(_on_stamina_changed)
+			if _player.damaged.is_connected(_on_damaged):
+				_player.damaged.disconnect(_on_damaged)
+	_player = candidate
+	_player.health_changed.connect(_on_health_changed)
+	_player.stamina_changed.connect(_on_stamina_changed)
+	_player.damaged.connect(_on_damaged)
+	_on_health_changed(_player.health, PlayerController.MAX_HEALTH)
+	_on_stamina_changed(_player.stamina, PlayerController.MAX_STAMINA)
+
+func _build_hud() -> void:
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
+
+	var panel := PanelContainer.new()
+	panel.position = Vector2(14, 14)
+	panel.custom_minimum_size = Vector2(190, 72)
+	panel.add_theme_stylebox_override("panel", _panel_style())
+	root.add_child(panel)
+
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 4)
+	panel.add_child(stack)
+
+	var heading := Label.new()
+	heading.text = "ALEX MERCER  /  VITALS"
+	heading.add_theme_font_size_override("font_size", 9)
+	heading.add_theme_color_override("font_color", MID)
+	stack.add_child(heading)
+
+	var health_row := HBoxContainer.new()
+	health_row.add_theme_constant_override("separation", 7)
+	stack.add_child(health_row)
+	var health_caption := _make_caption("HEALTH")
+	health_row.add_child(health_caption)
+	_health_bar = _make_bar(Color("#9DB4C0"))
+	health_row.add_child(_health_bar)
+	_health_value = _make_value()
+	health_row.add_child(_health_value)
+
+	var stamina_row := HBoxContainer.new()
+	stamina_row.add_theme_constant_override("separation", 7)
+	stack.add_child(stamina_row)
+	var stamina_caption := _make_caption("STAMINA")
+	stamina_row.add_child(stamina_caption)
+	_stamina_bar = _make_bar(Color("#5C6B73"))
+	stamina_row.add_child(_stamina_bar)
+	_stamina_value = _make_value()
+	stamina_row.add_child(_stamina_value)
+
+	_status_label = Label.new()
+	_status_label.position = Vector2(17, 92)
+	_status_label.add_theme_font_size_override("font_size", 9)
+	_status_label.add_theme_color_override("font_color", LOW_HEALTH)
+	_status_label.text = "INJURY REPORTED"
+	_status_label.visible = false
+	root.add_child(_status_label)
+
+func _make_caption(value: String) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.custom_minimum_size.x = 48
+	label.add_theme_font_size_override("font_size", 8)
+	label.add_theme_color_override("font_color", MID)
+	return label
+
+func _make_value() -> Label:
+	var label := Label.new()
+	label.custom_minimum_size.x = 29
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	label.add_theme_font_size_override("font_size", 8)
+	label.add_theme_color_override("font_color", LIGHT)
+	return label
+
+func _make_bar(fill_color: Color) -> ProgressBar:
+	var bar := ProgressBar.new()
+	bar.custom_minimum_size = Vector2(76, 8)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.min_value = 0.0
+	bar.max_value = 100.0
+	bar.show_percentage = false
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color("#10191C")
+	background.set_border_width_all(1)
+	background.border_color = SHADOW
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = fill_color
+	bar.add_theme_stylebox_override("background", background)
+	bar.add_theme_stylebox_override("fill", fill)
+	return bar
+
+func _panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.055, 0.075, 0.08, 0.92)
+	style.border_color = SHADOW
+	style.set_border_width_all(1)
+	style.set_content_margin_all(8)
+	style.set_corner_radius_all(1)
+	return style
+
+func _on_health_changed(current: float, maximum: float) -> void:
+	if not is_instance_valid(_health_bar):
+		return
+	_health_bar.max_value = maximum
+	_health_bar.value = current
+	_health_value.text = "%d" % roundi(current)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = LOW_HEALTH if current <= maximum * 0.25 else Color("#9DB4C0")
+	_health_bar.add_theme_stylebox_override("fill", fill)
+
+func _on_stamina_changed(current: float, maximum: float) -> void:
+	if not is_instance_valid(_stamina_bar):
+		return
+	_stamina_bar.max_value = maximum
+	_stamina_bar.value = current
+	_stamina_value.text = "%d" % roundi(current)
+
+func _on_damaged(_amount: float) -> void:
+	if not is_instance_valid(_status_label):
+		return
+	_status_label.visible = true
+	_status_timer = 1.5
