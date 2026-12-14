@@ -305,3 +305,7 @@
 - Includes the Project Ash basement return, storage-room access, canonical Arabic dialogue `D07_MARCUS_BETRAYAL`, two Hollow survival waves, Marcus encounter, detonator code-case recovery and basement escape.
 - The original CH06 quest completion effects apply through QuestManager; `Chapter06Complete` and `BombMapSecured` are tracked in GameState.
 - Godot 4.4 runtime/parser and Windows export remain unverified.
+
+
+## آخر تحديث للتطوير — Chapter 07
+أُضيف الفصل السابع **Ascending into Hell**: دخول برج OmniCorp بعد تشتيت Maya للشرطة، الصعود عبر سلالم الخدمة، مواجهة Vance الحوارية الأصلية في الطابق 20، ثم الوصول إلى مدخل غرفة التحكم في الطابق 40. تم ربط نهاية الفصل السادس ببداية السابع وتسجيل حالة اكتمال الفصل. لم يتم اختبار المشروع داخل Godot 4.4 أو إنتاج نسخة Windows بعد.
