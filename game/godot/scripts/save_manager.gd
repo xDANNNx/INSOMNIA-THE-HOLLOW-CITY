@@ -43,8 +43,10 @@ func _refresh_localized_ui(_locale: String = "") -> void:
 
 
 func _on_root_child_entered(added_node: Node) -> void:
-	# SceneTree has no scene_changed signal in Godot 4.4. Observe root children,
-	# then defer until change_scene_to_file has assigned current_scene.
+	# Observe only direct scene-root additions. Defer until Godot 4.8 has
+	# assigned current_scene after change_scene_to_file completes.
+	if added_node == get_tree().root or added_node.get_parent() != get_tree().root:
+		return
 	call_deferred("_save_scene_checkpoint_for_node", added_node)
 
 func _save_scene_checkpoint_for_node(added_node: Node) -> void:
