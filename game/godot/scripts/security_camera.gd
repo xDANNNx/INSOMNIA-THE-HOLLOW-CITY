@@ -84,13 +84,13 @@ func _effective_detection_rate() -> float:
 	return detection_rate * multiplier * network_multiplier
 
 func _draw() -> void:
-	var cone_color := Color("#9DB4C0", 0.12) if detection >= 65.0 else Color("#9DB4C0", 0.085)
+	var cone_color := Color("#4A707A", 0.12) if detection >= 65.0 else Color("#4A707A", 0.085)
 	var points := PackedVector2Array([Vector2.ZERO])
 	for step in range(17):
 		var angle := lerpf(-view_half_angle, view_half_angle, float(step) / 16.0)
 		points.append(Vector2.RIGHT.rotated(angle) * view_distance)
 	draw_colored_polygon(points, cone_color)
-	draw_arc(Vector2.ZERO, view_distance, -view_half_angle, view_half_angle, 18, Color("#9DB4C0", 0.45), 1.0)
-	draw_rect(Rect2(-7, -5, 14, 10), Color("#253237"))
-	draw_rect(Rect2(-4, -3, 8, 6), Color("#9DB4C0"))
-	draw_circle(Vector2(4, 0), 2.0, Color("#9DB4C0") if detection >= 65.0 else Color("#D8E2DC"))
+	draw_arc(Vector2.ZERO, view_distance, -view_half_angle, view_half_angle, 18, Color("#4A707A", 0.45), 1.0)
+	draw_rect(Rect2(-7, -5, 14, 10), Color("#0B131E"))
+	draw_rect(Rect2(-4, -3, 8, 6), Color("#4A707A"))
+	draw_circle(Vector2(4, 0), 2.0, Color("#4A707A") if detection >= 65.0 else Color("#94B0B7"))
