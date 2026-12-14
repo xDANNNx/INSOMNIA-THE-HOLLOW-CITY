@@ -4,7 +4,7 @@
 #define MyAppExeName "INSOMNIA.exe"
 
 [Setup]
-AppId={{B5B7B9F2-4D91-4A6A-A95D-INSOMNIA0001}
+AppId={{B5B7B9F2-4D91-4A6A-A95D-1A50A0000001}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
