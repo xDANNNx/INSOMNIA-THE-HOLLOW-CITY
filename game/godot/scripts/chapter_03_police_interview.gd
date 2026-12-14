@@ -9,6 +9,7 @@ var status_label: Label
 var prompt_label: Label
 var dialogue_started := false
 var footage_reviewed := false
+var safehouse_exit := Vector2(82, 286)
 
 func _ready() -> void:
 	GameState.set_value("CurrentChapter", 3)
@@ -53,6 +54,8 @@ func _process(_delta: float) -> void:
 		prompt_label.text = "E / A  —  BEGIN INTERROGATION"
 	elif near_monitor and dialogue_started and not footage_reviewed:
 		prompt_label.text = "E / A  —  REVIEW SECURITY FOOTAGE"
+	elif footage_reviewed and player.global_position.distance_to(safehouse_exit) <= 34.0:
+		prompt_label.text = "E / A  —  LEAVE FOR MAYA'S SAFEHOUSE"
 	else:
 		prompt_label.text = ""
 	if Input.is_action_just_pressed("interact"):
@@ -62,6 +65,8 @@ func _process(_delta: float) -> void:
 				status_label.text = "INTERVIEW  /  QUESTIONING IN PROGRESS"
 		elif near_monitor and dialogue_started and not footage_reviewed:
 			_review_footage()
+		elif footage_reviewed and player.global_position.distance_to(safehouse_exit) <= 34.0:
+			get_tree().change_scene_to_file("res://scenes/chapter_04_safehouse.tscn")
 	queue_redraw()
 
 func _on_dialogue_completed(dialogue_id: String) -> void:
