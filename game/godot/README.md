@@ -45,3 +45,6 @@ This is the first migration foundation and a small systems test room, not the co
 
 
 - Chapter 05: scenes/chapter_05_hunting_ghosts.tscn — curfew investigation, canonical Kai metro hallucination, and the three CH05 primary-device sites. Entry is connected from the Chapter 04 hospital receipt sequence. The chapter records ZeroDayDisarmed and Chapter05Complete after all three sites.
+
+
+- Chapter 06: `scenes/chapter_06_betrayal_pit.tscn` — basement return, storage-room access, canonical Marcus betrayal dialogue, two Hollow waves, Marcus fight, detonator code-case recovery and exit.
