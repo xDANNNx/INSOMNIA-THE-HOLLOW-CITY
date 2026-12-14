@@ -10,7 +10,7 @@ const PALETTE := {
 }
 var player: PlayerController
 const TERMINAL := Vector2(531, 261)
-const DESK := preload("res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png")
+const DESK_PATH := "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png"
 var report_terminal: Interactable
 var guard: GuardAI
 var status_label: Label
@@ -40,6 +40,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _build_office() -> void:
+	var desk_texture: Texture2D = load(DESK_PATH) as Texture2D
 	_add_wall(Rect2(0, 0, 640, 18))
 	_add_wall(Rect2(0, 342, 640, 18))
 	_add_wall(Rect2(0, 0, 18, 360))
@@ -53,9 +54,9 @@ func _build_office() -> void:
 		var desk := StaticBody2D.new()
 		desk.position = anchor
 		var sprite := Sprite2D.new()
-		sprite.texture = DESK
-		sprite.scale = Vector2.ONE * (104.0 / DESK.get_width())
-		sprite.position.y = 16.0 - DESK.get_height() * sprite.scale.y * 0.5
+		sprite.texture = desk_texture
+		sprite.scale = Vector2.ONE * (104.0 / desk_texture.get_width())
+		sprite.position.y = 16.0 - desk_texture.get_height() * sprite.scale.y * 0.5
 		desk.add_child(sprite)
 		var footprint := CollisionPolygon2D.new()
 		footprint.polygon = PackedVector2Array([Vector2(-50,0), Vector2(0,-25), Vector2(50,0), Vector2(0,25)])
