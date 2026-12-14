@@ -93,7 +93,7 @@ func get_keybinds(action: String) -> Array:
 	return keybinds.get(action, DEFAULT_KEYBINDS.get(action, [])).duplicate()
 
 func set_keybind(action: String, physical_keycode: int) -> void:
-	if not DEFAULT_KEYBINDS.has(action):
+	if not DEFAULT_KEYBINDS.has(action) or physical_keycode <= KEY_NONE:
 		return
 	keybinds[action] = [physical_keycode]
 	save_settings()
@@ -202,7 +202,6 @@ func _apply_audio() -> void:
 	_set_bus_volume("SFX", float(values.get("sfx_volume", 1.0)))
 	_set_bus_volume("Ambience", float(values.get("ambience_volume", 0.85)))
 	_set_bus_volume("Dialogue", float(values.get("voice_volume", 1.0)))
-	_set_bus_volume("Dialogue", float(values.get("voice_volume", 1.0)))
 
 func _set_bus_volume(bus_name: String, linear: float) -> void:
 	var index := AudioServer.get_bus_index(bus_name)
@@ -215,7 +214,10 @@ func _set_bus_volume(bus_name: String, linear: float) -> void:
 
 func reset_defaults() -> void:
 	values = DEFAULTS.duplicate(true)
+	keybinds = DEFAULT_KEYBINDS.duplicate(true)
 	apply_all()
+	if is_instance_valid(InputRouter):
+		InputRouter.apply_keyboard_bindings()
 	save_settings()
 	settings_changed.emit()
 
