@@ -32,6 +32,12 @@ This register records the first generated visual direction studies. They are **c
 - Separate world art, collision, foreground occluders, and VFX. Never bake gameplay prompts into environment art.
 - Each final asset must be checked for palette compliance, transparency, pivot, frame dimensions, and in-engine readability before being marked production-ready.
 
+## Shared in-engine visual treatment
+
+A shared Godot treatment, `game/godot/scripts/noir_world_treatment.gd`, is now installed by all 21 chapter scripts. It adds a restrained 64×32 oblique floor-seam pass, sparse drifting dust pixels, and small architectural edge ticks using only the canonical four-colour palette. Chapter roots also use Y-sort for depth ordering.
+
+This is a first in-engine style pass, not a substitute for final authored production art. Character sprite sheets, unique chapter environment tiles, foreground occluders, and bespoke cinematic illustrations remain separate production tasks and must be validated in-game before being marked complete.
+
 ## Current integration status
 
 The Chapter 01 apartment and street currently use procedural Godot pixel geometry and code-drawn atmosphere. These concept images are visual references only; they have not been imported as final textures. No Godot runtime validation or Windows export has been completed yet.
