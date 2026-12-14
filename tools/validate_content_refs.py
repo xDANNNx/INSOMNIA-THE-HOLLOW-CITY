@@ -168,17 +168,21 @@ def main() -> int:
             "main-story graph: Chapter 08 is not reachable from the configured start scene"
         )
 
+    chapter_scenes = [
+        f"res://{scene.relative_to(GODOT).as_posix()}"
+        for scene in scene_files
+        if re.match(r"chapter_0[1-8].*\\.tscn$", scene.name)
+    ]
+    unreachable_chapters = [scene for scene in chapter_scenes if scene not in reachable]
+    for scene in unreachable_chapters:
+        errors.append(f"main-story graph: chapter scene is unreachable: {scene}")
+
     if errors:
         print("Canonical content/scene graph validation FAILED:")
         for error in errors:
             print(f" - {error}")
         return 1
 
-    chapter_scenes = [
-        f"res://{scene.relative_to(GODOT).as_posix()}"
-        for scene in scene_files
-        if re.match(r"chapter_0[1-8].*\.tscn$", scene.name)
-    ]
     reachable_chapters = sum(scene in reachable for scene in chapter_scenes)
     print(
         "Validation OK: "
