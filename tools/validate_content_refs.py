@@ -26,10 +26,7 @@ SITE_QUEST = re.compile(r'"quest"\s*:\s*"([^"]+)"')
 EXT_SCRIPT = re.compile(
     r'\[ext_resource\s+type="Script"\s+path="res://([^"]+)"\s+id="([^"]+)"\]'
 )
-ROOT_SCRIPT = re.compile(
-    r'^\[node\s+name="[^"]+"\s+type="[^"]+"[^\]]*\]\s*\nscript\s*=\s*ExtResource\("([^"]+)"\)',
-    re.M,
-)
+ROOT_SCRIPT = re.compile(r'^script\s*=\s*ExtResource\("([^"]+)"\)', re.M)
 
 
 def main() -> int:
