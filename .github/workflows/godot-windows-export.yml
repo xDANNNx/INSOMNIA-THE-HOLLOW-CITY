@@ -115,15 +115,32 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (!(Test-Path installer-output/INSOMNIA-Setup-x64.exe)) { throw "Installer output is missing." }
 
-      - name: Install and launch packaged game
+      - name: Install packaged game silently
         shell: pwsh
         run: |
           $installDir = Join-Path $env:RUNNER_TEMP "INSOMNIA-Test-Install"
-          $installer = Resolve-Path installer-output/INSOMNIA-Setup-x64.exe
-          $process = Start-Process -FilePath $installer -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/DIR=$installDir") -Wait -PassThru
-          if ($process.ExitCode -ne 0) { throw "Silent installer failed with exit code $($process.ExitCode)." }
+          $installer = (Resolve-Path installer-output/INSOMNIA-Setup-x64.exe).Path
+          Write-Host "Installer: $installer"
+          Write-Host "Target: $installDir"
+          & $installer /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- "/DIR=$installDir" "/LOG=$env:RUNNER_TEMP/insomnia-install.log"
+          $code = $LASTEXITCODE
+          Write-Host "Installer exit code: $code"
+          if (Test-Path "$env:RUNNER_TEMP/insomnia-install.log") { Get-Content "$env:RUNNER_TEMP/insomnia-install.log" | Select-Object -Last 35 }
+          if ($code -ne 0) { throw "Silent installer failed with exit code $code." }
+
+      - name: Verify installed files
+        shell: pwsh
+        run: |
+          $installDir = Join-Path $env:RUNNER_TEMP "INSOMNIA-Test-Install"
+          Write-Host "Checking install directory: $installDir"
+          Get-ChildItem -Force $installDir | Format-Table Name,Length
           if (!(Test-Path (Join-Path $installDir "INSOMNIA.exe"))) { throw "Installed executable is missing." }
           if (!(Test-Path (Join-Path $installDir "INSOMNIA.pck"))) { throw "Installed PCK is missing." }
+
+      - name: Launch installed game
+        shell: pwsh
+        run: |
+          $installDir = Join-Path $env:RUNNER_TEMP "INSOMNIA-Test-Install"
           & (Join-Path $installDir "INSOMNIA.exe") --headless --quit-after 180
           if ($LASTEXITCODE -ne 0) { throw "Installed game failed to launch: $LASTEXITCODE" }
 
