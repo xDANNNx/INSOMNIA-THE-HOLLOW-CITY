@@ -18,6 +18,9 @@ var blocked := false
 var dodged := false
 var dodge_window := 0.0
 var block_window := 0.0
+const RING := Vector2(320,256)
+const KAI_FOOT := RING + Vector2(16,0)
+var partner: AnimatedSprite2D
 var kai_windup := 1.6
 var kai_strike_flash := 0.0
 var successful_dodge := false
@@ -33,6 +36,11 @@ func _ready() -> void:
 	QuestManager.start_quest("Q01_TUTORIAL_BRAWL")
 	QuestManager.complete_objective("Q01_APARTMENT_FIRE", "follow_kai_to_alley")
 	_build_player()
+	partner = (load("res://insomnia_cast/detail/Kai.tscn") as PackedScene).instantiate()
+	partner.position = KAI_FOOT
+	partner.scale = Vector2.ONE*0.30
+	add_child(partner)
+	CastMotion.pose(partner,"guard",Vector2.LEFT,true)
 	_build_hud()
 	player.health_changed.connect(_on_health_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
@@ -55,6 +63,12 @@ func _process(delta: float) -> void:
 		_update_kai_attack(delta)
 		_read_combat_input()
 		_update_progress()
+		var pose := "hit" if punch_fx > 0.05 and punch_fx < 0.18 else "punch" if kai_strike_flash > 0 or kai_windup < 0.09 else "guard" if kai_windup < 0.8 else "idle"
+		CastMotion.pose(partner,pose,Vector2.LEFT)
+		partner.position.x = KAI_FOOT.x - (5 if pose == "punch" else 0)
+		player.position.x = RING.x - 16 - roundf(sin(PI*dodge_fx/0.42)*17)
+	else:
+		CastMotion.pose(partner,"idle",Vector2.LEFT)
 	queue_redraw()
 
 func _physics_process(_delta: float) -> void:
@@ -62,7 +76,7 @@ func _physics_process(_delta: float) -> void:
 
 func _build_player() -> void:
 	player = PlayerIsometric.new()
-	player.position = Vector2(196, 256)
+	player.position = RING - Vector2(16,0)
 	var collision := CollisionShape2D.new()
 	var shape := CapsuleShape2D.new()
 	shape.radius = 5.0
@@ -133,7 +147,7 @@ func _combat_effect(effect_name: String, at: Vector2) -> void:
 
 func _read_combat_input() -> void:
 	if Input.is_action_just_pressed("attack") and not punched:
-		player.play_combat_pose("punch", 4.0 / 13.0, Vector2(434, 253))
+		player.play_combat_pose("punch", 4.0 / 13.0, KAI_FOOT)
 		InsomniaAudio.variant("punch")
 		punched = true
 		punch_fx = 0.24
@@ -143,7 +157,7 @@ func _read_combat_input() -> void:
 		if not player.spend_stamina(8.0):
 			_show_status("Too exhausted to raise your guard.")
 			return
-		player.play_combat_pose("guard", 0.72, Vector2(434, 253))
+		player.play_combat_pose("guard", 0.72, KAI_FOOT)
 		blocked = true
 		block_window = 0.72
 		block_fx = 0.9
@@ -154,7 +168,7 @@ func _read_combat_input() -> void:
 		if not player.spend_stamina(22.0):
 			_show_status("Not enough stamina to dodge.")
 			return
-		player.play_combat_pose("dodge", 5.0 / 12.0, Vector2(434, 253))
+		player.play_combat_pose("dodge", 5.0 / 12.0, KAI_FOOT)
 		dodged = true
 		dodge_fx = 0.42
 		_combat_effect("Dodge", player.position + Vector2(0, -20))
@@ -172,11 +186,11 @@ func _update_kai_attack(delta: float) -> void:
 		successful_dodge = true
 		_show_status("You slipped past Kai's strike.")
 	elif block_window > 0.0:
-		player.apply_damage(2.0, Vector2(434, 230), 35.0)
+		player.apply_damage(2.0, KAI_FOOT, 35.0)
 		_show_status("Your guard absorbs most of the impact.")
 	else:
 		hit_count += 1
-		if player.apply_damage(12.0, Vector2(434, 230), 115.0):
+		if player.apply_damage(12.0, KAI_FOOT, 115.0):
 			_combat_effect("Impact", player.position + Vector2(0, -20))
 		_show_status("Kai's strike catches your shoulder. Dodge during the wind-up.")
 
@@ -225,22 +239,7 @@ func _draw() -> void:
 	Art.street(self,3,151)
 	Art.prop(self,"boxes",103,193,106)
 	Art.prop(self,"lamp",436,277,114)
-	Art.person(self,Vector2(434,253),"Kai",true)
-	# Alex action effects: sharp, short-lived pixel strokes, never screen-filling.
-	if punch_fx > 0.0:
-		draw_line(Vector2(204, 238), Vector2(248, 226), PALETTE.light, 2.0, false)
-		draw_line(Vector2(244, 220), Vector2(252, 232), PALETTE.mid, 2.0)
-	if block_fx > 0.0:
-		draw_arc(Vector2(196, 236), 27.0, -1.1, 1.1, 12, PALETTE.mid, 1.0, false)
-		draw_line(Vector2(210, 218), Vector2(225, 230), PALETTE.light, 2.0)
-	if dodge_fx > 0.0:
-		draw_rect(Rect2(176, 236, 12, 24), PALETTE.shadow)
-		draw_line(Vector2(190, 246), Vector2(168, 260), PALETTE.light, 1.0, false)
-	# Kai's silhouette.
-	# Telegraph pulse is a short, controlled arc before each strike.
-	if kai_windup < 0.8:
-		draw_arc(Vector2(434, 230), 32.0, -1.0, 1.0, 12, PALETTE.light, 1.0, false)
-	if kai_strike_flash > 0.0:
-		draw_line(Vector2(420, 222), Vector2(394, 246), PALETTE.light, 2.0, false)
+	if kai_windup < 0.8 and not finished and not player.is_defeated:
+		draw_arc(KAI_FOOT+Vector2(0,-24),29,2.5,3.8,12,PALETTE.light,1.0,false)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 60), "THE ALLEY  /  KAI'S FIRST RULE", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(34, 76), "08:52  ·  NO WITNESSES", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)

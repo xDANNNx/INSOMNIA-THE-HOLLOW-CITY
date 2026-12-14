@@ -60,7 +60,7 @@ func _build_apartment() -> void:
 	_add_wall(Rect2(22, 22, 596, 112))
 	_add_wall(Rect2(235, 134, 120, 46))
 	_add_wall(Rect2(50,134,72,32))
-	NeoVironWorld.prop_sprite(self, "Wardrobe", "res://neo_viron/props/Wardrobe0.png", Vector2(537, 250), 105, Vector2(105, 36))
+	NeoVironWorld.prop_sprite(self, "Wardrobe", "res://neo_viron/props/Wardrobe0.png", Vector2(505, 254), 65, Vector2(57, 23))
 	_add_prop_sprite("ApartmentDesk", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png", Vector2(158, 227), Vector2(0.40, 0.40), Vector2(44, 24))
 	_add_prop_sprite("ApartmentChair", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_armchair.png", Vector2(211, 262), Vector2(0.38, 0.38), Vector2(25, 20))
 	_add_prop_sprite("BedsideCabinet", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_filing_cabinet.png", Vector2(411, 152), Vector2(0.30, 0.30), Vector2(20, 18))
@@ -147,7 +147,7 @@ func _add_interactable(object_id: String, at: Vector2, observation: String, evid
 func _build_interactables() -> void:
 	_add_interactable("wash_face", Vector2(89, 184), "The tap runs cold. Water beads on the porcelain.")
 	medicine = _add_interactable("take_sleeping_pills", Vector2(411, 173), "The pill bottle is almost empty.")
-	_add_interactable("dress_for_work", Vector2(539, 282), "The suit hangs neatly, untouched by the dust.")
+	_add_interactable("dress_for_work", Vector2(505, 274), "The suit hangs neatly, untouched by the dust.")
 	exit_door = _add_interactable("apartment_exit", Vector2(565, 155), "The apartment door waits in the quiet.")
 	exit_door.one_shot = false
 
@@ -161,8 +161,10 @@ func _on_interactable_activated(object_id: String) -> void:
 			running_tap = 3.0
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "wash_face")
 		"take_sleeping_pills":
+			GameState.set_value("Insomnia",maxf(0,float(GameState.values.get("Insomnia",60))-8))
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "take_sleeping_pills")
 		"dress_for_work":
+			get_node("Wardrobe").get_child(0).texture = NeoVironWorld.texture("res://neo_viron/props/Wardrobe1.png")
 			InsomniaAudio.play_sfx("door_wood_open")
 			QuestManager.complete_objective("Q01_APARTMENT_ROUTINE", "dress_for_work")
 		"apartment_exit":
@@ -280,12 +282,9 @@ func _draw() -> void:
 		draw_rect(Rect2(405,113,11,17),PALETTE.light)
 		draw_rect(Rect2(406,108,9,5),PALETTE.deep)
 		draw_rect(Rect2(406,119,9,5),PALETTE.shadow)
-	Art.sign_at(self,Vector2(491,124),"WARDROBE")
-	draw_rect(Rect2(538,49,54,87),PALETTE.deep)
-	draw_rect(Rect2(543,53,44,79),PALETTE.shadow)
-	draw_rect(Rect2(575,98,8,3),PALETTE.light)
-	draw_rect(Rect2(539,134,52,2),PALETTE.light)
-	Art.sign_at(self,Vector2(566,77),"EXIT")
+	var unlocked := GameState.completed_quests.has("Q01_APARTMENT_ROUTINE")
+	var door := NeoVironWorld.texture("res://neo_viron/props/Apartment1.png" if unlocked else "res://neo_viron/props/Apartment0.png")
+	draw_texture_rect(door,Rect2(exit_door.position.x-55,31,112,112),false)
 
 	# Mirror apparition is a brief visual discontinuity, never a solution marker.
 	draw_rect(Rect2(56, 108, 62, 7), PALETTE.shadow)

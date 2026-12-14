@@ -19,8 +19,8 @@ func _ready() -> void:
 		GameState.set_value("Insomnia", 85.0)
 	QuestManager.start_quest("Q04_MAYA_SAFEHOUSE")
 	QuestManager.complete_objective("Q04_MAYA_SAFEHOUSE", "escape_omnicorp")
-	NeoVironWorld.prop_sprite(self, "Chair", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_armchair.png", Vector2(160, 230), 90, Vector2(56, 26))
-	NeoVironWorld.prop_sprite(self, "MapDesk", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png", Vector2(490, 188), 143, Vector2(100, 22))
+	NeoVironWorld.prop_sprite(self, "Chair", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_armchair.png", Vector2(160, 230), 54, Vector2(38, 19))
+	NeoVironWorld.prop_sprite(self, "MapDesk", "res://insomnia_hollow_city_assets_godot48/assets/sprites/props/prop_office_desk.png", Vector2(490, 188), 92, Vector2(74, 22))
 	NeoVironWorld.prop_sprite(self, "Locker", "res://neo_viron/props/Locker0.png", Vector2(570, 158), 36, Vector2(30, 14))
 	player = _make_player(Vector2(92, 282))
 	add_child(preload("res://scripts/city_echoes.gd").new())
@@ -86,4 +86,5 @@ func _draw() -> void:
 	if not used and player.position.distance_to(KIT)<40:
 		Art.sign_at(self,KIT+Vector2(0,-31),"E   +35 HP" if player.health < player.MAX_HEALTH else "FULL HP")
 	Art.person(self,Vector2(411,195),"Maya")
-	Art.sign_at(self,map_position+Vector2(0,-100),"HOSPITAL    /    MAP")
+	if player.position.distance_to(map_position)<=30:
+		Art.sign_at(self,map_position+Vector2(0,-103),"E   /   MAP")
