@@ -15,6 +15,7 @@ var _message_timer := 0.0
 var touch_layer: CanvasLayer
 var alert_message := ""
 var alert_message_timer := 0.0
+var journal_ui: CanvasLayer
 
 func _ready() -> void:
 	_build_room()
@@ -23,6 +24,8 @@ func _ready() -> void:
 	_build_record()
 	_build_cover_zones()
 	_build_touch_controls()
+	journal_ui = load("res://scripts/journal_ui.gd").new()
+	add_child(journal_ui)
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -30,8 +33,6 @@ func _process(delta: float) -> void:
 	alert_message_timer = maxf(0.0, alert_message_timer - delta)
 	if Input.is_action_just_pressed("interact"):
 		_try_interact()
-	if Input.is_action_just_pressed("case_file"):
-		_show_message("CASE FILE  ·  Evidence collected: %d" % GameState.collected_evidence.size())
 	if Input.is_action_just_pressed("pause"):
 		_show_message("PAUSED  ·  F5 Save  ·  F9 Load")
 	if Input.is_key_pressed(KEY_F5) and Input.is_key_pressed(KEY_CTRL):
