@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 func _build_ui() -> void:
 	_layer = CanvasLayer.new()
 	_layer.layer = 100
-	get_tree().root.add_child(_layer)
+	get_tree().root.add_child.call_deferred(_layer)
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
