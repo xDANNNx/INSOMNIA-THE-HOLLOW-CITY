@@ -30,6 +30,9 @@ def run(label, *flags, marker=None, timeout=180):
     cmd = [exe, '--headless', '--path', str(GAME), *flags]
     with tempfile.TemporaryDirectory(prefix='insomnia-test-') as profile:
         env = dict(os.environ, INSOMNIA_QA="1", XDG_DATA_HOME=profile, APPDATA=profile)
+        if label == "windows-export":
+            # The editor locates installed export templates via APPDATA/XDG_DATA_HOME.
+            env = dict(os.environ, INSOMNIA_QA="1")
         try:
             proc = subprocess.run(cmd, text=True, encoding='utf-8', errors='replace', stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
@@ -51,8 +54,6 @@ def runtime_checks():
         run(script,'--script','res://tests/'+script,'--fixed-fps','60','--quit-after','600',marker=marker)
     if args.export:
         build = GAME/'build'; build.mkdir(exist_ok=True)
-        for name in ('INSOMNIA.exe','INSOMNIA.pck'):
-            (build/name).unlink(missing_ok=True)
         run('windows-export','--export-release','Windows Desktop',str(build/'INSOMNIA.exe'),timeout=600)
         for name in ('INSOMNIA.exe','INSOMNIA.pck'):
             if not (build/name).is_file() or not (build/name).stat().st_size:
