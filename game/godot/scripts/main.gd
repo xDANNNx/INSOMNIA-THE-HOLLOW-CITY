@@ -293,6 +293,10 @@ func _refresh_player_cover(body: PlayerController = null) -> void:
 	var target := player if body == null else body
 	if target == null or not is_instance_valid(target) or guard == null:
 		return
+	if target.is_hidden_in_spot:
+		if not target.is_in_group("hidden"):
+			target.add_to_group("hidden")
+		return
 	var inside_cover_zone := false
 	for zone in get_tree().get_nodes_in_group("cover_zones"):
 		if zone is Area2D and zone.overlaps_body(target):
