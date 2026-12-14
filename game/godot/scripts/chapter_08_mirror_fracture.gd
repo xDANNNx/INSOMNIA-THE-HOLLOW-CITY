@@ -253,7 +253,6 @@ func _finish_ending(result: String) -> void:
 		QuestManager.complete_objective("Q08_STOP_ZERO_DAY", "enter_shutdown_code_before_deadline")
 		GameState.set_value("CountdownStopped", true)
 		GameState.set_value("ZeroDayDisarmed", true)
-		QuestManager.complete_quest("Q08_STOP_ZERO_DAY")
 		status.text = "ZERO DAY DISARMED"
 	stage = 5
 	prompt.text = "ENDING  /  " + result.to_upper()
