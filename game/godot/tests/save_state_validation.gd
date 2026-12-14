@@ -153,8 +153,14 @@ func _run_validation() -> void:
 		push_error("The replacement save did not become the active save generation.")
 		get_tree().quit(1)
 		return
-	if FileAccess.file_exists(test_save_path + ".tmp") or FileAccess.file_exists(test_save_path + ".bak"):
-		push_error("Atomic save left temporary or backup files after a successful commit.")
+	var previous: Variant = JSON.parse_string(FileAccess.get_file_as_string(test_save_path + ".bak"))
+	if not previous is Dictionary or previous.get("saved_at") != "validation-first-write":
+		push_error("The backup did not preserve the previous save generation.")
+		get_tree().quit(1)
+		return
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path + ".bak"))
+	if FileAccess.file_exists(test_save_path + ".tmp"):
+		push_error("Atomic save left temporary files after a successful commit.")
 		get_tree().quit(1)
 		return
 

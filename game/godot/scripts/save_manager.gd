@@ -323,7 +323,7 @@ func _write_payload_atomically(payload: Dictionary, destination_path: String = S
 	var temporary := ProjectSettings.globalize_path(temporary_path)
 	var backup := ProjectSettings.globalize_path(backup_path)
 	var had_previous_save := FileAccess.file_exists(destination_path)
-	if FileAccess.file_exists(backup_path):
+	if had_previous_save and FileAccess.file_exists(backup_path):
 		DirAccess.remove_absolute(backup)
 	if had_previous_save:
 		var backup_error := DirAccess.rename_absolute(destination, backup)
