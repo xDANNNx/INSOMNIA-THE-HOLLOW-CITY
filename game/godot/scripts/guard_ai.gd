@@ -6,9 +6,9 @@ signal alert_triggered(alert_total: int)
 signal state_changed(next_state: int)
 
 enum State { PATROL, INVESTIGATE, CHASE, SEARCH, RETURN }
-const PATROL_LEFT := 285.0
-const PATROL_RIGHT := 490.0
-const HOME := Vector2(325, 126)
+@export var patrol_left := 285.0
+@export var patrol_right := 490.0
+@export var home_position := Vector2(325, 126)
 const SEARCH_OFFSETS := [
 	Vector2(0, 0),
 	Vector2(-34, 0),
@@ -125,10 +125,10 @@ func _update_state(delta: float) -> void:
 		State.PATROL:
 			velocity = Vector2(facing * patrol_speed, 0)
 			move_and_slide()
-			if global_position.x >= PATROL_RIGHT:
+			if global_position.x >= patrol_right:
 				global_position.x = PATROL_RIGHT
 				facing = -1.0
-			elif global_position.x <= PATROL_LEFT:
+			elif global_position.x <= patrol_left:
 				global_position.x = PATROL_LEFT
 				facing = 1.0
 		State.INVESTIGATE:
@@ -159,7 +159,7 @@ func _update_state(delta: float) -> void:
 				velocity = Vector2.ZERO
 			if search_time <= 0.0:
 				_set_state(State.RETURN)
-				target_position = HOME
+				target_position = home_position
 		State.RETURN:
 			_move_toward(HOME, return_speed, delta)
 			if global_position.distance_to(HOME) < 5.0:
@@ -308,7 +308,7 @@ func _broadcast_guard_report(source_position: Vector2, confidence: float, report
 		return
 	_guard_report_cooldown = 1.8
 	for candidate in get_tree().get_nodes_in_group("guards"):
-		if candidate == self or not is_instance_valid(candidate) or not candidate is GuardAI:
+		if candidate == self or not is_instance_valid(candidate) or not (candidate is GuardAI):
 			continue
 		var distance := global_position.distance_to(candidate.global_position)
 		if distance > 280.0:
