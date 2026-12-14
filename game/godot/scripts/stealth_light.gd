@@ -8,7 +8,7 @@ class_name StealthLight
 
 func _ready() -> void:
 	add_to_group("stealth_lights")
-	z_index = -2
+	z_index = 0
 	queue_redraw()
 
 func get_exposure_at(world_position: Vector2) -> float:
