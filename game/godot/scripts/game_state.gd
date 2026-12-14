@@ -21,7 +21,12 @@ const DEFAULTS := {
 	"ZeroDayDisarmed": false,
 	"VancePersuaded": false,
 	"CountdownStopped": false,
-	"SecretStealthRunComplete": false
+	"SecretStealthRunComplete": false,
+	"Chapter02SabotageComplete": false,
+	"Chapter02Complete": false,
+	"Chapter03EscapeComplete": false,
+	"Chapter03Complete": false,
+	"Mission02Compromised": false
 }
 
 var values: Dictionary = {}
