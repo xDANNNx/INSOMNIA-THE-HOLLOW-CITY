@@ -101,8 +101,26 @@ func _draw() -> void:
 	draw_line(Vector2(10, -7), Vector2(-10, 7), PALETTE.mid, 2.0)
 	draw_rect(Rect2(-13, -10, 26, 20), PALETTE.light if not freeze else PALETTE.mid, false, 1.0)
 	if player_nearby:
-		var cue := Color("#D8E2DC", 0.85)
-		draw_line(Vector2(-16, -15), Vector2(-9, -15), cue, 1.0)
-		draw_line(Vector2(-16, -15), Vector2(-16, -8), cue, 1.0)
-		draw_line(Vector2(9, -15), Vector2(16, -15), cue, 1.0)
-		draw_line(Vector2(16, -15), Vector2(16, -8), cue, 1.0)
+		var nearest := true
+		var player_node: Node2D
+		for candidate in get_tree().get_nodes_in_group("player"):
+			if candidate is Node2D:
+				player_node = candidate
+				break
+		if player_node != null:
+			var own_distance := global_position.distance_to(player_node.global_position)
+			for group_name in ["interactables", "noise_distractions", "environmental_props", "pushable_props"]:
+				for candidate in get_tree().get_nodes_in_group(group_name):
+					if candidate == self or not candidate.has_method("can_interact") or not candidate.can_interact():
+						continue
+					if player_node.global_position.distance_to(candidate.global_position) < own_distance:
+						nearest = false
+						break
+				if not nearest:
+					break
+		if nearest:
+			var cue := Color("#D8E2DC", 0.85)
+			draw_line(Vector2(-16, -15), Vector2(-9, -15), cue, 1.0)
+			draw_line(Vector2(-16, -15), Vector2(-16, -8), cue, 1.0)
+			draw_line(Vector2(9, -15), Vector2(16, -15), cue, 1.0)
+			draw_line(Vector2(16, -15), Vector2(16, -8), cue, 1.0)
