@@ -34,7 +34,7 @@ window/handheld/orientation=1
 buses/default_bus_layout="res://audio/default_bus_layout.tres"
 
 [rendering]
-renderer/rendering_method="forward_plus"
+renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 rendering/rendering_device/fallback_to_opengl3=true
 textures/default_filters/use_nearest_mipmap_filter=false
