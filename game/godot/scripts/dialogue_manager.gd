@@ -51,6 +51,13 @@ func _build_ui() -> void:
 	_advance_button.text = LocalizationManager.get_text("continue", "Continue")
 	_advance_button.pressed.connect(advance)
 	layout.add_child(_advance_button)
+	if not LocalizationManager.locale_changed.is_connected(_on_locale_changed):
+		LocalizationManager.locale_changed.connect(_on_locale_changed)
+
+
+func _on_locale_changed(_locale: String) -> void:
+	if is_instance_valid(_advance_button):
+		_advance_button.text = LocalizationManager.get_text("continue", "Continue")
 
 func start_dialogue(dialogue_id: String) -> bool:
 	var entry := _find_dialogue(dialogue_id)
