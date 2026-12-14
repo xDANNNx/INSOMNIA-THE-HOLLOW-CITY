@@ -198,7 +198,7 @@ func _draw_rooftops(p: float) -> void:
 	draw_rect(Rect2(0, 0, 640, 360), C_DEEP)
 	# Layered New-Veron skyline, drifting by whole pixels only.
 	for i in range(13):
-		var x := float(i * 54 - 22) - floor(p * 18.0)
+		var x: float = float(i * 54 - 22) - floor(p * 18.0)
 		var h := float(72 + ((i * 41) % 128))
 		draw_rect(Rect2(x, 270.0 - h, 43, h), C_BLACK)
 		draw_rect(Rect2(x + 5, 276.0 - h, 33, h - 6.0), C_SHADOW)

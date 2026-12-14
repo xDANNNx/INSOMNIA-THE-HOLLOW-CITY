@@ -29,70 +29,70 @@ func _run_validation() -> void:
 	}
 	if not state.import_save(valid_payload):
 		push_error("A valid save payload was rejected.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	if not state.active_quests.has("Q_TEST"):
 		push_error("Valid active quest progress was not restored.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	var restored_ch06: Dictionary = state.puzzle_flags.get("CH06_PROGRESS", {})
 	var restored_enemies: Array = restored_ch06.get("enemies", [])
 	if restored_enemies.size() != 1 or int(restored_enemies[0].get("hp", 0)) != 1:
 		push_error("Nested chapter checkpoint progress was not restored.")
-		get_tree().quit(1)
+		quit(1)
 		return
 
 	state.set_value("Trust_Maya", 73.0)
 	state.set_value("Trust_Maya", "invalid")
 	if float(state.values.get("Trust_Maya", -1.0)) != 73.0:
 		push_error("A value with the wrong runtime type changed game state.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	state.set_value("Clues_Collected", 99)
 	if int(state.values.get("Clues_Collected", -1)) != 25:
 		push_error("Clue count did not clamp to the supported maximum.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	state.set_value("CurrentChapter", 99)
 	if int(state.values.get("CurrentChapter", -1)) != 8:
 		push_error("Current chapter did not clamp to the supported range.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	state.set_value("Insomnia", INF)
 	if not is_finite(float(state.values.get("Insomnia", INF))):
 		push_error("A non-finite runtime value entered game state.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	var malformed_payload: Dictionary = valid_payload.duplicate(true)
 	malformed_payload["active_quests"]["Q_TEST"]["objectives"]["reach_exit"] = "not-a-boolean"
 	if state.import_save(malformed_payload):
 		push_error("Malformed objective data was accepted.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	if float(state.values.get("Trust_Maya", -1.0)) != 73.0:
 		push_error("Rejected save data partially mutated the current game state.")
-		get_tree().quit(1)
+		quit(1)
 		return
 
 	malformed_payload = valid_payload.duplicate(true)
 	malformed_payload["evidence_records"] = "invalid-record-list"
 	if state.import_save(malformed_payload):
 		push_error("Malformed evidence records were accepted.")
-		get_tree().quit(1)
+		quit(1)
 		return
 
 	malformed_payload = valid_payload.duplicate(true)
 	malformed_payload["values"]["Clues_Collected"] = 26
 	if state.import_save(malformed_payload):
 		push_error("Out-of-range clue count was accepted.")
-		get_tree().quit(1)
+		quit(1)
 		return
 
 	malformed_payload = valid_payload.duplicate(true)
 	malformed_payload["values"]["CurrentChapter"] = 0
 	if state.import_save(malformed_payload):
 		push_error("Invalid current chapter was accepted.")
-		get_tree().quit(1)
+		quit(1)
 		return
 
 	# Exercise the production atomic writer against an isolated test path.
@@ -111,15 +111,15 @@ func _run_validation() -> void:
 	}
 	if not save_manager._is_compatible_payload(test_payload):
 		push_error("A complete scene/player checkpoint envelope was rejected.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	if not save_manager._write_payload_atomically(test_payload, test_save_path):
 		push_error("The atomic save writer could not persist a valid checkpoint.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	if not FileAccess.file_exists(test_save_path):
 		push_error("The atomic save writer reported success without creating a save.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	var saved_file := FileAccess.open(test_save_path, FileAccess.READ)
 	var saved_payload: Variant = JSON.parse_string(saved_file.get_as_text()) if saved_file != null else null
@@ -127,19 +127,19 @@ func _run_validation() -> void:
 		saved_file.close()
 	if not save_manager._is_compatible_payload(saved_payload):
 		push_error("The persisted checkpoint could not be parsed and validated.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	var saved_checkpoint: Dictionary = saved_payload.get("checkpoint", {})
 	if saved_checkpoint.get("player_position", []) != [148.25, 92.5] or float(saved_checkpoint.get("health", 0.0)) != 87.5:
 		push_error("Player position or combat resources changed during save serialization.")
-		get_tree().quit(1)
+		quit(1)
 		return
 
 	# A second write must replace the previous generation without leaving stale temp/backup files.
 	test_payload["saved_at"] = "validation-second-write"
 	if not save_manager._write_payload_atomically(test_payload, test_save_path):
 		push_error("The atomic writer failed when replacing an existing save.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	saved_file = FileAccess.open(test_save_path, FileAccess.READ)
 	saved_payload = JSON.parse_string(saved_file.get_as_text()) if saved_file != null else null
@@ -147,30 +147,30 @@ func _run_validation() -> void:
 		saved_file.close()
 	if not saved_payload is Dictionary or str(saved_payload.get("saved_at", "")) != "validation-second-write":
 		push_error("The replacement save did not become the active save generation.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	if FileAccess.file_exists(test_save_path + ".tmp") or FileAccess.file_exists(test_save_path + ".bak"):
 		push_error("Atomic save left temporary or backup files after a successful commit.")
-		get_tree().quit(1)
+		quit(1)
 		return
 
 	var invalid_checkpoint: Dictionary = test_payload.duplicate(true)
 	invalid_checkpoint["checkpoint"]["player_position"] = [NAN, 10.0]
 	if save_manager._is_compatible_payload(invalid_checkpoint):
 		push_error("A checkpoint containing a non-finite player coordinate was accepted.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	var invalid_game_state: Dictionary = test_payload.duplicate(true)
 	invalid_game_state["game_state"]["values"]["Clues_Collected"] = 26
 	if save_manager._is_compatible_payload(invalid_game_state):
 		push_error("Continue accepted a save whose narrative values violate GameState rules.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	invalid_game_state = test_payload.duplicate(true)
 	invalid_game_state["game_state"]["collected_evidence"] = ["valid-evidence", 42]
 	if save_manager._is_compatible_payload(invalid_game_state):
 		push_error("Continue accepted a save containing malformed evidence IDs.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path))
 
@@ -185,7 +185,7 @@ func _run_validation() -> void:
 	player._update_stamina(1.0)
 	if not is_equal_approx(player.stamina, 56.0):
 		push_error("Sprinting did not consume stamina at the configured rate.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	player.stamina = 10.0
 	player.is_sprinting = true
@@ -194,7 +194,7 @@ func _run_validation() -> void:
 	player._update_stamina(1.0)
 	if player.stamina != 0.0 or player.is_sprinting or player.movement_mode != "walk":
 		push_error("Stamina exhaustion did not cancel sprinting safely.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	player.stamina = 50.0
 	player.is_sprinting = false
@@ -202,9 +202,9 @@ func _run_validation() -> void:
 	player._update_stamina(1.0)
 	if not is_equal_approx(player.stamina, 68.0):
 		push_error("Stamina did not recover at the configured rate.")
-		get_tree().quit(1)
+		quit(1)
 		return
 	player.queue_free()
 
 	print("Validation passed: chapter save restoration, atomic persistence, malformed save rejection, and sprint stamina drain/exhaustion/recovery.")
-	get_tree().quit(0)
+	quit(0)
