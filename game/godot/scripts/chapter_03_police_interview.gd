@@ -12,6 +12,7 @@ var footage_reviewed := false
 var safehouse_exit := Vector2(82, 286)
 
 func _ready() -> void:
+	y_sort_enabled = true
 	GameState.set_value("CurrentChapter", 3)
 	QuestManager.start_quest("Q03_VANCE_INTERROGATION")
 	player = PlayerController.new()
