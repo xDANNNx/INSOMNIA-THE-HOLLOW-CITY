@@ -131,11 +131,11 @@ func _show_status(message: String) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
 	# Large polished floor tiles.
 	for y in range(34, 330, 32):
 		for x in range(24, 620, 48):
-			var shade := Color("#3B4C52") if int(x / 48 + y / 32) % 2 == 0 else Color("#34454A")
+			var shade := Color("#253237") if int(x / 48 + y / 32) % 2 == 0 else Color("#5C6B73")
 			draw_rect(Rect2(x, y, 46, 30), shade)
 	# Glass partitions and executive office.
 	draw_rect(Rect2(172, 58, 296, 10), Color("#253237"))

@@ -64,3 +64,12 @@
 - No full Arabic/English dialogue audio pack is present in the repository. VoiceManager can play correctly named OGG files, but it cannot play files that have not been generated and added to `audio/voice/`. The previous external MP3 pilot is not packaged as an offline game asset.
 - Ambient soundtrack, environment loops, combat and interaction sound effects are still incomplete.
 - Latest source edits have been committed, but a fresh Godot 4.8 CI result and human in-engine visual/audio verification are still required.
+
+## Shared art direction pass — 14 December 2026
+
+- Replaced off-palette paint colors throughout the Godot scripts with the four approved cold tones; alarm, warning and low-health states now use contrast and labels within that palette.
+- Updated the clear color to the deep palette tone and simplified the shared chapter floor treatment to hard-edged isometric seams with six sparse motes.
+- Every chapter script installs the shared visual treatment. `tools/validate_content_refs.py` now rejects off-palette color literals and chapters missing that treatment.
+- Corrected the Godot project guide to describe the active Compatibility renderer, Godot 4.8 workflows and actual release gates.
+- Godot 4.8 editor import, title startup, save/dialogue harnesses, all 24 scene launches and Windows x86_64 export plus exported headless startup pass locally. Static content validation also passes.
+- Interactive chapter QA, final art/animation and audio remain open; the headless checks do not certify those release gates.

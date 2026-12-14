@@ -1,8 +1,8 @@
 extends Control
 ## Non-canonical front-end shell. Story begins only after New Game.
 
-const BG := Color("#10191D")
-const PANEL := Color("#1C2A30")
+const BG := Color("#253237")
+const PANEL := Color("#253237")
 const EDGE := Color("#5C6B73")
 const LIGHT := Color("#D8E2DC")
 const MID := Color("#9DB4C0")
@@ -126,10 +126,10 @@ func _make_button(caption: String) -> Button:
 	normal.set_border_width_all(1)
 	button.add_theme_stylebox_override("normal", normal)
 	var hover := normal.duplicate()
-	hover.bg_color = Color("#34454A")
+	hover.bg_color = Color("#5C6B73")
 	button.add_theme_stylebox_override("hover", hover)
 	var pressed := normal.duplicate()
-	pressed.bg_color = Color("#182326")
+	pressed.bg_color = Color("#253237")
 	button.add_theme_stylebox_override("pressed", pressed)
 	return button
 

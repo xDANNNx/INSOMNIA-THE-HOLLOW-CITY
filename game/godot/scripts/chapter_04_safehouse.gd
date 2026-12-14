@@ -68,12 +68,12 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,360), C.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#34454A"))
+	draw_rect(Rect2(18,18,604,324), Color("#5C6B73"))
 	draw_rect(Rect2(36,44,252,258), Color("#253237"))
 	draw_rect(Rect2(46,54,232,238), C.shadow)
 	for x in range(58,270,32):
-		draw_line(Vector2(x,58),Vector2(x,288),Color("#34454A"),1.0)
-	draw_rect(Rect2(334,66,246,214), Color("#182326"))
+		draw_line(Vector2(x,58),Vector2(x,288),Color("#5C6B73"),1.0)
+	draw_rect(Rect2(334,66,246,214), Color("#253237"))
 	draw_rect(Rect2(352,84,210,176), C.deep)
 	draw_rect(Rect2(382,150,132,58), C.shadow)
 	draw_rect(Rect2(394,160,108,38), C.mid)

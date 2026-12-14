@@ -12,6 +12,9 @@ Thumbs.db
 *.exe
 *.msi
 *.zip
+/game/godot/build/
+/installer-output/
+/release-assets/
 
 # Local project notes and secrets
 .env

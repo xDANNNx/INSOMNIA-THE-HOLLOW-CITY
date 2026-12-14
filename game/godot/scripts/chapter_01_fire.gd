@@ -111,9 +111,9 @@ func _build_hud() -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
 	# Apartment shell in silhouette.
-	draw_rect(Rect2(22, 22, 196, 106), Color("#182326"))
+	draw_rect(Rect2(22, 22, 196, 106), Color("#253237"))
 	draw_rect(Rect2(30, 30, 180, 90), Color("#253237"))
 	draw_rect(Rect2(42, 42, 46, 36), Color("#5C6B73"))
 	draw_rect(Rect2(98, 42, 92, 36), Color("#5C6B73"))
@@ -141,7 +141,7 @@ func _draw() -> void:
 	draw_rect(Rect2(28, 150, 28, 5), Color("#9DB4C0", pulse))
 	draw_rect(Rect2(584, 150, 28, 5), Color("#9DB4C0", pulse))
 	# Kai: still silhouette, no idle fidget; his calm contrasts the fire.
-	draw_rect(Rect2(406, 238, 16, 8), Color("#182326"))
+	draw_rect(Rect2(406, 238, 16, 8), Color("#253237"))
 	draw_rect(Rect2(408, 216, 12, 24), PALETTE.deep)
 	draw_rect(Rect2(406, 200, 16, 17), PALETTE.shadow)
 	draw_rect(Rect2(408, 196, 12, 6), PALETTE.deep)

@@ -6,7 +6,7 @@ const PALETTE := {
 	"mid": Color("#9DB4C0"),
 	"shadow": Color("#5C6B73"),
 	"deep": Color("#253237"),
-	"floor": Color("#34454A")
+	"floor": Color("#5C6B73")
 }
 
 var player: PlayerController
@@ -227,7 +227,7 @@ func _show_status(message: String) -> void:
 func _draw() -> void:
 	# Cold, oblique apartment floor. 64x32 diamonds preserve the project's 2:1 tile convention.
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(22, 22, 596, 316), Color("#34454A"))
+	draw_rect(Rect2(22, 22, 596, 316), Color("#5C6B73"))
 	for row in range(-2, 13):
 		for col in range(-2, 15):
 			var center := Vector2(float(col * 64 + (row % 2) * 32), float(row * 32 + 30))
@@ -235,15 +235,15 @@ func _draw() -> void:
 				center + Vector2(32, 0), center + Vector2(64, 16),
 				center + Vector2(32, 32), center + Vector2(0, 16)
 			])
-			var tile_color := Color("#3B4C52") if (row + col) % 3 == 0 else Color("#34454A")
+			var tile_color := Color("#253237") if (row + col) % 3 == 0 else Color("#5C6B73")
 			draw_colored_polygon(diamond, tile_color)
 			draw_polyline(diamond + PackedVector2Array([diamond[0]]), Color("#253237", 0.55), 1.0)
 	# Exterior walls and room partitions use hard stepped silhouettes.
-	draw_rect(Rect2(18, 18, 604, 10), Color("#182326"))
+	draw_rect(Rect2(18, 18, 604, 10), Color("#253237"))
 	draw_rect(Rect2(18, 18, 604, 3), PALETTE.shadow)
-	draw_rect(Rect2(18, 332, 604, 10), Color("#182326"))
-	draw_rect(Rect2(18, 18, 10, 324), Color("#182326"))
-	draw_rect(Rect2(612, 18, 10, 324), Color("#182326"))
+	draw_rect(Rect2(18, 332, 604, 10), Color("#253237"))
+	draw_rect(Rect2(18, 18, 10, 324), Color("#253237"))
+	draw_rect(Rect2(612, 18, 10, 324), Color("#253237"))
 	draw_rect(Rect2(212, 34, 12, 112), Color("#253237"))
 	draw_rect(Rect2(212, 34, 180, 12), Color("#253237"))
 	draw_rect(Rect2(392, 34, 12, 112), Color("#253237"))
@@ -279,7 +279,7 @@ func _draw() -> void:
 	draw_rect(Rect2(328, 92, 12, 5), PALETTE.mid)
 	draw_rect(Rect2(330, 105, 8, 8), Color("#5C6B73"))
 	# Window: cold city light and slow rain streaks.
-	draw_rect(Rect2(270, 42, 62, 50), Color("#182326"))
+	draw_rect(Rect2(270, 42, 62, 50), Color("#253237"))
 	draw_rect(Rect2(274, 46, 54, 42), Color("#5C6B73"))
 	draw_line(Vector2(301, 46), Vector2(301, 88), Color("#253237"), 2.0)
 	draw_line(Vector2(274, 67), Vector2(328, 67), Color("#253237"), 2.0)
@@ -289,7 +289,7 @@ func _draw() -> void:
 		draw_line(Vector2(rx, ry), Vector2(rx - 2.0, ry + 5.0), Color("#9DB4C0", 0.55), 1.0)
 	# Mirror apparition is a brief visual discontinuity, never a solution marker.
 	draw_rect(Rect2(270, 98, 62, 7), PALETTE.shadow)
-	draw_rect(Rect2(274, 105, 54, 34), Color("#182326"))
+	draw_rect(Rect2(274, 105, 54, 34), Color("#253237"))
 	draw_rect(Rect2(278, 109, 46, 26), Color("#5C6B73"), false, 1.0)
 	if mirror_flash > 0.0:
 		var flicker := 0.65 + 0.35 * absf(sin(ambient_time * 79.0))

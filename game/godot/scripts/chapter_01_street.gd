@@ -137,9 +137,9 @@ func _draw() -> void:
 	draw_rect(Rect2(18, 18, 604, 105), Color("#5C6B73"))
 	draw_rect(Rect2(18, 124, 604, 218), Color("#253237"))
 	for y in range(130, 342, 24):
-		draw_line(Vector2(20, y), Vector2(620, y), Color("#34454A"), 1.0)
+		draw_line(Vector2(20, y), Vector2(620, y), Color("#5C6B73"), 1.0)
 	for x in range(24, 620, 64):
-		draw_line(Vector2(x, 124), Vector2(x + 26, 342), Color("#34454A", 0.75), 1.0)
+		draw_line(Vector2(x, 124), Vector2(x + 26, 342), Color("#5C6B73", 0.75), 1.0)
 	# Building façades and boarded storefront.
 	draw_rect(Rect2(24, 24, 178, 86), Color("#253237"))
 	draw_rect(Rect2(32, 32, 162, 70), Color("#5C6B73"))
@@ -166,7 +166,7 @@ func _draw() -> void:
 	draw_rect(Rect2(246, 260, 8, 4), PALETTE.shadow)
 	draw_rect(Rect2(262, 272, 6, 3), PALETTE.shadow)
 	# Metro stairwell and railings.
-	draw_rect(Rect2(520, 112, 84, 86), Color("#182326"))
+	draw_rect(Rect2(520, 112, 84, 86), Color("#253237"))
 	draw_rect(Rect2(528, 120, 68, 70), Color("#253237"))
 	for i in range(5):
 		draw_line(Vector2(534, 132 + i * 11), Vector2(590, 132 + i * 11), Color("#5C6B73"), 2.0)
@@ -184,7 +184,7 @@ func _draw() -> void:
 		draw_rect(Rect2(332, 155, 16, 4), PALETTE.deep)
 	if truck_pass > 0.0:
 		var truck_x := lerpf(-190.0, 660.0, 1.0 - truck_pass / 1.15)
-		draw_rect(Rect2(truck_x, 150, 150, 64), Color("#182326"))
+		draw_rect(Rect2(truck_x, 150, 150, 64), Color("#253237"))
 		draw_rect(Rect2(truck_x + 12, 158, 92, 34), Color("#5C6B73"))
 		draw_rect(Rect2(truck_x + 106, 166, 34, 26), Color("#9DB4C0"))
 		draw_rect(Rect2(truck_x + 18, 207, 24, 8), PALETTE.deep)

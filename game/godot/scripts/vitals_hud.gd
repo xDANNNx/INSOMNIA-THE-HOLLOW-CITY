@@ -4,7 +4,7 @@ extends CanvasLayer
 const LIGHT := Color("#D8E2DC")
 const MID := Color("#9DB4C0")
 const SHADOW := Color("#5C6B73")
-const LOW_HEALTH := Color("#B77B78")
+const LOW_HEALTH := Color("#D8E2DC")
 
 var _player: PlayerController
 var _health_bar: ProgressBar
@@ -159,7 +159,7 @@ func _make_bar(fill_color: Color) -> ProgressBar:
 	bar.max_value = 100.0
 	bar.show_percentage = false
 	var background := StyleBoxFlat.new()
-	background.bg_color = Color("#10191C")
+	background.bg_color = Color("#253237")
 	background.set_border_width_all(1)
 	background.border_color = SHADOW
 	var fill := StyleBoxFlat.new()
@@ -210,5 +210,5 @@ func _update_insomnia(value: Variant) -> void:
 	_insomnia_bar.value = level
 	_insomnia_value.text = "%d" % roundi(level)
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("#9DB4C0") if level < 50.0 else Color("#5C6B73") if level < 75.0 else Color("#B77B78")
+	fill.bg_color = Color("#9DB4C0") if level < 50.0 else Color("#5C6B73") if level < 75.0 else Color("#D8E2DC")
 	_insomnia_bar.add_theme_stylebox_override("fill", fill)

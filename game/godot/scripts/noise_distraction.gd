@@ -51,7 +51,7 @@ func _draw() -> void:
 	else:
 		draw_rect(Rect2(-6, -8, 12, 16), Color("#253237"))
 		draw_rect(Rect2(-4, -6, 8, 12), tint)
-		draw_circle(Vector2.ZERO, 2.0, Color("#C97863") if not active else Color("#9DB4C0"))
+		draw_circle(Vector2.ZERO, 2.0, Color("#9DB4C0") if not active else Color("#9DB4C0"))
 	if _player != null and can_interact():
 		draw_arc(Vector2.ZERO, 12.0, 0.0, TAU, 16, Color("#D8E2DC", 0.75), 1.0)
 	if not active:

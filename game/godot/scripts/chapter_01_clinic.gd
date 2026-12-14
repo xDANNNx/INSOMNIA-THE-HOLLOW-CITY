@@ -144,7 +144,7 @@ func _show_status(message: String) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
 	# Clinic frontage, shuttered windows and old sign.
 	draw_rect(Rect2(24, 24, 164, 112), Color("#253237"))
 	draw_rect(Rect2(34, 34, 144, 92), Color("#5C6B73"))
@@ -163,13 +163,13 @@ func _draw() -> void:
 	draw_rect(Rect2(18, 148, 604, 194), Color("#253237"))
 	draw_rect(Rect2(18, 148, 604, 8), PALETTE.shadow)
 	for x in range(24, 620, 64):
-		draw_line(Vector2(x, 158), Vector2(x + 30, 340), Color("#34454A"), 1.0)
+		draw_line(Vector2(x, 158), Vector2(x + 30, 340), Color("#5C6B73"), 1.0)
 	for i in range(30):
 		var x := float((i * 67 + 11) % 610 + 18)
 		var y := fposmod(float((i * 43) % 350) + ambient_time * (30.0 + float(i % 5) * 5.0), 350.0)
 		draw_line(Vector2(x, y), Vector2(x - 2, y + 5), Color("#9DB4C0", 0.2), 1.0)
 	# Maya's readable silhouette and shoulder bag.
-	draw_rect(Rect2(354, 214, 14, 10), Color("#182326"))
+	draw_rect(Rect2(354, 214, 14, 10), Color("#253237"))
 	draw_rect(Rect2(356, 194, 10, 21), PALETTE.deep)
 	draw_rect(Rect2(354, 180, 14, 16), PALETTE.shadow)
 	draw_rect(Rect2(356, 174, 10, 8), PALETTE.deep)

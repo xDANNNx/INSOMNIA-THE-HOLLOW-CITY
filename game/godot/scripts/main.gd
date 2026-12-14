@@ -409,28 +409,28 @@ func _show_message(message: String) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
 	for y in range(34, 336, 24):
-		draw_line(Vector2(30, y), Vector2(610, y), Color("#34454A"), 1.0)
-	draw_rect(Rect2(26, 26, 588, 308), Color("#34454A"), false, 2.0)
+		draw_line(Vector2(30, y), Vector2(610, y), Color("#5C6B73"), 1.0)
+	draw_rect(Rect2(26, 26, 588, 308), Color("#5C6B73"), false, 2.0)
 	# Subtle pools of cold light; gameplay exposure is evaluated by StealthLight nodes.
 	for lamp_position in [Vector2(145, 105), Vector2(345, 184), Vector2(535, 112)]:
 		draw_circle(lamp_position, 3.0, Color("#D8E2DC", 0.55))
-	draw_rect(Rect2(112, 148, 52, 35), Color("#43565D"))
-	draw_rect(Rect2(478, 270, 62, 35), Color("#43565D"))
-	draw_rect(Rect2(254, 246, 52, 30), Color("#43565D"))
+	draw_rect(Rect2(112, 148, 52, 35), Color("#5C6B73"))
+	draw_rect(Rect2(478, 270, 62, 35), Color("#5C6B73"))
+	draw_rect(Rect2(254, 246, 52, 30), Color("#5C6B73"))
 	draw_string(ThemeDB.fallback_font, Vector2(42, 48), "OMNICORP  /  RECORDS LEVEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
 	draw_string(ThemeDB.fallback_font, Vector2(42, 62), "G1 %s   G2 %s   ALERTS %02d" % [guard.get_state_label() if guard else "—", support_guard.get_state_label() if support_guard else "—", int(GameState.values.get("Alerts", 0))], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
 	var alarm_label := "SECURITY / %s" % security_alarm.get_level_label() if security_alarm else "SECURITY / MONITORING"
-	var alarm_color := Color("#C97863") if security_alarm and security_alarm.security_level == SecurityAlarm.SecurityLevel.LOCKDOWN else Color("#D8B36A") if security_alarm and security_alarm.security_level == SecurityAlarm.SecurityLevel.ELEVATED else PALETTE.mid
+	var alarm_color := Color("#9DB4C0") if security_alarm and security_alarm.security_level == SecurityAlarm.SecurityLevel.LOCKDOWN else Color("#9DB4C0") if security_alarm and security_alarm.security_level == SecurityAlarm.SecurityLevel.ELEVATED else PALETTE.mid
 	draw_string(ThemeDB.fallback_font, Vector2(460, 62), alarm_label, HORIZONTAL_ALIGNMENT_LEFT, 170, 8, alarm_color)
 	var suspicion_value := guard.suspicion if guard else 0.0
-	draw_rect(Rect2(460, 42, 142, 8), Color("#182326"))
-	draw_rect(Rect2(460, 42, 142 * suspicion_value / 100.0, 8), Color("#C97863") if suspicion_value >= 65.0 else Color("#D8B36A"))
+	draw_rect(Rect2(460, 42, 142, 8), Color("#253237"))
+	draw_rect(Rect2(460, 42, 142 * suspicion_value / 100.0, 8), Color("#9DB4C0") if suspicion_value >= 65.0 else Color("#9DB4C0"))
 	draw_rect(Rect2(460, 42, 142, 8), PALETTE.mid, false, 1.0)
 	draw_string(ThemeDB.fallback_font, Vector2(460, 36), "SUSPICION %02d%%" % roundi(suspicion_value), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PALETTE.light)
 	if alert_message_timer > 0.0:
-		draw_rect(Rect2(190, 78, 260, 22), Color("#3A2020", 0.92))
-		draw_string(ThemeDB.fallback_font, Vector2(202, 93), alert_message, HORIZONTAL_ALIGNMENT_LEFT, 240, 9, Color("#F0B6A7"))
+		draw_rect(Rect2(190, 78, 260, 22), Color("#253237", 0.92))
+		draw_string(ThemeDB.fallback_font, Vector2(202, 93), alert_message, HORIZONTAL_ALIGNMENT_LEFT, 240, 9, Color("#D8E2DC"))
 	if _message_timer > 0.0 and not status_text.is_empty():
-		draw_rect(Rect2(18, 310, 604, 34), Color("#182326"))
+		draw_rect(Rect2(18, 310, 604, 34), Color("#253237"))
 		draw_rect(Rect2(18, 310, 604, 34), PALETTE.mid, false, 1.0)
 		draw_string(ThemeDB.fallback_font, Vector2(28, 331), status_text, HORIZONTAL_ALIGNMENT_LEFT, 580, 10, PALETTE.light)

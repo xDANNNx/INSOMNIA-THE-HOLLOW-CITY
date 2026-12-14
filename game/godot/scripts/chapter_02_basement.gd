@@ -215,12 +215,12 @@ func _draw() -> void:
 	draw_rect(Rect2(18, 18, 604, 324), Color("#253237"))
 	# Low ceiling beams and damp concrete floor.
 	for y in range(34, 330, 36):
-		draw_line(Vector2(24, y), Vector2(616, y), Color("#34454A"), 1.0)
+		draw_line(Vector2(24, y), Vector2(616, y), Color("#5C6B73"), 1.0)
 	for x in [72, 216, 360, 504]:
-		draw_rect(Rect2(x, 28, 8, 300), Color("#182326"))
+		draw_rect(Rect2(x, 28, 8, 300), Color("#253237"))
 		draw_rect(Rect2(x + 2, 28, 2, 300), PALETTE.shadow)
 	# Central gathering table and scattered chairs.
-	draw_rect(Rect2(236, 154, 168, 62), Color("#182326"))
+	draw_rect(Rect2(236, 154, 168, 62), Color("#253237"))
 	draw_rect(Rect2(242, 150, 156, 54), Color("#5C6B73"))
 	draw_rect(Rect2(260, 164, 34, 20), Color("#253237"))
 	draw_rect(Rect2(302, 164, 82, 4), PALETTE.mid)
@@ -230,7 +230,7 @@ func _draw() -> void:
 	# Pipework, breaker cabinet and a single overhead lamp.
 	draw_rect(Rect2(24, 52, 592, 5), PALETTE.shadow)
 	draw_rect(Rect2(24, 64, 592, 3), Color("#5C6B73"))
-	draw_rect(Rect2(520, 84, 62, 88), Color("#182326"))
+	draw_rect(Rect2(520, 84, 62, 88), Color("#253237"))
 	draw_rect(Rect2(526, 90, 50, 76), Color("#5C6B73"))
 	for i in range(5):
 		draw_rect(Rect2(532, 98 + i * 12, 38, 3), PALETTE.mid)
@@ -238,11 +238,11 @@ func _draw() -> void:
 	var flicker := 0.12 + absf(sin(ambient_time * 2.1)) * 0.08
 	draw_colored_polygon(PackedVector2Array([Vector2(268,34),Vector2(372,34),Vector2(448,300),Vector2(192,300)]), Color("#9DB4C0", flicker))
 	# Two waiting silhouettes; their story interactions are reserved for sourced dialogue.
-	draw_rect(Rect2(174, 220, 18, 8), Color("#182326"))
+	draw_rect(Rect2(174, 220, 18, 8), Color("#253237"))
 	draw_rect(Rect2(178, 196, 10, 25), PALETTE.deep)
 	draw_rect(Rect2(176, 180, 14, 17), PALETTE.shadow)
 	draw_rect(Rect2(178, 176, 10, 6), PALETTE.deep)
-	draw_rect(Rect2(440, 222, 20, 8), Color("#182326"))
+	draw_rect(Rect2(440, 222, 20, 8), Color("#253237"))
 	draw_rect(Rect2(444, 196, 12, 27), PALETTE.deep)
 	draw_rect(Rect2(442, 180, 16, 18), PALETTE.shadow)
 	draw_rect(Rect2(444, 176, 12, 6), PALETTE.deep)

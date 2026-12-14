@@ -321,8 +321,8 @@ func _format_countdown() -> String:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), C.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
-	draw_rect(Rect2(32, 42, 576, 276), Color("#182326"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
+	draw_rect(Rect2(32, 42, 576, 276), Color("#253237"))
 	match stage:
 		0:
 			_draw_control_room()
@@ -400,7 +400,7 @@ func _draw_final_console() -> void:
 	draw_circle(player.global_position, 4.0, C.light)
 
 func _draw_ending_card() -> void:
-	draw_rect(Rect2(52, 54, 536, 252), Color("#182326"))
+	draw_rect(Rect2(52, 54, 536, 252), Color("#253237"))
 	draw_rect(Rect2(52, 54, 536, 252), C.mid, false, 2.0)
 	match ending_id:
 		"awakening":

@@ -1,8 +1,8 @@
 extends Control
 ## Runtime settings menu. Each control writes through SettingsManager.
 
-const BG := Color("#10191D")
-const PANEL := Color("#1C2A30")
+const BG := Color("#253237")
+const PANEL := Color("#253237")
 const EDGE := Color("#5C6B73")
 const TEXT := Color("#D8E2DC")
 const MUTED := Color("#9DB4C0")

@@ -91,10 +91,10 @@ func _review_footage() -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
 	draw_rect(Rect2(42, 56, 250, 250), Color("#253237"))
 	draw_rect(Rect2(52, 66, 230, 230), PALETTE.shadow)
-	draw_rect(Rect2(312, 56, 276, 180), Color("#182326"))
+	draw_rect(Rect2(312, 56, 276, 180), Color("#253237"))
 	draw_rect(Rect2(322, 66, 256, 160), PALETTE.deep)
 	draw_rect(Rect2(338, 82, 224, 126), Color("#5C6B73"))
 	draw_rect(Rect2(344, 88, 212, 114), Color("#253237"))

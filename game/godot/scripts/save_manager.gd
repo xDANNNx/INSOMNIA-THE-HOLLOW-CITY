@@ -95,7 +95,7 @@ func _build_notification_ui() -> void:
 	_notification_label.position = Vector2(18, 12)
 	_notification_label.add_theme_font_size_override("font_size", 10)
 	_notification_label.add_theme_color_override("font_color", Color("#D8E2DC"))
-	_notification_label.add_theme_color_override("font_shadow_color", Color("#182326"))
+	_notification_label.add_theme_color_override("font_shadow_color", Color("#253237"))
 	_notification_label.add_theme_constant_override("shadow_offset_x", 1)
 	_notification_label.add_theme_constant_override("shadow_offset_y", 1)
 	_notification_label.visible = false
@@ -172,9 +172,16 @@ func has_compatible_save() -> bool:
 	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
 	if file == null:
 		return false
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	var parsed: Variant = _parse_save_json(file.get_as_text())
 	file.close()
 	return _is_compatible_payload(parsed)
+
+
+func _parse_save_json(source: String) -> Variant:
+	var parser := JSON.new()
+	if parser.parse(source) != OK:
+		return null
+	return parser.data
 
 
 func _is_compatible_payload(parsed: Variant) -> bool:
@@ -345,7 +352,7 @@ func load_game() -> bool:
 	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
 	if file == null:
 		return false
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	var parsed: Variant = _parse_save_json(file.get_as_text())
 	file.close()
 	if not parsed is Dictionary:
 		return false

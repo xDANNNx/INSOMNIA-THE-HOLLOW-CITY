@@ -10,11 +10,11 @@ const DEEP := Color("#253237")
 const SPEAKER_COLORS := {
 	"Alex": Color("#9DB4C0"),
 	"Kai": Color("#D8E2DC"),
-	"Maya": Color("#B8C9C4"),
-	"Vance": Color("#87949A"),
-	"Cross": Color("#A9B8B2"),
-	"Marcus": Color("#7F9298"),
-	"Henderson": Color("#9CA7A9"),
+	"Maya": Color("#D8E2DC"),
+	"Vance": Color("#9DB4C0"),
+	"Cross": Color("#D8E2DC"),
+	"Marcus": Color("#9DB4C0"),
+	"Henderson": Color("#9DB4C0"),
 	"Narrator": Color("#9DB4C0")
 }
 
@@ -64,7 +64,7 @@ func _build_ui() -> void:
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_panel.z_index = 100
 	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color("#10191D", 0.97)
+	panel_style.bg_color = Color("#253237", 0.97)
 	panel_style.border_color = Color("#5C6B73")
 	panel_style.set_border_width_all(1)
 	panel_style.set_content_margin_all(12)
@@ -224,7 +224,7 @@ func _render_line() -> void:
 	_portrait_mark.text = speaker_name.substr(0, 1).to_upper() if not speaker_name.is_empty() else "?"
 	_portrait_mark.add_theme_color_override("font_color", speaker_color)
 	var portrait_style := StyleBoxFlat.new()
-	portrait_style.bg_color = Color("#182326")
+	portrait_style.bg_color = Color("#253237")
 	portrait_style.border_color = speaker_color
 	portrait_style.set_border_width_all(1)
 	_portrait.add_theme_stylebox_override("panel", portrait_style)

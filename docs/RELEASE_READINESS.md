@@ -2,7 +2,7 @@
 
 **Status:** Active development. The project is not yet a complete, release-ready game.
 
-## Verified in the latest CI run
+## Previous verified baseline
 
 - Godot 4.4 project import and script parsing passed.
 - Configured title screen launched in headless mode.
@@ -12,7 +12,14 @@
 - Exported Windows executable launched in the Windows runner without reported Godot runtime errors.
 - Installer build/install/launch/uninstall workflow is still running for the latest revision; do not mark it passed until the workflow reports success.
 
-Latest workflow: https://github.com/xDANNNx/INSOMNIA-THE-HOLLOW-CITY/actions/runs/49292248035
+The recorded run above used Godot 4.4 and predates the current Godot 4.8 workflow. A fresh run for the current source has not been confirmed.
+
+## Current source checks
+
+- The project is configured for Godot 4.8-stable and Windows x86_64 export.
+- Chapter scripts use the four approved cold art colors and install the shared isometric noir treatment; the content validator enforces both rules.
+- Godot 4.8 local import, configured title startup, dialogue and save-state harnesses, all 24 packaged scenes, Windows x86_64 export, and a headless launch of the exported executable passed on 14 December 2026.
+- `tools/validate_content_refs.py` passes against the current source, including palette, chapter treatment, story references and reachability.
 
 ## Implemented source, not yet proven as a complete playthrough
 

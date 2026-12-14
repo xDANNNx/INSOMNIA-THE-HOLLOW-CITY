@@ -416,7 +416,7 @@ func _has_line_of_sight(point: Vector2) -> bool:
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 func _draw() -> void:
-	var cone_color := Color("#C97863", 0.13) if state == State.CHASE else Color("#D8B36A", 0.07) if state == State.PATROL else Color("#C97863", 0.10)
+	var cone_color := Color("#9DB4C0", 0.13) if state == State.CHASE else Color("#9DB4C0", 0.07) if state == State.PATROL else Color("#9DB4C0", 0.10)
 	var direction := 1.0 if facing >= 0.0 else -1.0
 	var points := PackedVector2Array([Vector2.ZERO])
 	for step in range(13):
@@ -426,7 +426,7 @@ func _draw() -> void:
 	draw_rect(Rect2(-6, -4, 12, 9), Color("#253237"))
 	draw_rect(Rect2(-5, -17, 10, 13), Color("#9DB4C0"))
 	draw_rect(Rect2(-3, -23, 6, 6), Color("#D8E2DC"))
-	var indicator := Color("#C97863") if state == State.CHASE or state == State.SEARCH else Color("#D8B36A") if state == State.INVESTIGATE else Color("#9DB4C0")
+	var indicator := Color("#9DB4C0") if state == State.CHASE or state == State.SEARCH else Color("#9DB4C0") if state == State.INVESTIGATE else Color("#9DB4C0")
 	draw_circle(Vector2(0, -29), 2.5, indicator)
 
 func _get_player_light_exposure() -> float:

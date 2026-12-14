@@ -97,7 +97,7 @@ func _build_hud() -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
 	# Platform tiles and warning edge.
 	for x in range(22, 620, 32):
 		draw_line(Vector2(x, 40), Vector2(x, 318), Color("#253237"), 1.0)
@@ -105,7 +105,7 @@ func _draw() -> void:
 	for x in range(24, 620, 16):
 		draw_rect(Rect2(x, 292, 7, 2), PALETTE.deep)
 	# Track bed and rails.
-	draw_rect(Rect2(22, 58, 596, 92), Color("#182326"))
+	draw_rect(Rect2(22, 58, 596, 92), Color("#253237"))
 	draw_rect(Rect2(22, 74, 596, 4), PALETTE.shadow)
 	draw_rect(Rect2(22, 132, 596, 4), PALETTE.shadow)
 	for x in range(30, 620, 26):
@@ -118,7 +118,7 @@ func _draw() -> void:
 		draw_rect(Rect2(x, 24, 54, 4), PALETTE.light)
 	# Train slowly enters and settles at the platform.
 	var tx := 300.0 + train_offset
-	draw_rect(Rect2(tx, 86, 300, 104), Color("#182326"))
+	draw_rect(Rect2(tx, 86, 300, 104), Color("#253237"))
 	draw_rect(Rect2(tx + 8, 94, 284, 84), Color("#5C6B73"))
 	for i in range(4):
 		draw_rect(Rect2(tx + 22 + i * 68, 104, 52, 46), Color("#253237"))

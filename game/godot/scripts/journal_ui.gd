@@ -108,7 +108,7 @@ func _build_ui() -> void:
 
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#182326")
+	style.bg_color = Color("#253237")
 	style.border_color = Color("#5C6B73")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(2)

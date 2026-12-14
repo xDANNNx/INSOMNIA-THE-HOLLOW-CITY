@@ -77,6 +77,23 @@ def main() -> int:
             dialogue_line_counts[dialogue_id] = len(lines)
 
     errors: list[str] = []
+    allowed_art_colors = {"D8E2DC", "9DB4C0", "5C6B73", "253237"}
+    for script_path in sorted(SCRIPTS_DIR.glob("*.gd")):
+        source = script_path.read_text(encoding="utf-8")
+        for color in re.findall(r"#([0-9A-Fa-f]{6})", source):
+            if color.upper() not in allowed_art_colors:
+                errors.append(
+                    f"{script_path.name}: color #{color.upper()} is outside the four-tone art palette"
+                )
+        missing_chapter_treatment = (
+            script_path.name.startswith("chapter_")
+            and "NoirWorldTreatment.install(self)" not in source
+        )
+        if missing_chapter_treatment:
+            errors.append(
+                f"{script_path.name}: shared isometric noir treatment is not installed"
+            )
+
     language_entries = localization.get("languages", [])
     language_ids = [
         entry.get("id") for entry in language_entries

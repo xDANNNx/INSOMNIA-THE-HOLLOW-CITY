@@ -66,8 +66,8 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
-	draw_rect(Rect2(30, 84, 580, 190), Color("#182326"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
+	draw_rect(Rect2(30, 84, 580, 190), Color("#253237"))
 	draw_rect(Rect2(30, 104, 580, 5), PALETTE.shadow)
 	draw_rect(Rect2(30, 248, 580, 5), PALETTE.shadow)
 	for x in range(40, 610, 32):

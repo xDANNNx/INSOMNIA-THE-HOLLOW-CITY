@@ -97,6 +97,10 @@ func _run_validation() -> void:
 
 	# Exercise the production atomic writer against an isolated test path.
 	var save_manager: Variant = SaveManagerScript.new()
+	if save_manager._parse_save_json("{") != null:
+		push_error("Malformed save JSON was not rejected safely.")
+		get_tree().quit(1)
+		return
 	var test_save_path := "user://insomnia_validation_atomic_save.json"
 	var test_payload := {
 		"format_version": 2,
@@ -205,6 +209,9 @@ func _run_validation() -> void:
 		get_tree().quit(1)
 		return
 	player.queue_free()
+	state.queue_free()
+	save_manager.free()
+	await get_tree().process_frame
 
 	print("Validation passed: chapter save restoration, atomic persistence, malformed save rejection, and sprint stamina drain/exhaustion/recovery.")
 	get_tree().quit(0)

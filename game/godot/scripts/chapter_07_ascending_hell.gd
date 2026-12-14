@@ -161,8 +161,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), C.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
-	draw_rect(Rect2(32, 42, 576, 276), Color("#182326"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
+	draw_rect(Rect2(32, 42, 576, 276), Color("#253237"))
 	if stage == 0:
 		_draw_lobby()
 	else:

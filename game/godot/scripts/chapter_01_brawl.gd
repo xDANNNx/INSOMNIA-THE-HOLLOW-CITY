@@ -201,13 +201,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#34454A"))
+	draw_rect(Rect2(18, 18, 604, 324), Color("#5C6B73"))
 	# Narrow alley ring, wet paving and brick walls.
 	draw_rect(Rect2(26, 36, 588, 276), Color("#253237"))
 	for y in range(42, 310, 24):
-		draw_line(Vector2(28, y), Vector2(612, y), Color("#34454A"), 1.0)
+		draw_line(Vector2(28, y), Vector2(612, y), Color("#5C6B73"), 1.0)
 	for x in range(36, 610, 48):
-		draw_line(Vector2(x, 38), Vector2(x - 22, 310), Color("#34454A", 0.8), 1.0)
+		draw_line(Vector2(x, 38), Vector2(x - 22, 310), Color("#5C6B73", 0.8), 1.0)
 	draw_rect(Rect2(30, 40, 580, 6), PALETTE.shadow)
 	draw_rect(Rect2(30, 304, 580, 6), PALETTE.shadow)
 	# Alex action effects: sharp, short-lived pixel strokes, never screen-filling.
@@ -221,7 +221,7 @@ func _draw() -> void:
 		draw_rect(Rect2(176, 236, 12, 24), Color("#9DB4C0", dodge_fx * 0.28))
 		draw_line(Vector2(190, 246), Vector2(168, 260), Color("#D8E2DC", dodge_fx), 2.0)
 	# Kai's silhouette.
-	draw_rect(Rect2(424, 246, 20, 8), Color("#182326"))
+	draw_rect(Rect2(424, 246, 20, 8), Color("#253237"))
 	draw_rect(Rect2(428, 220, 12, 28), PALETTE.deep)
 	draw_rect(Rect2(426, 202, 16, 18), PALETTE.shadow)
 	draw_rect(Rect2(428, 198, 12, 6), PALETTE.deep)

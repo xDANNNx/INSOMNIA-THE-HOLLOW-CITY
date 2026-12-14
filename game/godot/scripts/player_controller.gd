@@ -177,7 +177,7 @@ func _draw() -> void:
 	var crouch_offset := 5.0 if is_crouching else 0.0
 	# Grounded 2.5D contact shadow.
 	draw_set_transform(Vector2(0, 8), 0.0, Vector2(1.35, 0.52))
-	draw_circle(Vector2.ZERO, 9.0, Color("#182326", 0.9))
+	draw_circle(Vector2.ZERO, 9.0, Color("#253237", 0.9))
 	draw_set_transform(Vector2.ZERO)
 	# Separate feet and trouser planes create a readable walk cycle.
 	draw_colored_polygon(PackedVector2Array([

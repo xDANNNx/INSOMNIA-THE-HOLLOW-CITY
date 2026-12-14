@@ -90,7 +90,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(190, 0, 260, 360), Color("#34454A"))
+	draw_rect(Rect2(190, 0, 260, 360), Color("#5C6B73"))
 	draw_rect(Rect2(202, 0, 236, 360), Color("#253237"))
 	for y in range(-20, 380, 54):
 		draw_rect(Rect2(315, y + fposmod(elapsed * 130.0, 54.0), 10, 28), Color("#9DB4C0", 0.65))
@@ -105,10 +105,10 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(214, 58), "FREIGHT LINE  /  EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
 
 func _draw_car(at: Vector2, body_color: Color, police: bool) -> void:
-	draw_rect(Rect2(at.x - 13, at.y - 20, 26, 40), Color("#182326"))
+	draw_rect(Rect2(at.x - 13, at.y - 20, 26, 40), Color("#253237"))
 	draw_rect(Rect2(at.x - 10, at.y - 17, 20, 34), body_color)
 	draw_rect(Rect2(at.x - 8, at.y - 11, 16, 10), PALETTE.deep)
 	draw_rect(Rect2(at.x - 8, at.y + 5, 16, 7), PALETTE.shadow)
 	if police:
-		draw_rect(Rect2(at.x - 8, at.y - 19, 7, 3), Color("#C97863"))
+		draw_rect(Rect2(at.x - 8, at.y - 19, 7, 3), Color("#9DB4C0"))
 		draw_rect(Rect2(at.x + 1, at.y - 19, 7, 3), PALETTE.mid)

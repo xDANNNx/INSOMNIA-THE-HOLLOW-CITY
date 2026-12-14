@@ -226,9 +226,9 @@ func _show_status(message: String) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,360), PALETTE.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#34454A"))
+	draw_rect(Rect2(18,18,604,324), Color("#5C6B73"))
 	for y in range(28,334,24):
-		draw_line(Vector2(22,y),Vector2(618,y),Color("#3B4C52"),1.0)
+		draw_line(Vector2(22,y),Vector2(618,y),Color("#253237"),1.0)
 	for x in range(30,620,48):
 		draw_line(Vector2(x,22),Vector2(x,338),Color("#253237",0.45),1.0)
 	# Archive shelves and management glass.
@@ -240,4 +240,4 @@ func _draw() -> void:
 	draw_rect(Rect2(18,18,604,324),Color("#9DB4C0",0.55),false,1.0)
 	draw_string(ThemeDB.fallback_font,Vector2(34,48),"OMICORP  /  ARCHIVE & RECORDS",HORIZONTAL_ALIGNMENT_LEFT,-1,10,PALETTE.mid)
 	draw_string(ThemeDB.fallback_font,Vector2(34,62),"DAY SHIFT  ·  WATER QUALITY FILE",HORIZONTAL_ALIGNMENT_LEFT,-1,9,PALETTE.light)
-	draw_string(ThemeDB.fallback_font,Vector2(470,48),"SECURITY  /  %s" % (alarm.get_level_label() if alarm else "NORMAL"),HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("#C97863") if mission_compromised else PALETTE.mid)
+	draw_string(ThemeDB.fallback_font,Vector2(470,48),"SECURITY  /  %s" % (alarm.get_level_label() if alarm else "NORMAL"),HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("#9DB4C0") if mission_compromised else PALETTE.mid)

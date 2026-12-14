@@ -14,12 +14,13 @@ var _dust: Array[Vector2] = []
 static func install(target: Node) -> NoirWorldTreatment:
 	var treatment := NoirWorldTreatment.new()
 	treatment.name = "NoirWorldTreatment"
-	treatment.z_index = -10
+	# Draw after the chapter's painted floor, before actors and interactables.
+	treatment.z_index = 0
 	target.add_child(treatment)
 	return treatment
 
 func _ready() -> void:
-	for i in range(18):
+	for i in range(6):
 		_dust.append(Vector2(float((i * 97 + 41) % 620 + 10), float((i * 53 + 17) % 340 + 10)))
 	queue_redraw()
 
@@ -49,13 +50,12 @@ func _draw() -> void:
 				center + Vector2(32, 0)
 			])
 			var seam := SHADOW if (row + col) % 3 == 0 else DEEP
-			draw_polyline(diamond, Color(seam, 0.18), 1.0)
+			draw_polyline(diamond, seam, 1.0)
 	# Sparse, low-contrast dust catches the cold ambient light.
 	for i in range(_dust.size()):
 		var p := _dust[i]
-		var pulse := 0.28 + 0.18 * sin(_clock * 1.4 + float(i) * 0.7)
-		var c := Color(MID, pulse) if i % 4 == 0 else Color(LIGHT, pulse * 0.55)
+		var c := MID if i % 3 == 0 else LIGHT
 		draw_rect(Rect2(p.floor(), Vector2(1, 1)), c)
 	# Architectural edge ticks provide a restrained graphic frame.
 	for x in range(24, 620, 64):
-		draw_rect(Rect2(float(x), 20.0, 5.0, 1.0), Color(SHADOW, 0.28))
+		draw_rect(Rect2(float(x), 20.0, 5.0, 1.0), SHADOW)
