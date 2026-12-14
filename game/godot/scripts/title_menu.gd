@@ -24,9 +24,10 @@ func _build_screen() -> void:
 	add_child(background)
 
 	var frame := PanelContainer.new()
-	frame.custom_minimum_size = Vector2(390, 310)
+	frame.custom_minimum_size = Vector2(390, 320)
 	frame.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	frame.position = Vector2(-195, -155)
+	frame.size = Vector2(390, 320)
+	frame.position = Vector2(-195, -160)
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = PANEL
 	panel_style.border_color = EDGE
@@ -37,7 +38,7 @@ func _build_screen() -> void:
 
 	var layout := VBoxContainer.new()
 	layout.alignment = BoxContainer.ALIGNMENT_CENTER
-	layout.add_theme_constant_override("separation", 10)
+	layout.add_theme_constant_override("separation", 6)
 	frame.add_child(layout)
 
 	var eyebrow := Label.new()
