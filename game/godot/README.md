@@ -97,3 +97,8 @@ Chapter initialization no longer overwrites restored story values when loading a
 
 ## Story graph and nested checkpoint tests — Batch 45
 The static validator now requires every `chapter_01`–`chapter_08` scene file to be reachable from the configured New Game scene. The save-state test also round-trips nested progress snapshots for Chapters 05–08, including serialized enemy-wave entries. Workflow runs 44 and 45 both passed validation, parsing, startup, save-state tests and all scene smoke tests. Interactive Continue and Windows export remain unverified.
+
+## Windows x86_64 export
+- Preset: `export_presets.cfg` → `Windows Desktop`.
+- Workflow: `../../.github/workflows/godot-windows-export.yml` installs Godot 4.4 export templates, imports resources, exports a release executable, verifies the `.exe` and external `.pck`, and uploads `INSOMNIA-Windows-x86_64` as a 14-day Actions artifact.
+- First export run succeeded: [GitHub Actions run 1](https://github.com/xDANNNx/INSOMNIA-THE-HOLLOW-CITY/actions/runs/49266761621). The ZIP contains a portable EXE + PCK, not an installer. A real Windows-device launch/playtest and code signing have not been completed.
