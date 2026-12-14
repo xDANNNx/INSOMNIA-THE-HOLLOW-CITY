@@ -38,3 +38,5 @@ This is the new native game project. Open **this folder** in Godot 4.4 or newer.
 
 ## Important
 This is the first migration foundation and a small systems test room, not the completed eight-chapter game. Existing HTML prototypes and canonical JSON/story documents remain in the repository as migration references. Graphics API selection is a startup/build-level preference, not a live renderer switch. Direct3D 12 is available to Forward+/Mobile on Godot 4.4+; Compatibility uses OpenGL, with Direct3D 11 translation only where an ANGLE-enabled build is provided. Several advanced graphics toggles are configuration hooks for effect systems still to be implemented. No final Windows/mobile export is claimed yet.
+
+- Chapter 03 gameplay: `chapter_03_office.tscn` → `chapter_03_car_chase.tscn` → `chapter_03_metro.tscn` → `chapter_03_police_interview.tscn`. The chase uses its own driving controller; the interrogation loads canonical dialogue `D04_VANCE_INTERROGATION`.
