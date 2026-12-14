@@ -9,6 +9,7 @@ const FORMAT_VERSION := 2
 const RESTORE_WAIT_FRAMES := 120
 
 var _checkpoint: Dictionary = {}
+var _restoring_checkpoint := false
 var _notification_layer: CanvasLayer
 var _notification_label: Label
 var _notification_timer := 0.0
@@ -24,7 +25,7 @@ func _ready() -> void:
 	get_tree().scene_changed.connect(_on_scene_changed)
 
 func _on_scene_changed(_scene_root: Node) -> void:
-	if not bool(SettingsManager.get_setting("auto_save", true)):
+	if _restoring_checkpoint or not bool(SettingsManager.get_setting("auto_save", true)):
 		return
 	call_deferred("_save_scene_checkpoint")
 
@@ -246,6 +247,7 @@ func load_game() -> bool:
 		return false
 	_checkpoint = checkpoint_data.duplicate(true)
 	if not _checkpoint.is_empty():
+		_restoring_checkpoint = true
 		call_deferred("_restore_checkpoint_after_scene_change")
 	return true
 
@@ -253,12 +255,14 @@ func _restore_checkpoint_after_scene_change() -> void:
 	var target_scene := str(_checkpoint.get("scene_path", ""))
 	if target_scene.is_empty() or not ResourceLoader.exists(target_scene):
 		push_warning("Saved checkpoint scene is unavailable: %s" % target_scene)
+		_restoring_checkpoint = false
 		return
 	var current_scene := get_tree().current_scene
 	if current_scene == null or current_scene.scene_file_path != target_scene:
 		var error := get_tree().change_scene_to_file(target_scene)
 		if error != OK:
 			push_warning("Could not restore checkpoint scene: %s" % target_scene)
+			_restoring_checkpoint = false
 			return
 		await get_tree().scene_changed
 
@@ -270,6 +274,7 @@ func _restore_checkpoint_after_scene_change() -> void:
 		await get_tree().process_frame
 	if player == null:
 		push_warning("Checkpoint loaded, but no PlayerController joined the player group.")
+		_restoring_checkpoint = false
 		return
 
 	var saved_position: Variant = _checkpoint.get("player_position", [])
@@ -285,3 +290,4 @@ func _restore_checkpoint_after_scene_change() -> void:
 	GameState.set_value("Health", player.health)
 	GameState.set_value("Stamina", player.stamina)
 	checkpoint_restored.emit(target_scene)
+	_restoring_checkpoint = false
