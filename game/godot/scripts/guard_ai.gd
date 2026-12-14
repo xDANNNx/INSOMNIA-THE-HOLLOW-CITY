@@ -298,15 +298,15 @@ func _update_vision(delta: float) -> void:
 		_broadcast_guard_report(_last_known_player_position, 1.0, "visual_contact")
 	suspicion_changed.emit(suspicion)
 
-func respond_to_security_alert(source_position: Vector2) -> void:
+func respond_to_security_alert(source_position: Vector2, severity: float = 0.92) -> void:
 	if state == State.CHASE and _can_see_player():
 		return
-	_receive_guard_report(source_position, 0.92, "security_camera")
-	_broadcast_guard_report(source_position, 0.92, "security_camera")
+	_receive_guard_report(source_position, severity, "security_camera")
+	_broadcast_guard_report(source_position, severity, "security_camera")
 
-func receive_security_alert(source_position: Vector2) -> void:
-	# Room-level alarm dispatch: receive the camera's evidence without rebroadcasting it.
-	_receive_guard_report(source_position, 0.92, "security_camera")
+func receive_security_alert(source_position: Vector2, severity: float = 0.92) -> void:
+	# Room-level alarm dispatch: receive camera evidence without rebroadcasting it.
+	_receive_guard_report(source_position, severity, "security_camera")
 
 func _broadcast_guard_report(source_position: Vector2, confidence: float, report_kind: String) -> void:
 	if _guard_report_cooldown > 0.0:
@@ -341,6 +341,8 @@ func _receive_guard_report(source_position: Vector2, confidence: float, report_k
 	_lost_sight_timer = 0.0
 	if report_kind == "visual_contact":
 		suspicion = maxf(suspicion, 58.0)
+	elif report_kind == "security_camera":
+		suspicion = maxf(suspicion, lerpf(34.0, 68.0, report_confidence))
 	else:
 		suspicion = maxf(suspicion, 34.0)
 	_set_state(State.INVESTIGATE)
