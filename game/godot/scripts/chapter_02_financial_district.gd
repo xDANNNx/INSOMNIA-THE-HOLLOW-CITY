@@ -2,10 +2,10 @@ extends Node2D
 ## Chapter 02 — night sabotage at the financial district and central bank.
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 
 var player: PlayerController
@@ -158,34 +158,34 @@ func _show_status(message: String) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,360), PALETTE.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#253237"))
+	draw_rect(Rect2(18,18,604,324), Color("#0B131E"))
 	# Night street, broken paving and financial district towers.
 	for y in range(28,338,26):
-		draw_line(Vector2(20,y),Vector2(620,y),Color("#5C6B73"),1.0)
+		draw_line(Vector2(20,y),Vector2(620,y),Color("#1C3144"),1.0)
 	for x in range(24,620,58):
-		draw_line(Vector2(x,24),Vector2(x-18,338),Color("#5C6B73",0.6),1.0)
+		draw_line(Vector2(x,24),Vector2(x-18,338),Color("#1C3144",0.6),1.0)
 	for rect in [Rect2(42,52,110,76),Rect2(178,44,104,90),Rect2(300,42,94,92)]:
-		draw_rect(rect,Color("#253237"))
-		draw_rect(Rect2(rect.position+Vector2(7,8),rect.size-Vector2(14,16)),Color("#5C6B73"))
+		draw_rect(rect,Color("#0B131E"))
+		draw_rect(Rect2(rect.position+Vector2(7,8),rect.size-Vector2(14,16)),Color("#1C3144"))
 		for wx in range(int(rect.position.x+16),int(rect.end.x-8),22):
-			draw_rect(Rect2(wx,rect.position.y+18,8,16),Color("#9DB4C0",0.28))
+			draw_rect(Rect2(wx,rect.position.y+18,8,16),Color("#4A707A",0.28))
 	# Bank facade.
-	draw_rect(Rect2(440,48,176,104),Color("#253237"))
-	draw_rect(Rect2(450,58,156,84),Color("#5C6B73"))
-	draw_rect(Rect2(464,72,128,56),Color("#253237"))
+	draw_rect(Rect2(440,48,176,104),Color("#0B131E"))
+	draw_rect(Rect2(450,58,156,84),Color("#1C3144"))
+	draw_rect(Rect2(464,72,128,56),Color("#0B131E"))
 	for x in [478,508,538,568]:
-		draw_rect(Rect2(x,76,10,48),Color("#9DB4C0",0.45))
-	draw_rect(Rect2(18,18,604,324),Color("#9DB4C0",0.55),false,1.0)
+		draw_rect(Rect2(x,76,10,48),Color("#4A707A",0.45))
+	draw_rect(Rect2(18,18,604,324),Color("#4A707A",0.55),false,1.0)
 	draw_string(ThemeDB.fallback_font,Vector2(34,48),"NEW-VERON  /  FINANCIAL DISTRICT",HORIZONTAL_ALIGNMENT_LEFT,-1,10,PALETTE.mid)
 	draw_string(ThemeDB.fallback_font,Vector2(34,62),"00:14  ·  PROJECT ASH",HORIZONTAL_ALIGNMENT_LEFT,-1,9,PALETTE.light)
 	# Transformer cabinets visibly power down one by one.
 	for item in [{"p":Vector2(226,194),"off":bool(transformer_states["north"])},{"p":Vector2(354,194),"off":bool(transformer_states["south"])}]:
 		var p: Vector2 = item["p"]
-		draw_rect(Rect2(p.x-18,p.y-22,36,44),Color("#253237"))
-		draw_rect(Rect2(p.x-14,p.y-18,28,36),Color("#5C6B73"))
-		draw_circle(p,4.0,PALETTE.deep if item["off"] else Color("#9DB4C0"))
+		draw_rect(Rect2(p.x-18,p.y-22,36,44),Color("#0B131E"))
+		draw_rect(Rect2(p.x-14,p.y-18,28,36),Color("#1C3144"))
+		draw_circle(p,4.0,PALETTE.deep if item["off"] else Color("#4A707A"))
 	# The Ash mark appears only after the player completes the interaction.
 	if painted:
-		draw_line(Vector2(474,94),Vector2(522,126),Color("#D8E2DC"),4.0)
-		draw_line(Vector2(522,126),Vector2(570,88),Color("#D8E2DC"),4.0)
-		draw_line(Vector2(488,126),Vector2(550,82),Color("#9DB4C0"),2.0)
+		draw_line(Vector2(474,94),Vector2(522,126),Color("#94B0B7"),4.0)
+		draw_line(Vector2(522,126),Vector2(570,88),Color("#94B0B7"),4.0)
+		draw_line(Vector2(488,126),Vector2(550,82),Color("#4A707A"),2.0)
