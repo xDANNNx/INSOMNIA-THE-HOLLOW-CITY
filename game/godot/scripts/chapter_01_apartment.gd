@@ -163,10 +163,10 @@ func _add_interactable(object_id: String, at: Vector2, observation: String, evid
 	return item
 
 func _build_interactables() -> void:
-	_add_interactable("wash_face", Vector2(116, 178), "The tap runs cold. Water beads on the porcelain.")
-	_add_interactable("take_sleeping_pills", Vector2(414, 143), "The pill bottle is almost empty.")
-	_add_interactable("dress_for_work", Vector2(548, 266), "The suit hangs neatly, untouched by the dust.")
-	exit_door = _add_interactable("apartment_exit", Vector2(574, 74), "The apartment door waits in the quiet.")
+	_add_interactable("wash_face", Vector2(89, 184), "The tap runs cold. Water beads on the porcelain.")
+	_add_interactable("take_sleeping_pills", Vector2(415, 162), "The pill bottle is almost empty.")
+	_add_interactable("dress_for_work", Vector2(544, 298), "The suit hangs neatly, untouched by the dust.")
+	exit_door = _add_interactable("apartment_exit", Vector2(565, 146), "The apartment door waits in the quiet.")
 	exit_door.one_shot = false
 
 func _on_interactable_activated(object_id: String) -> void:
@@ -292,6 +292,12 @@ func _draw() -> void:
 	draw_rect(Rect2(30, 224, 138, 12), Color("#0B131E"))
 	draw_rect(Rect2(472, 170, 12, 144), Color("#0B131E"))
 	draw_rect(Rect2(472, 170, 110, 12), Color("#0B131E"))
+	# Exit threshold and illuminated latch.
+	draw_rect(Rect2(539,51,52,95), PALETTE.deep)
+	draw_rect(Rect2(543,55,44,87), PALETTE.shadow)
+	draw_rect(Rect2(546,58,38,3), PALETTE.mid)
+	draw_rect(Rect2(577,99,6,3), PALETTE.light)
+	draw_rect(Rect2(539,144,52,2), PALETTE.light)
 	# Bed: raised frame, mattress, folded blanket and pillow.
 	draw_colored_polygon(PackedVector2Array([Vector2(232,78),Vector2(370,78),Vector2(388,91),Vector2(250,91)]), PALETTE.deep)
 	draw_colored_polygon(PackedVector2Array([Vector2(250,91),Vector2(388,91),Vector2(388,157),Vector2(250,157)]), PALETTE.shadow)
