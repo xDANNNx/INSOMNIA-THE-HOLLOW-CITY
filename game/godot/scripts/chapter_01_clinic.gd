@@ -144,7 +144,7 @@ func _show_status(message: String) -> void:
 	status_timer = 4.0
 
 func _draw() -> void:
-	Art.vista(self,7)
+	Art.room(self,7,159)
 	Art.prop(self,"clinic",167,204,235)
 	Art.sign_at(self,Vector2(170,110),"CROSS    +    CLOSED")
 	Art.prop(self,"lamp",396,239,92)

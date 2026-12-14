@@ -66,7 +66,7 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	Art.vista(self,11)
+	Art.room(self,11,177)
 	Art.prop(self,"stairs",560,185,112)
 	Art.sign_at(self,exit_position+Vector2(0,-92),"SERVICE")
 	Art.prop(self,"boxes",213,245,89)

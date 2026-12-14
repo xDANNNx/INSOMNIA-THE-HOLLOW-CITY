@@ -111,7 +111,7 @@ func _build_hud() -> void:
 	layer.add_child(status_label)
 
 func _draw() -> void:
-	Art.vista(self,1)
+	Art.room(self,1,161)
 	Art.prop(self,"clinic",163,194,242)
 	for i in range(19):
 		var x := 73 + i*9

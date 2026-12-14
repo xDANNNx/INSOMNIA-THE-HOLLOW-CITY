@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 05 — canonical Zero Day sequence. IDs and objectives are sourced from dialogue_and_quests.json.
 
 const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -178,41 +179,24 @@ func _draw() -> void:
 		_draw_complete()
 
 func _draw_curfew() -> void:
-	for x in range(48, 600, 72):
-		draw_rect(Rect2(x,58,26,220), C.shadow)
-		draw_rect(Rect2(x+5,68,16,200), C.deep)
-	for i in range(5):
-		var p := Vector2(130 + i*92, 150 + (i%2)*54)
-		draw_circle(p, 8, C.mid)
-		draw_rect(Rect2(p.x-7,p.y+8,14,30), C.shadow)
-		draw_circle(p, 5, C.deep)
+	Art.room(self,5,94)
 	for i in range(3):
-		var p: Vector2 = file_positions[i]
-		draw_rect(Rect2(p.x-38,p.y-22,76,44), C.shadow)
-		draw_rect(Rect2(p.x-32,p.y-16,64,32), C.deep)
-		draw_string(ThemeDB.fallback_font, p+Vector2(-25,2), "FILE %d" % (i+1), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.light)
-		draw_rect(Rect2(p.x-24,p.y+8,48,3), C.mid)
-		if i < file_step:
-			draw_rect(Rect2(p.x-5,p.y-5,10,10), C.light)
+		var pos: Vector2 = file_positions[i]
+		Art.prop(self,"drawer",pos.x,pos.y,45)
+		Art.sign_at(self,pos+Vector2(0,-55),"FILE %02d" % (i+1) if i>=file_step else "READ")
+	Art.person(self,Vector2(219,181),"Guard")
+	Art.person(self,Vector2(409,252),"Vance",true)
 
 func _draw_metro() -> void:
-	for x in range(48,600,48):
-		draw_line(Vector2(x,52),Vector2(x,306),C.shadow,2.0)
-	draw_rect(Rect2(58,78,524,8), C.shadow)
-	draw_rect(Rect2(58,264,524,8), C.shadow)
-	draw_rect(Rect2(72,128,496,92), Color("#0B131E"))
-	draw_rect(Rect2(86,142,468,64), C.shadow)
-	draw_string(ThemeDB.fallback_font, Vector2(270,174), "KAI / ECHO", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
-	draw_arc(Vector2(500,178), 28, 0, TAU, 24, C.mid, 1.5)
+	Art.room(self,2,177)
+	Art.person(self,Vector2(500,178),"Kai")
+	Art.sign_at(self,Vector2(500,118),"ECHO")
 
 func _draw_site(index: int) -> void:
 	var names := ["POWER GRID", "SIGNAL ARRAY", "STORAGE BAY"]
-	draw_rect(Rect2(54,62,532,230), Color("#0B131E"))
-	for x in range(84,570,80):
-		draw_rect(Rect2(x,78,10,194), C.shadow)
-		draw_rect(Rect2(x+15,88,34,12), C.deep)
-	draw_rect(Rect2(440,116,128,104), C.shadow)
-	draw_rect(Rect2(450,126,108,84), C.deep)
+	Art.room(self,[9,11,3][index],139)
+	Art.prop(self,"booth",510,186,67)
+	Art.prop(self,"stairs",88,285,87)
 	draw_string(ThemeDB.fallback_font, Vector2(460,106), names[index], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.mid)
 	if site_entered:
 		draw_rect(Rect2(site_device_position.x-13,site_device_position.y-16,26,32), C.light if _flash > 0.0 else C.mid)
@@ -222,6 +206,7 @@ func _draw_site(index: int) -> void:
 		draw_rect(Rect2(site_exit_position.x-12,site_exit_position.y-22,24,32), C.deep)
 
 func _draw_complete() -> void:
+	Art.vista(self,5)
 	draw_rect(Rect2(112,88,416,172), C.shadow)
 	draw_rect(Rect2(124,100,392,148), C.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(170,152), "ZERO DAY / PRIMARY DEVICES SAFE", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, C.light)

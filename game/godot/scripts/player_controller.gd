@@ -72,7 +72,10 @@ func _build_character_art() -> void:
 	frames.set_animation_loop("idle", true)
 	frames.add_animation("walk")
 	frames.add_frame("walk", load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_walk.png"))
-	frames.set_animation_speed("walk", 1.0)
+	frames.add_frame("walk", frames.get_frame_texture("idle",0))
+	frames.set_animation_speed("walk", 5.5)
+	frames.add_animation("away")
+	frames.add_frame("away",preload("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_back_phone.png"))
 	frames.set_animation_loop("walk", true)
 	frames.add_animation("flashlight")
 	frames.add_frame("flashlight", load("res://insomnia_hollow_city_assets_godot48/assets/sprites/characters/char_detective_flashlight.png"))
@@ -85,6 +88,9 @@ func _build_character_art() -> void:
 	_art_sprite.position = Vector2(0, -23)
 	_art_sprite.scale = Vector2(0.30, 0.30)
 	_art_sprite.z_index = 1
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://scripts/detective.gdshader")
+	_art_sprite.material = ink
 	add_child(_art_sprite)
 
 func _build_flashlight() -> void:
@@ -116,6 +122,10 @@ func _update_character_art() -> void:
 	_art_sprite.visible = not is_hidden_in_spot
 	_art_sprite.flip_h = _facing.x < -0.15
 	var next_animation := "walk" if _moving else "flashlight" if _flashlight_on else "idle"
+	if _facing.y < -0.7:
+		next_animation = "away"
+	_art_sprite.position.y = -24.0 - (roundf(absf(sin(_animation_clock))*2) if _moving else 0.0)
+	_art_sprite.speed_scale = 1.45 if is_sprinting else 1.0
 	if _art_sprite.animation != next_animation:
 		_art_sprite.play(next_animation)
 	if is_instance_valid(_flashlight):

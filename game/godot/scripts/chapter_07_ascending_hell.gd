@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 07 — Ascending into Hell. Canonical CH07 objectives and D08 dialogue only.
 
 const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -170,22 +171,16 @@ func _draw() -> void:
 		_draw_stairs()
 
 func _draw_lobby() -> void:
-	draw_rect(Rect2(70, 70, 500, 220), Color("#0B131E"))
-	for x in [120, 250, 390, 520]:
-		draw_rect(Rect2(x, 82, 10, 190), C.shadow)
-	draw_rect(Rect2(450, 220, 110, 72), C.shadow)
-	draw_string(ThemeDB.fallback_font, Vector2(452, 210), "OMNICORP LOBBY", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(82, 104), "POLICE PERIMETER  /  MAYA DIVERSION", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.light)
-	draw_circle(player.global_position, 4.0, C.light)
+	Art.vista(self,6)
+	Art.prop(self,"stairs",548,278,100)
+	Art.sign_at(self,Vector2(548,195),"OMNICORP")
+	Art.person(self,Vector2(262,215),"Maya")
+	Art.person(self,Vector2(304,212),"Guard",true)
 
 func _draw_stairs() -> void:
-	draw_rect(Rect2(62, 58, 516, 242), Color("#0B131E"))
-	for i in range(5):
-		var y := 82 + i * 42
-		draw_rect(Rect2(100, y, 420, 8), C.shadow)
-		draw_line(Vector2(100, y + 8), Vector2(520, y + 8), C.mid, 1.0)
-	draw_rect(Rect2(500, 68, 46, 220), C.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(510, 58), "SERVICE STAIRS", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.mid)
+	Art.room(self,11,98)
+	for i in range(4):
+		Art.prop(self,"stairs",491,275-58*i,103)
 	for i in range(FLOOR_STOPS.size()):
 		var p: Vector2 = marker_positions[i]
 		var floor_no: int = FLOOR_STOPS[i]

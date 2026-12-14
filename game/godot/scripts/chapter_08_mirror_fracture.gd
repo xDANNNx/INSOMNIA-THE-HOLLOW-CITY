@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 08 — The Mirror Fracture.
 ## Canonical D09 dialogue, CH08_PZ01 perception puzzle, and three Story Bible endings.
 
@@ -346,26 +347,13 @@ func _draw() -> void:
 		draw_line(Vector2(342, 184), Vector2(302, 256), C.light, 1.0, false)
 
 func _draw_control_room() -> void:
-	draw_rect(Rect2(66, 62, 508, 236), Color("#0B131E"))
-	for x in [110, 220, 420, 530]:
-		draw_rect(Rect2(x, 78, 8, 200), C.shadow)
-	draw_rect(Rect2(438, 220, 110, 66), C.mid)
-	draw_rect(Rect2(448, 230, 90, 46), C.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(452, 258), "CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.light)
-	draw_rect(Rect2(250, 84, 140, 62), C.shadow)
-	draw_rect(Rect2(260, 94, 120, 42), C.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(276, 120), "ZERO DAY  /  04:59", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.light)
-	draw_circle(player.global_position, 4.0, C.light)
+	Art.room(self,12,182)
+	Art.prop(self,"desk",548,272,139)
+	Art.sign_at(self,Vector2(548,181),"ZERO DAY  /  CONTROL")
 
 func _draw_boss_room() -> void:
-	draw_rect(Rect2(60, 58, 520, 244), Color("#0B131E"))
-	for x in range(90, 570, 80):
-		draw_rect(Rect2(x, 76, 8, 204), C.shadow)
-	draw_rect(Rect2(238, 70, 164, 30), C.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(262, 90), "MIRROR / KAI", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.mid)
-	draw_rect(Rect2(kai_position.x - 8, kai_position.y - 22, 16, 42), C.deep)
-	draw_rect(Rect2(kai_position.x - 7, kai_position.y - 31, 14, 12), C.shadow)
-	draw_rect(Rect2(kai_position.x - 5, kai_position.y - 27, 10, 3), C.light)
+	Art.room(self,12,110)
+	Art.person(self,kai_position,"Kai",kai_position.x>player.position.x)
 	if kai_windup < 0.35:
 		draw_arc(kai_position, 34.0, 0.0, TAU, 18, C.light, 2.0)
 	draw_rect(Rect2(42, 48, 112, 7), C.deep)
@@ -374,7 +362,7 @@ func _draw_boss_room() -> void:
 	draw_circle(player.global_position, 4.0, C.light)
 
 func _draw_memory_wall() -> void:
-	draw_rect(Rect2(58, 58, 524, 244), Color("#0B131E"))
+	Art.room(self,10,160)
 	for i in range(PUZZLE_POSITIONS.size()):
 		var p: Vector2 = PUZZLE_POSITIONS[i]
 		var done := bool(GameState.puzzle_flags.get(PUZZLE_KEYS[i], false))
@@ -389,12 +377,14 @@ func _draw_mirror_cutscene() -> void:
 	draw_rect(Rect2(100, 64, 440, 230), C.shadow)
 	draw_rect(Rect2(110, 74, 420, 210), C.deep)
 	draw_rect(Rect2(308, 82, 4, 190), C.mid)
+	Art.person(self,Vector2(271,145),"Kai")
+	Art.person(self,Vector2(345,145),"Kai",true)
 	draw_string(ThemeDB.fallback_font, Vector2(188, 168), "ONE BODY  /  ONE SHADOW", HORIZONTAL_ALIGNMENT_LEFT, 270, 12, C.light)
 	draw_string(ThemeDB.fallback_font, Vector2(172, 194), "ALEX SURVIVES  /  KAI FADES", HORIZONTAL_ALIGNMENT_LEFT, 300, 9, C.mid)
 	draw_circle(Vector2(320, 214), 8, C.mid)
 
 func _draw_final_console() -> void:
-	draw_rect(Rect2(68, 62, 504, 236), Color("#0B131E"))
+	Art.room(self,12,132)
 	draw_rect(Rect2(192, 92, 256, 142), C.shadow)
 	draw_rect(Rect2(204, 104, 232, 118), C.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(226, 146), "ZERO DAY  /  CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C.light)

@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 06 — Betrayal in the Pit. Canonical CH06 objectives and dialogue.
 
 const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -311,12 +312,11 @@ func _draw() -> void:
 		_draw_escape()
 
 func _draw_storage() -> void:
-	for x in range(62,590,76):
-		draw_rect(Rect2(x,60,12,238), C.shadow)
-		draw_rect(Rect2(x+18,78,44,14), C.deep)
-	draw_rect(Rect2(storage_position.x-30,storage_position.y-26,60,52), C.shadow)
-	draw_rect(Rect2(storage_position.x-24,storage_position.y-20,48,40), C.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(470,86), "STORAGE", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, C.light)
+	Art.room(self,3,103)
+	for x in [105,174,272,509]:
+		Art.prop(self,"boxes",x,126,90)
+	Art.sign_at(self,Vector2(510,75),"STORAGE")
+	Art.prop(self,"desk",510,190,105)
 	if stage == 1:
 		draw_rect(Rect2(map_case_position.x-20,map_case_position.y-16,40,32), C.mid)
 		draw_rect(Rect2(map_case_position.x-14,map_case_position.y-10,28,20), C.deep)
@@ -325,28 +325,23 @@ func _draw_arena_crowd() -> void:
 	_draw_arena()
 	for i in range(7):
 		var p := Vector2(92+i*74, 82+(i%2)*18)
-		draw_rect(Rect2(p.x-7,p.y-10,14,26), C.shadow)
-		draw_circle(p+Vector2(0,-15),7,C.deep)
+		Art.person(self,p,"Vance",i%2==1)
 	draw_rect(Rect2(196,130,248,98), C.shadow)
 	draw_rect(Rect2(206,140,228,78), C.deep)
 	draw_string(ThemeDB.fallback_font, Vector2(258,182), "PROJECT ASH / PLATFORM", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.mid)
 
 func _draw_arena() -> void:
-	draw_rect(Rect2(54,62,532,230), Color("#0B131E"))
-	for x in range(84,570,80):
-		draw_rect(Rect2(x,76,10,200), C.shadow)
-		draw_rect(Rect2(x+15,88,34,12), C.deep)
+	Art.room(self,8,77)
+	Art.prop(self,"lamp",83,236,120)
+	Art.prop(self,"lamp",551,236,120)
+	draw_arc(arena_center,98,0,TAU,64,C.mid,2)
 	for enemy in enemies:
-		var p: Vector2 = enemy["position"]
-		draw_rect(Rect2(p.x-8,p.y-12,16,26), C.shadow)
-		draw_rect(Rect2(p.x-6,p.y-22,12,12), C.deep)
-		draw_rect(Rect2(p.x-4,p.y-18,8,3), C.mid)
-	draw_circle(player.global_position, 2.5, C.light)
+		var pos: Vector2 = enemy["position"]
+		Art.person(self,pos,"Guard",pos.x > player.position.x)
 
 func _draw_marcus() -> void:
-	draw_rect(Rect2(marcus_position.x-12,marcus_position.y-10,24,32), C.deep)
-	draw_rect(Rect2(marcus_position.x-10,marcus_position.y-26,20,16), C.shadow)
-	if hit_flash > 0.0:
+	Art.person(self,marcus_position,"Marcus",true)
+	if marcus_windup < 0.6:
 		draw_arc(marcus_position,30,0,TAU,18,C.light,2.0)
 
 func _draw_escape() -> void:
