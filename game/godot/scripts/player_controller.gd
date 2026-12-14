@@ -47,7 +47,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_invulnerability_timer = maxf(0.0, _invulnerability_timer - delta)
 	stamina = minf(MAX_STAMINA, stamina + STAMINA_RECOVERY * delta)
-	GameState.set_value("Stamina", stamina)
 	stamina_changed.emit(stamina, MAX_STAMINA)
 
 func _physics_process(delta: float) -> void:
