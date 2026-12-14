@@ -26,7 +26,7 @@ jobs:
       - name: Install Godot 4.4
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.4.0
+          version: 4.4.1
           use-dotnet: false
           include-templates: false
 
@@ -53,8 +53,15 @@ jobs:
             exit 1
           fi
 
-      - name: Test save-state validation and atomic restore
-        run: godot --headless --path game/godot --script res://tests/save_state_validation.gd
+      - name: Test save-state validation and atomic restore (fail on runtime errors)
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path game/godot res://tests/save_state_validation.tscn --quit-after 300 2>&1 | tee /tmp/godot-save-test.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" /tmp/godot-save-test.log; then
+            echo "Save-state validation emitted script errors."
+            exit 1
+          fi
 
       - name: Smoke-test every packaged scene
         shell: bash
@@ -64,7 +71,11 @@ jobs:
           while IFS= read -r scene; do
             scene_path="res://${scene#game/godot/}"
             echo "::group::Smoke test ${scene_path}"
-            timeout 30s godot --headless --path game/godot --quit-after 5 "${scene_path}"
+            timeout 30s godot --headless --path game/godot --quit-after 5 "${scene_path}" 2>&1 | tee /tmp/godot-scene.log
+            if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" /tmp/godot-scene.log; then
+              echo "Scene ${scene_path} emitted script errors."
+              exit 1
+            fi
             echo "::endgroup::"
             count=$((count + 1))
           done < <(find game/godot/scenes -maxdepth 1 -type f -name '*.tscn' | sort)
