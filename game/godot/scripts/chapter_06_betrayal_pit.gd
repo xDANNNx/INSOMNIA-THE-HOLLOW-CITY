@@ -1,7 +1,7 @@
 extends Node2D
 ## Chapter 06 — Betrayal in the Pit. Canonical CH06 objectives and dialogue.
 
-const C := {"light": Color("#D8E2DC"), "mid": Color("#9DB4C0"), "shadow": Color("#5C6B73"), "deep": Color("#253237")}
+const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
 var player: PlayerController
 var status: Label
 var prompt: Label
@@ -295,8 +295,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,360), C.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#5C6B73"))
-	draw_rect(Rect2(32,42,576,276), Color("#253237"))
+	draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
+	draw_rect(Rect2(32,42,576,276), Color("#0B131E"))
 	if stage <= 1:
 		_draw_storage()
 	elif stage == 2 or stage == 3:
@@ -308,7 +308,7 @@ func _draw() -> void:
 		_draw_marcus()
 	elif stage >= 7:
 		_draw_escape()
-	draw_rect(Rect2(18,18,604,324), Color("#9DB4C0",0.55), false, 1.0)
+	draw_rect(Rect2(18,18,604,324), Color("#4A707A",0.55), false, 1.0)
 
 func _draw_storage() -> void:
 	for x in range(62,590,76):
@@ -332,7 +332,7 @@ func _draw_arena_crowd() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(258,182), "PROJECT ASH / PLATFORM", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, C.mid)
 
 func _draw_arena() -> void:
-	draw_rect(Rect2(54,62,532,230), Color("#253237"))
+	draw_rect(Rect2(54,62,532,230), Color("#0B131E"))
 	for x in range(84,570,80):
 		draw_rect(Rect2(x,76,10,200), C.shadow)
 		draw_rect(Rect2(x+15,88,34,12), C.deep)
