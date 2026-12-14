@@ -423,22 +423,9 @@ func _draw() -> void:
 	# Thin sight lines communicate detection range without washing out the floor.
 	draw_line(Vector2(0, -22), left_edge + Vector2(0, -22), edge_color, 1.0, false)
 	draw_line(Vector2(0, -22), right_edge + Vector2(0, -22), edge_color, 1.0, false)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-8, -19), Vector2(-5, -23), Vector2(4, -23), Vector2(8, -18),
-		Vector2(7, -4), Vector2(-7, -4)
-	]), Color("#0B131E"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-5, -19), Vector2(-3, -21), Vector2(1, -20),
-		Vector2(2, -5), Vector2(-5, -5)
-	]), Color("#1C3144"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-3, -18), Vector2(0, -20), Vector2(4, -18),
-		Vector2(2, -13), Vector2(-2, -13)
-	]), Color("#94B0B7"))
-	draw_rect(Rect2(-4, -30, 8, 7), Color("#4A707A"))
-	draw_rect(Rect2(-5, -32, 9, 3), Color("#0B131E"))
+	preload("res://scripts/noir_art.gd").person(self,Vector2.ZERO,"Guard",direction < 0)
 	var indicator := Color("#94B0B7") if state == State.CHASE else Color("#4A707A") if state in [State.SEARCH, State.INVESTIGATE] else Color("#1C3144")
-	draw_circle(Vector2(0, -29), 2.5, indicator)
+	draw_circle(Vector2(0, -53), 2.5, indicator)
 
 func _get_player_light_exposure() -> float:
 	var strongest_exposure := 0.0

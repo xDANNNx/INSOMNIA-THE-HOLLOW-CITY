@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 04 — sewer approach. A compact stealth traversal, separate from the general GuardAI system.
 
 const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -68,21 +69,14 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(0,0,640,360), C.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
-	draw_rect(Rect2(32,66,576,222), Color("#0B131E"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 66, 576, 222), C.deep, C.shadow)
-	draw_rect(Rect2(32,94,576,4), C.shadow)
-	draw_rect(Rect2(32,248,576,4), C.shadow)
-	for x in range(42,610,32):
-		draw_rect(Rect2(x,112,5,132),Color("#0B131E"))
-	draw_rect(Rect2(72,150,488,8),C.shadow)
+	Art.vista(self,9)
+	draw_rect(Rect2(0,102,640,100),Art.S)
+	for x in range(0,640,13):
+		draw_line(Vector2(x,103),Vector2(x-50,201),Art.D,2)
+	for y in [104,199]:
+		draw_rect(Rect2(0,y,640,3),Art.M)
 	for x in [116,244,372,500]:
-		draw_rect(Rect2(x,132,28,18),C.mid)
-	draw_rect(Rect2(patrol_x-9,94,18,30),C.shadow)
-	draw_rect(Rect2(patrol_x-7,88,14,8),C.light)
-	draw_line(Vector2(patrol_x,108),Vector2(patrol_x-100,56),C.shadow,1.0,false)
-	draw_line(Vector2(patrol_x,108),Vector2(patrol_x+100,56),C.shadow,1.0,false)
-	draw_rect(Rect2(536,148,54,60),C.shadow)
-	draw_rect(Rect2(544,156,38,44),C.deep)
-	draw_string(ThemeDB.fallback_font,Vector2(46,52),"DRAINAGE LINE  /  KEEP LOW",HORIZONTAL_ALIGNMENT_LEFT,-1,9,C.mid)
+		Art.prop(self,"boxes",x,153,51)
+	Art.person(self,Vector2(patrol_x,112),"Guard")
+	Art.prop(self,"stairs",566,181,84)
+	Art.sign_at(self,Vector2(566,99),"EXIT")

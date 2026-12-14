@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 03 — dedicated top-down driving escape. No GuardAI dependency.
 
 const PALETTE := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -89,14 +90,14 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
+	Art.vista(self,8)
 	draw_rect(Rect2(190, 0, 260, 360), Color("#1C3144"))
 	draw_rect(Rect2(202, 0, 236, 360), Color("#0B131E"))
 	for y in range(-20, 380, 54):
 		draw_rect(Rect2(315, y + fposmod(elapsed * 130.0, 54.0), 10, 28), PALETTE.mid)
 	for obstacle in obstacles:
-		draw_rect(obstacle, PALETTE.shadow)
-		draw_rect(Rect2(obstacle.position + Vector2(5, 5), obstacle.size - Vector2(10, 10)), PALETTE.deep)
+		draw_rect(obstacle, PALETTE.mid)
+		Art.prop(self,"boxes",obstacle.get_center().x,obstacle.end.y,obstacle.size.x)
 	# Police units close behind, but the chase remains recoverable rather than a fail-state.
 	for police in police_positions:
 		_draw_car(police, Color("#1C3144"), true)

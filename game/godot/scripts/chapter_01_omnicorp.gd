@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 01 — OmniCorp office. The report decision uses the canonical data-driven choice.
 
 const PALETTE := {
@@ -148,20 +149,8 @@ func _show_status(message: String) -> void:
 	status_timer = 3.0
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	# A restrained diamond floor establishes the oblique office plane.
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(18, 18, 604, 324), PALETTE.shadow, PALETTE.deep)
-	# Glass partitions and executive office.
-	draw_rect(Rect2(172, 58, 296, 10), Color("#0B131E"))
-	draw_rect(Rect2(182, 68, 276, 92), PALETTE.deep)
-	for x in [230, 322, 414]:
-		draw_line(Vector2(x, 68), Vector2(x, 158), PALETTE.mid, 2.0, false)
-	draw_rect(Rect2(487,286,88,14), PALETTE.deep)
-	draw_string(ThemeDB.fallback_font, TERMINAL + Vector2(-38,36), "REPORT   /   01", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
-	# Cool overhead lights and camera silhouette.
-	for x in [96, 248, 400, 552]:
-		draw_rect(Rect2(x, 26, 42, 3), PALETTE.light)
-	draw_rect(Rect2(462, 82, 12, 5), PALETTE.deep)
-	draw_rect(Rect2(470, 84, 5, 8), PALETTE.shadow)
-	draw_string(ThemeDB.fallback_font, Vector2(410, 48), "OMNICORP  /  RISK & INCIDENTS", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(410, 62), "07:52  ·  EXECUTIVE FLOOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	Art.room(self,6,116)
+	Art.prop(self,"drawer",191,144,48)
+	Art.prop(self,"drawer",453,144,48)
+	Art.sign_at(self,TERMINAL+Vector2(0,36),"REPORT   /   01")
+	Art.sign_at(self,Vector2(320,57),"OMNICORP    /    RISK + INCIDENTS")

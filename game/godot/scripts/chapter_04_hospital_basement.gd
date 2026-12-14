@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 04 — rescue Marcus's captive and reveal the canonical truth.
 
 const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -193,26 +194,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 func _draw() -> void:
-	draw_rect(Rect2(0,0,640,360),C.deep)
-	draw_rect(Rect2(18,18,604,324),Color("#1C3144"))
-	draw_rect(Rect2(32,42,576,276),Color("#0B131E"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(32, 214, 576, 104), C.shadow, C.deep)
-	for x in range(52,600,64):
-		draw_rect(Rect2(x,54,8,246),C.shadow)
-	draw_rect(Rect2(62,86,230,164),Color("#0B131E"))
-	draw_rect(Rect2(76,98,202,140),C.shadow)
-	draw_rect(Rect2(90,112,174,112),C.deep)
-	draw_rect(Rect2(448,64,132,116),C.shadow)
-	draw_rect(Rect2(458,74,112,96),C.deep)
-	draw_rect(Rect2(478,90,72,64),C.mid)
-	draw_rect(Rect2(494,100,40,44),C.shadow)
-	draw_rect(Rect2(482,218,96,42),C.shadow)
-	draw_rect(Rect2(492,226,76,26),C.deep)
-	draw_string(ThemeDB.fallback_font,Vector2(462,58),"DR. CROSS",HORIZONTAL_ALIGNMENT_LEFT,-1,9,C.mid)
-	# Marcus silhouette, with a visible telegraph pulse before each attack.
-	draw_rect(Rect2(marcus_position.x-12,marcus_position.y-10,24,32),C.deep)
-	draw_rect(Rect2(marcus_position.x-10,marcus_position.y-26,20,16),C.shadow)
-	draw_rect(Rect2(marcus_position.x-9,marcus_position.y-24,18,5),C.deep)
+	Art.room(self,10,108)
+	Art.person(self,cross_position,"Cross")
+	Art.sign_at(self,cross_position+Vector2(0,-52),"DR. CROSS")
+	Art.prop(self,"desk",530,268,118)
+	Art.prop(self,"drawer",111,179,55)
+	if not boss_defeated:
+		Art.person(self,marcus_position,"Marcus",true)
 	if not boss_defeated and boss_windup < 0.9:
 		draw_arc(marcus_position,34,-1.2,1.2,14,C.light,1.0,false)
 	if boss_flash > 0.0:

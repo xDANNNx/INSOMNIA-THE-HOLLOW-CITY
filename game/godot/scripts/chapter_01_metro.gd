@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 01 — New-Veron metro platform. The player boards the train for OmniCorp.
 
 const PALETTE := {
@@ -101,25 +102,9 @@ func _build_hud() -> void:
 	layer.add_child(status_label)
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(22, 38, 596, 254), PALETTE.shadow, PALETTE.deep)
-	# Platform tiles and warning edge.
-	draw_rect(Rect2(22, 292, 596, 8), PALETTE.mid)
-	for x in range(24, 620, 16):
-		draw_rect(Rect2(x, 292, 7, 2), PALETTE.deep)
-	# Track bed and rails.
-	draw_rect(Rect2(22, 58, 596, 92), Color("#0B131E"))
-	draw_rect(Rect2(22, 74, 596, 4), PALETTE.shadow)
-	draw_rect(Rect2(22, 132, 596, 4), PALETTE.shadow)
-	for x in range(30, 620, 26):
-		draw_rect(Rect2(x, 82, 5, 44), Color("#1C3144"))
-	# Station columns and ceiling lights.
-	for x in [84, 250, 416, 582]:
-		draw_rect(Rect2(x, 38, 12, 112), Color("#0B131E"))
-		draw_rect(Rect2(x + 2, 40, 3, 108), Color("#1C3144"))
-	for x in [132, 300, 468]:
-		draw_rect(Rect2(x, 24, 54, 4), PALETTE.light)
+	Art.room(self,2,184)
+	Art.prop(self,"boxes",51,317,66)
+	Art.prop(self,"booth",596,310,62)
 	# Train slowly enters and settles at the platform.
 	var tx := 300.0 + train_offset
 	draw_rect(Rect2(tx, 86, 300, 104), Color("#0B131E"))

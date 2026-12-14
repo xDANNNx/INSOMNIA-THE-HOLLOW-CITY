@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 03 — canonical Vance interrogation and the single-subject camera reveal.
 
 const PALETTE := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -90,21 +91,17 @@ func _review_footage() -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(18, 244, 604, 98), PALETTE.shadow, PALETTE.deep)
-	draw_rect(Rect2(42, 56, 250, 250), Color("#0B131E"))
-	draw_rect(Rect2(52, 66, 230, 230), PALETTE.shadow)
-	draw_rect(Rect2(312, 56, 276, 180), Color("#0B131E"))
-	draw_rect(Rect2(322, 66, 256, 160), PALETTE.deep)
-	draw_rect(Rect2(338, 82, 224, 126), Color("#1C3144"))
-	draw_rect(Rect2(344, 88, 212, 114), Color("#0B131E"))
-	draw_rect(Rect2(428, 104, 44, 82), PALETTE.mid)
-	draw_rect(Rect2(444, 116, 12, 58), PALETTE.light)
-	draw_rect(Rect2(446, 108, 8, 8), PALETTE.light)
-	draw_rect(Rect2(338, 244, 224, 18), PALETTE.shadow)
-	draw_string(ThemeDB.fallback_font, Vector2(54, 48), "DETECTIVE VANCE", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(330, 52), "CAMERA  /  LAB CORRIDOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.mid)
+	Art.room(self,4,121)
+	Art.prop(self,"desk",310,203,128)
+	Art.person(self,interview_position,"Vance")
+	Art.prop(self,"chair",363,247,56)
+	Art.prop(self,"stairs",82,273,80)
+	Art.sign_at(self,Vector2(82,198),"EXIT")
+	draw_rect(Rect2(463,65,134,71),Art.D)
+	draw_rect(Rect2(468,70,124,61),Art.M)
+	Art.person(self,monitor_position,"Cross")
+	Art.sign_at(self,Vector2(529,61),"CAM  03")
+	Art.sign_at(self,interview_position+Vector2(0,-55),"VANCE")
 	if footage_reviewed:
 		draw_rect(Rect2(340, 84, 220, 122), PALETTE.light, false, 1.0)
 		draw_string(ThemeDB.fallback_font, Vector2(360, 194), "SUBJECT COUNT: 01", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.light)

@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 03 — abandoned freight metro tunnel after the pursuit.
 
 const PALETTE := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -65,20 +66,7 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(30, 274, 580, 68), PALETTE.shadow, PALETTE.deep)
-	draw_rect(Rect2(30, 84, 580, 190), Color("#0B131E"))
-	draw_rect(Rect2(30, 104, 580, 5), PALETTE.shadow)
-	draw_rect(Rect2(30, 248, 580, 5), PALETTE.shadow)
-	for x in range(40, 610, 32):
-		draw_rect(Rect2(x, 112, 5, 128), Color("#0B131E"))
-	draw_rect(Rect2(42, 166, 556, 4), PALETTE.mid)
-	draw_rect(Rect2(42, 222, 556, 4), PALETTE.mid)
-	for x in [96, 256, 416, 576]:
-		draw_rect(Rect2(x, 30, 8, 48), PALETTE.shadow)
-		draw_rect(Rect2(x - 8, 28, 24, 4), PALETTE.light)
-	draw_rect(Rect2(520, 158, 74, 44), PALETTE.shadow)
-	draw_rect(Rect2(530, 166, 54, 28), PALETTE.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(42, 54), "ABANDONED FREIGHT TUNNEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(532, 184), "SERVICE", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PALETTE.light)
+	Art.vista(self,11)
+	Art.prop(self,"stairs",560,185,112)
+	Art.sign_at(self,exit_position+Vector2(0,-92),"SERVICE")
+	Art.prop(self,"boxes",213,245,89)

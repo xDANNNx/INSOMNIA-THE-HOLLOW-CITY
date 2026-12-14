@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 03 — the office blackout that leads directly into the police pursuit.
 
 const PALETTE := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -65,22 +66,11 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(18, 18, 604, 324), Color("#1C3144"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(18, 204, 604, 138), PALETTE.shadow, PALETTE.deep)
-	for x in [72, 214, 356, 498]:
-		draw_rect(Rect2(x, 34, 8, 284), Color("#0B131E"))
-	draw_rect(Rect2(420, 132, 150, 76), Color("#0B131E"))
-	draw_rect(Rect2(428, 138, 134, 62), PALETTE.shadow)
-	draw_rect(Rect2(444, 148, 102, 8), PALETTE.mid)
-	draw_rect(Rect2(466, 172, 52, 16), PALETTE.deep)
-	draw_rect(Rect2(474, 176, 36, 3), PALETTE.light)
-	draw_rect(Rect2(54, 74, 210, 86), Color("#0B131E"))
-	draw_rect(Rect2(62, 82, 194, 70), PALETTE.shadow)
-	for i in range(5):
-		draw_line(Vector2(70 + i * 36, 84), Vector2(70 + i * 36, 150), Color("#1C3144"), 2.0)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "RISK & INCIDENTS  /  FLOOR 09", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(430, 124), "ALEX'S DESK", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PALETTE.light)
+	Art.room(self,6,150)
+	for x in [112,241,370,520]:
+		Art.prop(self,"desk",x,190,112)
+		Art.prop(self,"chair",x-44,220,49)
+	Art.sign_at(self,desk_position+Vector2(0,-85),"ALEX MERCER")
 	if blackout_started:
 		draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
 		draw_string(ThemeDB.fallback_font, Vector2(240, 184), "NO MEMORY  /  NO CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, PALETTE.light)

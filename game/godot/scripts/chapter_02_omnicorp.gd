@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 02 — daytime OmniCorp archive infiltration. All objectives use the canonical quest graph.
 
 const PALETTE := {
@@ -225,14 +226,16 @@ func _show_status(message: String) -> void:
 	status_timer = 3.0
 
 func _draw() -> void:
-	draw_rect(Rect2(0,0,640,360), PALETTE.deep)
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(18, 18, 604, 324), PALETTE.shadow, PALETTE.deep)
-	# Archive shelves and management glass.
-	for rect in [Rect2(42,82,82,42),Rect2(42,146,82,42),Rect2(286,92,66,34),Rect2(286,236,66,34),Rect2(510,92,84,30)]:
-		draw_rect(rect,Color("#0B131E"))
-		draw_rect(Rect2(rect.position+Vector2(4,5),rect.size-Vector2(8,10)),Color("#1C3144"))
-		for shelf_x in range(int(rect.position.x+10),int(rect.end.x-6),12):
-			draw_line(Vector2(shelf_x,rect.position.y+8),Vector2(shelf_x,rect.end.y-8),PALETTE.mid,1.0,false)
-	draw_string(ThemeDB.fallback_font,Vector2(34,48),"OMICORP  /  ARCHIVE & RECORDS",HORIZONTAL_ALIGNMENT_LEFT,-1,10,PALETTE.mid)
-	draw_string(ThemeDB.fallback_font,Vector2(34,62),"DAY SHIFT  ·  WATER QUALITY FILE",HORIZONTAL_ALIGNMENT_LEFT,-1,9,PALETTE.light)
-	draw_string(ThemeDB.fallback_font,Vector2(470,48),"SECURITY  /  %s" % (alarm.get_level_label() if alarm else "NORMAL"),HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("#4A707A") if mission_compromised else PALETTE.mid)
+	Art.room(self,10,82)
+	for x in [166,199,232,387,420,453]:
+		Art.prop(self,"drawer",x,104,42)
+	for x in [220,428]:
+		Art.prop(self,"boxes",x,238,91)
+	Art.prop(self,"desk",400,295,95)
+	Art.prop(self,"drawer",548,110,48)
+	Art.prop(self,"booth",530,287,56)
+	Art.prop(self,"stairs",82,285,82)
+	Art.sign_at(self,Vector2(82,207),"ARCHIVE")
+	Art.sign_at(self,Vector2(530,196),"LIFT")
+	Art.sign_at(self,Vector2(400,222),"COPY")
+	Art.sign_at(self,Vector2(548,50),"FILES")

@@ -1,4 +1,5 @@
 extends Node2D
+const Art = preload("res://scripts/noir_art.gd")
 ## Chapter 04 — Maya's safehouse. No dialogue is fabricated where the canon provides none.
 
 const C := {"light": Color("#94B0B7"), "mid": Color("#4A707A"), "shadow": Color("#1C3144"), "deep": Color("#0B131E")}
@@ -67,18 +68,9 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(0,0,640,360), C.deep)
-	draw_rect(Rect2(18,18,604,324), Color("#1C3144"))
-	NoirWorldTreatment.draw_iso_floor(self, Rect2(18, 232, 604, 110), C.shadow, C.deep)
-	draw_rect(Rect2(36,44,252,258), Color("#0B131E"))
-	draw_rect(Rect2(46,54,232,238), C.shadow)
-	for x in range(58,270,32):
-		draw_line(Vector2(x,58),Vector2(x,288),Color("#1C3144"),1.0)
-	draw_rect(Rect2(334,66,246,214), Color("#0B131E"))
-	draw_rect(Rect2(352,84,210,176), C.deep)
-	draw_rect(Rect2(382,150,132,58), C.shadow)
-	draw_rect(Rect2(394,160,108,38), C.mid)
-	draw_rect(Rect2(410,168,76,22), C.deep)
-	draw_rect(Rect2(484,136,32,24), C.light)
-	draw_string(ThemeDB.fallback_font,Vector2(364,112),"MAYA  /  CASE FILES",HORIZONTAL_ALIGNMENT_LEFT,-1,10,C.light)
-	draw_string(ThemeDB.fallback_font,Vector2(404,184),"HOSPITAL",HORIZONTAL_ALIGNMENT_LEFT,-1,8,C.mid)
+	Art.room(self,7,121)
+	Art.prop(self,"chair",160,230,90)
+	Art.prop(self,"desk",490,188,143)
+	Art.person(self,Vector2(411,195),"Maya")
+	Art.prop(self,"drawer",570,158,51)
+	Art.sign_at(self,map_position+Vector2(0,-100),"HOSPITAL    /    MAP")
