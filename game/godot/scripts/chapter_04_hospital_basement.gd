@@ -24,6 +24,7 @@ var started := false
 var status_timer := 0.0
 
 func _ready() -> void:
+	y_sort_enabled = true
 	GameState.set_value("CurrentChapter", 4)
 	QuestManager.start_quest("Q04_RESCUE_CROSS")
 	QuestManager.complete_objective("Q04_RESCUE_CROSS", "find_cross")
