@@ -63,3 +63,7 @@ This is the first migration foundation and a small systems test room, not the co
 - `PlayerController` يستعيد Stamina من `GameState` بدلاً من إعادة ملئها عند كل انتقال مشهد، ويحفظ تغيراتها أثناء الاستعادة.
 - قائمة الإعدادات تسجل نفسها لتجنب فتح نسخ مكررة.
 - لم يتم تنفيذ اختبار Godot 4.4 Parser/Runtime بعد.
+
+
+## التحقق الآلي
+أُضيف `.github/workflows/godot-validation.yml` لتشغيل Godot 4.4 Headless: استيراد وتحليل المشروع، ثم smoke test للمشهد الابتدائي. راجع تبويب Actions لمعرفة نتيجة التنفيذ؛ لم تكن هناك نتيجة تشغيل متاحة وقت هذا التحديث.
