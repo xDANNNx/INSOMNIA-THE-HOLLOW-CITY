@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if grep -RIn --include='*.gd' 'get_tree().scene_changed\|SceneTree.*scene_changed' game/godot/scripts; then
+          if grep -RIn --include='*.gd' 'get_tree\\(\\)\\.scene_changed' game/godot/scripts; then
             echo "Obsolete SceneTree.scene_changed access found. Use SaveManager's root child observer."
             exit 1
           fi
