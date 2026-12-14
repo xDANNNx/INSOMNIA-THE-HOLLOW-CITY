@@ -108,6 +108,53 @@ def main() -> int:
                     + ", ".join(sorted(extra_keys))
                 )
 
+    # Keep the opening cinematic's authored timeline and localized prompts in sync.
+    intro_script = GODOT / "scripts" / "intro_cinematic.gd"
+    try:
+        intro_source = intro_script.read_text(encoding="utf-8")
+    except OSError as exc:
+        errors.append(f"intro cinematic: cannot read script: {exc}")
+        intro_source = ""
+    shot_match = re.search(
+        r"const\\s+SHOT_LENGTHS\\s*:=\\s*\\[([^]]+)\\]", intro_source
+    )
+    total_match = re.search(
+        r"const\\s+TOTAL_LENGTH\\s*:=\\s*([0-9]+(?:\\.[0-9]+)?)",
+        intro_source,
+    )
+    if not shot_match or not total_match:
+        errors.append("intro cinematic: shot timeline or total duration is missing")
+    else:
+        try:
+            shot_lengths = [
+                float(value.strip())
+                for value in shot_match.group(1).split(",")
+                if value.strip()
+            ]
+            total_length = float(total_match.group(1))
+            if not shot_lengths or any(length <= 0 for length in shot_lengths):
+                errors.append("intro cinematic: every shot must have a positive duration")
+            elif abs(sum(shot_lengths) - total_length) > 0.01:
+                errors.append(
+                    "intro cinematic: shot durations do not equal TOTAL_LENGTH"
+                )
+            if len(shot_lengths) < 8 or total_length < 80:
+                errors.append(
+                    "intro cinematic: opening sequence must contain at least 8 shots "
+                    "and run for at least 80 seconds"
+                )
+        except ValueError:
+            errors.append("intro cinematic: invalid numeric shot duration")
+    for key in ("intro_tagline", "skip_intro"):
+        for language_id in language_ids:
+            language_ui = ui_catalog.get(language_id, {})
+            if not isinstance(language_ui, dict) or not str(
+                language_ui.get(key, "")
+            ).strip():
+                errors.append(
+                    f"localization: {language_id} is missing opening cinematic key {key}"
+                )
+
     dialogue_catalog = localization.get("dialogue", {})
     for language_id in language_ids:
         # Arabic dialogue text is canonical in dialogue_and_quests.json.
