@@ -607,5 +607,7 @@
 ### الدفعة 46 — أول تصدير Windows x86_64
 - إضافة `game/godot/export_presets.cfg` باسم `Windows Desktop` وبنية 64-bit، مع ملف PCK منفصل بدلاً من تضمينه داخل EXE.
 - إضافة GitHub Actions workflow مستقل لتثبيت Godot 4.4 وقوالب التصدير، واستيراد موارد المشروع، ثم إنتاج `INSOMNIA.exe` و`INSOMNIA.pck` وتجميعهما في ZIP.
-- نجح التشغيل الأول `Godot 4.4 Windows Export` رقم 1، وتم رفع artifact باسم `INSOMNIA-Windows-x86_64` بحجم يقارب 63.2 MB، وصلاحيته حتى 28 ديسمبر 2026.
-- هذا إصدار Windows portable (EXE + PCK)، وليس Installer. تم إثبات نجاح التصدير والتجميع والرفع في CI، لكن لم يتم تشغيله على جهاز Windows فعلي أو إجراء اختبار لعب end-to-end أو توقيع رقمي للملفات.
+- نجح التشغيل الأول `Godot 4.4 Windows Export` رقم 1، ثم نجح التشغيل رقم 2 بعد إضافة خطوة تشغيل على Windows runner.
+- تم تصدير `INSOMNIA.exe` و`INSOMNIA.pck` وتجميعهما في artifact باسم `INSOMNIA-Windows-x86_64` بحجم يقارب 63.2 MB، وصلاحيته حتى 14 مارس 2027.
+- نجح Windows runner في تنزيل الحزمة وفكها وتشغيل الملف التنفيذي بوضع Headless لمدة 180 إطاراً. هذا يثبت بدء تشغيل النسخة المصدرة على Windows، لكنه لا يعادل اختبار لعب يدوي تفاعلي.
+- هذا إصدار Windows portable (EXE + PCK)، وليس Installer، ولم تتم إضافة توقيع رقمي للملفات.
