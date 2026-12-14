@@ -15,6 +15,7 @@ var status_label: Label
 var status_timer := 0.0
 
 func _ready() -> void:
+	y_sort_enabled = true
 	_build_platform()
 	_build_player()
 	_build_train_interaction()
