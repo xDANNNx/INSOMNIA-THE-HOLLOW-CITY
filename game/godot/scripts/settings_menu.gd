@@ -19,6 +19,7 @@ var _current_category := "Options"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("settings_menu")
 	LocalizationManager.locale_changed.connect(_on_locale_changed)
 	_build_ui()
 	_show_category(_current_category)
