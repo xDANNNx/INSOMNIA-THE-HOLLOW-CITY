@@ -19,6 +19,7 @@ var elapsed := 0.0
 
 func _ready() -> void:
 	y_sort_enabled = true
+	NoirWorldTreatment.install(self)
 	GameState.set_value("CurrentChapter", 3)
 	_build_hud()
 	queue_redraw()
