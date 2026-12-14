@@ -35,6 +35,8 @@ var search_time := 0.0
 var suspicion := 0.0
 var alert_count := 0
 var player: PlayerController
+var behavior_memory: GuardBehaviorMemory
+var _memory_retarget_cooldown := 0.0
 var _alerted_this_encounter := false
 var _last_known_player_position := Vector2.ZERO
 var _lost_sight_timer := 0.0
@@ -59,6 +61,9 @@ func _ready() -> void:
 
 func set_player(target: PlayerController) -> void:
 	player = target
+
+func set_behavior_memory(memory: GuardBehaviorMemory) -> void:
+	behavior_memory = memory
 
 func hear_noise(source_position: Vector2, radius: float, stimulus_kind: String = "FOOTSTEP_WALK", strength: float = 1.0, reliability: float = 0.7, share_report: bool = true) -> void:
 	if player == null or not is_instance_valid(player) or radius <= 0.0:
@@ -110,6 +115,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_noise_retarget_cooldown = maxf(0.0, _noise_retarget_cooldown - delta)
 	_guard_report_cooldown = maxf(0.0, _guard_report_cooldown - delta)
+	_memory_retarget_cooldown = maxf(0.0, _memory_retarget_cooldown - delta)
 	_guard_report_memory = maxf(0.0, _guard_report_memory - delta)
 	if _guard_report_memory <= 0.0:
 		_guard_report_priority = maxf(0.0, _guard_report_priority - delta * 0.18)
@@ -129,9 +135,11 @@ func _update_state(delta: float) -> void:
 			if global_position.x >= patrol_right:
 				global_position.x = patrol_right
 				facing = -1.0
+				_consider_memory_detour()
 			elif global_position.x <= patrol_left:
 				global_position.x = patrol_left
 				facing = 1.0
+				_consider_memory_detour()
 		State.INVESTIGATE:
 			_move_toward(target_position, investigate_speed, delta)
 			if global_position.distance_to(target_position) < 6.0:
@@ -169,6 +177,23 @@ func _update_state(delta: float) -> void:
 				_set_state(State.PATROL)
 				facing = 1.0
 
+func _consider_memory_detour() -> void:
+	if behavior_memory == null or not is_instance_valid(behavior_memory) or _memory_retarget_cooldown > 0.0:
+		return
+	var hotspot: Dictionary = behavior_memory.get_best_hotspot(global_position, 190.0)
+	if hotspot.is_empty() or float(hotspot.get("confidence", 0.0)) < 0.48:
+		return
+	_investigation_position = hotspot.get("position", global_position)
+	_investigation_radius = 42.0
+	_noise_priority = float(hotspot.get("confidence", 0.0))
+	_noise_memory_timer = 3.0
+	_guard_report_priority = maxf(_guard_report_priority, _noise_priority)
+	_guard_report_memory = 2.5
+	target_position = _investigation_position
+	search_time = 3.8
+	_memory_retarget_cooldown = 18.0
+	_set_state(State.INVESTIGATE)
+
 func _inspect_nearby_hiding_spots() -> void:
 	if player == null or not is_instance_valid(player) or not player.is_hidden_in_spot:
 		return
@@ -177,8 +202,12 @@ func _inspect_nearby_hiding_spots() -> void:
 	if global_position.distance_to(player.active_hiding_spot.global_position) > 22.0:
 		return
 	# A hiding place is checked only when the search reaches its immediate vicinity.
+	var hiding_memory := 0.0
+	if behavior_memory != null and is_instance_valid(behavior_memory):
+		hiding_memory = behavior_memory.get_hiding_risk(player.active_hiding_spot.spot_id)
 	var evidence_score := maxf(_guard_report_priority, _search_evidence)
-	if suspicion >= 62.0 or evidence_score >= 0.78:
+	# Repeated use raises inspection priority only after the guard reaches the hiding place.
+	if suspicion >= 62.0 or evidence_score >= 0.78 or hiding_memory >= 0.62:
 		player.leave_hiding_spot()
 		_last_known_player_position = player.global_position
 		target_position = _last_known_player_position
