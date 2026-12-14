@@ -18,7 +18,7 @@ var status_timer := 0.0
 var hud_layer: CanvasLayer
 var status_label: Label
 var exit_door: Interactable
-var settings_menu: Control
+
 var ambient_time := 0.0
 var dust_motes: Array[Vector3] = []
 
@@ -46,18 +46,6 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		_try_interact()
 	queue_redraw()
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") and (settings_menu == null or not is_instance_valid(settings_menu)):
-		if not (event is InputEventKey and event.echo):
-			_open_settings()
-			get_viewport().set_input_as_handled()
-			return
-
-func _open_settings() -> void:
-	settings_menu = load("res://scenes/settings_menu.tscn").instantiate()
-	get_tree().root.add_child(settings_menu)
-	get_tree().paused = true
 
 func _build_apartment() -> void:
 	_add_wall(Rect2(0, 0, 640, 22))

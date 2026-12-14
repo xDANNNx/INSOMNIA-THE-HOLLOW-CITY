@@ -88,3 +88,29 @@ static func person(c:CanvasItem,at:Vector2,role:String,flip:bool=false) -> void:
 			c.draw_rect(Rect2(-5,-47,10,3),L)
 			c.draw_rect(Rect2(0,-42,7,2),D)
 	c.draw_set_transform(Vector2.ZERO)
+
+static func street(c:CanvasItem, view:int, h:int) -> void:
+	vista(c,view,h)
+	c.draw_rect(Rect2(0,h,640,360-h),S)
+	# Raised paving and recessed storm drains.
+	for row in 3:
+		var y := h+row*12
+		for x in range(-64+row*24,640,48):
+			c.draw_colored_polygon(PackedVector2Array([Vector2(x,y),Vector2(x+46,y),Vector2(x+24,y+11),Vector2(x-22,y+11)]),M if (x+row)%7 else S)
+	c.draw_rect(Rect2(0,h+36,640,7),D)
+	for x in range(12,640,154):
+		for j in 9:
+			c.draw_rect(Rect2(x+j*3,h+44,2,4),D)
+	for x in range(-90,640,122):
+		c.draw_rect(Rect2(x,315,64,2),M)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = view*731
+	for i in 24:
+		var x := rng.randi_range(0,639)
+		var y := rng.randi_range(h+51,325)
+		for j in 7:
+			c.draw_rect(Rect2(x-j*3+rng.randi_range(-6,6),y+j,rng.randi_range(8,39),1),D)
+		for j in 3:
+			c.draw_rect(Rect2(x-j*4,y+j*2,rng.randi_range(2,14),1),M)
+	for i in 300:
+		c.draw_rect(Rect2(rng.randi_range(0,639),rng.randi_range(h,330),rng.randi_range(1,4),1),D if i%5 else M)

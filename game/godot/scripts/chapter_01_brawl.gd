@@ -201,7 +201,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://scenes/chapter_02_basement.tscn")
 
 func _draw() -> void:
-	Art.room(self,3,151)
+	Art.street(self,3,151)
 	Art.prop(self,"boxes",103,193,106)
 	Art.prop(self,"lamp",436,277,114)
 	Art.person(self,Vector2(434,253),"Kai",true)
