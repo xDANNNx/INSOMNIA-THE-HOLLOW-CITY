@@ -54,12 +54,16 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	var is_nearest := true
 	var nearest_distance := global_position.distance_to(player_ref.global_position) if player_ref else INF
-	for candidate in get_tree().get_nodes_in_group("interactables"):
-		if candidate != self and candidate is Interactable and candidate.can_interact():
+	for group_name in ["interactables", "noise_distractions", "environmental_props"]:
+		for candidate in get_tree().get_nodes_in_group(group_name):
+			if candidate == self or not candidate.has_method("can_interact") or not candidate.can_interact():
+				continue
 			var candidate_distance: float = candidate.global_position.distance_to(player_ref.global_position)
 			if candidate_distance < nearest_distance:
 				is_nearest = false
 				break
+		if not is_nearest:
+			break
 	if can_interact() and is_nearest:
 		var c := Color("#D8E2DC", 0.72)
 		draw_line(Vector2(-12, -10), Vector2(-7, -10), c, 1.0)
