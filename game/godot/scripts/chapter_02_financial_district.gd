@@ -126,10 +126,11 @@ func _on_interaction(id: String) -> void:
 		elif not painted:
 			painted = true
 			QuestManager.complete_objective("Q02_FINANCIAL_BLACKOUT", "paint_ash_symbol_on_central_bank")
-			GameState.set_value("Chapter02Complete", true)
+			GameState.set_value("Chapter02SabotageComplete", true)
 			mission_complete = true
-			_show_status("PROJECT ASH  ·  CHAPTER 02 COMPLETE")
+			_show_status("PROJECT ASH  ·  RETURN TO THE BASEMENT")
 			queue_redraw()
+			get_tree().change_scene_to_file("res://scenes/chapter_02_basement.tscn")
 
 func _disabled_count() -> int:
 	var total := 0
