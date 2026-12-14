@@ -15,7 +15,7 @@ on:
 
 jobs:
   validate:
-    name: Parse project and smoke-test startup
+    name: Parse, import, and smoke-test all scenes
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -33,3 +33,18 @@ jobs:
 
       - name: Smoke-test the configured starting scene
         run: godot --headless --path game/godot --quit-after 180
+
+      - name: Smoke-test every packaged scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r scene; do
+            scene_path="res://${scene#game/godot/}"
+            echo "::group::Smoke test ${scene_path}"
+            timeout 30s godot --headless --path game/godot --quit-after 5 "${scene_path}"
+            echo "::endgroup::"
+            count=$((count + 1))
+          done < <(find game/godot/scenes -maxdepth 1 -type f -name '*.tscn' | sort)
+          echo "Successfully launched ${count} scene files."
+          test "${count}" -gt 0
