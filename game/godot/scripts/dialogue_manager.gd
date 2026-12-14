@@ -1,8 +1,22 @@
 extends Node
-## Data-driven dialogue and choice presentation shared by all chapters.
+## Shared cinematic dialogue presentation: animated entrance, speaker identity and typewriter reveal.
 
 signal dialogue_completed(dialogue_id: String)
 signal choice_resolved(choice_id: String, option_id: String)
+
+const LIGHT := Color("#D8E2DC")
+const MID := Color("#9DB4C0")
+const DEEP := Color("#253237")
+const SPEAKER_COLORS := {
+	"Alex": Color("#9DB4C0"),
+	"Kai": Color("#D8E2DC"),
+	"Maya": Color("#B8C9C4"),
+	"Vance": Color("#87949A"),
+	"Cross": Color("#A9B8B2"),
+	"Marcus": Color("#7F9298"),
+	"Henderson": Color("#9CA7A9"),
+	"Narrator": Color("#9DB4C0")
+}
 
 var _active_dialogue: Dictionary = {}
 var _active_choice: Dictionary = {}
@@ -13,9 +27,23 @@ var _speaker: Label
 var _body: RichTextLabel
 var _advance_button: Button
 var _choice_box: VBoxContainer
+var _portrait: PanelContainer
+var _portrait_mark: Label
+var _typing := false
+var _type_accumulator := 0.0
+var _panel_tween: Tween
 
 func _ready() -> void:
 	call_deferred("_build_ui")
+
+func _process(delta: float) -> void:
+	if not _typing or not is_instance_valid(_body):
+		return
+	_type_accumulator += delta * 42.0
+	var reveal_to := mini(_body.get_total_character_count(), int(_type_accumulator))
+	_body.visible_characters = reveal_to
+	if reveal_to >= _body.get_total_character_count():
+		_finish_typing()
 
 func _build_ui() -> void:
 	_layer = CanvasLayer.new()
@@ -26,34 +54,73 @@ func _build_ui() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(root)
 	_panel = PanelContainer.new()
-	_panel.anchor_left = 0.04
-	_panel.anchor_right = 0.96
-	_panel.anchor_top = 0.65
-	_panel.anchor_bottom = 0.97
+	_panel.anchor_left = 0.035
+	_panel.anchor_right = 0.965
+	_panel.anchor_top = 0.665
+	_panel.anchor_bottom = 0.975
 	_panel.visible = false
+	_panel.modulate.a = 0.0
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("#10191D", 0.97)
+	panel_style.border_color = Color("#5C6B73")
+	panel_style.set_border_width_all(1)
+	panel_style.set_content_margin_all(12)
+	panel_style.corner_radius_top_left = 2
+	panel_style.corner_radius_top_right = 2
+	_panel.add_theme_stylebox_override("panel", panel_style)
 	root.add_child(_panel)
 	var layout := VBoxContainer.new()
-	layout.add_theme_constant_override("separation", 8)
+	layout.add_theme_constant_override("separation", 7)
 	_panel.add_child(layout)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 10)
+	layout.add_child(header)
+	_portrait = PanelContainer.new()
+	_portrait.custom_minimum_size = Vector2(38, 38)
+	var portrait_style := StyleBoxFlat.new()
+	portrait_style.bg_color = DEEP
+	portrait_style.border_color = MID
+	portrait_style.set_border_width_all(1)
+	_portrait.add_theme_stylebox_override("panel", portrait_style)
+	header.add_child(_portrait)
+	_portrait_mark = Label.new()
+	_portrait_mark.text = "?"
+	_portrait_mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_portrait_mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_portrait_mark.add_theme_font_size_override("font_size", 18)
+	_portrait_mark.add_theme_color_override("font_color", LIGHT)
+	_portrait.add_child(_portrait_mark)
+	var speaker_column := VBoxContainer.new()
+	speaker_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	speaker_column.alignment = BoxContainer.ALIGNMENT_CENTER
+	header.add_child(speaker_column)
 	_speaker = Label.new()
-	_speaker.add_theme_color_override("font_color", Color("#9DB4C0"))
-	layout.add_child(_speaker)
+	_speaker.add_theme_font_size_override("font_size", 12)
+	_speaker.add_theme_color_override("font_color", MID)
+	speaker_column.add_child(_speaker)
+	var rule := ColorRect.new()
+	rule.custom_minimum_size.y = 1
+	rule.color = Color("#5C6B73", 0.8)
+	speaker_column.add_child(rule)
 	_body = RichTextLabel.new()
 	_body.fit_content = true
 	_body.scroll_active = false
 	_body.bbcode_enabled = false
-	_body.add_theme_color_override("default_color", Color("#D8E2DC"))
+	_body.custom_minimum_size.y = 44
+	_body.add_theme_color_override("default_color", LIGHT)
+	_body.add_theme_font_size_override("normal_font_size", 15)
 	layout.add_child(_body)
 	_choice_box = VBoxContainer.new()
+	_choice_box.add_theme_constant_override("separation", 5)
 	layout.add_child(_choice_box)
 	_advance_button = Button.new()
 	_advance_button.text = LocalizationManager.get_text("continue", "Continue")
+	_advance_button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_advance_button.pressed.connect(advance)
 	layout.add_child(_advance_button)
 	if not LocalizationManager.locale_changed.is_connected(_on_locale_changed):
 		LocalizationManager.locale_changed.connect(_on_locale_changed)
-
 
 func _on_locale_changed(_locale: String) -> void:
 	if is_instance_valid(_advance_button):
@@ -70,6 +137,7 @@ func start_dialogue(dialogue_id: String) -> bool:
 	_panel.visible = true
 	_choice_box.visible = false
 	_advance_button.visible = true
+	_play_panel_entrance()
 	_render_line()
 	return true
 
@@ -83,6 +151,8 @@ func start_choice(choice_id: String) -> bool:
 			_advance_button.visible = false
 			_speaker.text = LocalizationManager.get_text("choice", "CHOICE")
 			_body.text = str(choice.get("prompt", ""))
+			_body.visible_characters = -1
+			_portrait_mark.text = "?"
 			_clear_choices()
 			for option in choice.get("options", []):
 				var button := Button.new()
@@ -90,12 +160,26 @@ func start_choice(choice_id: String) -> bool:
 				button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				button.pressed.connect(_on_choice_selected.bind(option))
 				_choice_box.add_child(button)
+			_play_panel_entrance()
 			return true
 	push_warning("Choice not found: %s" % choice_id)
 	return false
 
+func _play_panel_entrance() -> void:
+	if _panel_tween and _panel_tween.is_running():
+		_panel_tween.kill()
+	_panel.modulate.a = 0.0
+	_panel.position.y = 18.0
+	_panel_tween = create_tween().set_parallel(true)
+	_panel_tween.tween_property(_panel, "modulate:a", 1.0, 0.22)
+	_panel_tween.tween_property(_panel, "position:y", 0.0, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
 func advance() -> void:
 	if _active_dialogue.is_empty():
+		return
+	if _typing:
+		_body.visible_characters = -1
+		_finish_typing()
 		return
 	_line_index += 1
 	var lines: Array = _active_dialogue.get("lines", [])
@@ -107,8 +191,14 @@ func advance() -> void:
 		return
 	_render_line()
 
+func _finish_typing() -> void:
+	_typing = false
+	if is_instance_valid(_advance_button):
+		_advance_button.text = LocalizationManager.get_text("continue", "Continue")
+
 func close() -> void:
 	VoiceManager.stop_voice()
+	_typing = false
 	_panel.visible = false
 	_active_dialogue.clear()
 	_active_choice.clear()
@@ -120,11 +210,25 @@ func _render_line() -> void:
 		close()
 		return
 	var line: Dictionary = lines[_line_index]
-	_speaker.text = str(line.get("speaker", ""))
+	var speaker_name := str(line.get("speaker", ""))
+	var speaker_color: Color = SPEAKER_COLORS.get(speaker_name, MID)
+	_speaker.text = speaker_name.to_upper()
+	_speaker.add_theme_color_override("font_color", speaker_color)
+	_portrait_mark.text = speaker_name.substr(0, 1).to_upper() if not speaker_name.is_empty() else "?"
+	_portrait_mark.add_theme_color_override("font_color", speaker_color)
+	var portrait_style := StyleBoxFlat.new()
+	portrait_style.bg_color = Color("#182326")
+	portrait_style.border_color = speaker_color
+	portrait_style.set_border_width_all(1)
+	_portrait.add_theme_stylebox_override("panel", portrait_style)
 	_body.visible = bool(SettingsManager.get_setting("subtitles", true))
-	_body.add_theme_font_size_override("normal_font_size", roundi(16.0 * float(SettingsManager.get_setting("subtitle_size", 100)) / 100.0))
+	_body.add_theme_font_size_override("normal_font_size", roundi(15.0 * float(SettingsManager.get_setting("subtitle_size", 100)) / 100.0))
 	_body.text = LocalizationManager.get_dialogue_text(str(_active_dialogue.get("id", "")), _line_index, str(line.get("text", "")))
-	VoiceManager.play_dialogue_line(str(_active_dialogue.get("id", "")), _line_index, str(line.get("speaker", "")))
+	_body.visible_characters = 0
+	_type_accumulator = 0.0
+	_typing = _body.get_total_character_count() > 0
+	_advance_button.text = LocalizationManager.get_text("continue", "Continue") if not _typing else "…"
+	VoiceManager.play_dialogue_line(str(_active_dialogue.get("id", "")), _line_index, speaker_name)
 
 func _find_dialogue(dialogue_id: String) -> Dictionary:
 	for entry in ContentDatabase.dialogue_and_quests.get("dialogueGroups", []):
