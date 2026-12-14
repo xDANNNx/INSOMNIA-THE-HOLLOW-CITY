@@ -60,7 +60,7 @@ func _ready() -> void:
 func set_player(target: PlayerController) -> void:
 	player = target
 
-func hear_noise(source_position: Vector2, radius: float, stimulus_kind: String = "FOOTSTEP_WALK", strength: float = 1.0, reliability: float = 0.7) -> void:
+func hear_noise(source_position: Vector2, radius: float, stimulus_kind: String = "FOOTSTEP_WALK", strength: float = 1.0, reliability: float = 0.7, share_report: bool = true) -> void:
 	if player == null or not is_instance_valid(player) or radius <= 0.0:
 		return
 	# Visual pursuit always outranks ambient sound.
@@ -102,7 +102,8 @@ func hear_noise(source_position: Vector2, radius: float, stimulus_kind: String =
 	search_time = 4.5
 	if state != State.CHASE or not _can_see_player():
 		_set_state(State.INVESTIGATE)
-	_broadcast_guard_report(source_position, priority, "noise")
+	if share_report:
+		_broadcast_guard_report(source_position, priority, "noise")
 
 func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
@@ -302,6 +303,10 @@ func respond_to_security_alert(source_position: Vector2) -> void:
 		return
 	_receive_guard_report(source_position, 0.92, "security_camera")
 	_broadcast_guard_report(source_position, 0.92, "security_camera")
+
+func receive_security_alert(source_position: Vector2) -> void:
+	# Room-level alarm dispatch: receive the camera's evidence without rebroadcasting it.
+	_receive_guard_report(source_position, 0.92, "security_camera")
 
 func _broadcast_guard_report(source_position: Vector2, confidence: float, report_kind: String) -> void:
 	if _guard_report_cooldown > 0.0:
