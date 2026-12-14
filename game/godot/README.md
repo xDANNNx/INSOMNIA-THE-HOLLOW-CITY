@@ -98,8 +98,11 @@ Chapter initialization no longer overwrites restored story values when loading a
 ## Story graph and nested checkpoint tests — Batch 45
 The static validator now requires every `chapter_01`–`chapter_08` scene file to be reachable from the configured New Game scene. The save-state test also round-trips nested progress snapshots for Chapters 05–08, including serialized enemy-wave entries. Workflow runs 44 and 45 both passed validation, parsing, startup, save-state tests and all scene smoke tests. Interactive Continue and Windows export remain unverified.
 
-## Windows x86_64 export
+## Windows x86_64 export and installer
 - Preset: `export_presets.cfg` → `Windows Desktop`.
-- Workflow: `../../.github/workflows/godot-windows-export.yml` installs Godot 4.4 export templates, exports a release executable and external PCK, then uploads `INSOMNIA-Windows-x86_64` for 90 days.
-- Export run 2 succeeded, including a Windows runner smoke test that extracted the ZIP and launched `INSOMNIA.exe --headless --quit-after 180`: [GitHub Actions run 2](https://github.com/xDANNNx/INSOMNIA-THE-HOLLOW-CITY/actions/runs/49267156569).
-- The artifact is a portable EXE + PCK, not an installer. This verifies Windows startup in headless mode; interactive gameplay testing and code signing remain outstanding.
+- Workflow: `../../.github/workflows/godot-windows-export.yml` exports the Godot 4.4 release, builds a portable EXE + PCK package, and creates an Inno Setup installer.
+- The installer is per-user (no administrator prompt), installs under LocalAppData, adds a Start Menu shortcut, offers an optional Desktop shortcut, and includes an uninstaller.
+- Successful Windows CI run: [Windows Export + Installer Test](https://github.com/xDANNNx/INSOMNIA-THE-HOLLOW-CITY/actions/runs/49275522654).
+- CI verifies the portable executable, compiles the installer, silently installs it, checks the EXE/PCK files, launches the installed game Headless with no Godot runtime errors, uninstalls it, and verifies that the installation directory is removed.
+- Artifacts: `INSOMNIA-Windows-Installer-x64` and `INSOMNIA-Windows-x86_64`, retained for 90 days (until 14 March 2027).
+- This is an automated Headless startup check, not interactive playtesting. Code signing is still outstanding; the game is not a final release.
