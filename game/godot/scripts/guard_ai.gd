@@ -126,10 +126,10 @@ func _update_state(delta: float) -> void:
 			velocity = Vector2(facing * patrol_speed, 0)
 			move_and_slide()
 			if global_position.x >= patrol_right:
-				global_position.x = PATROL_RIGHT
+				global_position.x = patrol_right
 				facing = -1.0
 			elif global_position.x <= patrol_left:
-				global_position.x = PATROL_LEFT
+				global_position.x = patrol_left
 				facing = 1.0
 		State.INVESTIGATE:
 			_move_toward(target_position, investigate_speed, delta)
@@ -161,9 +161,9 @@ func _update_state(delta: float) -> void:
 				_set_state(State.RETURN)
 				target_position = home_position
 		State.RETURN:
-			_move_toward(HOME, return_speed, delta)
-			if global_position.distance_to(HOME) < 5.0:
-				global_position = HOME
+			_move_toward(home_position, return_speed, delta)
+			if global_position.distance_to(home_position) < 5.0:
+				global_position = home_position
 				_set_state(State.PATROL)
 				facing = 1.0
 
