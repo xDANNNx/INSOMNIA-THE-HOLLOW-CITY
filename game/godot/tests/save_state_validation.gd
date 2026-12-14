@@ -1,6 +1,7 @@
 extends SceneTree
 
 const GameStateScript = preload("res://scripts/game_state.gd")
+const SaveManagerScript = preload("res://scripts/save_manager.gd")
 
 
 func _initialize() -> void:
@@ -92,6 +93,73 @@ func _run_validation() -> void:
 		push_error("Invalid current chapter was accepted.")
 		quit(1)
 		return
+
+	# Exercise the production atomic writer against an isolated test path.
+	var save_manager: Node = SaveManagerScript.new()
+	var test_save_path := "user://insomnia_validation_atomic_save.json"
+	var test_payload := {
+		"format_version": 2,
+		"saved_at": "validation-first-write",
+		"game_state": valid_payload.duplicate(true),
+		"checkpoint": {
+			"scene_path": "res://scenes/chapter_01_apartment.tscn",
+			"player_position": [148.25, 92.5],
+			"health": 87.5,
+			"stamina": 42.0
+		}
+	}
+	if not save_manager._is_compatible_payload(test_payload):
+		push_error("A complete scene/player checkpoint envelope was rejected.")
+		quit(1)
+		return
+	if not save_manager._write_payload_atomically(test_payload, test_save_path):
+		push_error("The atomic save writer could not persist a valid checkpoint.")
+		quit(1)
+		return
+	if not FileAccess.file_exists(test_save_path):
+		push_error("The atomic save writer reported success without creating a save.")
+		quit(1)
+		return
+	var saved_file := FileAccess.open(test_save_path, FileAccess.READ)
+	var saved_payload: Variant = JSON.parse_string(saved_file.get_as_text()) if saved_file != null else null
+	if saved_file != null:
+		saved_file.close()
+	if not save_manager._is_compatible_payload(saved_payload):
+		push_error("The persisted checkpoint could not be parsed and validated.")
+		quit(1)
+		return
+	var saved_checkpoint: Dictionary = saved_payload.get("checkpoint", {})
+	if saved_checkpoint.get("player_position", []) != [148.25, 92.5] or float(saved_checkpoint.get("health", 0.0)) != 87.5:
+		push_error("Player position or combat resources changed during save serialization.")
+		quit(1)
+		return
+
+	# A second write must replace the previous generation without leaving stale temp/backup files.
+	test_payload["saved_at"] = "validation-second-write"
+	if not save_manager._write_payload_atomically(test_payload, test_save_path):
+		push_error("The atomic writer failed when replacing an existing save.")
+		quit(1)
+		return
+	saved_file = FileAccess.open(test_save_path, FileAccess.READ)
+	saved_payload = JSON.parse_string(saved_file.get_as_text()) if saved_file != null else null
+	if saved_file != null:
+		saved_file.close()
+	if not saved_payload is Dictionary or str(saved_payload.get("saved_at", "")) != "validation-second-write":
+		push_error("The replacement save did not become the active save generation.")
+		quit(1)
+		return
+	if FileAccess.file_exists(test_save_path + ".tmp") or FileAccess.file_exists(test_save_path + ".bak"):
+		push_error("Atomic save left temporary or backup files after a successful commit.")
+		quit(1)
+		return
+
+	var invalid_checkpoint: Dictionary = test_payload.duplicate(true)
+	invalid_checkpoint["checkpoint"]["player_position"] = [NAN, 10.0]
+	if save_manager._is_compatible_payload(invalid_checkpoint):
+		push_error("A checkpoint containing a non-finite player coordinate was accepted.")
+		quit(1)
+		return
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path))
 
 	print("Save-state validation passed: nested chapter restore, strict value types and ranges, runtime clamping, malformed quest/evidence rejection, and atomic state preservation.")
 	quit(0)
