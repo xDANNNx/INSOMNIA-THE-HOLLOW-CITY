@@ -19,6 +19,7 @@ var boss_defeated := false
 var cross_freed := false
 var dialogue_done := false
 var receipt_collected := false
+var chapter_exit_ready := false
 var started := false
 var status_timer := 0.0
 
@@ -108,6 +109,11 @@ func _process(delta: float) -> void:
 		prompt.text = "E / A  —  INSPECT THE DOCTOR'S DESK" if near_desk else "THE DOCTOR'S RECEIPT IS STILL HERE"
 		if near_desk and Input.is_action_just_pressed("interact"):
 			_collect_receipt()
+	elif receipt_collected and not chapter_exit_ready:
+		prompt.text = "E / A  —  LEAVE THE HOSPITAL"
+		if Input.is_action_just_pressed("interact"):
+			chapter_exit_ready = true
+			get_tree().change_scene_to_file("res://scenes/chapter_05_hunting_ghosts.tscn")
 	else:
 		prompt.text = "CHAPTER 04 COMPLETE  /  RECEIPT SECURED"
 	queue_redraw()
