@@ -1,0 +1,162 @@
+extends CanvasLayer
+## Reusable evidence and objective journal. Toggle with the case_file input action.
+
+var panel: PanelContainer
+var content_box: VBoxContainer
+var visible_state := false
+
+func _ready() -> void:
+	layer = 20
+	_build_ui()
+	visible = false
+	GameState.state_changed.connect(refresh)
+	QuestManager.quest_updated.connect(_on_quest_updated)
+	QuestManager.quest_started.connect(_on_quest_updated)
+	QuestManager.quest_completed.connect(_on_quest_updated)
+	refresh()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("case_file"):
+		visible_state = not visible_state
+		visible = visible_state
+		if visible_state:
+			refresh()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("pause") and visible_state:
+		visible_state = false
+		visible = false
+		get_viewport().set_input_as_handled()
+
+func _build_ui() -> void:
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.025, 0.04, 0.045, 0.88)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(backdrop)
+
+	panel = PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-270, -155)
+	panel.size = Vector2(540, 310)
+	panel.add_theme_stylebox_override("panel", _panel_style())
+	backdrop.add_child(panel)
+
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 18)
+	margin.add_theme_constant_override("margin_right", 18)
+	margin.add_theme_constant_override("margin_top", 14)
+	margin.add_theme_constant_override("margin_bottom", 14)
+	panel.add_child(margin)
+
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 22)
+	margin.add_child(columns)
+
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	columns.add_child(left)
+	var right := VBoxContainer.new()
+	right.custom_minimum_size.x = 220
+	columns.add_child(right)
+
+	var header := Label.new()
+	header.text = "CASE FILE  /  FIELD JOURNAL"
+	header.add_theme_font_size_override("font_size", 17)
+	header.add_theme_color_override("font_color", Color("#D8E2DC"))
+	left.add_child(header)
+
+	var hint := Label.new()
+	hint.text = "ACTIVE OBJECTIVES"
+	hint.add_theme_font_size_override("font_size", 10)
+	hint.add_theme_color_override("font_color", Color("#9DB4C0"))
+	left.add_child(hint)
+
+	content_box = VBoxContainer.new()
+	content_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(content_box)
+
+	var evidence_header := Label.new()
+	evidence_header.text = "COLLECTED EVIDENCE"
+	evidence_header.add_theme_font_size_override("font_size", 11)
+	evidence_header.add_theme_color_override("font_color", Color("#9DB4C0"))
+	right.add_child(evidence_header)
+
+	var close_hint := Label.new()
+	close_hint.text = "I / ESC  ·  CLOSE"
+	close_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	close_hint.add_theme_font_size_override("font_size", 9)
+	close_hint.add_theme_color_override("font_color", Color("#5C6B73"))
+	right.add_child(close_hint)
+
+	var evidence_scroll := ScrollContainer.new()
+	evidence_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(evidence_scroll)
+	var evidence_list := VBoxContainer.new()
+	evidence_list.name = "EvidenceList"
+	evidence_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	evidence_scroll.add_child(evidence_list)
+
+func _panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#182326")
+	style.border_color = Color("#5C6B73")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(2)
+	return style
+
+func _on_quest_updated(_quest_id: String = "") -> void:
+	refresh()
+
+func refresh() -> void:
+	if content_box == null:
+		return
+	for child in content_box.get_children():
+		child.queue_free()
+	var active_ids := QuestManager.get_active_quest_ids()
+	if active_ids.is_empty():
+		_add_label(content_box, "No active objectives.", 12, Color("#9DB4C0"))
+	else:
+		for quest_id in active_ids:
+			var definition := QuestManager.find_quest(quest_id)
+			var title := str(definition.get("title", quest_id))
+			_add_label(content_box, title, 12, Color("#D8E2DC"))
+			var progress := QuestManager.get_quest_progress(quest_id)
+			var objectives: Dictionary = progress.get("objectives", {})
+			for objective_id in objectives:
+				var mark := "[x]" if bool(objectives[objective_id]) else "[ ]"
+				_add_label(content_box, "%s %s" % [mark, str(objective_id).replace("_", " ")], 10, Color("#9DB4C0"))
+	var evidence_list := get_node_or_null("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/EvidenceList")
+	if evidence_list == null:
+		evidence_list = _find_evidence_list()
+	if evidence_list == null:
+		return
+	for child in evidence_list.get_children():
+		child.queue_free()
+	if GameState.evidence_records.is_empty():
+		_add_label(evidence_list, "No evidence collected.", 10, Color("#5C6B73"))
+	else:
+		for record in GameState.evidence_records:
+			_add_label(evidence_list, str(record.get("title", record.get("id", "Evidence"))), 10, Color("#D8E2DC"))
+			var description := str(record.get("description", ""))
+			if not description.is_empty():
+				_add_label(evidence_list, description, 9, Color("#9DB4C0"))
+
+func _find_evidence_list() -> VBoxContainer:
+	if panel == null:
+		return null
+	var stack: Array[Node] = [panel]
+	while not stack.is_empty():
+		var current: Node = stack.pop_back()
+		if current is VBoxContainer and current.name == "EvidenceList":
+			return current
+		for child in current.get_children():
+			stack.append(child)
+	return null
+
+func _add_label(parent: Node, value: String, font_size: int, color: Color) -> void:
+	var label := Label.new()
+	label.text = value
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	parent.add_child(label)
