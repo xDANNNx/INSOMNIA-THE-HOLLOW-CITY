@@ -29,6 +29,7 @@ var flash_alpha := 0.0
 func _ready() -> void:
 	y_sort_enabled = true
 	NoirWorldTreatment.install(self)
+	IsoWorldKit.install(self, "mirror")
 	var entering_chapter := int(GameState.values.get("CurrentChapter", 1)) != 8
 	GameState.set_value("CurrentChapter", 8)
 	if entering_chapter:
