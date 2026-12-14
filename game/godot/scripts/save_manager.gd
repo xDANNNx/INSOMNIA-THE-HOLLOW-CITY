@@ -159,13 +159,20 @@ func _is_compatible_payload(parsed: Variant) -> bool:
 		return false
 	if int(game_data.get("save_version", -1)) != 1 or not game_data.get("values", null) is Dictionary:
 		return false
-	if not game_data.get("completed_quests", []) is Array:
+	if not game_data.get("completed_quests", null) is Array:
 		return false
-	if not game_data.get("collected_evidence", []) is Array:
+	if not game_data.get("collected_evidence", null) is Array:
 		return false
-	if not game_data.get("puzzle_flags", {}) is Dictionary:
+	if not game_data.get("evidence_records", null) is Array:
 		return false
-	if not game_data.get("active_quests", {}) is Dictionary:
+	for record in game_data["evidence_records"]:
+		if not record is Dictionary:
+			return false
+	if not game_data.get("puzzle_flags", null) is Dictionary:
+		return false
+	if not game_data.get("active_quests", null) is Dictionary:
+		return false
+	if not GameState._is_valid_active_quests(game_data["active_quests"]):
 		return false
 	var scene_path := str(checkpoint.get("scene_path", ""))
 	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
