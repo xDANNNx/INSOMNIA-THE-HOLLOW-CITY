@@ -18,11 +18,14 @@ var _status_timer := 0.0
 
 func _ready() -> void:
 	layer = 15
-	_build_hud()
 	get_tree().node_added.connect(_on_node_added)
+	call_deferred("_initialize_hud")
+
+func _initialize_hud() -> void:
+	_build_hud()
 	var existing := get_tree().get_first_node_in_group("player")
 	if existing is PlayerController:
-		call_deferred("_bind_player", existing)
+		_bind_player(existing)
 
 func _process(delta: float) -> void:
 	if _status_timer > 0.0:
