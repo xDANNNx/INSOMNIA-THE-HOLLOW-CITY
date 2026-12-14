@@ -2,12 +2,13 @@ extends Node2D
 ## Chapter 01 — apartment morning routine. Canon story beats only.
 
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237"),
-	"floor": Color("#5C6B73")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E"),
+	"floor": Color("#1C3144")
 }
+const ISO_ATLAS: Texture2D = preload("res://assets/iso/iso_asset_atlas.svg")
 
 var player: PlayerController
 var interactables: Array[Interactable] = []
@@ -225,84 +226,69 @@ func _show_status(message: String) -> void:
 	status_timer = 2.4
 
 func _draw() -> void:
-	# Cold, oblique apartment floor. 64x32 diamonds preserve the project's 2:1 tile convention.
+	# Apartment interior rebuilt as a 2:1 isometric room.
 	draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	draw_rect(Rect2(22, 22, 596, 316), Color("#5C6B73"))
-	for row in range(-2, 13):
-		for col in range(-2, 15):
-			var center := Vector2(float(col * 64 + (row % 2) * 32), float(row * 32 + 30))
-			var diamond := PackedVector2Array([
-				center + Vector2(32, 0), center + Vector2(64, 16),
-				center + Vector2(32, 32), center + Vector2(0, 16)
-			])
-			var tile_color := Color("#253237") if (row + col) % 3 == 0 else Color("#5C6B73")
-			draw_colored_polygon(diamond, tile_color)
-			draw_polyline(diamond + PackedVector2Array([diamond[0]]), Color("#253237", 0.55), 1.0)
-	# Exterior walls and room partitions use hard stepped silhouettes.
-	draw_rect(Rect2(18, 18, 604, 10), Color("#253237"))
-	draw_rect(Rect2(18, 18, 604, 3), PALETTE.shadow)
-	draw_rect(Rect2(18, 332, 604, 10), Color("#253237"))
-	draw_rect(Rect2(18, 18, 10, 324), Color("#253237"))
-	draw_rect(Rect2(612, 18, 10, 324), Color("#253237"))
-	draw_rect(Rect2(212, 34, 12, 112), Color("#253237"))
-	draw_rect(Rect2(212, 34, 180, 12), Color("#253237"))
-	draw_rect(Rect2(392, 34, 12, 112), Color("#253237"))
-	draw_rect(Rect2(30, 224, 138, 12), Color("#253237"))
-	draw_rect(Rect2(472, 170, 12, 144), Color("#253237"))
-	draw_rect(Rect2(472, 170, 110, 12), Color("#253237"))
-	# Bed: raised frame, mattress, folded blanket and pillow.
-	draw_colored_polygon(PackedVector2Array([Vector2(226,54),Vector2(376,54),Vector2(392,66),Vector2(242,66)]), Color("#253237"))
-	draw_colored_polygon(PackedVector2Array([Vector2(242,66),Vector2(392,66),Vector2(392,128),Vector2(242,128)]), Color("#5C6B73"))
-	draw_rect(Rect2(252, 72, 48, 20), Color("#D8E2DC"))
-	draw_rect(Rect2(306, 94, 72, 30), Color("#9DB4C0"))
-	draw_line(Vector2(306, 94), Vector2(378, 94), Color("#253237"), 2.0)
-	# Desk and chair, with a paper stack and monitor.
-	draw_colored_polygon(PackedVector2Array([Vector2(42,150),Vector2(170,150),Vector2(186,162),Vector2(58,162)]), Color("#253237"))
-	draw_rect(Rect2(50, 162, 128, 45), Color("#5C6B73"))
-	draw_rect(Rect2(68, 166, 48, 27), Color("#253237"))
-	draw_rect(Rect2(72, 168, 40, 20), Color("#9DB4C0"))
-	draw_rect(Rect2(132, 166, 28, 4), PALETTE.light)
-	draw_rect(Rect2(132, 173, 22, 3), PALETTE.mid)
-	draw_rect(Rect2(132, 180, 24, 3), PALETTE.mid)
-	# Bathroom sink and mirror.
-	draw_rect(Rect2(78, 166, 64, 30), Color("#9DB4C0"))
-	draw_rect(Rect2(86, 171, 48, 20), Color("#253237"))
-	draw_rect(Rect2(104, 160, 8, 7), PALETTE.light)
-	# Wardrobe and hanging suit.
-	draw_rect(Rect2(492, 186, 104, 124), Color("#253237"))
-	draw_rect(Rect2(498, 192, 92, 112), Color("#5C6B73"))
-	draw_line(Vector2(544, 196), Vector2(544, 300), Color("#253237"), 2.0)
-	draw_rect(Rect2(524, 210, 16, 62), Color("#253237"))
-	draw_line(Vector2(532, 208), Vector2(548, 208), PALETTE.light, 2.0)
-	# Medicine bottle on the bedside table.
-	draw_rect(Rect2(326, 96, 16, 26), PALETTE.light)
-	draw_rect(Rect2(328, 92, 12, 5), PALETTE.mid)
-	draw_rect(Rect2(330, 105, 8, 8), Color("#5C6B73"))
-	# Window: cold city light and slow rain streaks.
-	draw_rect(Rect2(270, 42, 62, 50), Color("#253237"))
-	draw_rect(Rect2(274, 46, 54, 42), Color("#5C6B73"))
-	draw_line(Vector2(301, 46), Vector2(301, 88), Color("#253237"), 2.0)
-	draw_line(Vector2(274, 67), Vector2(328, 67), Color("#253237"), 2.0)
-	for i in range(7):
-		var rx := 278.0 + float(i * 7)
-		var ry := 48.0 + fposmod(ambient_time * (18.0 + float(i)), 35.0)
-		draw_line(Vector2(rx, ry), Vector2(rx - 2.0, ry + 5.0), Color("#9DB4C0", 0.55), 1.0)
-	# Mirror apparition is a brief visual discontinuity, never a solution marker.
-	draw_rect(Rect2(270, 98, 62, 7), PALETTE.shadow)
-	draw_rect(Rect2(274, 105, 54, 34), Color("#253237"))
-	draw_rect(Rect2(278, 109, 46, 26), Color("#5C6B73"), false, 1.0)
+	for row in range(-1, 12):
+		for col in range(-1, 13):
+			var center := Vector2(float(col * 64 + (row % 2) * 32), float(row * 32 + 16))
+			if center.x < 24.0 or center.x > 616.0 or center.y < 30.0 or center.y > 332.0:
+				continue
+			draw_texture_rect_region(ISO_ATLAS, Rect2(center - Vector2(32, 16), Vector2(64, 32)), Rect2(0, 0, 64, 32))
+
+	# Back and side walls are separate planes; the floor remains visible beneath them.
+	draw_colored_polygon(PackedVector2Array([Vector2(24, 34), Vector2(320, 16), Vector2(616, 34), Vector2(616, 78), Vector2(320, 60), Vector2(24, 78)]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(24, 34), Vector2(320, 60), Vector2(320, 94), Vector2(24, 68)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(320, 60), Vector2(616, 34), Vector2(616, 68), Vector2(320, 94)]), PALETTE.deep)
+	draw_line(Vector2(24, 78), Vector2(320, 96), PALETTE.mid, 2.0)
+	draw_line(Vector2(320, 96), Vector2(616, 78), PALETTE.mid, 2.0)
+
+	# Window and mirror are mounted to the rear wall.
+	draw_texture_rect_region(ISO_ATLAS, Rect2(262, 22, 72, 58), Rect2(64, 128, 64, 64))
+	draw_colored_polygon(PackedVector2Array([Vector2(275, 92), Vector2(324, 67), Vector2(348, 79), Vector2(299, 104)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(299, 104), Vector2(348, 79), Vector2(348, 121), Vector2(299, 146)]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(282, 94), Vector2(324, 73), Vector2(340, 81), Vector2(298, 102)]), PALETTE.mid)
 	if mirror_flash > 0.0:
 		var flicker := 0.65 + 0.35 * absf(sin(ambient_time * 79.0))
-		draw_rect(Rect2(294, 113, 12, 19), Color("#D8E2DC", flicker))
-		draw_rect(Rect2(291, 108, 18, 7), Color("#9DB4C0", flicker))
-		for scan in range(4):
-			draw_line(Vector2(278, 112 + scan * 6), Vector2(324, 112 + scan * 6), Color("#253237", 0.7), 1.0)
-	# Dust motes drift only in the window light, very low contrast.
+		draw_colored_polygon(PackedVector2Array([Vector2(302, 91), Vector2(318, 83), Vector2(326, 87), Vector2(310, 95)]), Color(PALETTE.light, flicker))
+		draw_line(Vector2(294, 98), Vector2(334, 78), PALETTE.light, 1.0)
+
+	# Bed: raised base, mattress plane, folded blanket and pillow.
+	draw_colored_polygon(PackedVector2Array([Vector2(250, 112), Vector2(332, 153), Vector2(332, 173), Vector2(250, 132)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(332, 153), Vector2(390, 124), Vector2(390, 144), Vector2(332, 173)]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(250, 112), Vector2(308, 83), Vector2(390, 124), Vector2(332, 153)]), PALETTE.mid)
+	draw_colored_polygon(PackedVector2Array([Vector2(263, 111), Vector2(309, 88), Vector2(331, 99), Vector2(285, 122)]), PALETTE.light)
+	draw_colored_polygon(PackedVector2Array([Vector2(285, 122), Vector2(331, 99), Vector2(378, 123), Vector2(332, 147)]), PALETTE.shadow)
+	draw_line(Vector2(286, 123), Vector2(332, 147), PALETTE.deep, 2.0)
+	# Pill bottle on the bedside table, positioned near its original interaction anchor.
+	draw_colored_polygon(PackedVector2Array([Vector2(335, 100), Vector2(347, 94), Vector2(355, 98), Vector2(343, 104)]), PALETTE.light)
+	draw_rect(Rect2(340, 86, 7, 13), PALETTE.mid)
+	draw_rect(Rect2(341, 83, 5, 4), PALETTE.light)
+
+	# Desk and sink block on the left side of the room.
+	draw_colored_polygon(PackedVector2Array([Vector2(52, 154), Vector2(116, 122), Vector2(174, 151), Vector2(110, 184)]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(52, 154), Vector2(110, 184), Vector2(110, 207), Vector2(52, 177)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(110, 184), Vector2(174, 151), Vector2(174, 174), Vector2(110, 207)]), PALETTE.mid)
+	draw_colored_polygon(PackedVector2Array([Vector2(67, 154), Vector2(116, 130), Vector2(159, 151), Vector2(110, 176)]), PALETTE.mid)
+	draw_colored_polygon(PackedVector2Array([Vector2(87, 153), Vector2(116, 139), Vector2(139, 150), Vector2(110, 165)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(94, 151), Vector2(116, 141), Vector2(130, 148), Vector2(108, 159)]), PALETTE.light)
+
+	# Wardrobe is a tall extruded volume with a recessed door and hanging coat.
+	draw_colored_polygon(PackedVector2Array([Vector2(478, 175), Vector2(542, 143), Vector2(594, 169), Vector2(530, 201)]), PALETTE.mid)
+	draw_colored_polygon(PackedVector2Array([Vector2(478, 175), Vector2(530, 201), Vector2(530, 310), Vector2(478, 284)]), PALETTE.shadow)
+	draw_colored_polygon(PackedVector2Array([Vector2(530, 201), Vector2(594, 169), Vector2(594, 278), Vector2(530, 310)]), PALETTE.deep)
+	draw_colored_polygon(PackedVector2Array([Vector2(488, 181), Vector2(525, 200), Vector2(525, 289), Vector2(488, 270)]), PALETTE.mid)
+	draw_colored_polygon(PackedVector2Array([Vector2(493, 194), Vector2(516, 206), Vector2(516, 252), Vector2(493, 240)]), PALETTE.deep)
+	draw_line(Vector2(507, 205), Vector2(507, 246), PALETTE.light, 2.0)
+	draw_colored_polygon(PackedVector2Array([Vector2(536, 207), Vector2(575, 188), Vector2(575, 254), Vector2(536, 273)]), PALETTE.shadow)
+	# Apartment exit door is a separate vertical module on the back-right wall.
+	draw_texture_rect_region(ISO_ATLAS, Rect2(548, 34, 54, 94), Rect2(0, 128, 64, 112))
+
+	# Sparse rain at the window and floating dust in the cold beam.
+	for i in range(7):
+		var rx := 272.0 + float(i * 7)
+		var ry := 28.0 + fposmod(ambient_time * (18.0 + float(i)), 34.0)
+		draw_line(Vector2(rx, ry), Vector2(rx - 2.0, ry + 5.0), PALETTE.light, 1.0)
 	for mote in dust_motes:
 		var mx := mote.x + sin(ambient_time * 0.55 + mote.z) * 3.0
 		var my := 42.0 + fposmod(mote.y - 42.0 + ambient_time * (3.0 + fposmod(mote.z, 2.0)), 92.0)
-		draw_rect(Rect2(mx, my, 1, 1), Color("#D8E2DC", 0.20))
-	# Header and understated frame.
-	draw_rect(Rect2(22, 22, 596, 316), Color("#9DB4C0", 0.55), false, 1.0)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "C-4  /  07:10", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "ALEX MERCER  ·  APARTMENT", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+		draw_rect(Rect2(mx, my, 1, 1), PALETTE.light)
