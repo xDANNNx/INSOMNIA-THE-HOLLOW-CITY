@@ -145,8 +145,8 @@ func _physics_process(delta: float) -> void:
 		return
 	var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var isometric_input := Vector2(input_vector.x - input_vector.y, (input_vector.x + input_vector.y) * 0.5)
-	if isometric_input.length_squared() > 1.0:
-		isometric_input = isometric_input.normalized()
+	if not isometric_input.is_zero_approx():
+		isometric_input = isometric_input.normalized() * input_vector.length()
 	is_crouching = Input.is_action_pressed("crouch")
 	is_sprinting = Input.is_action_pressed("sprint") and not is_crouching and stamina >= MIN_SPRINT_STAMINA
 	movement_mode = "sprint" if is_sprinting else ("crouch" if is_crouching else "walk")
@@ -249,6 +249,6 @@ func _draw() -> void:
 	if is_hidden_in_spot:
 		return
 	# Contact shadow stays hard-edged beneath the imported detective sprite.
-	draw_set_transform(Vector2(0, 8), 0.0, Vector2(1.35, 0.52))
+	draw_set_transform(Vector2(0, 1), 0.0, Vector2(1.35, 0.52))
 	draw_circle(Vector2.ZERO, 9.0, PALETTE.deep)
 	draw_set_transform(Vector2.ZERO)

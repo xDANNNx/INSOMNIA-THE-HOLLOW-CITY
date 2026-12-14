@@ -32,8 +32,8 @@ func _initialize_hud() -> void:
 	if existing is PlayerController:
 		_bind_player(existing)
 
-func _on_scene_changed(scene: Node) -> void:
-	_update_scene_visibility(scene)
+func _on_scene_changed(scene: Node = null) -> void:
+	_update_scene_visibility(get_tree().current_scene)
 
 func _update_scene_visibility(scene: Node) -> void:
 	if scene == null:

@@ -44,12 +44,25 @@ func _build_world() -> void:
 	_add_wall(Rect2(0, 342, 640, 18))
 	_add_wall(Rect2(0, 0, 18, 360))
 	_add_wall(Rect2(622, 0, 18, 360))
-	# Keep the playable lane open while blocking the façades and parked car in the
-	# imported Chapter 01 backdrop. The art is static, so collision footprints are
-	# deliberately kept to the wall and vehicle silhouettes.
-	_add_wall(Rect2(0, 0, 246, 162))
-	_add_wall(Rect2(514, 0, 126, 219))
-	_add_wall(Rect2(357, 172, 111, 55))
+	# Match the fence, facades and tyre contact points to the painted street.
+	_block([0,0, 640,0, 640,59, 349,194, 0,355])
+	_block([543,105, 640,62, 640,292, 590,288, 543,260])
+	_block([365,212, 433,179, 459,192, 391,226])
+	_block([508,284, 515,280, 523,284, 515,288])
+
+func _block(coords: Array) -> void:
+	var points := PackedVector2Array()
+	for i in range(0, coords.size(), 2):
+		points.append(Vector2(coords[i], coords[i+1]))
+	var body := StaticBody2D.new()
+	var shape := CollisionPolygon2D.new()
+	shape.polygon = points
+	body.add_child(shape)
+	var shade := LightOccluder2D.new()
+	shade.occluder = OccluderPolygon2D.new()
+	shade.occluder.polygon = points
+	body.add_child(shade)
+	add_child(body)
 
 func _add_wall(rect: Rect2) -> void:
 	var body := StaticBody2D.new()
@@ -73,7 +86,7 @@ func _add_wall(rect: Rect2) -> void:
 
 func _build_player() -> void:
 	player = PlayerIsometric.new()
-	player.position = Vector2(70, 270)
+	player.position = Vector2(254, 289)
 	var collision := CollisionShape2D.new()
 	var shape := CapsuleShape2D.new()
 	shape.radius = 5.0
@@ -94,7 +107,8 @@ func _build_metro() -> void:
 	metro.interactable_id = "metro_entrance"
 	metro.observation = "The metro stairs descend into a darkness that swallows the station lights."
 	metro.one_shot = false
-	metro.position = Vector2(558, 278)
+	metro.position = Vector2(591, 313)
+	metro.evidence_id = ""
 	var collision := CollisionShape2D.new()
 	var shape := CircleShape2D.new()
 	shape.radius = 42.0
@@ -123,7 +137,7 @@ func _show_status(message: String) -> void:
 
 func _build_kai_event() -> void:
 	var trigger := Area2D.new()
-	trigger.position = Vector2(488, 227)
+	trigger.position = Vector2(487, 263)
 	trigger.collision_layer = 0
 	trigger.collision_mask = 1
 	var collision := CollisionShape2D.new()
@@ -141,22 +155,6 @@ func _build_kai_event() -> void:
 	add_child(trigger)
 
 func _draw() -> void:
-	var background := load("res://insomnia_hollow_city_assets_godot48/assets/world_levels/chapter_01_hollow_entry_backdrop.png") as Texture2D
-	if background:
-		draw_texture_rect(background, Rect2(0, 0, 640, 360), false)
-	else:
-		draw_rect(Rect2(0, 0, 640, 360), PALETTE.deep)
-	# The pack's painted alley carries most texture; only the subway steps and a
-	# few moving rain streaks are drawn on top, keeping silhouettes unobstructed.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(526, 263), Vector2(570, 244), Vector2(608, 259),
-		Vector2(564, 279)
-	]), PALETTE.deep)
-	for step in range(5):
-		var offset := float(step) * 8.0
-		draw_line(Vector2(535.0 - offset * 0.2, 264.0 + offset), Vector2(575.0 - offset * 0.2, 246.0 + offset), PALETTE.mid, 2.0, false)
-	draw_line(Vector2(525, 263), Vector2(564, 282), PALETTE.light, 1.0, false)
-	draw_line(Vector2(570, 244), Vector2(609, 261), PALETTE.light, 1.0, false)
 	for i in range(7):
 		var x := float((i * 89 + 37) % 620 + 10)
 		var y := fposmod(float((i * 47 + 23) % 360) + ambient_time * (42.0 + float(i % 4) * 6.0), 360.0)
@@ -172,5 +170,4 @@ func _draw() -> void:
 		draw_rect(Rect2(truck_x + 110, 193, 32, 31), PALETTE.mid)
 		draw_rect(Rect2(truck_x + 24, 226, 22, 6), PALETTE.deep)
 		draw_rect(Rect2(truck_x + 104, 226, 22, 6), PALETTE.deep)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 48), "NEW-VERON  /  C-4 DISTRICT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PALETTE.mid)
-	draw_string(ThemeDB.fallback_font, Vector2(34, 62), "07:24  ·  RAIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
+	draw_string(ThemeDB.fallback_font, Vector2(561, 333), "METRO", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PALETTE.light)
