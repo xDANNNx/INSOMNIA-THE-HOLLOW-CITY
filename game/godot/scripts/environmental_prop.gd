@@ -6,10 +6,10 @@ signal activated(prop_id: String, is_open: bool)
 
 const INTERACTION_RADIUS := 28.0
 const PALETTE := {
-	"light": Color("#D8E2DC"),
-	"mid": Color("#9DB4C0"),
-	"shadow": Color("#5C6B73"),
-	"deep": Color("#253237")
+	"light": Color("#94B0B7"),
+	"mid": Color("#4A707A"),
+	"shadow": Color("#1C3144"),
+	"deep": Color("#0B131E")
 }
 
 @export var prop_id := "office_drawer"
@@ -91,7 +91,7 @@ func _draw() -> void:
 		if not nearest:
 			break
 	if nearest:
-		var c := Color("#D8E2DC", 0.78)
+		var c := Color("#94B0B7", 0.78)
 		draw_line(Vector2(-14, -13), Vector2(-8, -13), c, 1.0)
 		draw_line(Vector2(-14, -13), Vector2(-14, -7), c, 1.0)
 		draw_line(Vector2(8, -13), Vector2(14, -13), c, 1.0)
