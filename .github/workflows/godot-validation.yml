@@ -1,0 +1,35 @@
+name: Godot 4.4 Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game/godot/**"
+      - ".github/workflows/godot-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "game/godot/**"
+      - ".github/workflows/godot-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Parse project and smoke-test startup
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.4
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.0
+          use-dotnet: false
+          include-templates: false
+
+      - name: Import resources and parse project
+        run: godot --headless --editor --path game/godot --quit
+
+      - name: Smoke-test the configured starting scene
+        run: godot --headless --path game/godot --quit-after 180
