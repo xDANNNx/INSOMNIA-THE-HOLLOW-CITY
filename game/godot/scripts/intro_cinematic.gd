@@ -6,8 +6,8 @@ const C_MID := Color("#9DB4C0")
 const C_SHADOW := Color("#5C6B73")
 const C_DEEP := Color("#253237")
 const C_BLACK := Color("#10191D")
-const SHOT_LENGTHS := [5.0, 6.0, 6.0, 6.0, 7.0]
-const TOTAL_LENGTH := 30.0
+const SHOT_LENGTHS := [8.0, 10.0, 10.0, 12.0, 12.0, 12.0, 12.0, 14.0]
+const TOTAL_LENGTH := 90.0
 
 var elapsed := 0.0
 var ending_timer := 0.0
@@ -115,10 +115,13 @@ func _draw() -> void:
 	var p := _shot_progress(shot)
 	match shot:
 		0: _draw_clock(p)
-		1: _draw_apartment(p)
-		2: _draw_mirror(p)
-		3: _draw_metro(p)
-		4: _draw_city(p)
+		1: _draw_rooftops(p)
+		2: _draw_apartment(p)
+		3: _draw_mirror(p)
+		4: _draw_documents(p)
+		5: _draw_metro(p)
+		6: _draw_surveillance(p)
+		7: _draw_city(p)
 	_draw_film_frame()
 	var fade_in := clampf(elapsed / 1.1, 0.0, 1.0)
 	var fade_out := clampf((TOTAL_LENGTH - elapsed) / 0.8, 0.0, 1.0)
@@ -165,6 +168,78 @@ func _draw_apartment(p: float) -> void:
 		var x := 350.0 - shift * 0.4 + float(i) * 14.0
 		draw_rect(Rect2(x, 142.0 + float((i * 17) % 34), 7, 58), C_MID)
 	_draw_caption("ALEX MERCER", 0.0, 0.0, C_MID)
+
+
+func _draw_rooftops(p: float) -> void:
+	draw_rect(Rect2(0, 0, 640, 360), C_DEEP)
+	# Layered New-Veron skyline, drifting by whole pixels only.
+	for i in range(13):
+		var x := float(i * 54 - 22) - floor(p * 18.0)
+		var h := float(72 + ((i * 41) % 128))
+		draw_rect(Rect2(x, 270.0 - h, 43, h), C_BLACK)
+		draw_rect(Rect2(x + 5, 276.0 - h, 33, h - 6.0), C_SHADOW)
+		for row in range(4):
+			for col in range(2):
+				if (i + row + col) % 3 == 0:
+					draw_rect(Rect2(x + 10 + col * 15, 282.0 - h + row * 23, 5, 8), C_MID)
+	draw_rect(Rect2(278, 42, 84, 228), C_SHADOW)
+	draw_rect(Rect2(290, 28, 60, 14), C_MID)
+	draw_line(Vector2(320, 28), Vector2(320, 7), C_LIGHT, 2.0)
+	for i in range(5):
+		var train_x := int(640.0 - p * 780.0)
+		draw_rect(Rect2(train_x + i * 17, 302, 13, 18), C_MID)
+	draw_string(ThemeDB.fallback_font, Vector2(24, 40), "NEW-VERON  /  03:17", HORIZONTAL_ALIGNMENT_LEFT, 260, 9, C_MID)
+
+func _draw_documents(p: float) -> void:
+	draw_rect(Rect2(0, 0, 640, 360), C_BLACK)
+	# Four diegetic inserts: medication, debt, company identity, family memory.
+	var focus := int(floor(p * 4.0))
+	var card_positions := [Vector2(64, 82), Vector2(206, 82), Vector2(348, 82), Vector2(490, 82)]
+	for i in range(4):
+		var x: float = card_positions[i].x
+		var active := i == focus
+		var tint: Color = C_LIGHT if active else C_SHADOW
+		draw_rect(Rect2(x, 82, 86, 150), C_DEEP)
+		draw_rect(Rect2(x + 5, 88, 76, 138), C_SHADOW if active else C_DEEP)
+		if i == 0:
+			draw_rect(Rect2(x + 29, 111, 28, 62), tint)
+			draw_rect(Rect2(x + 24, 103, 38, 12), C_MID)
+			draw_line(Vector2(x + 33, 139), Vector2(x + 53, 139), C_DEEP, 2.0)
+		elif i == 1:
+			draw_string(ThemeDB.fallback_font, Vector2(x + 11, 120), "NOTICE", HORIZONTAL_ALIGNMENT_LEFT, 70, 9, tint)
+			for row in range(4):
+				draw_line(Vector2(x + 11, 137 + row * 13), Vector2(x + 70, 137 + row * 13), C_MID, 1.0)
+		elif i == 2:
+			draw_rect(Rect2(x + 15, 112, 56, 38), C_BLACK)
+			draw_string(ThemeDB.fallback_font, Vector2(x + 19, 136), "OMNI", HORIZONTAL_ALIGNMENT_LEFT, 50, 11, tint)
+			draw_line(Vector2(x + 15, 163), Vector2(x + 70, 163), tint, 2.0)
+		else:
+			draw_rect(Rect2(x + 17, 110, 52, 68), C_BLACK)
+			draw_circle(Vector2(x + 43, 130), 10, tint)
+			draw_rect(Rect2(x + 28, 143, 30, 25), C_SHADOW)
+	draw_rect(Rect2(0, 270, 640, 90), Color(C_BLACK, 0.82))
+	var labels := ["SLEEPING PILLS", "UNPAID NOTICE", "OMNICORP ID", "FAMILY PHOTO"]
+	draw_string(ThemeDB.fallback_font, Vector2(320, 300), labels[focus], HORIZONTAL_ALIGNMENT_CENTER, 300, 12, C_LIGHT)
+	draw_string(ThemeDB.fallback_font, Vector2(320, 320), "THE DETAILS HE CANNOT FORGET", HORIZONTAL_ALIGNMENT_CENTER, 360, 8, C_MID)
+
+func _draw_surveillance(p: float) -> void:
+	draw_rect(Rect2(0, 0, 640, 360), C_DEEP)
+	draw_rect(Rect2(26, 28, 588, 292), C_BLACK)
+	for i in range(4):
+		var col := i % 2
+		var row := int(i / 2)
+		var rect := Rect2(40 + col * 286, 42 + row * 132, 270, 116)
+		draw_rect(rect, C_SHADOW)
+		draw_rect(Rect2(rect.position + Vector2(5, 5), rect.size - Vector2(10, 10)), C_DEEP)
+		var ax := rect.position.x + 125.0 + (p * 14.0 if i % 2 == 0 else -p * 10.0)
+		var ay := rect.position.y + 62.0
+		draw_circle(Vector2(ax, ay - 18), 8, C_MID)
+		draw_rect(Rect2(ax - 7, ay - 10, 14, 34), C_MID)
+		draw_line(Vector2(rect.position.x + 12, rect.position.y + 18), Vector2(rect.end.x - 12, rect.position.y + 18), C_BLACK, 1.0)
+		draw_string(ThemeDB.fallback_font, rect.position + Vector2(10, 14), "CAM 0%d  /  03:17:%02d" % [i + 1, int(p * 59.0)], HORIZONTAL_ALIGNMENT_LEFT, 190, 7, C_LIGHT)
+	draw_rect(Rect2(206, 166, 228, 28), C_BLACK)
+	draw_string(ThemeDB.fallback_font, Vector2(320, 185), "SUBJECT COUNT: 01", HORIZONTAL_ALIGNMENT_CENTER, 220, 10, C_LIGHT)
+	draw_string(ThemeDB.fallback_font, Vector2(320, 298), "THE CAMERA NEVER SAW KAI", HORIZONTAL_ALIGNMENT_CENTER, 360, 9, C_MID)
 
 func _draw_mirror(p: float) -> void:
 	draw_rect(Rect2(0, 0, 640, 360), Color("#182326"))
