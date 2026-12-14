@@ -2,7 +2,7 @@
 
 **المحرك المعتمد: Godot 4**  
 **المنصة الأساسية: Windows 10/11**  
-**الحالة: نقل المشروع بدأ — نواة Godot أُنشئت، ولم تكتمل اللعبة بعد.**
+**الحالة: نسخة Windows x64 قابلة للتثبيت اجتازت اختبار التثبيت والتشغيل والإزالة في Windows CI؛ تطوير اللعبة مستمر ولم تصل بعد إلى إصدار نهائي.**
 
 لعبة تشويق نفسي وتسلل بمنظور 2D/2.5D Isometric، بأسلوب Pixel Art noir، تتبع Alex في مدينة تتداخل فيها الوقائع مع آثار الأرق.
 
@@ -359,3 +359,12 @@
 
 ## Windows Build
 أُضيف Windows Desktop export preset بنظام 64-bit، مع GitHub Actions يبني `INSOMNIA.exe` و`INSOMNIA.pck` في ZIP. نجح التصدير، ثم نجح تشغيل النسخة المصدرة Headless على Windows runner. حمّل artifact `INSOMNIA-Windows-x86_64` من [تشغيل Windows Export رقم 2](https://github.com/xDANNNx/INSOMNIA-THE-HOLLOW-CITY/actions/runs/49267156569)؛ يبقى متاحاً حتى 14 مارس 2027. هذه نسخة portable وليست Installer، ولم تتم إضافة توقيع رقمي أو اختبار لعب يدوي.
+
+
+## آخر تحقق Windows — 14 ديسمبر 2026
+- أُضيف مُثبّت Windows x64 باستخدام Inno Setup باسم `INSOMNIA-Setup-x64.exe`، بتثبيت للمستخدم الحالي، واختصار Start Menu واختصار Desktop اختياري، مع Uninstaller.
+- نجح GitHub Actions run: [Windows Export + Installer Test](https://github.com/xDANNNx/INSOMNIA-THE-HOLLOW-CITY/actions/runs/49275522654).
+- اجتازت النسخة الاختبارات التالية على Windows runner: تصدير Godot 4.4، تشغيل النسخة المحمولة، بناء Setup، التثبيت الصامت، التحقق من وجود EXE وPCK، تشغيل النسخة المثبتة Headless دون أخطاء Godot، ثم إلغاء التثبيت والتحقق من إزالة مجلد التثبيت.
+- حمّل artifact باسم `INSOMNIA-Windows-Installer-x64` من صفحة التشغيل أعلاه؛ ونسخة Portable متاحة باسم `INSOMNIA-Windows-x86_64`. تنتهي صلاحية الـ artifacts في 14 مارس 2027.
+- تم إصلاح خطأ نوع متغير الإضاءة وتأجيل إنشاء واجهات Autoload إلى ما بعد جاهزية SceneTree لتجنب خطأ `Parent node is busy setting up children`.
+- هذا اختبار تشغيل Headless آلي؛ لا يزال اختبار اللعب التفاعلي على جهاز Windows والتوقيع الرقمي غير منجزين. اللعبة نفسها ما زالت قيد التطوير.
