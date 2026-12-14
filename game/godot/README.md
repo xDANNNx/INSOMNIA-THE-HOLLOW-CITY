@@ -91,3 +91,6 @@ Save import now validates values, quest/evidence arrays, evidence records, puzzl
 
 ## Canonical story reference validation — Batch 43
 The Chapter 05 Kai metro dialogue call now uses the canonical `D06_KAI_METRO_HALLUCINATION` ID from `data/dialogue_and_quests.json`. `../../tools/validate_content_refs.py` checks literal quest, objective, and dialogue references in chapter scripts; GitHub Actions runs it before Godot import/smoke tests. Dynamically assembled IDs are outside this static check. Interactive gameplay and Windows export remain unverified.
+
+## Checkpoint restoration — Batch 44
+Chapter initialization no longer overwrites restored story values when loading a checkpoint in Chapters 03–08. Local progress snapshots are stored in `GameState.puzzle_flags` for Chapters 05–08: Zero Day sites, Chapter 06 waves/boss/case, Chapter 07 floor progression and Vance dialogue gate, and Chapter 08 boss/countdown/cutscene/ending state. The save format remains unchanged. Headless CI validates parsing and scene startup; interactive Continue/reload behavior still needs in-game verification, and no Windows export is claimed.
