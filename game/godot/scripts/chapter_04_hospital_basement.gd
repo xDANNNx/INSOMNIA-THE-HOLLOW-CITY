@@ -91,6 +91,7 @@ func _process(delta: float) -> void:
 		queue_redraw()
 		return
 	if not boss_defeated:
+		marcus_position = marcus_position.move_toward(player.global_position, 42.0 * delta)
 		_update_boss_combat()
 	elif not cross_freed:
 		var near_cross := player.global_position.distance_to(cross_position) <= 36.0
