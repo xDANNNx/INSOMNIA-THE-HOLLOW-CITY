@@ -6,7 +6,16 @@ const Cases = preload("res://scripts/city_cases.gd").CASES
 const ROADS = ["012543678","036741258","210345876","012587634","034125876","036785214","014367852","034785214"]
 const LINKS = ["142536","142534","143647","143447","764558","144534","122534","011467"]
 const SITES = ["02568","03678","07258","15463","02764","06184","05236","03718"]
-const DECOR = ["bins","car","booth","boxes","clinic","car","desk","chair"]
+const DECOR = [
+	["bins","booth","boxes","chair"],
+	["car","boxes","bins","booth"],
+	["booth","boxes","Security","bins"],
+	["Panel","boxes","Locker","Security"],
+	["bins","booth","car","boxes"],
+	["boxes","bins","Locker","Case"],
+	["desk","chair","Files","Computer"],
+	["chair","lamp","desk","drawer"]
+]
 const SOURCES = [["Panel","Case","Files"],["Files","Panel","Case"],["Panel","Computer","Files"],["Computer","Panel","Case"],["Files","Security","Computer"],["Security","Case","Files"],["Computer","Panel","Files"],["Case","Security","Computer"]]
 const STEP := 12
 var id := 0
@@ -73,11 +82,13 @@ func build() -> void:
 		for x in range(-3,4):
 			for y in range(-3,4):
 				cells[center+Vector2i(x,y)] = 2
-		piece(center+Vector2i(-2,-2),"StreetLamp",46)
-		block(center+Vector2i(-2,-2),10)
-		var decor: String = DECOR[(id if i%2 == 0 else i+id)%8]
-		piece(center+Vector2i(2,-2),decor,118 if decor in ["clinic","car"] else 72)
-		block(center+Vector2i(2,-2),36)
+		var light_at := center+Vector2i(-2,1)
+		piece(light_at,"StreetLamp" if id not in [3,5,7] else "Locker",40 if id not in [3,5,7] else 28)
+		block(light_at,14)
+		var decor: String = DECOR[id][i%4]
+		var width := 108 if decor == "car" else 68 if decor in Piece.Art.PROPS else 30
+		piece(center+Vector2i(2,-2),decor,width)
+		block(center+Vector2i(2,-2),36 if width > 50 else 20)
 	for i in 5:
 		var at := plaza(int(SITES[id][i]))
 		if i == 0:
@@ -124,13 +135,15 @@ func paint(floor_layer: Node2D) -> void:
 			var right := pos + (Vector2(0,16) if side == 0 else Vector2(32,0))
 			var drop := Vector2(0,88)
 			floor_layer.draw_colored_polygon(PackedVector2Array([left,right,right+drop,left+drop]),Color("#253237"))
-			for line in [2,7,36,68]:
-				floor_layer.draw_line(left+Vector2(0,line),right+Vector2(0,line),Color("#5C6B73") if line<8 else Color("#253237"),2)
+			for line in [2,7]:
+				floor_layer.draw_line(left+Vector2(0,line),right+Vector2(0,line),Color("#5C6B73"),2)
 			for h in 2:
 				var edge := left+Vector2(0,12+h*32)
 				var end := right+Vector2(0,12+h*32)
 				floor_layer.draw_colored_polygon(PackedVector2Array([edge.lerp(end,.16),edge.lerp(end,.76),edge.lerp(end,.76)+Vector2(0,15),edge.lerp(end,.16)+Vector2(0,15)]),Color("#5C6B73") if (at.x+at.y+h)%7 == 0 else Color(0.045,0.075,0.118))
 				floor_layer.draw_line(edge.lerp(end,.46),edge.lerp(end,.46)+Vector2(0,15),Color("#253237"),2)
+	for at: Vector2i in cells:
+		var pos := iso(at)
 		var index: int = [7,3,1,5,0,6,2,4][id] if cells[at] == 2 else [1,0,3,6,7,5,1,3][id]
 		floor_layer.draw_texture_rect_region(tiles,Rect2(pos-Vector2(32,48),Vector2(64,64)),Rect2(index%4*64,index/4*64,64,64))
 	for at: Vector2i in cells:

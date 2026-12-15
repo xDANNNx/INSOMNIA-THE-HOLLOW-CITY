@@ -7,9 +7,9 @@ var visited := false
 var marker := ""
 
 func _draw() -> void:
-	draw_colored_polygon(PackedVector2Array([Vector2(-width*.48,0),Vector2(0,-width*.22),Vector2(width*.72,0),Vector2(0,width*.19)]),Color("#253237"))
+	draw_colored_polygon(PackedVector2Array([Vector2(-width*.48,0),Vector2(0,-width*.22),Vector2(width*.48,0),Vector2(0,width*.10)]),Color("#253237"))
 	if kind in Art.PROPS:
-		Art.prop(self,kind,0,5,width)
+		Art.prop(self,kind,0,3,width)
 	else:
 		Art.asset_prop(self,kind,Vector2.ZERO,width,visited)
 	if marker != "":
