@@ -171,7 +171,7 @@ func _on_interactable_activated(object_id: String) -> void:
 		"apartment_exit":
 			if GameState.completed_quests.has("Q01_APARTMENT_ROUTINE"):
 				InsomniaAudio.play_sfx("door_wood_open")
-				get_tree().change_scene_to_file("res://scenes/chapter_01_street.tscn")
+				GameManager.cross_district("res://scenes/chapter_01_street.tscn", 0)
 			else:
 				InsomniaAudio.play_sfx("door_wood_locked")
 				_show_status("The morning routine is not finished.")

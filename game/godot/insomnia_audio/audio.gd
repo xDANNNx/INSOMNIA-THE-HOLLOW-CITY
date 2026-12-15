@@ -20,6 +20,7 @@ var _last_chapter := -1
 var _last_place := ""
 # Existing loops reused for analogous locations; no synthetic new recordings.
 const SCENE_AMBIENCE := {
+    "district": "Rain_Alley",
     "chapter_01_apartment": "Apartment_Clock", "chapter_01_street": "Rain_Alley",
     "chapter_01_metro": "Metro", "chapter_01_omnicorp": "OmniCorp",
     "chapter_01_clinic": "Clinic_Pipes", "chapter_01_fire": "Rain_Alley",
@@ -147,6 +148,8 @@ func _process(delta):
     var active := SCENE_AMBIENCE.has(scene_name)
     var scene_stage: int = int(scene.get("stage")) if scene_name == "chapter_05_hunting_ghosts" else -1
     var place := resolve_ambience(scene_name, scene_stage)
+    if scene_name == "district":
+        place = ["Rain_Alley","Rain_Alley","Metro","Clinic_Pipes","Rain_Alley","Basement","OmniCorp","Control_Room"][int(scene.get("id"))]
     if place != _last_place:
         _last_place = place
         ambience(place)

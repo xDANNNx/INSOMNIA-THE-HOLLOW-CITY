@@ -97,7 +97,7 @@ func _process(delta: float) -> void:
 		prompt.text = "E / A  —  RETURN TO THE BASEMENT" if near_exit else "ZERO DAY PRIMARY DEVICES DISARMED  /  FIND THE EXIT"
 		if near_exit and Input.is_action_just_pressed("interact"):
 			_save_chapter_progress()
-			get_tree().change_scene_to_file("res://scenes/chapter_06_betrayal_pit.tscn")
+			GameManager.cross_district("res://scenes/chapter_06_betrayal_pit.tscn", 5)
 	_update_prop_frames()
 	_save_chapter_progress()
 	queue_redraw()

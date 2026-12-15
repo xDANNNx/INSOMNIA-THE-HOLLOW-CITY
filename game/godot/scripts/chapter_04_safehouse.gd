@@ -74,7 +74,7 @@ func _process(_delta: float) -> void:
 		QuestManager.complete_objective("Q04_MAYA_SAFEHOUSE", "earn_mayas_help")
 		GameState.set_value("MayaSafehouseUnlocked", true)
 		status.text = "HOSPITAL LOCATION FOUND  /  FOLLOW THE SERVICE ROUTE"
-		get_tree().change_scene_to_file("res://scenes/chapter_04_sewer_approach.tscn")
+		GameManager.cross_district("res://scenes/chapter_04_sewer_approach.tscn", 3)
 	queue_redraw()
 
 func _draw() -> void:

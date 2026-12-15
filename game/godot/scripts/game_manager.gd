@@ -69,3 +69,8 @@ func save_dossier() -> bool:
 
 func load_dossier() -> bool:
 	return SaveManager.load_game()
+
+func cross_district(destination: String, index: int) -> void:
+	GameState.puzzle_flags["district_id"] = index
+	GameState.puzzle_flags["district_destination"] = destination
+	get_tree().change_scene_to_file("res://scenes/district.tscn")

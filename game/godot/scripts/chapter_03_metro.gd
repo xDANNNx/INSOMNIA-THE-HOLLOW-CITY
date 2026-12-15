@@ -63,7 +63,7 @@ func _process(_delta: float) -> void:
 		completed = true
 		QuestManager.complete_objective("Q03_BLACKOUT_ESCAPE", "reach_abandoned_metro_tunnel")
 		GameState.set_value("Chapter03EscapeComplete", true)
-		get_tree().change_scene_to_file("res://scenes/chapter_03_police_interview.tscn")
+		GameManager.cross_district("res://scenes/chapter_03_police_interview.tscn", 2)
 	queue_redraw()
 
 func _draw() -> void:

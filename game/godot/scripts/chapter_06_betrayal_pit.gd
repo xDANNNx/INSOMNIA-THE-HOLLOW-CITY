@@ -373,4 +373,4 @@ func _process_chapter_transition() -> void:
 	var near := player.global_position.distance_to(exit_position) <= 42.0
 	prompt.text = "E / A  —  CONTINUE TO OMNICORP TOWER" if near else "THE TOWER IS WAITING  /  RETURN TO THE EXIT"
 	if near and Input.is_action_just_pressed("interact"):
-		get_tree().change_scene_to_file("res://scenes/chapter_07_ascending_hell.tscn")
+		GameManager.cross_district("res://scenes/chapter_07_ascending_hell.tscn", 6)

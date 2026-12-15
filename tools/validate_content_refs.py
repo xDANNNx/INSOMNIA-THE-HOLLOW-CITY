@@ -21,7 +21,7 @@ QUEST_CALL = re.compile(
 DIALOGUE_CALL = re.compile(
     r'(?:start_dialogue|play_dialogue)\(\s*"([^"]+)"'
 )
-SCENE_CALL = re.compile(r'change_scene_to_file\(\s*"res://([^"]+)"')
+SCENE_CALL = re.compile(r'(?:change_scene_to_file|GameManager\.cross_district)\(\s*"res://([^"]+)"')
 SITE_DATA = re.compile(r'const\s+SITE_DATA\s*:=\s*\[(.*?)\n\]', re.S)
 SITE_QUEST = re.compile(r'"quest"\s*:\s*"([^"]+)"')
 EXT_SCRIPT = re.compile(

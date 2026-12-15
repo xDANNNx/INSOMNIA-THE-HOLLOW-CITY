@@ -206,7 +206,7 @@ func _process_final_access() -> void:
 	var near := player.global_position.distance_to(Vector2(548, 104)) <= 46.0
 	prompt.text = "E  —  ENTER THE FINAL CONTROL ROOM" if near else "THE FINAL CONTROL ROOM IS OPEN  /  APPROACH THE DOOR"
 	if near and Input.is_action_just_pressed("interact"):
-		get_tree().change_scene_to_file("res://scenes/chapter_08_mirror_fracture.tscn")
+		GameManager.cross_district("res://scenes/chapter_08_mirror_fracture.tscn", 7)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player != null and player.is_defeated and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:

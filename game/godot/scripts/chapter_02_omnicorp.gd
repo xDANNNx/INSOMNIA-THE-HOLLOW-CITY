@@ -209,7 +209,7 @@ func _finish_mission() -> void:
 	QuestManager.complete_objective("Q02_OMNICORP_DOCUMENTS", "avoid_guards")
 	QuestManager.complete_objective("Q02_OMNICORP_DOCUMENTS", "avoid_security_cameras")
 	QuestManager.start_quest("Q02_FINANCIAL_BLACKOUT")
-	get_tree().change_scene_to_file("res://scenes/chapter_02_financial_district.tscn")
+	GameManager.cross_district("res://scenes/chapter_02_financial_district.tscn", 1)
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()

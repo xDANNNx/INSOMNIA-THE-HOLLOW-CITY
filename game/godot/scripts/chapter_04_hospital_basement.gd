@@ -117,7 +117,7 @@ func _process(delta: float) -> void:
 		prompt.text = "E / A  —  LEAVE THE HOSPITAL"
 		if Input.is_action_just_pressed("interact"):
 			chapter_exit_ready = true
-			get_tree().change_scene_to_file("res://scenes/chapter_05_hunting_ghosts.tscn")
+			GameManager.cross_district("res://scenes/chapter_05_hunting_ghosts.tscn", 4)
 	else:
 		prompt.text = "CHAPTER 04 COMPLETE  /  RECEIPT SECURED"
 	queue_redraw()
