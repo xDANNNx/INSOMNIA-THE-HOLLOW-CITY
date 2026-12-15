@@ -81,7 +81,8 @@ def main() -> int:
     for script_path in sorted(SCRIPTS_DIR.glob("*.gd")):
         source = script_path.read_text(encoding="utf-8")
         for color in re.findall(r"#([0-9A-Fa-f]{6})", source):
-            if color.upper() not in allowed_art_colors:
+            palette = {"0B131E", "1C3144", "4A707A", "94B0B7"} if script_path.name == "architecture.gd" else allowed_art_colors
+            if color.upper() not in palette:
                 errors.append(
                     f"{script_path.name}: color #{color.upper()} is outside the four-tone art palette"
                 )

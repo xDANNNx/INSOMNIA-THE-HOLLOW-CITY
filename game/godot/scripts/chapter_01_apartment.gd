@@ -257,15 +257,7 @@ func _draw() -> void:
 	Art.room(self, 6, 129)
 	NeoVironWorld.floor_region(self, Rect2(34, 136, 110, 80), "ceramic")
 	Art.sign_at(self,Vector2(91,50),"C–4    /    07:10")
-	# Walnut bed frame and folded quilt.
-	draw_rect(Rect2(227,95,132,83),PALETTE.deep)
-	for i in range(8):
-		draw_rect(Rect2(231+i*16,99,14,22),PALETTE.shadow)
-	draw_colored_polygon(PackedVector2Array([Vector2(229,125),Vector2(344,125),Vector2(370,163),Vector2(255,163)]),PALETTE.mid)
-	draw_rect(Rect2(255,163,115,13),PALETTE.shadow)
-	draw_rect(Rect2(242,129,38,14),PALETTE.light)
-	for i in range(6):
-		draw_line(Vector2(293+i*9,127),Vector2(316+i*9,162),PALETTE.shadow,3)
+	preload("res://scripts/architecture.gd").furniture(self)
 	# Recessed medicine cabinet and porcelain basin.
 	draw_rect(Rect2(54,77,68,89),PALETTE.deep)
 	draw_rect(Rect2(59,81,58,47),PALETTE.mid)
