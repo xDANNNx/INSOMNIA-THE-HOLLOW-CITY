@@ -160,6 +160,8 @@ func refresh() -> void:
 		return
 	for child in content_box.get_children():
 		child.queue_free()
+	for entry in preload("res://scripts/field_log.gd").entries():
+		_add_label(content_box,entry,11,Color("#D8E2DC"))
 	var active_ids := QuestManager.get_active_quest_ids()
 	if active_ids.is_empty():
 		_add_label(content_box, LocalizationManager.get_text("no_active_objectives", "No active objectives."), 12, Color("#9DB4C0"))

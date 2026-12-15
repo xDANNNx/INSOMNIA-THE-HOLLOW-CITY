@@ -23,6 +23,10 @@ var found := 0
 var clock := 0.0
 var walkers: Array[AnimatedSprite2D] = []
 var leaving := false
+var board := preload("res://scripts/circuit_board.gd").new()
+var locked := -1
+var alert := 0.0
+var warned := false
 
 func localize(pair: String) -> String:
 	return pair.get_slice("|",int(LocalizationManager.current_locale == "ar"))
@@ -108,9 +112,25 @@ func build() -> void:
 func paint(floor_layer: Node2D) -> void:
 	var tiles := preload("res://neo_viron/tiles/iso32.png")
 	var reverse := preload("res://neo_viron/tiles/iso32_reverse.png")
-	floor_layer.draw_rect(Rect2(-1280,-720,2560,2200),Color("#253237"))
+	if id not in [0,1,4,6]:
+		floor_layer.draw_rect(Rect2(-1280,-720,2560,2200),Color("#253237"))
 	for at: Vector2i in cells:
 		var pos := iso(at)
+		for side in 2:
+			var front := Vector2i.DOWN if side == 0 else Vector2i.RIGHT
+			if cells.has(at+front):
+				continue
+			var left := pos + (Vector2(-32,0) if side == 0 else Vector2(0,16))
+			var right := pos + (Vector2(0,16) if side == 0 else Vector2(32,0))
+			var drop := Vector2(0,88)
+			floor_layer.draw_colored_polygon(PackedVector2Array([left,right,right+drop,left+drop]),Color("#253237"))
+			for line in [2,7,36,68]:
+				floor_layer.draw_line(left+Vector2(0,line),right+Vector2(0,line),Color("#5C6B73") if line<8 else Color("#253237"),2)
+			for h in 2:
+				var edge := left+Vector2(0,12+h*32)
+				var end := right+Vector2(0,12+h*32)
+				floor_layer.draw_colored_polygon(PackedVector2Array([edge.lerp(end,.16),edge.lerp(end,.76),edge.lerp(end,.76)+Vector2(0,15),edge.lerp(end,.16)+Vector2(0,15)]),Color("#5C6B73") if (at.x+at.y+h)%7 == 0 else Color(0.045,0.075,0.118))
+				floor_layer.draw_line(edge.lerp(end,.46),edge.lerp(end,.46)+Vector2(0,15),Color("#253237"),2)
 		var index: int = [7,3,1,5,0,6,2,4][id] if cells[at] == 2 else [1,0,3,6,7,5,1,3][id]
 		floor_layer.draw_texture_rect_region(tiles,Rect2(pos-Vector2(32,48),Vector2(64,64)),Rect2(index%4*64,index/4*64,64,64))
 	for at: Vector2i in cells:
@@ -151,6 +171,36 @@ func _ready() -> void:
 	bg.border_width_top = 1
 	info.add_theme_stylebox_override("normal",bg)
 	hud.add_child(info)
+	board.visible = false
+	hud.add_child(board)
+	board.restored.connect(func() -> void:
+		mode = 0
+		interact(locked,true)
+	)
+	if id in [0,1,4,6]:
+		var skyline := preload("res://neo_viron/sky/City.tscn").instantiate() as Node2D
+		skyline.z_index = -20
+		skyline.modulate = Color(0.48,0.55,0.65)
+		add_child(skyline)
+
+func _input(event: InputEvent) -> void:
+	if mode != 3 or event.is_echo():
+		return
+	for action: String in ["move_left","move_right","move_up","move_down","ui_left","ui_right","ui_up","ui_down","case_file","interact"]:
+		if not event.is_action_pressed(action):
+			continue
+		get_viewport().set_input_as_handled()
+		match action:
+			"case_file":
+				board.hide()
+				mode = 0
+				player.set_physics_process(true)
+			"interact": board.confirm()
+			"move_up","ui_up": board.move_cursor(-3)
+			"move_down","ui_down": board.move_cursor(3)
+			"move_left","ui_left": board.move_cursor(-1)
+			_: board.move_cursor(1)
+		return
 
 func draw_map() -> void:
 	map.draw_rect(Rect2(-66,-38,132,76),Color("#253237"))
@@ -172,19 +222,35 @@ func near() -> int:
 	return -1
 
 func _process(delta: float) -> void:
-	clock += delta
+	player.set_physics_process(mode == 0 and not JournalUI.visible_state)
+	if mode == 0 and not JournalUI.visible_state:
+		clock += delta
 	for i in 3:
 		var a := plaza(int(ROADS[id][i*3]))
 		var b := plaza(int(ROADS[id][i*3+1]))
 		var t := clock*.32+i*2
 		walkers[i].position = iso(a).lerp(iso(b),.5+.49*sin(t))+Vector2(0,9)
 		CastMotion.pose(walkers[i],"walk",(iso(b)-iso(a)).normalized()*signf(cos(t)))
+	if id in [1,4,5,6] and mode == 0 and not JournalUI.visible_state:
+		var exposed := false
+		for actor in walkers:
+			if player.position.distance_to(actor.position) < 80 and not player.is_crouching:
+				exposed = true
+		alert = clampf(alert + delta*(42 if exposed else -60),0,100)
+		if alert >= 100 and not warned:
+			warned = true
+			GameState.set_value("Alerts",int(GameState.values.Alerts)+1)
+			GameState.set_value("Suspicion_Vance",minf(100,float(GameState.values.Suspicion_Vance)+10))
+		if alert <= 0:
+			warned = false
 	map.queue_redraw()
 	var c: Array = Cases[id]
 	var n := near()
 	var line := localize(c[0])+"    •    "+str((found&1)+((found>>1)&1)+((found>>2)&1))+"/3"
 	if n >= 0:
 		line += "     E / A   "+localize("Investigate|تحقيق" if n < 3 else "Leave|مغادرة")
+	if alert > 0:
+		line += "   "+localize("Crouch|انحن")+" "+str(int(alert))+"%"
 	if mode == 1:
 		line = message+"    [E / A]"
 	if mode == 2:
@@ -198,6 +264,7 @@ func _process(delta: float) -> void:
 	info.size = Vector2(480,158 if mode == 2 else 46)
 	info.position = Vector2(80,326-info.size.y)
 	info.text = line
+	info.visible = mode != 3
 
 func _unhandled_input(event: InputEvent) -> void:
 	if leaving or JournalUI.visible_state or DialogueManager.is_presenting() or event.is_echo():
@@ -209,7 +276,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		interact(near())
 
-func interact(n: int) -> void:
+func interact(n: int, unlocked := false) -> void:
+	if not unlocked and mode == 0 and n == [0,0,2,1,1,1,1,1][id] and not (found & (1<<n)):
+		locked = n
+		mode = 3
+		board.start(id,n)
+		player.set_physics_process(false)
+		return
 	var c: Array = Cases[id]
 	if mode == 1:
 		mode = 0
@@ -235,6 +308,8 @@ func interact(n: int) -> void:
 			GameState.puzzle_flags[key] = found
 			sites[n].set("visited",true)
 			sites[n].queue_redraw()
+			if bool(SettingsManager.get_setting("auto_save",true)) and not SaveManager.get("_restoring_checkpoint"):
+				SaveManager.save_game()
 			InsomniaAudio.play_sfx("clue")
 	player.set_physics_process(mode == 0)
 

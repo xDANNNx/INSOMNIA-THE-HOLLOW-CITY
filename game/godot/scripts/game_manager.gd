@@ -74,3 +74,11 @@ func cross_district(destination: String, index: int) -> void:
 	GameState.puzzle_flags["district_id"] = index
 	GameState.puzzle_flags["district_destination"] = destination
 	get_tree().change_scene_to_file("res://scenes/district.tscn")
+
+func _process(delta: float) -> void:
+	var scene := get_tree().current_scene
+	if scene == null or get_tree().paused or JournalUI.visible_state:
+		return
+	var location := scene.scene_file_path.get_file()
+	if location.begins_with("chapter_") or location == "district.tscn":
+		GameState.puzzle_flags["play_seconds"] = float(GameState.puzzle_flags.get("play_seconds",0.0))+delta

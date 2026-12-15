@@ -31,6 +31,15 @@ func run() -> void:
 			scene.player.position = scene.sites[n].position+Vector2(32,16)
 			assert(scene.near() == n)
 			scene.interact(n)
+			if scene.mode == 3:
+				var solution: Array = scene.board.history.duplicate()
+				solution.reverse()
+				for step in solution:
+					if not scene.board.visible:
+						break
+					scene.board.cursor = step
+					scene.board.confirm()
+				assert(scene.mode == 1 and not scene.board.visible)
 			if n < 3:
 				scene.interact(n)
 		assert(scene.mode == 2 and scene.found == 7)
